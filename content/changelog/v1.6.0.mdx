@@ -1,0 +1,42 @@
+---
+title: GitCMS v1.6
+version: v1.6.0
+date: 2026-11-22
+description: GitCMS v1.6 adds a File field for any file type, links for every media file, entry URLs that open the live page, and moves the app to app.gitcms.dev.
+---
+
+GitCMS v1.6 is about the files and links around your content. Editors can attach any kind of file, copy a link to it, and jump from an entry to its live page.
+
+## What's new
+
+**A File field for any file**
+
+Fields can now be a **File**. It opens the media picker for any file type, and you can limit it with a list of allowed extensions: a route that must be a `.gpx` file, a brochure that must be a PDF. A file with the wrong extension is refused with a message that names the field and the extension it needs.
+
+A File field holds one file. Use a list field when an entry needs several.
+
+**Every media file has a link**
+
+Choose **Copy link** on any file in your media library. The link is written the way the library's "How links should look" setting says, so it works where you paste it.
+
+Uploads now accept any file type. Files that aren't images show as tiles with their icon, name and size.
+
+**Open an entry's live page**
+
+Set a collection's **Entry URL** in its settings, or choose **Detect** and GitCMS works out the pattern from your sitemap, such as `/blog/{slug}`. The entry header's **Live** link then opens the published page, and an AI agent given a page URL can find the entry behind it.
+
+**Preview a pull request on a public repository**
+
+A public repository's read-only preview can be pinned to a pull request by adding `?pr=<number>` to its address, including pull requests from forks. The header shows the pull request and links to it on GitHub. Collections still come from the default branch, so a pull request that moves collections isn't reflected.
+
+**The app has moved to app.gitcms.dev**
+
+GitCMS now lives at [app.gitcms.dev](https://app.gitcms.dev), and gitcms.dev is the website. You'll be asked to sign in once at the new address, and MCP clients may need to reconnect.
+
+**For agent builders**
+
+The GitCMS MCP server publishes a Server Card at `https://mcp.gitcms.dev/server-card`, so agents and registries can discover it.
+
+---
+
+[Try GitCMS →](https://gitcms.dev)
