@@ -1,4 +1,12 @@
 {
   "title": "Getting Started",
-  "pages": ["quick-start", "licensing", "configuration", "frameworks", "ai-site-builders"]
+  "pages": [
+    "quick-start",
+    "client-handoff",
+    "frameworks",
+    "ai-site-builders",
+    "configuration",
+    "cli-onboarding",
+    "licensing"
+  ]
 }

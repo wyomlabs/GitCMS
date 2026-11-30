@@ -1,0 +1,50 @@
+---
+title: Connect GitCMS to Hugo
+description: Set up GitCMS for an existing Hugo website with YAML or TOML front matter, page bundles, and multilingual folders.
+---
+Use GitCMS to edit Hugo content sections visually without changing your templates, shortcodes, or hosting. See also [GitCMS for Hugo](/git-based-cms-for-hugo/).
+
+## Before you start
+
+You need an existing Hugo website in GitHub, permission to connect the repository, and a working Hugo build. Saving changes requires a [site license](/docs/getting-started/licensing).
+
+## Step 1: Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Hugo from `hugo.*`, `config.*`, or split `config/_default/` folders (split config folders stay grouped under the site above them).
+
+![GitCMS setup checklist showing detected content sections, site data, media folder, and publishing mode](/images/docs/screenshots/setup-content-checklist.webp)
+
+## Step 2: Match Hugo's content layout and front matter
+
+Review these settings before saving:
+
+| Setting | What to check in Hugo |
+|---|---|
+| Content folder | `content/` or individual sections such as `content/posts/` and `content/docs/` |
+| Frontmatter format | Match your site's existing format: YAML (`---`), TOML (`+++`), or JSON |
+| Fields | Keep Hugo keys such as `title`, `date`, `draft`, `tags`, `weight`, and `aliases` |
+| Media folder | `static/` (Hugo copies `static/` to the site root at build time) |
+
+Watch for these Hugo-specific details:
+
+- **`draft: true` vs Review first:** Hugo's `draft: true` frontmatter hides a page from production builds independently of GitCMS's review workflow. If your team uses **Review first** in GitCMS, decide whether writers should also toggle `draft` or leave it `false` and rely on GitCMS drafts.
+- **Multilingual sites:** GitCMS reads Hugo's `languages` config (including `config/_default/languages.*`). Hugo's default language has no URL prefix unless `defaultContentLanguageInSubdir` is enabled, even when its files sit inside `content/en/`. Language-folder translations (`content/fr/`) are grouped automatically; filename translations (`post.fr.md`) appear as separate entries. See [Manage translations](/docs/features/localization-i18n).
+- **Shortcodes and data files:** Shortcodes like `{{< youtube ... >}}` have beta support in [editor compatibility](/docs/features/editor-compatibility). Files under `data/` (or specific sections of `hugo.toml` such as menus) can be exposed safely through [Site data](/docs/features/site-data).
+
+## Step 3: Verify your first edit
+
+Open an existing post in GitCMS, edit a sentence, and save. Run `hugo` locally (or check your deploy preview) to verify the page URL, front matter syntax, media paths, and draft visibility.
+
+## Set up with a coding agent
+
+```text
+Set up GitCMS for this Hugo website. Inspect hugo.* / config/_default/
+and existing content sections first. Preserve front matter format, URLs,
+and shortcode syntax. Run npx create-gitcms@latest --yes and run hugo to verify.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding).
+
+## Next steps
+
+[Manage translations](/docs/features/localization-i18n), [edit site data](/docs/features/site-data), or [connect AI](/docs/ai-mcp/ai-overview).

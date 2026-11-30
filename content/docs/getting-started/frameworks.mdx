@@ -1,115 +1,87 @@
 ---
-title: Framework Setup
-description: How GitCMS works with Astro, TanStack Start, Next.js, Hugo, Jekyll, Gatsby, Eleventy, and other static site generators.
+title: Connect your framework or builder
+description: Supported frameworks, default content and media paths, and setup guides for Astro, Next.js, Hugo, Docusaurus, Starlight, Fumadocs, and more.
 ---
+GitCMS works with any website that reads Markdown or MDX content from files. You keep your existing framework, repository, and hosting. GitCMS detects your framework from its config files and suggests content folders, fields, and media roots that you can adjust before saving.
 
-GitCMS works with any static site generator that reads Markdown or MDX files from a directory. GitCMS auto-detects your framework when you connect a repository and suggests appropriate defaults for repository media roots and content directories.
+## Deep setup guides
 
-The core idea is the same everywhere: point GitCMS at the folder where your framework expects content files, match the frontmatter fields your framework uses, and you're done — all through the Settings UI.
+Start with a dedicated guide when your framework has specific content collections, frontmatter conventions, or docs components:
+
+- [Astro](/docs/getting-started/frameworks/astro) (see also [GitCMS for Astro](/git-based-cms-for-astro/))
+- [Next.js](/docs/getting-started/frameworks/nextjs) (see also [GitCMS for Next.js](/git-based-cms-for-nextjs/))
+- [Hugo](/docs/getting-started/frameworks/hugo) (see also [GitCMS for Hugo](/git-based-cms-for-hugo/))
+- [Docusaurus](/docs/getting-started/frameworks/docusaurus) (see also [GitCMS for Docusaurus](/git-based-cms-for-docusaurus/))
+- [Starlight](/docs/getting-started/frameworks/starlight)
+- [Fumadocs](/docs/getting-started/frameworks/fumadocs)
+
+## AI-built websites
+
+Built your site with Lovable, Bolt, Emergent, or v0? Follow [AI Site Builders](/docs/getting-started/ai-site-builders) to move hardcoded copy into editable files while keeping two-way GitHub sync.
+
+Using Claude Code, Codex, or Cursor? See [coding agents setup](/docs/ai-mcp/coding-agents-setup).
+
+## Supported frameworks and defaults
+
+GitCMS recognizes these frameworks automatically during setup and suggests starting defaults (you can customize every path in **Configure**):
+
+| Framework | Typical content path | Typical media folder | Extension |
+|---|---|---|---|
+| [Astro](/docs/getting-started/frameworks/astro) | `src/content/blog` | `public` | `.mdx` / `.md` |
+| [Next.js](/docs/getting-started/frameworks/nextjs) | `content/posts` | `public` | `.mdx` / `.md` |
+| [Hugo](/docs/getting-started/frameworks/hugo) | `content/posts` | `static` | `.md` |
+| [Docusaurus](/docs/getting-started/frameworks/docusaurus) | `docs`, `blog` | `static/img` | `.md` / `.mdx` |
+| [Starlight](/docs/getting-started/frameworks/starlight) | `src/content/docs` | `public` | `.mdx` / `.md` |
+| [Fumadocs](/docs/getting-started/frameworks/fumadocs) | `content/docs` | `public` | `.mdx` |
+| [TanStack Start](#tanstack-start) | `content/posts` | `public` | `.mdx` / `.md` |
+| [Jekyll](#jekyll) | `_posts` | `assets/images` | `.md` |
+| [Eleventy (11ty)](#eleventy) | `src/posts` | `public` | `.md` |
+| [Gatsby](#gatsby) | `content/blog` | `static` | `.md` / `.mdx` |
+| [Nuxt](#nuxt) | `content` | `public` | `.md` |
+| [SvelteKit](#sveltekit) | `src/content` | `static` | `.md` |
+| [VuePress](#vuepress) | `docs` | `docs/.vuepress/public` | `.md` |
+| [MkDocs](#mkdocs) | `docs` | `docs/assets` | `.md` |
 
 ## How GitCMS detects your framework
 
-Only the framework's configuration files decide, such as `astro.config.mjs`, `hugo.toml`, `_config.yml`, or `.vuepress/config.ts`, in any of the formats the framework accepts. Folder names don't: a `docs/` folder in a Hugo site doesn't make it VuePress.
+Only the framework's configuration files decide (such as `astro.config.mjs`, `hugo.toml`, `_config.yml`, or `.vuepress/config.ts`). Folder names alone don't trigger a framework: a `docs/` folder in a Hugo site stays Hugo, not VuePress. Hugo's split configuration (`config/_default/` and environment folders) stays grouped with the Hugo site above it.
 
-Hugo's split configuration counts too. `config/_default/` and environment folders such as `config/production/` belong to the Hugo site above them, and are never listed as sites of their own.
+## Framework quick notes
 
-## Supported frameworks
+### TanStack Start
 
-GitCMS recognizes and provides optimized defaults for:
+Store Markdown or MDX content under a dedicated directory such as `content/` outside your route files and read it from route loaders. Match your collection's extension and fields to your loader, and keep static media in `public/`. See [GitCMS for TanStack Start](/git-based-cms-for-tanstack-start/).
 
-| Framework | Typical content path | Typical repository media root | File extension |
-|-----------|--------------------|--------------------|----------------|
-| Astro | `src/content/blog` | `public/images` | `.mdx` |
-| TanStack Start | `content/posts` | `public/images` | `.mdx` |
-| Next.js | `content/posts` | `public/images` | `.mdx` |
-| Hugo | `content/posts` | `static/images` | `.md` |
-| Jekyll | `_posts` | `assets/images` | `.md` |
-| Gatsby | `content/blog` | `static/images` | `.md` |
-| Eleventy | `src/posts` | `src/images` | `.md` |
-| VuePress | `docs` | `docs/.vuepress/public/images` | `.md` |
-| Docusaurus | `docs` | `static/img` | `.mdx` |
-| Nuxt.js | `content` | `public/images` | `.md` |
-| MkDocs | `docs` | `docs/images` | `.md` |
-| SvelteKit | `src/content` | `static/images` | `.md` |
+### Jekyll
 
-These are starting suggestions — you can adjust all paths and media libraries through the Settings UI to match your project's structure.
+Point your collection at `_posts/` and configure the **filename pattern** in **Configure → Collections** to `{date.isoDate}-{slug}` so new posts match Jekyll's `YYYY-MM-DD-title.md` convention. Store media under `assets/` (often `assets/images/`). See [GitCMS for Jekyll](/git-based-cms-for-jekyll/).
 
-## Astro
+### Eleventy
 
-Astro's [Content Collections](https://docs.astro.build/en/guides/content-collections/) are a natural fit for GitCMS. Each Astro content collection maps to a GitCMS collection.
+Point collections at the Markdown folders inside your Eleventy input directory (for example `src/posts/`). Keep templates and directory data files in code while editors update Markdown and frontmatter. Verify your `addPassthroughCopy` directory matches your GitCMS media folder. See [GitCMS for Eleventy](/git-based-cms-for-eleventy/).
 
-### Key notes
+### Gatsby
 
-- Match your field names in the frontmatter schema to what's defined in `src/content/config.ts`. If Astro expects `pubDate`, name your field `pubDate` — not `date`.
-- Use `.mdx` file extension if your Astro site uses the MDX integration.
-- Media files typically go in `public/` so Astro serves them at build time.
+Point collections at the folders read by `gatsby-source-filesystem`. Keep frontmatter field names and types consistent so Gatsby's GraphQL schema stays valid across builds. See [GitCMS for Gatsby](/git-based-cms-for-gatsby/).
 
-## TanStack Start
+### Nuxt
 
-TanStack Start works well with GitCMS for Markdown/MDX-driven content sections.
+With Nuxt Content, map each folder under `content/` to a collection and match frontmatter fields to what your queries read. Keep media in `public/`. Note that Nuxt MDC component syntax is supported in beta; check [editor compatibility](/docs/features/editor-compatibility). See [GitCMS for Nuxt.js](/git-based-cms-for-nuxtjs/).
 
-### Key notes
+### SvelteKit
 
-- A common setup is storing content under `content/` and loading it in route loaders.
-- Use `.md` or `.mdx` based on your content pipeline and renderer.
-- Media typically lives in `public/` for static serving.
+Keep Markdown or `mdsvex` content in a shared directory such as `src/content/` instead of scattering `.md` files across route folders, and serve static uploads from `static/`. See [GitCMS for SvelteKit](/git-based-cms-for-svelte/).
 
-## Next.js
+### VuePress
 
-Next.js doesn't have a built-in content layer, but popular patterns include [Contentlayer](https://contentlayer.dev/), [next-mdx-remote](https://github.com/hashicorp/next-mdx-remote), or a custom loader reading from a `content/` directory.
+Map your collection to `docs/` (or your configured source folder) and store uploads under `docs/.vuepress/public/`. Keep sidebar and theme config in `.vuepress/config.*`. See [GitCMS for VuePress](/git-based-cms-for-vuepress/).
 
-### Key notes
+### MkDocs
 
-- Place content outside `app/` to keep routing and content separate.
-- If using Contentlayer, your field names should match the `defineDocumentType` schema.
-- Media goes in `public/` for static serving via Next.js.
-
-## Hugo
-
-Hugo uses a well-defined `content/` directory structure with front matter in YAML, TOML, or JSON. Set your **frontmatter format** in Settings to match your Hugo configuration.
-
-### Key notes
-
-- Hugo expects content in `content/` by default. Section names map to subdirectories.
-- Use `static/` for media files — Hugo copies them to the output root at build time.
-- Hugo supports `draft: true` natively. Combine with GitCMS's editorial workflow for a full review process.
-
-## Jekyll
-
-Jekyll reads posts from `_posts/` with a strict filename convention (`YYYY-MM-DD-title.md`).
-
-### Key notes
-
-- Use the **filename pattern** builder in Settings to match Jekyll's expected `{date.isoDate}-{slug}` naming convention.
-- Jekyll uses `_` prefixed directories. GitCMS handles these normally.
-- Media goes in `assets/` which Jekyll copies to the build output.
-
-## Gatsby
-
-Gatsby typically uses `gatsby-source-filesystem` to read Markdown files and `gatsby-transformer-remark` to process them.
-
-### Key notes
-
-- Gatsby often uses folder-based content (each post is a directory with an `index.md`). GitCMS supports this pattern.
-- If using `gatsby-plugin-image`, ensure your repository media root matches the path configured in `gatsby-source-filesystem`.
-
-## Eleventy (11ty)
-
-Eleventy is flexible about content location. It processes any Markdown files it finds based on your `.eleventy.js` configuration.
-
-### Key notes
-
-- Eleventy uses `tags` in front matter for its own collection system. Make sure your GitCMS multiselect field matches what your templates expect.
-- The input directory depends on your Eleventy config — adjust content paths accordingly in Settings.
+Map your collection to `docs/` and keep `mkdocs.yml` in code. GitCMS needs no Node.js runtime in your repository; it edits the Markdown files directly and your existing MkDocs build publishes them. See [GitCMS for MkDocs](/git-based-cms-for-mkdocs/).
 
 ## Other frameworks
 
-GitCMS works with any framework that reads Markdown files from disk, including VuePress, Docusaurus, Nuxt.js, MkDocs, and Svelte-based frameworks. The general approach:
+If your framework reads Markdown or MDX (such as Zola, VitePress, Nextra, or a custom build), connect the repository, point each collection at the folder your build reads, match its frontmatter format (YAML, TOML, or JSON), and configure [media links](/docs/features/media-management#links) to match how your site resolves assets.
 
-1. **Identify where your framework expects content files** — check the docs or existing content directory.
-2. **Check what frontmatter fields your templates use** — look at existing files or template code.
-3. **Set the content path** in the collection settings to that directory.
-4. **Match field names exactly** to what your framework expects when defining your frontmatter schema.
-5. **Set the repository media root** to wherever your framework serves static files from, or add an object-storage media library if production media should live outside Git.
-
-If your framework isn't listed here and you run into issues, the setup is almost certainly just about getting the paths and field names right — all manageable through the Settings UI.
+See [Quick Start](/docs/getting-started/quick-start) for the common setup flow.

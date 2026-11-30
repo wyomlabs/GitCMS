@@ -145,15 +145,9 @@ It also warns about what the configuration can't express: [pages that aren't in 
 
 ## Checking and upgrading configuration
 
-- `npx create-gitcms check` reads each site's configuration the way GitCMS does and names any broken file. Run it after editing `.gitcms` by hand or with an agent; it exits with an error when something needs fixing.
+- `npx create-gitcms check` reads each site's configuration the way GitCMS does and names any broken file. Run it after generating or upgrading `.gitcms`; it exits with an error when something needs fixing.
 - `npx create-gitcms migrate` previews upgrading older configuration; add `--write` to apply it.
 
 ## Output locations
 
-- Repository manifest: `.gitcms/sites.jsonc`
-- Per-site settings: `.gitcms/sites/<site_key>/config.jsonc`
-- Collections and site data: `.gitcms/sites/<site_key>/collections/<name>.jsonc` and `singletons/<name>.jsonc`
-- Guides: `.gitcms/README.md`, and `.gitcms/AGENTS.md` for coding agents
-- Site instructions: `<site-root>/CONTENT.md`
-
-After onboarding, push `.gitcms` and open the link the CLI prints. Review framework, collection, and i18n details later in each site's settings.
+The CLI creates or updates the repository's `.gitcms/` folder and site writing instructions. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration.
