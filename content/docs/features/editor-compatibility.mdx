@@ -1,0 +1,99 @@
+---
+title: Custom components and Markdown compatibility
+description: Understand supported documentation components, MDX validation, source preservation and custom syntax.
+---
+Use this guide when your website has framework-specific components or custom Markdown syntax. For everyday editing, see [edit pages and posts](/docs/features/markdown-editor).
+
+## Docs framework components
+
+Docs frameworks add their own building blocks to Markdown: callouts, tabs, steps. GitCMS edits them as visual blocks, so writers don't touch the syntax. Content stays in your files in the framework's own syntax, and a block you didn't edit is saved byte-identical.
+
+### Choose your framework
+
+Open **Configure → Components** and pick one:
+
+| Choice | Blocks |
+| --- | --- |
+| **Fumadocs** | Callout, Tabs, Steps, Cards, Accordions, File Tree and more |
+| **Starlight** | Asides (`:::note`), Tabs, Steps, Cards, File Tree and more |
+| **GitHub alerts** | `> [!NOTE]` style callouts, for GitHub-rendered docs, VitePress and Nextra |
+| **None** | No docs components |
+
+GitCMS detects the framework from your repository and marks it **Detected**. **Docusaurus** needs no choice: its admonitions and Tabs are built in.
+
+### What you can edit
+
+- **Callouts** (Fumadocs `<Callout>`, GitHub alerts, and `:::note` containers in Docusaurus and Starlight) open as a callout block with a type picker, an editable title, and a body. Changing the type renames it in the file, and an edited callout keeps the form it was written in.
+- **Tabs** (Fumadocs, Starlight and Docusaurus `<Tabs>` / `<TabItem>`) open as visual tabs. You can rename, add, remove and reorder tabs. Renaming a Docusaurus tab keeps its `value`, so `defaultValue` and `groupId` still match.
+- **Steps** (Fumadocs `<Steps>` and Starlight `<Steps>`) show a **Step** chip with **Add step below**, **Move up**, **Move down** and **Remove step**. Content you add after the last step stays inside a step.
+- **Comments** (`<!-- -->`, or `{/* */}` in MDX) are shown as a Comment row you can edit. Text that would end the comment (`-->` or `*/`) is refused.
+- **Imports** are shown read-only under the frontmatter. GitCMS adds the import a component needs when you insert it.
+
+Type `/` and look under **Components** to insert one. The menu lists what your site has: the framework you chose, Docusaurus built-ins, and your [custom components](#custom-components). **Comment** is in the menu too. Components arrive as a valid empty block in the syntax the page already uses.
+
+### Custom components
+
+**Configure → Components** also lists the components your pages already use, with the fields GitCMS suggests from how each one is written: text, number, toggle, image or a choice of values. Owners and admins can open **Review** to adjust labels and types, then choose **Make editable**. The button is enabled once every page that uses the component still opens and saves unchanged.
+
+A component written as code (`plans={…}`) stays as code and can be hidden from the list.
+
+To define one your pages don't use yet, choose **Add component** at the top of **Configure → Components**. Give it a name, choose whether it sits on its own line or inside text, whether editors write content inside it, and, for MDX, where it's imported from; then add its props as fields. A preview shows how the tag will look in an entry. While something is missing, **Add component** stays disabled and its tooltip says what.
+
+When an entry has a component GitCMS doesn't know, owners and admins also see **Make editable** under it in the editor. Writers see nothing new.
+
+Manage component definitions in **Configure → Components**.
+
+### Docusaurus `.md` files
+
+Docusaurus compiles `.md` files as MDX by default, so GitCMS does too. If your `docusaurus.config` sets `markdown: { format: 'detect' }` or `'md'`, GitCMS reads it automatically and opens `.md` files as plain Markdown. A page's own `format:` frontmatter (`mdx`, `md` or `detect`) takes precedence over the site setting. Heading anchors (`{#id}`), HTML comments and `:::` admonitions open visually on Docusaurus sites.
+
+## HTML blocks and MDX
+
+Use `/HTML block` to add a standalone HTML block to any entry. HTML blocks open with **Preview** and **Code** views: edit the markup in Code, then check it in Preview.
+
+**In `.md` entries**, top-level raw HTML, such as a table or a `<div>` wrapper, opens as an HTML block. HTML mixed with text inside an ordinary paragraph stays part of that paragraph. Editing the paragraph can escape its tags, so use a standalone block for HTML you want to edit as source.
+
+**In `.mdx` entries**, there is no raw HTML: tags are JSX. A block made only of HTML elements, text, and plain attributes (`class="…"`, `style="…"`, `colspan="2"`) opens as an HTML block. A block with expressions (`{…}`, `style={{ … }}`), components, or Markdown inside keeps the component source view. Either way, the source has to stay valid MDX for the entry to save.
+
+The preview is a quick check, not your site. It shows the HTML without your site's styles, components, or scripts, and scripts in your content don't run. Tables get the editor's borders and padding in the preview only; nothing is added to the saved file. Tall content scrolls inside the preview. Edit HTML tables in Code: the controls for adding rows and columns work on Markdown tables.
+
+### When an MDX entry opens as text
+
+GitCMS never partially loads an `.mdx` file that isn't valid MDX. It opens the whole file as text, with a warning that names the line. Fix the error and save to return to the visual editor.
+
+Agents connected through MCP get the same check. An agent can't save a change that would make a working `.mdx` entry invalid; GitCMS tells it the line to fix and saves nothing. An entry that is already invalid can still be edited, so it can be fixed in steps. If an AI edit in the editor leaves an entry invalid, it's shown as text: keep the edit and fix it there, or undo it.
+
+In the visual editor, a change that would break the MDX, such as a component that lost its closing tag, isn't saved. GitCMS tells you which line to check. The usual fixes:
+
+- Close void tags: `<br />`, `<img src="…" />`.
+- Write comments as `{/* … */}`, not `<!-- … -->` (Docusaurus sites accept both).
+- Close every component you open.
+- Escape a literal `{` or `<` in text as `\{` or `&lt;`.
+
+### What a save changes
+
+Changing only an entry's fields leaves its body unchanged. When you edit the body, untouched blocks keep their original source formatting; edited Markdown blocks may be reformatted. When you change a field, GitCMS writes the frontmatter block again from its values: YAML comments are removed, and quoting and list style can change. The values themselves stay the same.
+
+
+## Custom SSG components in beta
+
+GitCMS also includes beta support for editing custom SSG syntax inside Markdown and MDX content.
+
+This is useful when your content includes framework-specific components or templating syntax that should be preserved instead of flattened into plain text.
+
+Examples GitCMS can work with include:
+
+- Hugo shortcodes like `{{< youtube id="..." >}}`
+- Jekyll includes like `{% include component.html %}`
+- Eleventy shortcodes
+- JSX or MDX components used by Astro, Next.js, Gatsby, Docusaurus, and TanStack Start
+- VuePress component syntax
+- Nuxt MDC component syntax
+- MkDocs or Jinja-style macros
+- Svelte component syntax
+
+<Callout type="info">
+**Beta:** Custom SSG component editing works today, but it may still have rough edges while parsing or editing framework-specific syntax.
+</Callout>
+
+
