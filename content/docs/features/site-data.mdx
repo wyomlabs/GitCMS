@@ -1,84 +1,39 @@
 ---
-title: Site data
-description: Let editors change menus, footers, homepage sections, and theme settings kept in JSON, YAML, or TOML files.
+title: Edit navigation, footers and site data
+description: Make shared website content such as menus, footers and homepage sections editable in GitCMS.
 ---
-
-Not all of a site's content is entries. Menus, footers, team lists, homepage sections, and a theme's settings usually live in data files: `data/team.yaml`, `src/data/navigation.json`, or a Hugo site's `config.toml`. **Site data** gives these a form, so editors can change them without learning the file's syntax.
-
-## Added during setup
-
-When you set up a site, in the web app or with [`create-gitcms`](/docs/getting-started/cli-onboarding), GitCMS adds the data files it finds as site data, with fields detected from what each file holds. There's nothing to add by hand for the usual cases. Both find the same files; in the web app, setup lists them first so you can untick any you don't want.
-
-It looks for `.json`, `.jsonc`, `.yaml`, `.yml`, and `.toml` files in these folders and their subfolders, from the site root:
-
-| Folder | Used by |
-|--------|---------|
-| `data/` | Hugo, Astro, Next.js |
-| `_data/` | Jekyll, Eleventy |
-| `src/data/`, `src/_data/` | Astro, Next.js, Eleventy |
-
-Each file becomes one piece of site data, named after its path inside the folder: `data/en/menu.yaml` becomes `en-menu`.
-
-A subfolder holding more than 5 data files, such as `_data/comments/`, is treated as a dataset and left out, unless it's named for a language, such as `data/en/`.
-
-Setup adds **at most 20 files per site**. Files named for what people usually edit (menu, nav, navigation, header, footer, site, settings, social, authors) come first, then the ones nearest the site root. The web app's setup checklist shows how many files were skipped, with the reasons; `create-gitcms` prints the same counts as `site_data_skipped`.
-
-It also leaves out:
-
-| Left out | Why |
-|----------|-----|
-| Files a `package.json` script writes, and files whose top-level key or leading comment says they're generated | Your next build would overwrite an editor's changes |
-| Files whose top level is a list or a single value | Site data needs named keys at the top level. Top-level lists aren't supported yet |
-| Files over 64 KB, holding more than 10,000 values, or that would need more than 200 fields | They're datasets rather than something to edit in a form |
-| Files nested more than 16 levels deep | Too deep to work with as a form |
-| YAML files with anchors or aliases | GitCMS can't edit shared values without changing or breaking the other copy |
-| Empty files and files that can't be parsed | There are no fields to detect |
-| Tooling files, such as `manifest.json`, `*.config.json`, `*.schema.json`, and hidden files | They aren't website content |
-
-Files elsewhere, like a Hugo `config.toml`, aren't added automatically. Add those yourself, as below.
-
-## How it works
-
-Each piece of site data points at:
-
-| Setting | Description |
-|---------|-------------|
-| **Label** | What editors see in the sidebar, e.g. "Footer" |
-| **Name** | Used in the address and the config file name |
-| **Data file** | A `.json`, `.jsonc`, `.yaml`, `.yml`, or `.toml` file, from the site root |
-| **Part of the file** | Optional. Edit only one section, like `params` in a Hugo config, so build settings in the same file stay out of reach |
-| **Fields** | What editors can change. Use [Groups and Lists](/docs/features/collections#group) for nested data |
-
-To add one yourself, open **Configure → Site data**: choose the file, pick the part of it, and select **Auto-detect** to fill in the fields from what the file holds. Refine labels and types afterwards, including on the ones setup added. The part you pick must have named keys: a list can't be the whole of a piece of site data, though it can sit under a key.
-
-One file can back several pieces of site data. A Hugo `config.toml`, for example, can give editors a **Navigation** page for `menu` and a **Theme settings** page for `params`, while `baseURL` and `[markup]` stay hidden.
+Edit website-wide content such as navigation links, contact details, FAQs and footer text from a form, just like editing a page.
 
 ## Editing
 
-Site data appears in the sidebar under **Site data**. Saving follows the site's publishing mode, exactly like entries: with review before publishing, changes go through a draft.
+Open your website and select an item under **Site data** in the sidebar. Change a value, add or reorder list items, and save.
 
-GitCMS writes only what changed. Comments, key order, quoting, and indentation stay as they were, so a theme's documented config keeps its documentation, and the change shows as a small diff in your repository.
+![Navigation form showing an editable list of menu labels and links](/images/docs/placeholders/site-data-navigation-editor.webp)
 
-When you add or remove items in a TOML list, the items that stay keep their dates, times, and number formatting, and new items are written like the ones around them.
+Saving follows your website's publishing mode. Review-first changes remain in a draft until published; direct-publish saves may trigger deployment.
 
-Before saving, every field is checked against its rules, including fields inside groups and list items, from the editor and from AI agents alike.
+If someone saves the same file before you, reload the latest version before saving to avoid overwriting their changes.
 
-If someone else saves the same file while you have unsaved changes, your changes stay and the page says a newer version exists. Saving then won't overwrite their work: reload to see the latest version first.
+## Added during setup
 
-A few things in hand-written files have limits:
+GitCMS suggests data files from your website's common data folders, including JSON, JSONC, YAML and TOML. Review the suggested items and untick anything editors shouldn't change.
 
-- **Reordering list items** moves the items, but a comment written beside an item stays at its position, so it can end up next to a different item.
-- **YAML anchors and aliases** (`&base`, `*base`, `<<: *base`) share one value between places. A part of the file that uses them can't be edited in GitCMS; point the site data at a section without them.
+## How it works
 
-## How the form is laid out
+To expose a new piece of site data, open **Configure → Site data**. Choose the data file and, if necessary, the specific section editors should access. Select **Auto-detect** to suggest fields, then refine labels and types.
 
-- Each top-level group or list is a tab, and plain values share a **General** tab. Tabs that don't fit go under **+N more**.
-- Plain values come first, then groups and lists.
-- Groups and lists are cards. A card shows one level at a time: anything nested inside it is a one-line summary that opens in place, and the card's title becomes the path back.
-- Lists show by what their items hold: a list of single words, like tags, is a set of chips; items with a few short fields, like social links, are an editable table you can reorder by dragging; richer items open one at a time.
+For example, make the navigation section of a Hugo configuration editable without exposing unrelated build settings.
+
+![Site data configuration selecting a file section and editable fields](/images/docs/placeholders/site-data-configure-section.webp)
+
+Only configured fields can be edited. GitCMS preserves unrelated data and existing formatting where possible.
+
+## Supported files and limitations
+
+Site data needs named keys at the top level of the selected section. Lists can sit under a key; standalone lists are not supported. Files generated by a build, large datasets, invalid files and YAML sections using anchors or aliases may not be suitable.
+
+If a file isn't detected, check the setup's skipped-file reasons or add it manually. Comments next to reordered list items may remain at their original position, so check the resulting file if comments matter.
 
 ## Tips
 
-- **Point at the narrowest part of the file.** Editors only see the fields you list, and keys you leave out are never changed.
-- **Name list items.** Set a list's item label, like `{name}`, so editors find the item they want at a glance.
-- **Prefer choices for technical values.** An icon class like `fa-brands fa-github` is easier to pick from a Select field's options than to type.
+Give each editable section a clear name. Use Groups and Lists for repeated items, and Select fields for values that should come from a fixed set. See the [field reference](/docs/features/field-reference).
