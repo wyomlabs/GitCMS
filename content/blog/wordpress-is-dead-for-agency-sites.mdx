@@ -33,7 +33,7 @@ It is not about:
 - **WooCommerce stores.** Checkout, inventory, tax, shipping, and payment plugins are an application. Moving them is re-platforming, not a CMS swap.
 - **Membership and course sites.** Logins, gated content, and recurring billing are dynamic features that WordPress plugins handle well and a static site needs a separate service for.
 - **Businesses that run on specific plugins.** Booking, LMS, multilingual, forms wired into a CRM. If three plugins are the business, the CMS underneath is the least of it.
-- **Teams with no developer who design pages visually.** If the client builds layouts themselves, a page builder suits them better than a code-first site, on WordPress or anywhere else.
+- **Teams with no developer who design pages visually.** If the client builds layouts themselves, a page builder suits them better than a custom-coded site, on WordPress or anywhere else.
 
 WordPress is alive and the right call for all of those. [The WordPress alternatives hub](/alternatives/wordpress/) covers when to stay in more detail. If your business is WooCommerce builds, you can close this tab.
 
@@ -58,7 +58,7 @@ Two things in that table matter more than the headline.
 
 **The share didn't go to a competitor.** Shopify gained 0.3 points since January. Wix and Squarespace gained nothing. The only bucket that grew is "no detectable CMS": up 3.5 points, the same 3.5 points WordPress lost. And that bucket had been shrinking for years, from 32.3% in January 2023 to 28.6% in January 2026. In 2026 it reversed.
 
-The honest caveat: W3Techs fingerprints software on a site. "No CMS" is a catch-all that includes static sites, custom code, framework apps whose CMS can't be detected, and parked or abandoned sites. It cannot tell you that a given site left WordPress for Astro. What it can tell you is that the sites leaving WordPress are not arriving at another detectable CMS. They are arriving at the bucket where a code-first site lands: Astro, Next.js, Hugo, content in files, nothing to fingerprint in the request path.
+The honest caveat: W3Techs fingerprints software on a site. "No CMS" is a catch-all that includes static sites, custom code, framework apps whose CMS can't be detected, and parked or abandoned sites. It cannot tell you that a given site left WordPress for Astro. What it can tell you is that the sites leaving WordPress are not arriving at another detectable CMS. They are arriving at the bucket where a custom-coded site lands: Astro, Next.js, Hugo, content in files, nothing to fingerprint in the request path.
 
 ## The security math an agency carries
 
@@ -94,11 +94,11 @@ The strongest case for staying on WordPress for content sites goes like this.
 
 **The ecosystem.** 77,000 plugins means any feature a client asks for already exists. True. For a content site, though, the list is short: a form, analytics, SEO metadata, maybe search. Each is a service or a few lines of code, and none of them needs a database in the request path.
 
-**Clients know wp-admin.** This is the real objection, and for a long time it was decisive. Nobody is going to teach a dentist Git. The answer is not Markdown files and a tutorial; it's that the code-first site needs an admin of its own. Until recently it didn't have a good one, which is why agencies kept going back to WordPress even after the build-cost argument flipped.
+**Clients know wp-admin.** This is the real objection, and for a long time it was decisive. Nobody is going to teach a dentist Git. The answer is not Markdown files and a tutorial; it's that the custom-coded site needs an admin of its own. Until recently it didn't have a good one, which is why agencies kept going back to WordPress even after the build-cost argument flipped.
 
 **WordPress is not standing still.** WordPress 7.0, released on May 20, 2026, ships "AI abilities directly in your website, all managed from a central hub." The Abilities API has been in core since 6.9, an official MCP Adapter plugin reached WordPress.org on October 7, 2026 (version 0.7.0, labeled experimental), and native MCP is targeted for 7.3. Agents can drive a WordPress site now. But that's agents on top of the same PHP runtime and the same plugin stack. An MCP adapter doesn't patch PHP for you.
 
-**Static sites have risks too.** They do. A build pulls hundreds of npm packages, and a compromised dependency runs with your build secrets. Whoever gets into the GitHub, Vercel, or Cloudflare account controls the site. Forms and search move to third-party services with runtimes of their own. The difference is where the exposure lives. On WordPress it's in every request, on a server you or your host patch. On a code-first site it's at build time and in accounts, which is narrower, and not a per-client server you babysit.
+**Static sites have risks too.** They do. A build pulls hundreds of npm packages, and a compromised dependency runs with your build secrets. Whoever gets into the GitHub, Vercel, or Cloudflare account controls the site. Forms and search move to third-party services with runtimes of their own. The difference is where the exposure lives. On WordPress it's in every request, on a server you or your host patch. On a statically deployed site it's at build time and in accounts, which is narrower, and not a per-client server you babysit.
 
 Why I still think the default flipped: defaults are set by the cost of the common case. Three costs decide a content site. Build cost, which coding agents have pushed to parity or below. Maintenance cost, which this month made visible for every WordPress client at once. And handoff cost, the one thing WordPress had won outright. That last one is now solvable, and it's the only reason the first two hadn't already decided it.
 
@@ -106,7 +106,7 @@ Why I still think the default flipped: defaults are set by the cost of the commo
 
 What the agency maintains for a client content site, before and after:
 
-| | WordPress site | Code-first site |
+| | WordPress site | Custom-coded site |
 |---|---|---|
 | Runtime in the request path | PHP and MySQL, patched by you or the host | None; a CDN serves files |
 | Third-party code to keep patched | Core, a theme, and ~15 plugins, each on its own schedule | npm dependencies, updated in the repository at build time |
