@@ -57,7 +57,7 @@ The exact field name varies by client. Look for settings named **Bearer token**,
 
 ## Access levels
 
-GitCMS personal access tokens use the same content scopes as MCP OAuth clients:
+Choose the access level the agent needs:
 
 - **Read** grants `content:read`
 - **Read and write** grants `content:read` and `content:write`
@@ -87,7 +87,6 @@ If a client loses access after revocation or expiration, create a new token and 
 
 Treat MCP personal access tokens like passwords.
 
-- GitCMS stores token hashes, not raw tokens.
 - Raw tokens are shown only once at creation time.
 - Prefer short expirations for testing and shared machines.
 - Revoke tokens you no longer use.
