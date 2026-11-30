@@ -16,7 +16,7 @@ const descriptions = {
   'Website builders and traditional CMS': 'Builders existed because code was expensive. Agents now build sites in code; the one thing you still need from a builder is the admin.',
   'Headless CMS': 'Content behind an API is a second source of truth your coding agent can’t see. For pages and posts, the repo is simpler.',
   'Git-based CMS': 'Same files-in-Git foundation. The difference is who it’s built for: developers editing Markdown, or clients, marketers, and agents running the site.',
-  'Docs and publishing platforms': 'Hosted platforms for one slice of your content. A code-first site can hold docs, blog, and changelog in one repo you own.',
+  'Docs and publishing platforms': 'Hosted platforms for one slice of your content. A custom-coded site can hold docs, blog, and changelog in one repo you own.',
 } satisfies Record<(typeof categoryOrder)[number], string>
 const groups = categoryOrder.flatMap((category) => {
   const items = comparisons.filter((entry) => entry.data.category === category)
@@ -25,7 +25,7 @@ const groups = categoryOrder.flatMap((category) => {
 ---
 <MarketingLayout
   title="GitCMS Comparisons — Honest CMS Comparisons"
-  description="Honest comparisons of GitCMS with headless, traditional, Git-based, and docs CMSs for code-first websites, including where each tool is stronger."
+  description="Honest comparisons of GitCMS with headless, traditional, Git-based, and docs CMSs for custom-coded and AI-built websites, including where each tool is stronger."
 >
   <Section first>
     <SectionHeading level={1} eyebrow="Compare" title="GitCMS vs everything else" description="Agents made code the fastest way to build a website. These pages compare what you use to run it after launch: website builders, headless CMSs, other Git-based CMSs, and docs platforms. Every page says where the other tool is genuinely better." />

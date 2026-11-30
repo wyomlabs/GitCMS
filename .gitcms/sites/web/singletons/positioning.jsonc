@@ -1,0 +1,63 @@
+{
+  "label": "Positioning & SEO",
+  "description": "Canonical product positioning, definition, and default SEO metadata used across marketing pages, structured data, and llms.txt.",
+  "file": "src/data/positioning.json",
+  "fields": [
+    {
+      "name": "product",
+      "type": "object",
+      "label": "Product",
+      "description": "How GitCMS describes itself across public pages, footers, structured data, and llms.txt.",
+      "fields": [
+        {
+          "name": "category",
+          "type": "text",
+          "label": "Product category",
+          "description": "Short category phrase describing what GitCMS is.",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "eyebrowCategory",
+          "type": "text",
+          "label": "Section eyebrow",
+          "description": "Compact label used as an eyebrow above homepage positioning sections.",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "definition",
+          "type": "text",
+          "label": "Canonical definition",
+          "description": "One-sentence product definition repeated verbatim in the footer, Organization schema, and llms.txt.",
+          "required": true,
+          "maxLength": 320
+        }
+      ]
+    },
+    {
+      "name": "seo",
+      "type": "object",
+      "label": "SEO defaults",
+      "description": "Fallback title and meta description for pages that do not override them.",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Default SEO title",
+          "description": "Keep under 70 characters so search results do not truncate it.",
+          "required": true,
+          "maxLength": 70
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "label": "Default SEO description",
+          "description": "Plain-text summary for search snippets and SoftwareApplication schema (keep under 165 characters).",
+          "required": true,
+          "maxLength": 165
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 ## Who we are
 
-GitCMS is the CMS for code-first and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
 
-That sentence is the canonical definition (`src/lib/positioning.ts`). Reuse it verbatim when a page needs to say what GitCMS is. Answer engines quote whichever description they find, so paraphrases dilute it.
+That sentence is the canonical definition (`src/data/positioning.json`, re-exported by `src/lib/positioning.ts`). Reuse it verbatim when a page needs to say what GitCMS is. Answer engines quote whichever description they find, so paraphrases dilute it.
 
 We believe:
 - AI made websites easy to build. It didn't make them easy to run. Building is Day One; GitCMS owns Day Two.
@@ -18,7 +18,7 @@ This worldview should bleed through conviction posts naturally. It should never 
 Every page can pick its own angle, but these stay fixed:
 
 - **Definition:** the sentence above.
-- **Category:** the control plane for code-first websites. Use it as an eyebrow or label, not as a headline; nobody searches for it.
+- **Category:** the control plane for custom-coded websites. Use it as an eyebrow or label, not as a headline; nobody searches for it.
 - **Story:** world changed (agents made building cheap) → new problem (running the site after launch) → GitCMS.
 - **Three pillars.** File every feature under one:
   - **People edit** — clients and marketers change the site without Git or an IDE.

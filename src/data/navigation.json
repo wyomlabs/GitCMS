@@ -1,0 +1,99 @@
+{
+  "header": {
+    "extraFeatureLinks": [
+      {
+        "label": "SEO & AEO",
+        "href": "/#seo",
+        "blurb": "Search data and content checks for your agent",
+        "icon": "search-check",
+        "badge": "Alpha"
+      }
+    ],
+    "platformLinks": [
+      {
+        "label": "Agents & MCP",
+        "href": "/agents/",
+        "blurb": "ChatGPT, Claude and coding agents draft for review",
+        "icon": "bot"
+      },
+      {
+        "label": "One-prompt setup",
+        "href": "/docs/getting-started/cli-onboarding/",
+        "blurb": "Your coding agent runs create-gitcms",
+        "icon": "square-terminal"
+      },
+      {
+        "label": "Browser extension",
+        "href": "/extension/",
+        "blurb": "Open any GitHub repo or file in GitCMS",
+        "icon": "puzzle"
+      }
+    ],
+    "learnLinks": [
+      {
+        "label": "Blog",
+        "href": "/blog/",
+        "blurb": "Guides and opinions on running custom-coded sites",
+        "icon": "newspaper"
+      },
+      {
+        "label": "Prompt library",
+        "href": "/prompts/",
+        "blurb": "Copy-paste prompts for your coding agent",
+        "icon": "square-terminal"
+      },
+      {
+        "label": "Glossary",
+        "href": "/glossary/",
+        "blurb": "Website and CMS terms, explained",
+        "icon": "book-a"
+      },
+      {
+        "label": "Compare",
+        "href": "/compare/",
+        "blurb": "GitCMS next to the tools you’re weighing",
+        "icon": "git-compare-arrows"
+      },
+      {
+        "label": "Alternatives",
+        "href": "/alternatives/",
+        "blurb": "Where to go from WordPress and others, by situation",
+        "icon": "signpost"
+      }
+    ],
+    "updateLinks": [
+      {
+        "label": "Changelog",
+        "href": "/changelog/",
+        "blurb": "What shipped, release by release",
+        "icon": "history"
+      },
+      {
+        "label": "Free tools",
+        "href": "/tools/",
+        "blurb": "Small utilities for your site’s repo",
+        "icon": "wrench"
+      }
+    ]
+  },
+  "footer": {
+    "support": {
+      "discordUrl": "https://discord.gg/BApDVvqW43",
+      "repositoryUrl": "https://github.com/wyomlabs/GitCMS"
+    },
+    "companyLinks": [
+      {
+        "label": "Manifesto",
+        "href": "/manifesto/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      }
+    ]
+  }
+}

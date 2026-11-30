@@ -1,0 +1,50 @@
+{
+  "label": "Footer & support",
+  "description": "Community links, public repository URL, and footer company links.",
+  "file": "src/data/navigation.json",
+  "key_path": "footer",
+  "fields": [
+    {
+      "name": "support",
+      "type": "object",
+      "label": "Support & repository",
+      "description": "Shared across the footer, docs support buttons, and Organization structured data.",
+      "fields": [
+        {
+          "name": "discordUrl",
+          "type": "url",
+          "label": "Discord invite URL",
+          "required": true
+        },
+        {
+          "name": "repositoryUrl",
+          "type": "url",
+          "label": "Public site repository URL",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "companyLinks",
+      "type": "list",
+      "label": "Company links",
+      "description": "Internal pages listed in the footer Company column alongside GitHub and Discord.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Path",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        }
+      ]
+    }
+  ]
+}

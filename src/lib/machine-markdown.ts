@@ -74,7 +74,7 @@ function convertCostComparators(input: string) {
       ...COMPETITOR_COSTS.filter((cost) => !compare || cost.key === compare).map(
         (cost) => `- **${cost.name}:** ${yearly(competitorMonthly(cost, sites, editors))} — ${cost.note}`,
       ),
-      `- **Code-first + GitCMS:** ${yearly(gitcmsMonthly(sites, editors))} — free static hosting plus the cheapest GitCMS plan`,
+      `- **Custom-coded + GitCMS:** ${yearly(gitcmsMonthly(sites, editors))} — free static hosting plus the cheapest GitCMS plan`,
       '',
     ].join('\n')
   })
