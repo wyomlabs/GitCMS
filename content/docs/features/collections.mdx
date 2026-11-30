@@ -269,7 +269,7 @@ Links an entry to entries of another collection, such as a post to its author or
 
 An entry's id is its path inside its collection, without the extension or a trailing `index`: `authors/sam-lee.md` is `sam-lee`, and `authors/team/ana-silva/index.md` is `team/ana-silva`. That's how Hugo, Nuxt Content and most hand-written loaders look entries up.
 
-On an Astro site (**Framework** set to Astro), GitCMS stores the id Astro's `reference()` expects instead: each part of the path is lowercased, with spaces turned into hyphens and punctuation dropped, so `authors/Team/Jane Doe.md` is `team/jane-doe`. For files already named in lowercase with hyphens, the two are the same:
+On an Astro site (**Framework** set to Astro), GitCMS stores the id Astro's `reference()` expects instead: each part of the path is lowercased, with spaces turned into hyphens and punctuation dropped, so `authors/Team/Jane Doe.md` is `team/jane-doe`. An entry with a `slug` in its front matter is stored as that slug, as Astro does. For files already named in lowercase with hyphens, the two are the same:
 
 ```yaml
 author: sam-lee
@@ -278,7 +278,7 @@ coauthors:
   - team/ana-silva
 ```
 
-The picker lists the collection's published entries, plus the ones the current draft adds. An id the collection no longer has, or a value that isn't an id, stays in the entry, marked, until someone removes it. Removing the only entry of a single reference leaves the key out of the file.
+The picker lists the collection's published entries, plus the ones the current draft adds. Each shows by its title, with its photo when the collection has an image field: the one marked as the cover, or else the first. Without a title field, entries show by their file name. An id the collection no longer has, or a value that isn't an id, stays in the entry, marked, until someone removes it. Removing the only entry of a single reference leaves the key out of the file.
 
 Configure won't save a reference without a collection, or one naming a collection the site no longer has. Remove or repoint those fields before you remove a collection.
 
