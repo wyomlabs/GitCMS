@@ -267,7 +267,9 @@ Links an entry to entries of another collection, such as a post to its author or
 { "name": "author", "type": "reference", "collection": "authors" }
 ```
 
-An entry's id is its path inside its collection, without the extension or a trailing `index`: `authors/sam-lee.md` is `sam-lee`, and `authors/team/ana-silva/index.md` is `team/ana-silva`. That's the id frameworks key content by, such as Astro's `reference()`:
+An entry's id is its path inside its collection, without the extension or a trailing `index`: `authors/sam-lee.md` is `sam-lee`, and `authors/team/ana-silva/index.md` is `team/ana-silva`. That's how Hugo, Nuxt Content and most hand-written loaders look entries up.
+
+On an Astro site (**Framework** set to Astro), GitCMS stores the id Astro's `reference()` expects instead: each part of the path is lowercased, with spaces turned into hyphens and punctuation dropped, so `authors/Team/Jane Doe.md` is `team/jane-doe`. For files already named in lowercase with hyphens, the two are the same:
 
 ```yaml
 author: sam-lee
