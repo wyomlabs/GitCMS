@@ -87,7 +87,7 @@ Content and code live in separate systems. Editors work in the CMS dashboard. De
 
 ### Git-based CMS workflow
 
-Content and code live in the same repository. Editors can use a visual editor or write Markdown directly. Every change flows through Git.
+Content and code live in the same repository. Editors can use a visual editor or write Markdown directly. Published content changes flow through Git.
 
 **Creating a blog post:**
 1. Editor opens the visual editor, or creates a `.mdx` file
@@ -133,7 +133,7 @@ Content as files is the natural substrate for AI agents:
 - An agent can read, write, and modify Markdown files directly
 - Bulk operations like "update every post that mentions the old product name" are a file search and replace
 - An agent can create a new blog post by writing a `.mdx` file
-- Content reviews happen as PR diffs, so agents can review content the same way they review code
+- Committed changes can be inspected as Git diffs; tools with draft review or pull requests can support review before deployment
 - Direct file edits need no separate content API, although agents still need appropriate repository permissions and knowledge of the site's schema
 
 AI agents are generally better at working with files and code than with custom dashboards. When your content is already in files, the path from intent to change is short.
@@ -148,7 +148,7 @@ The distinction is not whether AI can edit content. It is whether the content so
 
 If a coding agent is already working in the repository, local files remove a content-fetching step. If an editor or agent needs controlled access without access to the whole repository, a CMS can expose only the configured content. GitCMS combines repository-backed content with a visual editor, permissions and MCP access. Review mode is optional, so choose it when human approval matters.
 
-​[Cursor moved their entire site away from a headless CMS](https://leerob.com/agents) specifically because their AI coding agents could not interact with content trapped behind API calls. The migration deleted 322,000 lines of code and eliminated a $56,848 CMS CDN bill.
+In December 2025, [Lee Robinson described Cursor's migration from a headless CMS to code and Markdown](https://leerob.com/agents). The team wanted fewer abstractions between coding agents and website content, easier previews, and lower asset-delivery costs. That is one team's experience, not proof that API-based CMSs are incompatible with agents.
 
 ## Cost Comparison
 
@@ -176,7 +176,7 @@ The potential cost advantage is structural: a file-backed website does not requi
 
 ### Real-world example
 
-Cursor's CMS CDN bill was $56,848 over a few months. After moving to Git-based content, that cost dropped sharply because the content became static files deployed with the site.
+Cursor reported $56,848 in CDN usage from its CMS-backed site's September launch through its December 2025 migration report. The team moved assets to object storage to reduce delivery costs. The savings came from architecture and asset-delivery decisions together, not from Git alone.
 
 ## When to Pick a Headless CMS
 
@@ -235,7 +235,7 @@ Check the actual branch, preview, publishing and authentication options for your
 
 ## What is the best Git-based CMS for Astro?
 
-Astro supports both local content collections and external content sources. For an Astro site with Markdown or MDX content collections, a Git-based CMS can edit the files your existing components already read. GitCMS fits when clients and marketers need a separate hosted editor, optional review and AI access. TinaCMS and Keystatic are worth evaluating if you want to integrate the CMS with your application, while Pages CMS and Decap CMS are options for simple repository-backed editing. An API-based CMS may fit better for complex relational content or multiple frontend applications.
+[Astro's CMS guide](https://docs.astro.build/en/guides/cms/) covers both repository-backed and API-driven CMS options. For an Astro site with Markdown or MDX content collections, a Git-based CMS can edit the files your existing components already read. GitCMS fits when clients and marketers need a separate hosted editor, optional review and AI access. TinaCMS and Keystatic are worth evaluating if you want to integrate the CMS with your application, while Pages CMS and Decap CMS are options for simple repository-backed editing. An API-based CMS may fit better for complex relational content or multiple frontend applications.
 
 For an existing client site, follow the [Astro setup guide](/docs/getting-started/frameworks/astro/) and [client editing tutorial](/blog/let-clients-edit-astro-site/). If the site still contains hardcoded copy, move the editable values into content files or site data first.
 
@@ -245,11 +245,11 @@ Yes. API-based CMSs may provide drafts, releases, environments and content versi
 
 ## The Bottom Line
 
-Both architectures solve real problems. The right choice depends on your team, your content model, and how you want to work.
+Both architectures solve real problems. The right choice depends on your team, your content model, and how you want to work. Disclosure: I build GitCMS, so weigh my recommendations accordingly.
 
-If your content is primarily pages, posts, and docs, and your team uses Git, a git-based CMS gives you a simpler architecture, lower costs, native AI compatibility, and content that you fully own as portable files.
+If your content is primarily pages, posts, and docs, and your team uses Git, a git-based CMS gives you a potentially simpler architecture, fewer content delivery dependencies, straightforward file-based AI access, and portable content files.
 
-If your content is deeply relational, consumed by multiple frontends, or managed by a non-technical team that needs a standalone editing app, a headless CMS gives you the structure and tooling designed for that use case.
+If your content is deeply relational, consumed by multiple frontends, or managed by a team that needs advanced relational editing and editorial tools, a headless CMS gives you the structure and tooling designed for that use case.
 
 For teams evaluating a CMS in 2027, AI compatibility is one more dimension of the decision, alongside editorial needs, content architecture, and maintenance costs. Both approaches can work with AI agents.
 
