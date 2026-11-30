@@ -10,7 +10,7 @@ order: 17
 
 CloudCannon is the most established commercial Git-based CMS. It has been around since 2013, supports a wide range of static site generators (Astro, Eleventy, Hugo, Jekyll, Next.js, Nuxt, SvelteKit, and others), connects to GitHub, GitLab, or Bitbucket, and offers visual editing with live preview, component-based page building, and hosting. It is a full platform: Git-backed content management with builds, hosting, and publishing in one product.
 
-GitCMS is the CMS for code-first and AI-built websites. It does not host your site or run your builds. It connects to the GitHub repository behind a site you or your coding agent already built, and gives your team, your clients, and AI agents one safe place to edit, review, and publish changes. The content stays in your repo and deploys wherever you already deploy.
+GitCMS is the CMS for custom-coded and AI-built websites. It does not host your site or run your builds. It connects to the GitHub repository behind a site you or your coding agent already built, and gives your team, your clients, and AI agents one safe place to edit, review, and publish changes. The content stays in your repo and deploys wherever you already deploy.
 
 Both store content in Git, and both now talk about AI. The real difference is who sits at the center: CloudCannon is built around developers setting up a visual editing platform for their team. GitCMS is built around the people and agents who run a site after launch.
 
@@ -52,7 +52,7 @@ The tradeoff: content management is coupled to a hosting platform. CloudCannon's
 
 GitCMS makes the content in your repo easy to write, review, and publish. It does not build or host your site. Your existing deployment on Vercel, Netlify, Cloudflare, or GitHub Pages stays exactly as it is.
 
-Setup is built for code-first sites. A coding agent like Claude Code, Codex, or Cursor runs `create-gitcms` in the repo, detects your collections, and writes the `.gitcms/` configuration. One repository can hold several websites, each configured separately.
+Setup is built for custom-coded sites. A coding agent like Claude Code, Codex, or Cursor runs `create-gitcms` in the repo, detects your collections, and writes the `.gitcms/` configuration. One repository can hold several websites, each configured separately.
 
 ## The editor question
 
@@ -198,7 +198,7 @@ If your editors build pages, not just edit them, CloudCannon is a mature platfor
 
 GitCMS is better when **the site already exists and deploys, and what you need is a way for everyone else to run it**.
 
-Most code-first sites, especially ones built with Claude Code, Codex, or Cursor, already deploy through Vercel, Netlify, Cloudflare, or GitHub Actions. The build-and-host problem is solved. What's missing is a safe way for clients, marketers, and agents to change the site without a developer in the loop.
+Most custom-coded sites, especially ones built with Claude Code, Codex, or Cursor, already deploy through Vercel, Netlify, Cloudflare, or GitHub Actions. The build-and-host problem is solved. What's missing is a safe way for clients, marketers, and agents to change the site without a developer in the loop.
 
 - **Onboarding by your coding agent.** `create-gitcms` writes the config; there's no platform to migrate onto.
 - **Editors without GitHub accounts.** Invited editors sign in with Google and get access only to their site.
