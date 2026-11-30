@@ -33,19 +33,8 @@ import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
-import { CATEGORY, DAY_TWO_REQUESTS, FAQS, SUBHEAD } from '@/lib/site-content'
-
-// Companies whose marketing sites are code. Not customers; verify each
-// before this ships.
-const companies = [
-  { name: 'OpenAI', logo: '/logos/openai.svg' },
-  { name: 'Anthropic', logo: '/logos/anthropic.svg' },
-  { name: 'Cursor', logo: '/logos/cursor.svg' },
-  { name: 'Plausible', logo: '/logos/plausibleanalytics.svg' },
-  { name: 'OpenCode', logo: '/ai-logos/opencode.svg' },
-  { name: 'Supabase', logo: '/logos/supabase.svg' },
-  { name: 'Vercel', logo: '/logos/vercel.svg' },
-]
+import { marqueeCompanies as companies } from '@/lib/code-first-teams'
+import { CATEGORY, DAY_TWO_REQUESTS, FAQS, HERO_COPY, SUBHEAD } from '@/lib/site-content'
 
 const integrations = [
   { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
@@ -93,19 +82,19 @@ const structuredData = {
   <section class="px-3 pb-3 pt-2">
     <div class="grid min-h-[700px] items-center gap-14 overflow-hidden rounded-xl bg-white px-6 py-16 shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)] lg:grid-cols-[500px_1fr] lg:py-20 lg:pl-16 lg:pr-0">
       <div>
-        <a href="#change-requests" class={eyebrow}>
-          <span class="rounded-full bg-[#DCF986] px-1.5 text-[10px] font-semibold text-neutral-900">New</span>
-          Change requests on preview deployments <ArrowRight className="size-3" />
+        <a href={HERO_COPY.announcementHref} class={eyebrow}>
+          {HERO_COPY.announcementBadge && <span class="rounded-full bg-[#DCF986] px-1.5 text-[10px] font-semibold text-neutral-900">{HERO_COPY.announcementBadge}</span>}
+          {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
         </a>
         <h1 class:list={['mt-5 text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]}>
-          Your agent built the site. <span class="text-neutral-400">Now your team can run it.</span>
+          {HERO_COPY.headline} <span class="text-neutral-400">{HERO_COPY.headlineMuted}</span>
         </h1>
         <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{SUBHEAD}</p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site, free <ArrowRight className="size-4" /></a>
           <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
-        <p class="mt-4 text-[14px] text-[#898989]">Free to explore · No migration · Works with your framework and host</p>
+        <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
       </div>
       <div class="min-w-0">
         <!-- Bleeds past the card's right edge, which crops it (cal.com).
@@ -121,7 +110,7 @@ const structuredData = {
             <span class="flex shrink-0 -space-x-2">
               {publishedTestimonials.filter((item) => item.avatarSrc).map((item, index) => <img src={item.avatarSrc} alt="" class:list={['size-7 rounded-full object-cover ring-2 ring-white', index >= 3 && 'hidden sm:block']} />)}
             </span>
-            Loved by developers, agencies and writers
+            {HERO_COPY.socialProofLabel}
           </span>
         </div>
       </div>
@@ -336,7 +325,7 @@ const structuredData = {
 
   <!-- Cost comparator -->
   <Section>
-    <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A code-first site hosts for free; you only pay for the dashboard." />
+    <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; you only pay for the dashboard." />
     <div class="mt-16"><CostComparator /></div>
   </Section>
 

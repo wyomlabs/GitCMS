@@ -54,7 +54,7 @@ export const AGENT_FAMILY_DESCRIPTIONS: Record<AgentFamily, string> = {
   assistant:
     'Chat assistants your team already uses. Draft and edit website content in conversation, with the GitCMS editor inside the chat.',
   coding:
-    'The agents that build code-first sites. Set up GitCMS on the repository, then draft content changes through the same review flow.',
+    'The agents that build custom-coded sites. Set up GitCMS on the repository, then draft content changes through the same review flow.',
   personal:
     'General-purpose agents that run tasks across your tools. Give them scoped access to website content instead of your repository.',
 }

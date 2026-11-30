@@ -51,5 +51,14 @@
     "changelogs",
     "pages",
     "blogs"
+  ],
+  "singletons": [
+    "positioning",
+    "homepage",
+    "testimonials",
+    "navigation",
+    "footer",
+    "founder-notes",
+    "teams"
   ]
 }

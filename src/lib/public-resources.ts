@@ -617,7 +617,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     id: 'extension',
     kind: 'page',
     title: 'GitCMS Browser Extension for Chrome and Firefox',
-    description: 'Open GitHub repositories, Markdown files, and folders directly in GitCMS. A free browser companion for managing code-first websites.',
+    description: 'Open GitHub repositories, Markdown files, and folders directly in GitCMS. A free browser companion for managing custom-coded and AI-built websites.',
     htmlPath: '/extension',
     og: { type: 'extension' },
     ogCopy: {
@@ -633,7 +633,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     resource({
       id: 'index:blog', kind: 'index', title: 'GitCMS Blog',
       description: 'Guides, workflows, and deep dives on content management for developers, marketers, and writers.',
-      htmlPath: '/blog', body: listBody('Posts', 'GitCMS writing about code-first website operations and content workflows.', byKind('blog')),
+      htmlPath: '/blog', body: listBody('Posts', 'GitCMS writing about custom-coded website operations and content workflows.', byKind('blog')),
     }),
     resource({
       id: 'index:changelog', kind: 'index', title: 'GitCMS Changelog', description: 'Release notes for GitCMS: new editor features, MCP tools for AI agents, publishing and review improvements, and fixes.',
@@ -653,7 +653,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     }),
     resource({
       id: 'index:alternatives', kind: 'index', title: 'Alternatives',
-      description: 'Ranked alternatives to WordPress and popular CMSs for teams running code-first and AI-built websites, with stated criteria and tradeoffs.',
+      description: 'Ranked alternatives to WordPress and popular CMSs for teams running custom-coded and AI-built websites, with stated criteria and tradeoffs.',
       htmlPath: '/alternatives',
       og: { type: 'orbit', out: DEFAULT_ORBIT_OUT },
       ogCopy: {
@@ -677,24 +677,24 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     }),
     resource({
       id: 'index:for', kind: 'index', title: 'Who GitCMS Is For',
-      description: 'GitCMS workflows for agencies, startups, freelancers, and solo builders running code-first websites.',
+      description: 'GitCMS workflows for agencies, startups, freelancers, and solo builders running custom-coded and AI-built websites.',
       htmlPath: '/for',
       og: { type: 'audiences' },
       ogCopy: {
         eyebrow: 'Who it’s for',
-        title: 'Built for teams running code-first websites.',
+        title: 'Built for teams running custom-coded websites.',
         subtitle: 'Workflows for agencies, freelancers, SEO teams, startups, and solo builders.',
       },
       body: listBody('Use cases', 'Choose the setup that most closely matches how your website is run.', byKind('persona')),
     }),
     resource({
       id: 'index:glossary', kind: 'index', title: 'GitCMS Glossary',
-      description: 'Plain-language definitions for code-first websites, Git, content operations, SEO, and AI agents.',
-      htmlPath: '/glossary', body: listBody('Terms', 'The language of code-first websites and Day Two operations.', byKind('glossary')),
+      description: 'Plain-language definitions for custom-coded websites, Git, content operations, SEO, and AI agents.',
+      htmlPath: '/glossary', body: listBody('Terms', 'The language of custom-coded websites and Day Two operations.', byKind('glossary')),
     }),
     resource({
       id: 'index:prompts', kind: 'index', title: 'GitCMS Prompt Library',
-      description: 'Copy-paste prompts for building, handing off, and running code-first websites with AI agents.',
+      description: 'Copy-paste prompts for building, handing off, and running custom-coded and AI-built websites with AI agents.',
       htmlPath: '/prompts', body: listBody('Prompts', 'Prompts for coding agents and AI assistants across the website lifecycle.', byKind('prompt')),
     }),
     resource({

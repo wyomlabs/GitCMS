@@ -1,19 +1,21 @@
-// Copy for the homepage and its demo mockups. B and C (pages/redesign/_b,
-// _c) still read a few of these until they're deleted.
+// Copy for the homepage and its demo mockups. Editorial copy lives in
+// `src/data/homepage.json` and `src/data/positioning.json` (GitCMS Site Data);
+// interactive mockup fixtures and promo-computed copy stay in TypeScript.
+// B and C (pages/redesign/_b, _c) still read a few of these until deleted.
+import homepageData from '@/data/homepage.json'
+import { EYEBROW_CATEGORY } from '@/lib/positioning'
 import { UPCOMING_PLANS } from '@/lib/pricing-plans'
 import { BLACK_FRIDAY } from '@/lib/promo'
 
-export const CATEGORY = 'The control plane for code-first websites'
+export const CATEGORY = EYEBROW_CATEGORY
 
-export const SUBHEAD =
-  'Shipping a website with code is cheap now. Handing it over isn’t. GitCMS gives clients, teammates and AI agents one dashboard to edit, review and publish, while every change lands in your repository.'
+export const HERO_COPY = homepageData.hero
 
-export const PROOF_POINTS = [
-  'No migration',
-  'No content database',
-  'Works with your framework and host',
-  'Content stays yours if you leave',
-] as const
+export const SUBHEAD: string = homepageData.hero.subhead
+
+export const PROOF_POINTS: ReadonlyArray<string> = homepageData.proofPoints.map(
+  (item) => item.label,
+)
 
 export const DAY_TWO_REQUESTS = [
   { who: 'Marketing', avatar: 'M', tone: 'amber', ask: 'Update pricing for Q4' },
@@ -22,27 +24,10 @@ export const DAY_TWO_REQUESTS = [
   { who: 'Claude', avatar: 'agent', tone: 'orange', ask: 'Refresh 20 location pages' },
 ] as const
 
-export const PILLARS = [
-  {
-    title: 'People edit',
-    body: 'Clients and marketers change pages, posts and images in a visual editor. No Git, no IDE, no “can you change this sentence?” tickets.',
-  },
-  {
-    title: 'Agents propose',
-    body: 'Claude, ChatGPT and Codex work through GitCMS over MCP, with the same collections, fields and rules your team uses.',
-  },
-  {
-    title: 'Nothing ships unreviewed',
-    body: 'Changes wait as drafts until someone approves them. Every publish is a real commit, so history and rollback come free.',
-  },
-] as const
+export const PILLARS: ReadonlyArray<{ title: string; body: string }> = homepageData.pillars
 
-export const WORDPRESS_SWAP = [
-  { kept: 'An admin your client can use', left: 'A PHP runtime and a database to babysit' },
-  { kept: 'Drafts, reviews and roles', left: 'Plugin updates and security patches' },
-  { kept: 'Media library and SEO checks', left: 'Themes that fight your design system' },
-  { kept: 'One place to publish', left: 'Content locked in somebody else’s tables' },
-] as const
+export const WORDPRESS_SWAP: ReadonlyArray<{ kept: string; left: string }> =
+  homepageData.wordpressSwap
 
 /**
  * Demo data for the SEO mocks, in the app's own words: the Page tab in the
@@ -142,37 +127,10 @@ export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanC
   { label: 'Extra sites', cells: ['—', '+$15', '+$29', '+$10/site'] },
 ]
 
-export const FAQS = [
-  {
-    question: 'Do I have to migrate my content?',
-    answer: 'No. GitCMS reads the Markdown, MDX, JSON and YAML already in your repository. Connect the repo, pick the folders, and your existing pages show up as collections.',
-  },
-  {
-    question: 'Does my client need a GitHub account?',
-    answer: 'No. Invite them by email. They see pages, drafts and a Publish button, never branches or commits.',
-  },
-  {
-    question: 'Which frameworks and hosts does it work with?',
-    answer: 'Anything that builds from files in Git: Astro, Next.js, Nuxt, SvelteKit, Hugo, Eleventy and more, hosted on Vercel, Netlify, Cloudflare or your own server. GitCMS never sits between your visitors and your site.',
-  },
-  {
-    question: 'What can AI agents do through GitCMS?',
-    answer: 'Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, nothing goes live until a person approves it.',
-  },
-  {
-    question: 'How is this different from WordPress?',
-    answer: 'WordPress is your admin, your runtime and your database. GitCMS is only the admin: your site stays plain code and files you own, built and hosted however you like.',
-  },
-  {
-    question: 'What happens if I stop using GitCMS?',
-    answer: 'Your site keeps working. Content was always files in your repository, and every change is already in its Git history.',
-  },
-  {
-    question: 'What happens to the founding license after Black Friday?',
-    answer: 'It keeps working, and you never have to move to a monthly plan. A founding license is a single payment per site and includes every future update. The Black Friday sale is the last time it is sold: it ends on Cyber Monday, November 30, and new sites move to monthly plans after that.',
-  },
+export const FAQS: ReadonlyArray<{ question: string; answer: string }> = [
+  ...homepageData.faqs,
   {
     question: 'Is there a discount for agencies?',
     answer: `Yes, until ${BLACK_FRIDAY.endsLabel}, ${BLACK_FRIDAY.endsDateLabel}. Buy ${BLACK_FRIDAY.agency.minSites} or more site licenses in one order and code ${BLACK_FRIDAY.agency.code} takes ${BLACK_FRIDAY.agency.percentOff}% off them, for the first ${BLACK_FRIDAY.agency.maxAgencies} agencies. Each site license is a single payment, like any founding license.`,
   },
-] as const
+]

@@ -1,0 +1,72 @@
+{
+  "label": "Founder notes",
+  "description": "Audience-specific founder letters shown on the homepage and use-case pages. Bold text renders emphasized.",
+  "file": "src/data/founder-notes.json",
+  "fields": [
+    {
+      "name": "home",
+      "type": "list",
+      "label": "Homepage",
+      "fields": [
+        {
+          "name": "text",
+          "type": "richtext",
+          "label": "Paragraph",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "agencies",
+      "type": "list",
+      "label": "Agencies",
+      "fields": [
+        {
+          "name": "text",
+          "type": "richtext",
+          "label": "Paragraph",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "freelancers",
+      "type": "list",
+      "label": "Freelancers",
+      "fields": [
+        {
+          "name": "text",
+          "type": "richtext",
+          "label": "Paragraph",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "startups",
+      "type": "list",
+      "label": "Startups",
+      "fields": [
+        {
+          "name": "text",
+          "type": "richtext",
+          "label": "Paragraph",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "soloBuilders",
+      "type": "list",
+      "label": "Solo builders",
+      "fields": [
+        {
+          "name": "text",
+          "type": "richtext",
+          "label": "Paragraph",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

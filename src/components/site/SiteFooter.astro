@@ -6,17 +6,25 @@
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { PRODUCT_DEFINITION } from '@/lib/positioning'
 import { FEATURE_LINKS, RESOURCE_LINKS, USE_CASE_LINKS } from '@/lib/site-nav'
-import { DISCORD_INVITE_URL, SITE_REPOSITORY_URL } from '@/lib/support-links'
+import { DISCORD_INVITE_URL, FOOTER_COMPANY_LINKS, SITE_REPOSITORY_URL } from '@/lib/support-links'
 import { directoryAgentList } from '@/lib/agent-data'
 import { frameworkList } from '@/lib/framework-data'
 import { getBuilderDirectoryLinks } from '@/lib/site-builders'
 import { getAlternatives, getComparisons } from '@/lib/content'
 
+const [firstCompanyLink, ...remainingCompanyLinks] = FOOTER_COMPANY_LINKS
+const companyColumnLinks: Array<[string, string]> = [
+  ...(firstCompanyLink ? [[firstCompanyLink.label, firstCompanyLink.href] as [string, string]] : []),
+  ['GitHub', SITE_REPOSITORY_URL],
+  ['Discord', DISCORD_INVITE_URL],
+  ...remainingCompanyLinks.map((item): [string, string] => [item.label, item.href]),
+]
+
 const columns = [
   { title: 'Product', links: [['Docs', '/docs/'], ...FEATURE_LINKS.filter((item) => item.badge !== 'Soon').map((item) => [item.label, item.href]), ['Agents and MCP', '/agents/'], ['Pricing', '/#pricing'], ['Browser extension', '/extension/'], ['Changelog', '/changelog/']] },
   { title: 'Use cases', links: USE_CASE_LINKS.map((item) => [item.label, item.href]) },
   { title: 'Resources', links: RESOURCE_LINKS.filter((item) => item.href !== '/changelog/').map((item) => [item.label, item.href]) },
-  { title: 'Company', links: [['Manifesto', '/manifesto/'], ['GitHub', SITE_REPOSITORY_URL], ['Discord', DISCORD_INVITE_URL], ['Terms', '/terms/'], ['Privacy', '/privacy/']] },
+  { title: 'Company', links: companyColumnLinks },
 ]
 const directory = [
   { title: 'Agents', links: directoryAgentList.map((agent) => ({ label: agent.name, href: `/agents/${agent.slug}/`, logo: agent.logoPath })) },
