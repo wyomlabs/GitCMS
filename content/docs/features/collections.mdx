@@ -42,7 +42,15 @@ See the [complete field reference](/docs/features/field-reference) for options, 
 
 ## Schema inference
 
-GitCMS suggests fields from existing content during setup. Check the suggested fields against what your website expects, particularly fields that aren't present in every entry.
+GitCMS suggests each collection's fields from its existing entries during setup. It reads every entry, up to about 500 per collection (a larger collection is read in a sample spread across the folder), so a field only some entries use is found too. The setup checklist says how many entries the fields come from.
+
+- A field is **required** only when every entry has a value for it.
+- Text with a few values that repeat across many entries, like a category, becomes a **Select** with those values as its options. Anything less certain stays **Text**.
+- Lists of words become a **Multi Select** offering the values entries share.
+- Paths to downloads (`.pdf`, `.gpx`, `.kml`, `.zip`, `.csv`, `.docx`, `.xlsx`, `.mp3`, `.mp4`) become a **File** field limited to the extensions found. Template names like `layout: post.html` stay text.
+- When entries disagree, the field takes the type every value fits: a date in some entries and plain text in others is **Text**.
+
+The suggested fields accept every existing entry. Check them against what your website expects. **Find fields** in **Configure → Collections** reads the entries the same way.
 
 ## Files that aren't content
 
