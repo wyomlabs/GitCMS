@@ -1,0 +1,152 @@
+---
+title: 'Best Obsidian Publish Alternatives for 2027'
+description: 'Compare Obsidian Publish alternatives for Markdown notes, digital gardens, knowledge bases and custom websites. Choose hosted publishing or a Git-backed workflow.'
+competitor: 'Obsidian Publish'
+cta: 'Keep your Markdown. Choose how your website is built and managed.'
+lastReviewed: '2026-12-01'
+order: 10
+---
+
+**The short answer:** Quartz is a strong Obsidian Publish alternative if you want a self-managed digital garden. Flowershow is worth evaluating for hosted publication directly from an Obsidian vault. The Digital Garden plugin is useful for selective publication through a repository. Notion Sites fits people who are happy to switch their writing workflow to Notion. GitCMS is a different choice: an editor and review workflow for a custom-coded website that you already own or are prepared to build.
+
+The key question is whether you want to publish your existing notes or turn those notes into part of a website with its own design, navigation and editorial process. They are not the same project.
+
+## Why look for Obsidian Publish alternatives?
+
+Obsidian Publish includes hosting, connected-note navigation, backlinks, graph exploration, hover previews, and customizable site presentation. It also supports collaborators. Its official pricing lists US$8 per site per month with annual billing or US$10 monthly. Only the site owner needs the Publish subscription; collaborators need Obsidian accounts.
+
+For many writers, that is a reasonable price for avoiding a website build. Look elsewhere when you need a custom frontend, a different hosting model, a review process for a team, or more control over how notes become public pages. Do not leave solely because you want to retain your Markdown: Obsidian already stores notes as local files.
+
+## Obsidian Publish alternatives compared
+
+| Tool | Best for | What you maintain |
+| --- | --- | --- |
+| Quartz | Self-managed connected-note websites | Generator, source files and deployment |
+| Flowershow | Hosted vault and Markdown publication | Content and publishing settings |
+| Digital Garden plugin | Selective publication from Obsidian | Plugin, repository and hosting setup |
+| GitCMS | Custom-coded websites with editors and review | Existing framework and hosting |
+| Notion Sites | Quick publication from a Notion workspace | Notion pages and settings |
+
+I build GitCMS. The order here deliberately puts dedicated note-publishing tools first: GitCMS is not a direct vault-to-website service. This guide for 2027 reflects documentation checked December 1, 2026.
+
+## The best Obsidian Publish alternatives
+
+<AlternativePick rank={1} name="Quartz" bestFor="Technical writers and digital gardeners who want their own site" pricing="Open-source generator; hosting and domain costs vary">
+
+Quartz builds a website from Markdown. Its support for Obsidian-style syntax makes it a particularly relevant option for a linked collection of notes. You control the generator configuration, content and hosting rather than subscribing to a managed Publish site.
+
+<Strengths>
+
+- Designed for linked Markdown content
+- Own the generator configuration and deployment
+
+</Strengths>
+
+<Limits>
+
+- Requires a build and hosting workflow
+- Not a hosted editorial admin for non-technical teammates
+
+</Limits>
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Flowershow" bestFor="Writers who want hosted publication from their vault" pricing="Hosted free and paid options; check current limits">
+
+Flowershow supports publishing from Obsidian, GitHub and other entry points. Its Obsidian plugin can select notes for publication. It is closer to a Publish replacement than a CMS that requires you to bring an existing frontend.
+
+<Strengths>
+
+- Vault publishing without requiring a GitHub account
+- Hosted site and theme customization
+
+</Strengths>
+
+<Limits>
+
+- Hosted rendering model rather than arbitrary application code
+- Check the plan and compatibility of vault features before migration
+
+</Limits>
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Digital Garden plugin" bestFor="Obsidian users who want selective Git-backed publication" pricing="Community plugin; deployment costs depend on your host">
+
+The plugin supports choosing which notes become public through the publication flag in note metadata. It connects a vault-publishing workflow to a website repository. It is a useful middle ground when you want to keep writing in Obsidian but own the website deployment.
+
+<Strengths>
+
+- Publish selected notes from Obsidian
+- Repository-backed publication
+
+</Strengths>
+
+<Limits>
+
+- Repository and deployment setup required
+- Test plugin-specific syntax and asset handling
+
+</Limits>
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams turning Markdown into a custom website with editorial review" pricing="Paid site license; bring your own host" compareHref="/compare/gitcms-vs-obsidian-publish/">
+
+GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+GitCMS becomes relevant once you have a GitHub-backed website that reads Markdown or MDX files. It lets invited editors manage configured entries in a browser and, with review mode enabled, submit changes for approval. It does not render Obsidian wikilinks or graph views for you. Your website generator handles that.
+
+![GitCMS content board showing ideas, drafts, review and published content tasks](/images/docs/screenshots/content-board-1280.webp)
+
+<Strengths>
+
+- Content remains in the website repository
+- Optional task-based review and MCP access
+- Control your framework, site design and hosting
+
+</Strengths>
+
+<Limits>
+
+- No automatic vault publishing or built-in digital garden rendering
+- Requires an existing site and compatible content format
+- GitHub only; paid editing license
+
+</Limits>
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Notion Sites" bestFor="Teams already writing inside Notion" pricing="Free web publishing; paid customization and domain add-on" compareHref="/compare/gitcms-vs-notion-sites/">
+
+Notion Sites turns workspace pages into published websites. It is a good option when the writing environment matters more than Git ownership. It is not a Markdown-first replacement: vault content needs to be imported or reorganized.
+
+<Strengths>
+
+- Quick publishing with workspace collaboration
+- Hosted site and optional custom domain
+
+</Strengths>
+
+<Limits>
+
+- Source of truth becomes Notion
+- Vault links and custom Markdown syntax may need conversion
+
+</Limits>
+
+</AlternativePick>
+
+## How to migrate an Obsidian Publish site without losing links
+
+First decide what is public. Do not copy an entire personal vault into a public repository. Inventory the published notes and their attachments, and create a clean export containing only the material you intend to share.
+
+Next, test a small collection of notes containing wikilinks, embeds, callouts, frontmatter and images. A generator built for Obsidian syntax may support these directly; a general-purpose framework may need a conversion step. Confirm the output URLs and navigation before migrating the rest.
+
+If keeping an established domain, map old slugs to their new paths, add redirects where possible, and check metadata, internal links and the sitemap after deployment. If you choose a custom-coded website, configure an editor only after the renderer is working. Our [GitCMS vs Obsidian Publish comparison](/compare/gitcms-vs-obsidian-publish/) explains the difference, and the [framework setup guide](/docs/getting-started/frameworks/) covers supported website structures.
+
+## Can I keep using Obsidian as my editor?
+
+Yes, depending on the chosen workflow. Quartz and dedicated vault-publishing plugins are better suited to keeping Obsidian at the center. A Git-backed website can also be edited locally, but avoid concurrent unsynchronized changes and confirm that its CMS preserves the Markdown syntax your generator expects.
+
+**Research basis:** Obsidian Publish pricing, site customization and collaboration documentation; Quartz 5 documentation; Flowershow's Obsidian setup guide; the Digital Garden community plugin documentation; Notion Sites availability and pricing. Reviewed December 1, 2026. No hands-on vault migration is claimed.
