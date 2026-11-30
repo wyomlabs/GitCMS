@@ -27,14 +27,24 @@ You can edit several pages in the same task without affecting the live website.
 
 ### 3. Review
 
-When the copy is ready for feedback, move the task to **Review**. On any page inside a task, the task's number in the header (for example **#113 ▾**) holds its actions: open the arrow for **Request review**, **Approve**, **Publish** and the rest, with your next step first. Click the number to open the task beside the page.
+When the copy is ready for feedback, choose **Submit for review**. On any page inside a task, the task's number in the header (for example **#113 ▾**) holds its actions: open the arrow for **Submit for review**, **Approve**, **Publish** and the rest, with your next step first. Click the number to open the task beside the page.
 
-**Reviewing in the editor** — While a task is in Review, reviewers see what changed: the published version with the draft's edits marked inline, and changed details (title, tags, dates) highlighted in place. Writers and editors keep the normal editor, with comments shown on it; to see the changes, open the side panel and choose **History → Changes in this draft**.
+In the task panel, the top row has the task's stage, one button for your next step, and **⋯**:
+
+- **The stage** (for example **Review · Approved**) is also how you move the task: open it for the moves allowed from there, such as **Submit for review** or **Send back to draft**.
+- **The button** is your next step: **Submit for review** in a draft, **Approve** if you review and haven't yet, otherwise **Publish**. Its arrow holds the other decisions, such as **Request changes**.
+- **⋯** holds **Expand** (the task as a full page), **Preview page**, and **Close task**.
+
+The title and notes save as you type; each says **Saving…** and then **Saved** right under it.
+
+**Publish** and **Submit for review** wait for your site before the task moves: the task stays where it is and reads **Publishing…** or **Opening review…** until it's done, on the board too. If it can't be published (for example, it still needs an approval), it stays in Review and GitCMS says why.
+
+**Reviewing in the editor** — While a task is in Review, reviewers see what changed: the published version with the draft's edits marked inline, and changed details (title, tags, dates) highlighted in place. Writers and editors keep the normal editor, with comments shown on it.
 
 - **Comment on any text.** Select a word, a sentence, or several lines and choose **Comment**, or use **Comment on entry** in the **Comments** panel for feedback on the whole entry. Commented text is highlighted, and a count in the margin opens its thread.
 - **Keep track.** The **Comments** panel shows how many threads are open and resolved, filters between them, and steps through them in order. You can edit or delete your own comments.
 - **Know what's left.** Each thread shows whether it's open, resolved, **Text changed** (the text was reworded since), or **Outdated** (the text is gone). Reply and resolve right there.
-- **See the whole task.** Open the task from the board: its entries list shows every changed entry with how many comments are still open. The **In this draft** tab in the editor shows the same, so you can move between entries without leaving the editor.
+- **See the whole task.** Open the task from the board, or from the **Part of “…”** line at the top of the editor's side panel: its entries list shows every changed entry with how many comments are still open, so you can move between entries without leaving the editor.
 - **Edit while reviewing.** People who can edit always get the editable view; updates stay attached to the same task.
 
 Owners, admins, editors, and reviewers can comment and resolve threads while a task is in Review. Developers can also follow the discussion on GitHub.
@@ -49,7 +59,7 @@ Owners, admins, editors, and reviewers can comment and resolve threads while a t
 
 Every approval and request for changes shows in the task's **Activity**, including ones from people who can't review the site, marked **Doesn't count**.
 
-**Require approval before publishing** — Turn this on in the site's **Configure** → **Publishing** to block publishing until someone approves the latest version. It's off by default. Owners and admins can still choose **Publish anyway**; the task's activity notes that it was published without approval.
+**Require approval before publishing** — Turn this on in the site's **Configure** → **Publishing** to block publishing until someone approves the latest version. It's off by default. Owners and admins can still choose **Publish without approval**; the task's activity notes that it was published without approval.
 
 ### 4. Published
 
