@@ -1,0 +1,56 @@
+---
+title: Connect GitCMS to Hugo
+description: Set up GitCMS for an existing Hugo website, configure editable content and verify your first change.
+---
+Use GitCMS to edit Hugo content sections without replacing your website's build or hosting.
+
+## Before you start
+
+You need an existing Hugo website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+
+## Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted and select your repository. Follow [Quick Start](/docs/getting-started/quick-start). If GitCMS finds several websites, choose the one you intend to manage.
+
+## Check your content and fields
+
+Review the suggested collections and settings before finishing setup. These are starting points, not mandatory paths:
+
+| Setting | What to check |
+|---|---|
+| Content folder | `content/` or a section such as `content/posts/` |
+| File extension | Match the actual Markdown or MDX files |
+| Fields | Match the existing renderer and metadata |
+| Media folder | `static/` |
+
+Match the existing YAML, TOML or JSON front matter. For page bundles, keep the existing folder and index-file convention. A Hugo `draft: true` page remains a draft in Hugo independently of GitCMS review.
+
+![GitCMS setup checklist for a Hugo example website, showing the detected content folder, fields and media folder](/images/docs/placeholders/framework-hugo-setup.webp)
+
+## Make your first edit
+
+Open an existing page in GitCMS and check its details and body. Change a sentence and, if relevant, select an image. Save the change. With review before publish, request review and publish when authorized; with direct publish, saving may trigger deployment.
+
+Run the site's normal Hugo build and check the page URL, image and draft visibility. Then open the live page after deployment and confirm the change. If you're handing the site to someone else, test with an invited editor too.
+
+## Prefer using a coding agent?
+
+From your repository, ask your agent:
+
+```text
+Set up GitCMS for this Hugo website. Inspect the existing content
+pipeline first. Preserve URLs, metadata and build behavior. Use the
+GitCMS onboarding CLI and verify the resulting setup against the site.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding).
+
+## Troubleshooting
+
+If translations are named like `post.fr.md`, GitCMS lists them separately rather than grouping them. Language folders are supported. Check shortcodes and page-bundle image references before saving.
+
+If a change fails to build, compare the edited file with a working entry. Check the [field reference](/docs/features/field-reference) and [media links](/docs/features/media-management#links). Avoid changing the website's content pipeline just to match a suggested default.
+
+## Next steps
+
+[Hand off a website to a client](/docs/getting-started/client-handoff), [edit content](/docs/features/markdown-editor), or [connect AI](/docs/ai-mcp/ai-overview).
