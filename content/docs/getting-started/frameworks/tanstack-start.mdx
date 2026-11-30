@@ -1,0 +1,56 @@
+---
+title: Connect GitCMS to TanStack Start
+description: Set up GitCMS for an existing TanStack Start website, configure editable content and verify your first change.
+---
+Use GitCMS to edit file-backed Markdown or MDX without replacing your website's build or hosting.
+
+## Before you start
+
+You need an existing TanStack Start website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+
+## Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted and select your repository. Follow [Quick Start](/docs/getting-started/quick-start). If GitCMS finds several websites, choose the one you intend to manage.
+
+## Check your content and fields
+
+Review the suggested collections and settings before finishing setup. These are starting points, not mandatory paths:
+
+| Setting | What to check |
+|---|---|
+| Content folder | The content folder your route loaders read, often `content/` |
+| File extension | Match the actual Markdown or MDX files |
+| Fields | Match the existing renderer and metadata |
+| Media folder | `public/` |
+
+Match your project's loader and renderer. GitCMS doesn't convert route components into editable content automatically. Keep the same slug and routing convention.
+
+![GitCMS setup checklist for a TanStack Start example website, showing the detected content folder, fields and media folder](/images/docs/placeholders/framework-tanstack-start-setup.webp)
+
+## Make your first edit
+
+Open an existing page in GitCMS and check its details and body. Change a sentence and, if relevant, select an image. Save the change. With review before publish, request review and publish when authorized; with direct publish, saving may trigger deployment.
+
+Run the project's normal build and check the route loads the changed file. Then open the live page after deployment and confirm the change. If you're handing the site to someone else, test with an invited editor too.
+
+## Prefer using a coding agent?
+
+From your repository, ask your agent:
+
+```text
+Set up GitCMS for this TanStack Start website. Inspect the existing content
+pipeline first. Preserve URLs, metadata and build behavior. Use the
+GitCMS onboarding CLI and verify the resulting setup against the site.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding).
+
+## Troubleshooting
+
+If content is hardcoded in route components, extract it to files first with your coding agent. Verify the renderer accepts the selected file extension and metadata.
+
+If a change fails to build, compare the edited file with a working entry. Check the [field reference](/docs/features/field-reference) and [media links](/docs/features/media-management#links). Avoid changing the website's content pipeline just to match a suggested default.
+
+## Next steps
+
+[Hand off a website to a client](/docs/getting-started/client-handoff), [edit content](/docs/features/markdown-editor), or [connect AI](/docs/ai-mcp/ai-overview).
