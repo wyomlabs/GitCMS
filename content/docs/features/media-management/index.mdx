@@ -5,6 +5,35 @@ description: How to upload, organize, and manage media files through GitCMS.
 
 GitCMS includes a media library for images, videos, downloads, and other static files used by your content. You can store media in your Git repository, or connect object storage such as Cloudflare R2 or AWS S3 when files should live outside Git.
 
+## Accessing the media library
+
+### From the sidebar
+
+Open a site and click **Media** in the sidebar. From there you can:
+
+- Browse files in a grid or list view.
+- Switch between media libraries.
+- Navigate through folders.
+- Upload files by dragging and dropping or using the upload button. Any file type works, not only images.
+- Preview images. Other files, such as PDFs or GPX routes, show as file tiles.
+- Copy a file's link, in the format set by [Links](#links).
+- Delete files you no longer need.
+
+When you upload inside a folder, the file is placed in that folder.
+
+### From the editor
+
+While editing content, you can insert images without leaving the editor:
+
+- Use `/image` to insert an image block.
+- Click the image placeholder to open the media picker.
+- Upload a new image or choose an existing file.
+- Paste an image from your clipboard and let GitCMS upload it.
+
+Image fields in the frontmatter form also open the media picker. [File fields](/docs/features/field-reference#file) open it too, showing only the file types the field allows, and reject uploads of any other type.
+
+![Media picker showing existing images, upload and library selection](/images/docs/screenshots/media-picker-upload.webp)
+
 For most blogs, docs sites, and small marketing sites, repository media is the simplest option. Files are version-controlled, appear in review with the content change, and deploy through the same pipeline as the rest of your site.
 
 Use object storage when media is large, served from a CDN, or already managed through an asset domain such as `https://assets.example.com`.
@@ -39,7 +68,7 @@ If you upload while editing a post, GitCMS can place the file under a path relat
 public/images/posts/hello-world/photo.jpg
 ```
 
-When you upload to R2 or S3, your browser uploads the file directly to object storage through a short-lived upload URL. GitCMS handles permissions, file naming, previews, deletion, and the link inserted into Markdown or frontmatter.
+When you upload to R2 or S3, files are stored in the selected media library and GitCMS inserts the configured link into your content.
 
 File names are cleaned automatically. Spaces become hyphens, special characters are removed, and names are lowercased. For example, `My Image (1).png` becomes `my-image-1.png`.
 
@@ -67,7 +96,7 @@ GitCMS suggests a default folder during onboarding based on your framework:
 You can change this in the site's **Configure** → **Media & files**. In a monorepo, the folder is resolved from the selected site root.
 
 <Callout type="warn">
-**Git LFS is not compatible with GitCMS uploads.** GitCMS writes files through the GitHub API, so uploaded files are stored as regular Git blobs even if the repository has Git LFS tracking rules. If repository size is a concern, use R2 or S3 for large media.
+**Git LFS is not compatible with GitCMS uploads.** Uploads do not use Git LFS even if your repository has LFS tracking rules. If repository size is a concern, use R2 or S3 for large media.
 </Callout>
 
 ## Object storage media
@@ -98,33 +127,6 @@ The **Links** setting controls what GitCMS inserts after someone chooses or uplo
 Most sites should use **Website path** for repository media and **Full URL** for R2 or S3 media. **Full URL** needs the library's public URL. The value GitCMS will insert is shown under the choice.
 
 Use **media://** only when your website build already knows how to transform those references. If it does not, images may appear broken on the published site.
-
-## Accessing the media library
-
-### From the sidebar
-
-Open a site and click **Media** in the sidebar. From there you can:
-
-- Browse files in a grid or list view.
-- Switch between media libraries.
-- Navigate through folders.
-- Upload files by dragging and dropping or using the upload button. Any file type works, not only images.
-- Preview images. Other files, such as PDFs or GPX routes, show as file tiles.
-- Copy a file's link, in the format set by [Links](#links).
-- Delete files you no longer need.
-
-When you upload inside a folder, the file is placed in that folder.
-
-### From the editor
-
-While editing content, you can insert images without leaving the editor:
-
-- Use `/image` to insert an image block.
-- Click the image placeholder to open the media picker.
-- Upload a new image or choose an existing file.
-- Paste an image from your clipboard and let GitCMS upload it.
-
-Image fields in the frontmatter form also open the media picker. [File fields](/docs/features/collections#file) open it too, showing only the file types the field allows, and reject uploads of any other type.
 
 ## Automatic image optimization
 

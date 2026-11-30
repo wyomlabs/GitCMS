@@ -1,138 +1,83 @@
 ---
 title: Quick Start
-description: Get your first site up and running with GitCMS in under five minutes.
+description: Connect your existing website to GitCMS, preview its content, and make your first edit.
 ---
-
-This guide walks you through connecting a repository, setting up `.gitcms`, and previewing your site in GitCMS.
-
-Here is the flow as a one-minute speed-run before the step-by-step version:
+Connect your website, check what your team can edit, and make your first change without changing your hosting or framework.
 
 <video src="/videos/docs/quick-start-speedrun-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/quick-start-speedrun-trimmed.webp">
-  Your browser does not support the quick start speed-run video.
+  Quick walkthrough of connecting a website.
 </video>
 
 ## Prerequisites
 
-- A GitHub account if you are connecting or installing repositories.
-- A Google or GitHub account if you are joining an existing workspace as an invited editor.
-- At least one repository containing Markdown or MDX content (e.g. a blog, docs site, or any static site).
-- Your repository should use a supported static site generator (Astro, TanStack Start, Next.js, Hugo, Jekyll, Gatsby, Eleventy, or any framework that reads Markdown files). See the full list in [Framework Setup](/docs/getting-started/frameworks).
+- A website in a GitHub repository, with content in Markdown or MDX files.
+- A GitHub account with permission to connect that repository.
+
+If you built with Lovable, Bolt, Emergent, or v0, [make your website editable first](/docs/getting-started/ai-site-builders). If you're joining an existing website as an editor, sign in with Google or GitHub and skip to [editing content](/docs/features/markdown-editor).
 
 ## Step 1: Sign in
 
-Sign in with Google or GitHub. A new account answers a few questions before anything is created:
+Open GitCMS and sign in with Google or GitHub. Use **GitHub** when you're connecting repositories or installing the GitCMS GitHub App; use **Google** when you're joining as an invited editor. If both accounts share the same email address, they connect to the same GitCMS profile.
 
-1. **Your website**: enter its address. GitCMS reads the homepage and shows the site's name and, when it can tell, what it's built with. No site yet? Choose **I don't have a website yet**.
-2. **Who is GitCMS for?**: choose **My company**, **Just me**, or **My clients**, and name your workspace. A workspace groups your repositories, sites, team members, and billing. New sites start on **Publish right away** for **Just me**, and on **Review before publishing** otherwise. You can change this for each site.
-3. **What are you setting up?**: GitCMS suggests one of three paths based on your website:
-   - **Manage my code site**: your site is already in a GitHub repository. **Connect GitHub** takes you to Step 2 below, or choose **or set it up with your coding agent** to get a prompt instead.
-   - **Move my site to code**: for a site on a builder such as WordPress, Squarespace, Webflow, or Wix. You get a prompt that asks your coding agent to move it and keep its URLs.
-   - **Start a new site**: you get a prompt for your coding agent to build one that's ready to edit.
+A new account answers three short questions before anything is created:
 
-You can leave setup and come back:
+1. **Your website:** enter your site's address (or choose **I don't have a website yet**).
+2. **Who is GitCMS for?:** choose **Just me**, **My company**, or **My clients**, and name your workspace. New sites default to **Publish right away** for **Just me**, and **Review before publishing** for companies and clients.
+3. **What are you setting up?:**
+   - **Manage my code site:** your site is already in GitHub. Connect it in Step 2, or copy a prompt for your coding agent.
+   - **Move my site to code:** get a prompt for your coding agent to migrate from WordPress, Webflow, Squarespace, or Wix while keeping URLs intact.
+   - **Start a new site:** get a prompt to build a new editable site from scratch.
 
-- **Before you answer Who is GitCMS for?** nothing is saved to your account. The same browser picks up where you left off for seven days.
-- **After it**, your workspace exists. If you close the tab on a later step, you return to it the next time you open the dashboard, on any device.
-- **Skip for now**, on the later steps, opens the dashboard and doesn't bring setup back. Connecting GitHub or copying an agent prompt finishes it too. Until you add a site, the dashboard offers the next step for the path you chose, such as **Copy agent prompt**.
-
-Invited editors don't see any of this: they go straight to the site they were invited to.
-
-Use **GitHub** when you are setting up repositories or installing the GitCMS GitHub App. Use **Google** when you are joining as an invited editor and do not need to own or install repositories.
-
-If you use Google and GitHub with the same email address, GitCMS can link both sign-in methods to the same account.
-
-> **Need another workspace?** For a separate team or client, click the workspace switcher in the sidebar and choose **Create workspace**. You can create more at any time.
+You can leave setup and return later. Before naming a workspace, progress stays in your browser for seven days; after that, your workspace is saved and you pick up where you left off on any device. Invited editors skip onboarding and land straight in their site.
 
 ## Step 2: Connect a repository
 
-If you chose **Connect GitHub** during setup, you're already on GitHub. Otherwise open **Add site** on the dashboard and choose **GitHub**. Either way, you install the GitCMS GitHub App on the repositories you want to manage, then come back to **Add site** to pick the repository.
-
-Select the repositories that contain your content. GitCMS only needs read/write access to repository contents — it never touches your CI/CD, secrets, or other settings.
-
-GitHub also asks you to authorize GitCMS, if you haven't already. GitCMS uses this to check that you can access the installation before connecting it to your workspace.
-
-If GitCMS was installed on GitHub but never connected to a workspace, uninstall it in your GitHub account or organization settings, then install it again from GitCMS.
+Choose **Connect GitHub** or **Add site → GitHub**. Install the GitCMS GitHub App on the repositories you want to manage, authorize access, and select your website's repository.
 
 ![Connect a repository to your workspace](/images/docs/screenshots/connect-repository.webp)
 
 ## Step 3: Set up your sites
 
-After you pick a repository, GitCMS reads it and lists every website it finds, one step at a time. A repository can hold several sites (for example `sites/marketing` and `sites/docs`); each is set up as its own site. Sites already set up in the repository are listed with a link to open them and are never set up again.
+GitCMS scans the repository and suggests what your team can edit:
 
-Choose the websites to set up. Then, one site per step, GitCMS shows a checklist of what it found, so you only fix what's wrong. Everything is ticked; untick what editors shouldn't change, and it isn't written to the repository.
+- Website address and content collections (such as Blog or Docs).
+- Site data, languages, and media folders.
+- Editable components, if your framework is supported.
 
-- **Website address** — Read from the site's own config when it declares one (Astro `site`, Hugo `baseURL`, Jekyll `url`, Docusaurus `url`, Gatsby `siteUrl`, `next-sitemap` `siteUrl`), otherwise asked, and the field says it wasn't found. It also becomes the site's address in GitCMS (`/sites/example.com`).
-- **Collections** — The Markdown and MDX folders GitCMS found, with each one's folder, the number of entries editors will see, and format. A collection holds one file type, so when a folder mixes `.md` and `.mdx`, the more common one is used and a note counts the files not included. Fields are [read from several entries](/docs/features/collections#schema-inference), and [repository docs and vendored files](/docs/features/collections#files-that-arent-content) don't make a collection. A line below counts [pages that aren't in any collection](/docs/features/collections#how-folders-become-collections).
-- **Site data** — Your data files, such as menus in `data/`, with each one's path. See [site data](/docs/features/site-data#added-during-setup). A line below counts the data files GitCMS skipped; point at it to see why.
-- **Languages** — If your content has translations in language folders, the languages and the default one. Translations kept [by file name](/docs/features/localization-i18n#translations-by-file-name) are counted in a note instead.
-- **Components** — If the site uses a docs framework GitCMS knows (Fumadocs or Starlight), the components editors can insert.
-- **Media folder** — Where uploaded images go, and the link GitCMS writes into entries.
+Untick anything your editors shouldn't change. If content is missing, see [framework setup](/docs/getting-started/frameworks) or [collections](/docs/features/collections).
 
-If your workspace has no license to spare, the step says the site will be [preview only](#step-4-open-your-site-in-preview-mode), with a link to buy one.
+Choose how changes go live: **Review before publishing** for team approval, or **Publish right away** for direct commits. You can change this later in **Configure → Publishing**.
 
-Last, choose how changes go live: **Review before publishing** or **Publish right away**. The choice already selected follows your answer to **Who is GitCMS for?** GitCMS saves every chosen site in one change to the repository. Your first setup ends on a summary with a button that opens the site; later ones end with what's left to finish and a way to **Invite editors**.
+Finish setup. If **Open as pull request** is on, choose **Open for review** and merge the setup pull request before opening your website; otherwise GitCMS commits the setup directly.
 
-The button says how that change is saved. **Commit to main** (your default branch) writes it straight away. With **Open as pull request** on, it becomes **Open for review**: GitCMS opens a pull request with the setup, and the sites appear once it's merged. It starts on for a workspace set up for clients and for a protected default branch.
+![Setup checklist with detected content, site data, media, and publishing options](/images/docs/screenshots/setup-content-checklist.webp)
 
-Prefer to let your coding agent do it? Choose **Set up with your coding agent**, paste the prompt into Claude Code, Codex, Cursor, or another agent, and keep the dialog open: each site is ticked off as soon as the setup is pushed. For unusual repositories, **Advanced setup** opens the full configuration.
-
-To add another site later, use **Add site** on the dashboard, or **Add site** next to a repository in **Settings → Websites**.
-
-GitCMS saves configuration into a repo-level `.gitcms/` folder. The manifest lives in `.gitcms/sites.jsonc`, and each site gets its own config file at `.gitcms/sites/<site_key>/config.jsonc`. These files are auto-generated — you don't need to write or edit them by hand. See [Configuration](/docs/getting-started/configuration) for more details.
-
-If you prefer bootstrapping config from the terminal (especially for monorepos), use the onboarding CLI. See [CLI Onboarding](/docs/getting-started/cli-onboarding).
-
-![Site settings and configuration page](/images/docs/screenshots/site-settings.webp)
+Prefer a coding agent? Choose **Set up with your coding agent**, paste the prompt into Claude Code, Codex, or Cursor, and keep the setup dialog open until the agent pushes `.gitcms/`.
 
 ## Step 4: Open your site in preview mode
 
-Go back to the GitCMS dashboard. Your site should now appear in the **Your websites** list. Click it to open the CMS.
-
-You'll see your collections listed in the sidebar. You can browse your content, open the editor, inspect settings, and explore how GitCMS works on your site.
-
-If your site is not licensed yet, GitCMS opens in preview mode. Preview mode lets you explore the website in GitCMS before buying a license.
+Open your website from the dashboard. Select a collection, open a page, and check that its content and fields look right.
 
 ## Step 5: Buy a license to save and publish
 
-When you're ready to use GitCMS for real changes, open **Settings** → **Billing**. Under **Add licenses**, choose how many websites (and seats) to add and select **Checkout**. The cart already holds a website when you're at your limit.
-
-If you run a personal site or OSS docs, contact [waishnav@gitcms.dev](mailto:waishnav@gitcms.dev) about complimentary access.
+Preview mode lets you explore the editor before buying. To save content changes, publish, or connect an AI agent, add a site license in **Settings → Billing**. See [Licensing & Preview](/docs/getting-started/licensing).
 
 ## Step 6: Make your first edit
 
-Open any existing content file. The visual editor loads your Markdown/MDX content in a Notion-like interface:
+Open a page, change a sentence, and save. On sites set to **Review first**, request review and publish once authorized. On sites set to **Right away**, saving commits straight to your publishing branch and may trigger deployment immediately.
 
-- Use **slash commands** (`/`) to insert headings, lists, images, code blocks, and more.
-- Edit **frontmatter fields** in the structured form above the editor.
-- By default, edits go through **Review before publish**: tasks on the **content board** move from draft through review before anything goes live.
+Check the live page after your hosting provider finishes deploying.
 
-Every change is still stored in your repository. Depending on publishing mode, GitCMS either keeps work inside the editorial workflow or saves directly to your site’s **default branch** (live content).
+<video src="/videos/docs/first-edit-to-publish.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/first-edit-to-publish.webp" aria-label="First edit walkthrough">
+  Walkthrough of opening an existing page, editing a sentence, saving, requesting review, and publishing.
+</video>
 
 ## Step 7: Invite teammates or collaborators
 
-When you're ready to collaborate, open **Settings → Members** and invite the people who need access.
+Open **Settings → Members** and invite an editor or reviewer. Choose which websites they can access and whether they can publish.
 
-Invited teammates can sign in with Google or GitHub. Google works well for non-technical editors, marketers, clients, and reviewers who only need access to GitCMS. GitHub is still required for people who need to install or manage repository connections.
-
-GitCMS keeps access intentionally simple:
-
-- choose a **role** such as Editor, Reviewer, or Viewer
-- choose whether they can access **all sites** or only **selected sites**
-- optionally allow them to **publish**
-
-This works well for:
-
-- solo founders working with AI-generated drafts
-- startup teams with writers and approvers
-- developers managing client content
-- agencies inviting clients to review only their own sites
-
-See [Roles & Site Access](/docs/features/access-control) for the full model.
+See [client handoff](/docs/getting-started/client-handoff) or [roles and access](/docs/features/access-control).
 
 ## What's next?
 
-- **[Configuration](/docs/getting-started/configuration)** — Learn about all available settings and how they're managed.
-- **[CLI Onboarding](/docs/getting-started/cli-onboarding)** — Generate `.gitcms` config for single-site or monorepo setups.
-- **[Collections & Fields](/docs/features/collections)** — Understand content schemas with field types and validation.
-- **[Localization (i18n)](/docs/features/localization-i18n)** — Configure locale-aware content paths.
-- **[Roles & Site Access](/docs/features/access-control)** — Learn how workspace roles, selected-site access, and publish rights work.
+[Edit your content](/docs/features/markdown-editor), [connect an AI agent](/docs/ai-mcp/ai-overview), or [find your framework](/docs/getting-started/frameworks).

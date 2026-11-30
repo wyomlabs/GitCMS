@@ -2,7 +2,7 @@
 title: 'Build step'
 category: deploy
 definition: 'A build step turns a website’s source code and content into the final files that get deployed, such as HTML, CSS, JavaScript, and optimized images.'
-description: 'What happens during a website build, why it matters for code-first sites, and what makes builds slow or fail.'
+description: 'What happens during a website build, why it matters for repository-backed sites, and what makes builds slow or fail.'
 related:
   - deployment
   - ci-cd
@@ -22,7 +22,7 @@ Commands look like `npm run build` or `astro build`, and output a folder such as
 
 ## Why content can break a build
 
-On a code-first site, content is input to the build. A missing required field, an invalid date, or a broken MDX tag can fail it, and then nothing deploys. That's why editors need structured fields and validation rather than raw files.
+On a repository-backed site, content is input to the build. A missing required field, an invalid date, or a broken MDX tag can fail it, and then nothing deploys. That's why editors need structured fields and validation rather than raw files.
 
 ## Build time
 

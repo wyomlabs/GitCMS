@@ -1,0 +1,104 @@
+{
+  "label": "Testimonials",
+  "description": "Customer quotes shown on the homepage and use-case pages. Only items marked Approved are published.",
+  "file": "src/data/testimonials.json",
+  "fields": [
+    {
+      "name": "items",
+      "type": "list",
+      "label": "Testimonials",
+      "itemLabel": "{name} · {role}",
+      "fields": [
+        {
+          "name": "id",
+          "type": "slug",
+          "label": "ID",
+          "description": "Stable identifier for this testimonial.",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Customer name",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "label": "Role",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "persona",
+          "type": "select",
+          "label": "Audience",
+          "description": "Matches this quote to the corresponding use-case page.",
+          "required": true,
+          "options": [
+            "agency",
+            "solo",
+            "startup"
+          ],
+          "allowCustom": false
+        },
+        {
+          "name": "context",
+          "type": "text",
+          "label": "Context chip",
+          "description": "Short label such as Agency handoff or WordPress → Astro.",
+          "required": true,
+          "maxLength": 60
+        },
+        {
+          "name": "avatarSrc",
+          "type": "image",
+          "label": "Avatar"
+        },
+        {
+          "name": "site",
+          "type": "object",
+          "label": "Company or website",
+          "fields": [
+            {
+              "name": "label",
+              "type": "text",
+              "label": "Display name",
+              "required": true,
+              "maxLength": 80
+            },
+            {
+              "name": "href",
+              "type": "url",
+              "label": "Website URL"
+            }
+          ]
+        },
+        {
+          "name": "highlight",
+          "type": "text",
+          "label": "Pull quote",
+          "description": "Short quote shown on compact cards and the homepage strip.",
+          "required": true,
+          "maxLength": 240
+        },
+        {
+          "name": "quote",
+          "type": "text",
+          "label": "Full quote",
+          "description": "Complete approved quote shown on use-case pages.",
+          "required": true,
+          "maxLength": 600
+        },
+        {
+          "name": "approved",
+          "type": "boolean",
+          "label": "Approved for publishing",
+          "description": "Only enable after the person quoted has approved it.",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

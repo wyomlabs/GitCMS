@@ -23,7 +23,7 @@ const { sites = 3, editors = 4, compare } = Astro.props
 const competitors = COMPETITOR_COSTS.filter((cost) => !compare || cost.key === compare)
 const options = [
   ...competitors.map((cost) => ({ ...cost, yearly: competitorMonthly(cost, sites, editors) * 12 })),
-  { key: 'gitcms', name: 'Code-first + GitCMS', logo: '/brand/gitcms-logo.svg', note: 'Static hosting on Cloudflare, Vercel or Netlify free tiers, plus the cheapest GitCMS plan', yearly: gitcmsMonthly(sites, editors) * 12 },
+  { key: 'gitcms', name: 'Custom-coded + GitCMS', logo: '/brand/gitcms-logo.svg', note: 'Static hosting on Cloudflare, Vercel or Netlify free tiers, plus the cheapest GitCMS plan', yearly: gitcmsMonthly(sites, editors) * 12 },
 ]
 const maxYearly = Math.max(...options.map((option) => option.yearly))
 const hasEstimates = competitors.some((cost) => cost.key === 'wordpress')

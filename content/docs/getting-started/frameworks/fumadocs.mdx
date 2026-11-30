@@ -1,0 +1,49 @@
+---
+title: Connect GitCMS to Fumadocs
+description: Set up GitCMS for a Fumadocs documentation site with visual Callout, Tabs, and Steps editing.
+---
+Use GitCMS to edit Fumadocs Markdown and MDX documentation visually without changing your source loader, Next.js/Astro app, or hosting.
+
+## Before you start
+
+You need an existing Fumadocs website in GitHub, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+
+## Step 1: Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Fumadocs and marks **Fumadocs** as the detected component preset.
+
+![GitCMS setup checklist for an Astro and Fumadocs website showing detected collections, media folder, and components](/images/docs/screenshots/framework-astro-setup.webp)
+
+## Step 2: Check docs folder, metadata, and components
+
+| Setting | What to check in Fumadocs |
+|---|---|
+| Content folder | Usually `content/docs/` (or whatever your Fumadocs source config reads) |
+| File extension | `.mdx` (or `.md` if your docs use plain Markdown) |
+| Fields | Match your Fumadocs frontmatter schema (commonly `title`, `description`, `icon`, `full`) |
+| Media folder | `public/` with **Website path** links |
+| Components | Confirm **Fumadocs** is enabled in **Configure → Components** |
+
+Watch for these Fumadocs details:
+
+- **Visual docs components:** With the Fumadocs preset enabled, `<Callout>`, `<Tabs>`, `<Steps>`, `<Cards>`, `<Accordions>`, and `<FileTree>` open as visual blocks, and untouched blocks save byte-identical. See [editor compatibility](/docs/features/editor-compatibility).
+- **`meta.json` navigation:** Fumadocs uses `meta.json` files to order pages in the sidebar. Adding a brand-new doc page in GitCMS creates the `.mdx` file; if your `meta.json` lists pages explicitly without `"..."`, remember to add new slugs to `meta.json` (or expose `meta.json` via [Site data](/docs/features/site-data)).
+- **MDX validation:** GitCMS validates MDX syntax before saving so an unclosed tag can't break your docs build.
+
+## Step 3: Verify your first edit
+
+Open a doc page in GitCMS, edit a paragraph or `<Callout>`, and save. Run your normal build and confirm the edited page, sidebar navigation, and components render cleanly.
+
+## Set up with a coding agent
+
+```text
+Set up GitCMS for this Fumadocs site. Inspect source.config.* and
+content/docs/ first. Preserve frontmatter schema, meta.json navigation,
+and MDX components. Run npx create-gitcms@latest --yes and verify the build.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding).
+
+## Next steps
+
+[Custom components and Markdown compatibility](/docs/features/editor-compatibility), [review and publish](/docs/features/editorial-workflow), or [connect AI](/docs/ai-mcp/ai-overview).

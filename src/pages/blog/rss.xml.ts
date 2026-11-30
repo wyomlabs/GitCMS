@@ -6,7 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const posts = await getPublishedPosts()
   return rss({
     title: 'GitCMS Blog',
-    description: 'Guides on code-first websites, AI agents, and handing sites off to the people who edit them.',
+    description: 'Guides on custom-coded websites, AI agents, and handing sites off to the people who edit them.',
     site: site ?? 'https://gitcms.dev',
     items: posts.map((post) => ({
       title: post.data.title,

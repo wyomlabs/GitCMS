@@ -64,9 +64,9 @@ export const features: ReadonlyArray<Feature> = [
     demo: 'editor',
     problemTitle: 'Your site is files. Your editors don’t want to see them.',
     problem: [
-      'A code-first site keeps its content next to its code: posts and pages in Markdown or MDX, the menu in `navigation.json`, the footer in a YAML file, theme settings in `config.toml`. That’s the right call for the site. It’s a bad interface for the person who has to change the pricing line on a Friday afternoon.',
+      'A custom-coded site keeps its content next to its code: posts and pages in Markdown or MDX, the menu in `navigation.json`, the footer in a YAML file, theme settings in `config.toml`. That’s the right call for the site. It’s a bad interface for the person who has to change the pricing line on a Friday afternoon.',
       'So the edit goes back to the developer, or it gets made in GitHub’s web editor and a missing quote breaks the build. Hosted CMSs fix the interface by moving content into their database, and then you’re maintaining sync, webhooks and an export plan for the day you leave.',
-      'An editor for a code-first site should be a better view of the files you already have, not a new home for them.',
+      'An editor for a custom-coded site should be a better view of the files you already have, not a new home for them.',
     ],
     stepsTitle: 'From file to form, without a migration',
     steps: [
@@ -123,14 +123,14 @@ export const features: ReadonlyArray<Feature> = [
     name: 'Editorial workflow',
     blurb: 'Ideas to published on one content board',
     icon: SquareKanban,
-    seoTitle: 'Editorial Workflow and Content Approval for Code-First Sites — GitCMS',
+    seoTitle: 'Editorial Workflow and Content Approval for Custom-Coded Sites — GitCMS',
     seoDescription: 'Move content from idea to draft, review and published on one board. Inline review, approvals and publish permissions, with every draft kept in Git.',
     title: 'Ideas to published, with review in between',
     description: 'GitCMS gives every site a content board with four stages: Ideas, Draft, Review and Published. Drafts stay off the live site until someone approves and publishes them, and the people writing never touch a branch or a pull request.',
     demo: 'board',
     problemTitle: 'Review shouldn’t be a Slack thread and a hope',
     problem: [
-      'On most code-first sites, review happens wherever it can. A draft gets pasted into a doc, comments land in Slack, and the final copy is typed into a Markdown file by whoever has repository access. Nobody can say what’s waiting, what’s approved, or why something went live.',
+      'On most custom-coded sites, review happens wherever it can. A draft gets pasted into a doc, comments land in Slack, and the final copy is typed into a Markdown file by whoever has repository access. Nobody can say what’s waiting, what’s approved, or why something went live.',
       'Developers already have the right model: branches keep work apart, pull requests collect review, merging ships. Writers and clients shouldn’t have to learn it to benefit from it. And now agents draft too, which means more changes and more need for one place where everything waits for a yes.',
     ],
     stepsTitle: 'Four stages, one board',

@@ -6,7 +6,7 @@ description: Set up GitCMS with Claude Code, Codex, or Cursor, and connect them 
 Coding agents like Claude Code, Codex, and Cursor work with GitCMS in two ways:
 
 1. **Set up GitCMS on a repository.** The agent runs the setup CLI and pushes the `.gitcms` configuration.
-2. **Work on content through MCP.** The agent connects to the GitCMS MCP server and drafts content changes inside content tasks, the same way people do.
+2. **Work on content through MCP.** The agent connects to GitCMS and edits content using the website's chosen publishing mode.
 
 Code changes still go through your normal pull requests. GitCMS covers content.
 
@@ -84,7 +84,7 @@ Using GitCMS, update the intro of the [entry] entry on [site] to mention
 [feature], and submit it for review.
 ```
 
-The agent creates or resumes a content task, drafts inside it, and submits it for review. Publishing stays a human action. On direct-publish sites there are no content tasks: saves commit straight to the live branch, so start with read-only requests.
+GitCMS keeps the change in a draft and submits it for review. Publishing stays a human action. On direct-publish sites there are no content tasks: saves commit straight to the live branch, so start with read-only requests.
 
 ## Troubleshooting
 
