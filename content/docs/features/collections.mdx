@@ -42,7 +42,7 @@ See the [complete field reference](/docs/features/field-reference) for options, 
 
 ## Schema inference
 
-GitCMS suggests each collection's fields from its existing entries during setup. It reads every entry, up to about 500 per collection (a larger collection is read in a sample spread across the folder), so a field only some entries use is found too. The setup checklist says how many entries the fields come from.
+GitCMS suggests each collection's fields from its existing entries during setup. It reads every entry, up to about 500 per collection and within a size budget, so a field only some entries use is found too. When a collection is too large, it reads an evenly spread subset that fits, the setup checklist says "fields from N of M entries", and no field is made required unless every entry was read.
 
 - A field is **required** only when every entry has a value for it.
 - Text with a few values that repeat across many entries, like a category, becomes a **Select** with those values as its options. Anything less certain stays **Text**.
