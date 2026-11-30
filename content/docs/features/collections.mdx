@@ -95,6 +95,7 @@ The settings page shows each type by its label. In the configuration, the `type`
 | Slug | `slug` |
 | Image | `image` |
 | File | `file` |
+| Reference | `reference` |
 | Group | `object` |
 | List | `list` |
 
@@ -252,6 +253,32 @@ routes:
 ```
 
 AI agents see a file field as a string path, with the allowed extensions in its description.
+
+### Reference
+
+Links an entry to entries of another collection, such as a post to its author or a guide to related guides. Editors pick entries by name, and GitCMS stores each one's id.
+
+| Option | Description |
+|--------|-------------|
+| `collection` | The name of the collection to pick from (**Collection** in Configure) |
+| `multiple` | `true` to pick several entries, stored as a list (**Allow several entries** in Configure) |
+
+```json
+{ "name": "author", "type": "reference", "collection": "authors" }
+```
+
+An entry's id is its path inside its collection, without the extension or a trailing `index`: `authors/sam-lee.md` is `sam-lee`, and `authors/team/ana-silva/index.md` is `team/ana-silva`. That's the id frameworks key content by, such as Astro's `reference()`:
+
+```yaml
+author: sam-lee
+coauthors:
+  - sam-lee
+  - team/ana-silva
+```
+
+The picker lists the collection's published entries, plus the ones the current draft adds. An id the collection no longer has, or a value that isn't an id, stays in the entry, marked, until someone removes it. Removing the only entry of a single reference leaves the key out of the file.
+
+Configure won't save a reference without a collection, or one naming a collection the site no longer has. Remove or repoint those fields before you remove a collection.
 
 ### Group
 
