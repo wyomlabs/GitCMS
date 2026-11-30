@@ -1,63 +1,76 @@
 ---
 title: Quick Start
-description: Connect your existing website to GitCMS, preview its content and make your first edit.
+description: Connect your existing website to GitCMS, preview its content, and make your first edit.
 ---
 Connect your website, check what your team can edit, and make your first change without changing your hosting or framework.
 
-<video src="/videos/docs/quick-start-speedrun-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/quick-start-speedrun-trimmed.webp">Quick walkthrough of connecting a website.</video>
+<video src="/videos/docs/quick-start-speedrun-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/quick-start-speedrun-trimmed.webp">
+  Quick walkthrough of connecting a website.
+</video>
 
 ## Prerequisites
 
 - A website in a GitHub repository, with content in Markdown or MDX files.
 - A GitHub account with permission to connect that repository.
 
-If you built with Lovable, Bolt, Emergent or v0, [make your website editable first](/docs/getting-started/ai-site-builders). If you're joining an existing website as an editor, sign in with Google or GitHub and skip to [editing content](/docs/features/markdown-editor).
+If you built with Lovable, Bolt, Emergent, or v0, [make your website editable first](/docs/getting-started/ai-site-builders). If you're joining an existing website as an editor, sign in with Google or GitHub and skip to [editing content](/docs/features/markdown-editor).
 
 ## Step 1: Sign in
 
-Open GitCMS and sign in. Enter your website address and choose who you're setting up GitCMS for: yourself, your company or your clients.
+Open GitCMS and sign in with Google or GitHub. Use **GitHub** when you're connecting repositories or installing the GitCMS GitHub App; use **Google** when you're joining as an invited editor. If both accounts share the same email address, they connect to the same GitCMS profile.
 
-Choose **Manage my code site** if you already have a website in GitHub. If you're starting or migrating a website, GitCMS can provide a prompt for your coding agent instead.
+A new account answers three short questions before anything is created:
+
+1. **Your website:** enter your site's address (or choose **I don't have a website yet**).
+2. **Who is GitCMS for?:** choose **Just me**, **My company**, or **My clients**, and name your workspace. New sites default to **Publish right away** for **Just me**, and **Review before publishing** for companies and clients.
+3. **What are you setting up?:**
+   - **Manage my code site:** your site is already in GitHub. Connect it in Step 2, or copy a prompt for your coding agent.
+   - **Move my site to code:** get a prompt for your coding agent to migrate from WordPress, Webflow, Squarespace, or Wix while keeping URLs intact.
+   - **Start a new site:** get a prompt to build a new editable site from scratch.
+
+You can leave setup and return later. Before naming a workspace, progress stays in your browser for seven days; after that, your workspace is saved and you pick up where you left off on any device. Invited editors skip onboarding and land straight in their site.
 
 ## Step 2: Connect a repository
 
-Choose **Connect GitHub** or **Add site → GitHub**. Install the GitCMS GitHub app on the repositories you want to manage, authorize access, and select your website's repository.
+Choose **Connect GitHub** or **Add site → GitHub**. Install the GitCMS GitHub App on the repositories you want to manage, authorize access, and select your website's repository.
 
 ![Connect a repository to your workspace](/images/docs/screenshots/connect-repository.webp)
 
 ## Step 3: Set up your sites
 
-GitCMS finds the websites and editable content in your repository. Choose the website you want to manage and review the suggested settings:
+GitCMS scans the repository and suggests what your team can edit:
 
 - Website address and content collections (such as Blog or Docs).
-- Site data, languages and media folders.
+- Site data, languages, and media folders.
 - Editable components, if your framework is supported.
 
 Untick anything your editors shouldn't change. If content is missing, see [framework setup](/docs/getting-started/frameworks) or [collections](/docs/features/collections).
 
-Choose how changes go live: **Review before publishing** for team approval, or **Publish right away** for direct changes. You can change this later.
+Choose how changes go live: **Review before publishing** for team approval, or **Publish right away** for direct commits. You can change this later in **Configure → Publishing**.
 
-Finish setup. If you choose **Open for review**, merge the setup pull request before opening your website. Otherwise GitCMS saves the setup directly.
+Finish setup. If **Open as pull request** is on, choose **Open for review** and merge the setup pull request before opening your website; otherwise GitCMS commits the setup directly.
 
-![Setup checklist with detected content, site data, media and publishing options](/images/docs/placeholders/setup-content-checklist.webp)
+![Setup checklist with detected content, site data, media, and publishing options](/images/docs/screenshots/setup-content-checklist.webp)
 
-Prefer a coding agent? Choose **Set up with your coding agent**, paste the provided prompt and keep the setup dialog open until the agent pushes the configuration.
+Prefer a coding agent? Choose **Set up with your coding agent**, paste the prompt into Claude Code, Codex, or Cursor, and keep the setup dialog open until the agent pushes `.gitcms/`.
 
 ## Step 4: Open your site in preview mode
 
-Open your website from the dashboard. Select a collection, open a page and check that its content and fields look right.
+Open your website from the dashboard. Select a collection, open a page, and check that its content and fields look right.
 
 ## Step 5: Buy a license to save and publish
 
-Preview mode lets you explore the editor before buying. To save content changes, publish or connect an AI agent, add a site license in **Settings → Billing**. See [Licensing & Preview](/docs/getting-started/licensing).
+Preview mode lets you explore the editor before buying. To save content changes, publish, or connect an AI agent, add a site license in **Settings → Billing**. See [Licensing & Preview](/docs/getting-started/licensing).
 
 ## Step 6: Make your first edit
 
-Open a page, change a sentence and save. On review-first sites, request review and publish when authorized. On direct-publish sites, saving may trigger your live deployment immediately.
+Open a page, change a sentence, and save. On sites set to **Review first**, request review and publish once authorized. On sites set to **Right away**, saving commits straight to your publishing branch and may trigger deployment immediately.
 
-Check the published page after your hosting provider finishes deploying.
+Check the live page after your hosting provider finishes deploying.
 
-<video src="/videos/docs/placeholders/first-edit-to-publish.mp4" controls muted playsInline preload="none" poster="/images/docs/placeholders/first-edit-to-publish-poster.webp" aria-label="First edit walkthrough">Show opening an existing page, editing one sentence, saving, reviewing and publishing, then checking the live page after deployment.</video>
+<video src="/videos/docs/first-edit-to-publish.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/first-edit-to-publish.webp" aria-label="First edit walkthrough">
+  Walkthrough of opening an existing page, editing a sentence, saving, requesting review, and publishing.
+</video>
 
 ## Step 7: Invite teammates or collaborators
 

@@ -1,32 +1,34 @@
 ---
 title: Hand off a website to a client
-description: Make a code-first or AI-built website editable for clients, set publishing permissions and verify the handoff.
+description: Make a code-first or AI-built website editable for clients, set publishing permissions, and verify the handoff.
 ---
-Give your client a visual editor for the website you built, without handing them your development environment.
+Give your client a visual editor for the website you built, without handing them Git, an IDE, or your AI builder account.
 
 ## Before you start
 
-You need a website connected to GitCMS, editable content and a license for the site. If its copy is hardcoded in components, [make it editable first](/docs/getting-started/ai-site-builders) or ask your coding agent to extract the content into files without changing the design.
+You need a website connected to GitCMS, editable content, and a license for the site. If copy is still hardcoded inside components, [make it editable first](/docs/getting-started/ai-site-builders) or ask your coding agent to move editable copy into content files without changing the design.
 
 ## Set up the editing experience
 
 1. Open **Configure** and review the collections and site data.
-2. Give fields clear labels and descriptions. Keep build settings and other technical values out of the client's editing experience.
-3. Open a few pages to check the fields, images and links.
-4. Choose **Review before publishing** if you want to review client changes. Enable required approval if needed.
+2. Give fields clear labels and descriptions. Keep build settings and technical flags out of the client's editing view.
+3. Open a few pages to check that fields, images, and links behave cleanly.
+4. In **Configure → Publishing**, set **How changes go live** to **Review first** if you want to approve client edits before they deploy, and turn on **Require approval before publishing** if needed.
 
-![Website sidebar showing client-friendly Pages, Blog, Navigation and Footer sections](/images/docs/placeholders/client-handoff-sidebar.webp)
+![Website sidebar showing client-friendly Pages, Blog, Navigation, and Footer sections](/images/docs/screenshots/client-handoff-sidebar.webp)
 
 ## Invite your client
 
-Open **Settings → Members** and invite the client. Choose Editor if they should make changes, or Reviewer if they should only review them. Limit access to their website and grant publishing permission only if appropriate.
+Open **Settings → Members** and invite the client. Pick **Editor** if they should draft changes, or **Reviewer** if they only approve them. Scope access to **Selected sites** so they see only their own website, and grant publish permission only when your workflow calls for it.
 
-![Member invitation with Editor role, Selected sites and publishing permission](/images/docs/placeholders/client-invitation-permissions.webp)
+![Invite member dialog showing Editor role, Selected sites, and publishing permission](/images/docs/screenshots/invite-member-role-site-access.webp)
 
 ## Verify the handoff
 
-Ask the client to sign in using Google, open a page, change a sentence and save. On review-first sites, ask them to request review; publish once authorized and check the live page after deployment.
+Ask the client to sign in with Google, open a page, change a sentence, and save. On sites set to **Review first**, have them request review, then approve and publish as the owner and verify the live deployment.
 
-<video src="/videos/docs/placeholders/client-handoff-first-edit.mp4" controls muted playsInline preload="none" poster="/images/docs/placeholders/client-handoff-first-edit-poster.webp" aria-label="Client handoff walkthrough">Show the invited client signing in, editing a page, requesting review and the website owner approving and publishing.</video>
+<video src="/videos/docs/client-handoff-first-edit.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/client-handoff-first-edit.webp" aria-label="Client handoff walkthrough">
+  Walkthrough of an invited client editing a page, requesting review, and the site owner approving and publishing it.
+</video>
 
-Send your client the [editing guide](/docs/features/markdown-editor) and [review guide](/docs/features/editorial-workflow). They don't need to learn Git to use GitCMS.
+Send your client the [editing guide](/docs/features/markdown-editor) and [review guide](/docs/features/editorial-workflow). They never need to touch Git.

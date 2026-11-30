@@ -1,12 +1,12 @@
 ---
 title: Manage translations
-description: Configure website languages and edit translated content without changing the wrong language.
+description: Configure website languages (i18n) and edit translated content in GitCMS without changing the wrong language.
 ---
 If your website has multiple languages, GitCMS lets you switch between translations while editing content.
 
 ## Editor behavior
 
-Open an entry and choose its language in the editor's language switcher. Check the selected language before editing or creating a page. Each language has its own draft.
+Open an entry and choose its language in the editor's language switcher. Check the selected language before editing or creating a page. Each language keeps its own draft, and switching languages keeps your current context.
 
 ![Locale switcher in the editor](/images/docs/screenshots/locale-switcher.webp)
 
@@ -22,13 +22,27 @@ Choose whether the default language has a code in its website URLs. For example,
 
 ## Translations by file name
 
-GitCMS groups translations stored in separate language folders. Files named by language, such as `post.fr.md`, are listed as separate entries rather than grouped translations.
+GitCMS groups translations stored in separate language folders, such as `content/fr/`. Files named by language, such as `post.fr.md`, are listed as separate entries rather than grouped translations.
 
 ## Detection during onboarding
 
-GitCMS uses supported framework language settings or existing language folders to suggest configuration. If the suggested default or translated folder is wrong, correct it in **Configure → Languages** before editing.
+Setup, in the web app and the CLI, detects your languages automatically.
 
-For Hugo, confirm whether the default language has a URL prefix even if its files live inside a language folder. See [framework setup](/docs/getting-started/frameworks).
+**Your framework's language config comes first.** When a site declares its languages, GitCMS reads them and treats only matching folders as translations:
+
+- Hugo `languages` in `hugo` or `config` files, including `config/_default/languages.*`
+- Astro `i18n`, or Starlight `locales`
+- Next.js `i18n` in `next.config` or `next-i18next.config`
+- Nuxt `i18n`
+
+For Hugo, the default language has no URL prefix unless `defaultContentLanguageInSubdir` is enabled, even when its pages live inside a folder like `content/en/`. Confirm **Default locale path** in **Configure → Languages** if your site uses a custom setup.
+
+**Otherwise, GitCMS reads language folders.** Only valid language codes (such as `fr` or `pt-br`) count:
+
+- When a collection holds two or more language folders and nothing else (`content/en/`, `content/fr/`), each is treated as a language.
+- When a language-code folder sits beside untranslated pages, it counts only if its pages mirror them (so an `it/` folder of IT service pages stays an ordinary folder).
+
+If the suggested default or translated folder is wrong, adjust it in **Configure → Languages** before editing. See [framework setup](/docs/getting-started/frameworks).
 
 ## MCP and AI behavior
 

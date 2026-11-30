@@ -1,16 +1,18 @@
 ---
 title: Site settings
-description: Configure editable content, publishing, languages, media and links for your website.
+description: Configure editable content, publishing modes, languages, media, and links for your website in GitCMS.
 ---
-GitCMS suggests settings when you connect a website. You can change them later without editing configuration files by hand.
+GitCMS suggests site configuration when you connect a website. You can change any setting later in the web app without editing configuration files by hand.
 
 ## Accessing settings
 
-Open your website and choose **Configure** in the sidebar. Use **Settings** for workspace members, billing and storage accounts.
+Open your website and choose **Configure** in the sidebar. Use **Settings** in the main menu for workspace members, billing, and storage accounts.
 
-Press `/` to search settings, collections, fields or languages. Review your changes and save when ready.
+Press `/` to search settings, collections, fields, or languages. Review your changes and save when ready.
 
-<video src="/videos/docs/site-settings-walkthrough-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/site-settings-walkthrough-trimmed.webp">Walkthrough of site settings.</video>
+<video src="/videos/docs/site-settings-walkthrough-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/site-settings-walkthrough-trimmed.webp">
+  Walkthrough of site settings.
+</video>
 
 ## Site settings
 
@@ -19,9 +21,9 @@ Press `/` to search settings, collections, fields or languages. Review your chan
 | Website address | The public URL of your website |
 | Framework | Your website's existing framework |
 | Default branch | The branch your production deployment uses |
-| Frontmatter format | The metadata format your files already use: YAML, TOML or JSON |
+| Frontmatter format | The metadata format your files already use: YAML, TOML, or JSON |
 | Languages | The languages and default language for your site |
-| Publishing | Whether changes wait for review or publish directly |
+| Publishing | Whether changes wait for review or publish right away |
 
 ## Collections
 
@@ -29,7 +31,7 @@ Choose which folders editors can access and which fields they can edit. See [col
 
 ## Site data
 
-Make navigation, footers and other shared settings editable without exposing unrelated build configuration. See [site data](/docs/features/site-data).
+Make navigation, footers, and other shared settings editable without exposing unrelated build configuration. See [site data](/docs/features/site-data).
 
 ## Media configuration
 
@@ -41,17 +43,19 @@ Set the website address and sitemap so editors can search internal pages and ope
 
 ## Publishing modes
 
-| Mode | Behavior |
-|---|---|
-| Review before publish | Changes stay off the live site until published. Work moves through the content board. |
-| Direct publish | Saves go to the publishing branch and may trigger deployment immediately. |
+In **Configure → Publishing**, choose **How changes go live**:
 
-In **Configure → Publishing**, choose **How changes go live**. Enable required approval if you want to block publishing until the latest draft is approved; owners and admins can override it. See [review and publish](/docs/features/editorial-workflow).
+| Mode in Configure | Mode during setup | Behavior |
+|---|---|---|
+| **Review first** | Review before publishing | Changes stay in a draft until approved and published. Work moves through the Content Board. |
+| **Right away** | Publish right away | Saves go straight to the publishing branch and may trigger deployment immediately. |
 
-![Publishing settings showing both publishing modes and the required approval option](/images/docs/placeholders/publishing-settings.webp)
+Enable **Require approval before publishing** to block publishing until the latest draft is approved (owners and admins can still override it). See [review and publish](/docs/features/editorial-workflow).
+
+![Publishing settings showing Review first, Right away, and Require approval before publishing](/images/docs/screenshots/publishing-settings.webp)
 
 ## Configuration and upgrades
 
-GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [onboarding CLI](/docs/getting-started/cli-onboarding) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, but may change collection addresses in GitCMS.
+GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [onboarding CLI](/docs/getting-started/cli-onboarding) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, though they may change collection addresses in GitCMS.
 
-If configuration is invalid, use `npx create-gitcms check` from the repository root to identify the affected file and field. For multi-site repositories, each website has its own settings.
+If configuration is invalid, run `npx create-gitcms check` from the repository root to identify the affected file and field. For monorepos, each website has its own settings.

@@ -1,56 +1,56 @@
 ---
 title: Connect GitCMS to Astro
-description: Set up GitCMS for an existing Astro website, configure editable content and verify your first change.
+description: Set up GitCMS for an existing Astro website, match content collection schemas, and verify your first edit.
 ---
-Use GitCMS to edit Astro content collections without replacing your website's build or hosting.
+Use GitCMS to edit [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) visually without changing your build, components, or hosting. See also [GitCMS for Astro](/git-based-cms-for-astro/).
 
 ## Before you start
 
 You need an existing Astro website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
 
-## Connect your website
+If copy is hardcoded inside `.astro` components, ask your coding agent to move editable copy into a content collection before handoff. See [Make a site client-editable](/prompts/make-site-client-editable/).
 
-Open GitCMS, choose **Add site**, connect GitHub if prompted and select your repository. Follow [Quick Start](/docs/getting-started/quick-start). If GitCMS finds several websites, choose the one you intend to manage.
+## Step 1: Connect your website
 
-## Check your content and fields
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Astro from `astro.config.*` and scans your content folders and `public/` media root.
 
-Review the suggested collections and settings before finishing setup. These are starting points, not mandatory paths:
+![GitCMS setup checklist for an Astro website showing detected collections, site data, media folder, and publishing options](/images/docs/screenshots/framework-astro-setup.webp)
 
-| Setting | What to check |
+## Step 2: Match your Astro content collections
+
+Review the suggested collections before saving:
+
+| Setting | What to check in Astro |
 |---|---|
-| Content folder | `src/content/blog/` or the directory in your content loader |
-| File extension | Match the actual Markdown or MDX files |
-| Fields | Match the existing renderer and metadata |
-| Media folder | `public/` |
+| Content folder | Usually `src/content/<name>/` or `content/<name>/` (whatever your `src/content.config.ts` loader globs) |
+| File extension | Match `.md` or `.mdx` to the files your collection actually holds |
+| Fields | Match your Zod schema field names and types exactly |
+| Media folder | `public/` for root-relative paths like `/images/hero.webp` |
 
-Use the existing collection's schema. Match field names and types exactly (for example `pubDate` versus `date`); don't rename fields to suit the CMS. Match `.md` or `.mdx` to the files your loader reads.
+Watch for these Astro-specific details:
 
-![GitCMS setup checklist for a Astro example website, showing the detected content folder, fields and media folder](/images/docs/placeholders/framework-astro-setup.webp)
+- **Exact field names:** If your schema expects `pubDate` or `updatedDate`, keep those exact names in GitCMS instead of renaming them to `date`.
+- **Image fields:** If your Zod schema uses Astro's `image()` helper expecting relative imports from `src/assets/`, either switch editable frontmatter images to string URLs served from `public/` or keep `public/` as your repository media library with **Website path** links.
+- **Starlight sites:** If you use Astro Starlight for docs, follow the [Starlight guide](/docs/getting-started/frameworks/starlight) for visual callouts, tabs, and locale setup.
 
-## Make your first edit
+## Step 3: Verify your first edit
 
-Open an existing page in GitCMS and check its details and body. Change a sentence and, if relevant, select an image. Save the change. With review before publish, request review and publish when authorized; with direct publish, saving may trigger deployment.
+Open an existing entry in GitCMS, edit a sentence, and save. With **Review first**, request review and publish; with **Right away**, saving commits directly to your default branch.
 
-Create or edit a post, check its title and date in the rendered page, and run your usual Astro build. Then open the live page after deployment and confirm the change. If you're handing the site to someone else, test with an invited editor too.
+Run `astro build` (or check your hosting preview) to verify your Zod schema validates the edited frontmatter and that any uploaded images render on the live page.
 
-## Prefer using a coding agent?
+## Set up with a coding agent
 
-From your repository, ask your agent:
+From your repository root, run `npx create-gitcms@latest` or ask your coding agent:
 
 ```text
-Set up GitCMS for this Astro website. Inspect the existing content
-pipeline first. Preserve URLs, metadata and build behavior. Use the
-GitCMS onboarding CLI and verify the resulting setup against the site.
+Set up GitCMS for this Astro website. Inspect src/content.config.ts and
+astro.config.* first. Preserve URLs, Zod schema field names, and build
+behavior. Run npx create-gitcms@latest --yes and verify the setup.
 ```
 
 See [CLI onboarding](/docs/getting-started/cli-onboarding).
 
-## Troubleshooting
-
-Check the collection loader's glob, required fields, and any image fields that expect imported assets rather than public URLs. If using Starlight, follow the [Starlight guide](/docs/getting-started/frameworks/starlight).
-
-If a change fails to build, compare the edited file with a working entry. Check the [field reference](/docs/features/field-reference) and [media links](/docs/features/media-management#links). Avoid changing the website's content pipeline just to match a suggested default.
-
 ## Next steps
 
-[Hand off a website to a client](/docs/getting-started/client-handoff), [edit content](/docs/features/markdown-editor), or [connect AI](/docs/ai-mcp/ai-overview).
+[Hand off a website to a client](/docs/getting-started/client-handoff), [configure site data](/docs/features/site-data), or [connect AI](/docs/ai-mcp/ai-overview).

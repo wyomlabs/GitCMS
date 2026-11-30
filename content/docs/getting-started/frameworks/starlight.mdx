@@ -1,56 +1,49 @@
 ---
 title: Connect GitCMS to Starlight
-description: Set up GitCMS for an existing Starlight website, configure editable content and verify your first change.
+description: Set up GitCMS for an Astro Starlight documentation site with visual asides, tabs, steps, and locale detection.
 ---
-Use GitCMS to edit Astro Starlight documentation without replacing your website's build or hosting.
+Use GitCMS to edit Astro Starlight documentation visually while keeping your sidebar config, theme, and Astro build untouched.
 
 ## Before you start
 
-You need an existing Starlight website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+You need an existing Starlight website in GitHub with Markdown or MDX docs, permission to connect the repository, and a working Astro build. Saving changes requires a [site license](/docs/getting-started/licensing).
 
-## Connect your website
+## Step 1: Connect your website
 
-Open GitCMS, choose **Add site**, connect GitHub if prompted and select your repository. Follow [Quick Start](/docs/getting-started/quick-start). If GitCMS finds several websites, choose the one you intend to manage.
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Astro Starlight from `astro.config.*` and marks **Starlight** as the detected component preset.
 
-## Check your content and fields
+![GitCMS setup checklist for a Starlight documentation repository showing detected docs collection, media folder, and Starlight components](/images/docs/screenshots/framework-docs-setup.webp)
 
-Review the suggested collections and settings before finishing setup. These are starting points, not mandatory paths:
+## Step 2: Check docs folder, locales, and components
 
-| Setting | What to check |
+| Setting | What to check in Starlight |
 |---|---|
-| Content folder | The directory configured for docs, commonly `src/content/docs/` |
-| File extension | Match the actual Markdown or MDX files |
-| Fields | Match the existing renderer and metadata |
-| Media folder | `public/` or the site's existing asset setup |
+| Content folder | `src/content/docs/` (or your configured docs loader path) |
+| File extension | Match `.mdx` or `.md` to your existing docs |
+| Fields | Keep Starlight frontmatter fields such as `title`, `description`, `sidebar`, and `tableOfContents` |
+| Media folder | `public/` for root-relative paths, or match your existing asset setup |
+| Components | Confirm **Starlight** is enabled in **Configure → Components** |
 
-Match Starlight's document fields and locale folders. GitCMS supports visual editing of supported Starlight components such as callouts, tabs and steps; check existing custom components separately.
+Watch for these Starlight details:
 
-![GitCMS setup checklist for a Starlight example website, showing the detected content folder, fields and media folder](/images/docs/placeholders/framework-starlight-setup.webp)
+- **Visual docs components:** With the Starlight preset enabled, writers edit asides (`:::note`, `:::tip`, `:::caution`, `:::danger`), `<Tabs>`, `<Steps>`, `<Card>`, and `<FileTree>` visually, and GitCMS adds component imports automatically when inserting from `/`. See [editor compatibility](/docs/features/editor-compatibility).
+- **Multilingual docs:** GitCMS reads Starlight's `locales` config from `astro.config.*` during onboarding and maps each locale folder automatically. See [Manage translations](/docs/features/localization-i18n).
+- **Custom MDX components:** Any custom components your docs use can be made editable under **Configure → Components → Review**.
 
-## Make your first edit
+## Step 3: Verify your first edit
 
-Open an existing page in GitCMS and check its details and body. Change a sentence and, if relevant, select an image. Save the change. With review before publish, request review and publish when authorized; with direct publish, saving may trigger deployment.
+Open a doc page in GitCMS, edit a paragraph or aside, and save. Run `astro build` to verify frontmatter validation, sidebar navigation, and component imports.
 
-Build the site and verify navigation, headings, callouts and links. Then open the live page after deployment and confirm the change. If you're handing the site to someone else, test with an invited editor too.
-
-## Prefer using a coding agent?
-
-From your repository, ask your agent:
+## Set up with a coding agent
 
 ```text
-Set up GitCMS for this Starlight website. Inspect the existing content
-pipeline first. Preserve URLs, metadata and build behavior. Use the
-GitCMS onboarding CLI and verify the resulting setup against the site.
+Set up GitCMS for this Astro Starlight docs site. Inspect astro.config.*
+and src/content.config.ts first. Preserve locales, sidebar config, and
+Starlight components. Run npx create-gitcms@latest --yes and verify the build.
 ```
 
 See [CLI onboarding](/docs/getting-started/cli-onboarding).
 
-## Troubleshooting
-
-Check sidebar configuration, slug overrides, image references and locale folders. See [custom components](/docs/features/editor-compatibility).
-
-If a change fails to build, compare the edited file with a working entry. Check the [field reference](/docs/features/field-reference) and [media links](/docs/features/media-management#links). Avoid changing the website's content pipeline just to match a suggested default.
-
 ## Next steps
 
-[Hand off a website to a client](/docs/getting-started/client-handoff), [edit content](/docs/features/markdown-editor), or [connect AI](/docs/ai-mcp/ai-overview).
+[Custom components and Markdown compatibility](/docs/features/editor-compatibility), [review and publish](/docs/features/editorial-workflow), or [connect AI](/docs/ai-mcp/ai-overview).

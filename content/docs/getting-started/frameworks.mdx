@@ -1,44 +1,87 @@
 ---
 title: Connect your framework or builder
-description: Find setup instructions for your website framework, documentation platform or AI website builder.
+description: Supported frameworks, default content and media paths, and setup guides for Astro, Next.js, Hugo, Docusaurus, Starlight, Fumadocs, and more.
 ---
-GitCMS works with websites that read Markdown or MDX content from files. You keep your existing framework, repository and hosting. GitCMS detects editable content and suggests settings that you can adjust to your project.
+GitCMS works with any website that reads Markdown or MDX content from files. You keep your existing framework, repository, and hosting. GitCMS detects your framework from its config files and suggests content folders, fields, and media roots that you can adjust before saving.
 
-## Website frameworks
+## Deep setup guides
 
-| Framework | Setup guide |
-|---|---|
-| Astro | [Connect Astro](/docs/getting-started/frameworks/astro) |
-| Next.js | [Connect Next.js](/docs/getting-started/frameworks/nextjs) |
-| Hugo | [Connect Hugo](/docs/getting-started/frameworks/hugo) |
-| Jekyll | [Connect Jekyll](/docs/getting-started/frameworks/jekyll) |
-| Eleventy | [Connect Eleventy](/docs/getting-started/frameworks/eleventy) |
-| Gatsby | [Connect Gatsby](/docs/getting-started/frameworks/gatsby) |
-| TanStack Start | [Connect TanStack Start](/docs/getting-started/frameworks/tanstack-start) |
-| Nuxt | [Connect Nuxt](/docs/getting-started/frameworks/nuxt) |
-| VuePress | [Connect VuePress](/docs/getting-started/frameworks/vuepress) |
-| MkDocs | [Connect MkDocs](/docs/getting-started/frameworks/mkdocs) |
-| SvelteKit | [Connect SvelteKit](/docs/getting-started/frameworks/sveltekit) |
-| Docusaurus | [Connect Docusaurus](/docs/getting-started/frameworks/docusaurus) |
+Start with a dedicated guide when your framework has specific content collections, frontmatter conventions, or docs components:
 
-## Documentation websites
-
+- [Astro](/docs/getting-started/frameworks/astro) (see also [GitCMS for Astro](/git-based-cms-for-astro/))
+- [Next.js](/docs/getting-started/frameworks/nextjs) (see also [GitCMS for Next.js](/git-based-cms-for-nextjs/))
+- [Hugo](/docs/getting-started/frameworks/hugo) (see also [GitCMS for Hugo](/git-based-cms-for-hugo/))
+- [Docusaurus](/docs/getting-started/frameworks/docusaurus) (see also [GitCMS for Docusaurus](/git-based-cms-for-docusaurus/))
 - [Starlight](/docs/getting-started/frameworks/starlight)
 - [Fumadocs](/docs/getting-started/frameworks/fumadocs)
-- [Docusaurus](/docs/getting-started/frameworks/docusaurus)
 
 ## AI-built websites
 
-Choose your builder: [Lovable](/docs/getting-started/builders/lovable), [Bolt](/docs/getting-started/builders/bolt), [Emergent](/docs/getting-started/builders/emergent), [v0](/docs/getting-started/builders/v0). See [AI Site Builders](/docs/getting-started/ai-site-builders) for the shared workflow.
+Built your site with Lovable, Bolt, Emergent, or v0? Follow [AI Site Builders](/docs/getting-started/ai-site-builders) to move hardcoded copy into editable files while keeping two-way GitHub sync.
+
+Using Claude Code, Codex, or Cursor? See [coding agents setup](/docs/ai-mcp/coding-agents-setup).
+
+## Supported frameworks and defaults
+
+GitCMS recognizes these frameworks automatically during setup and suggests starting defaults (you can customize every path in **Configure**):
+
+| Framework | Typical content path | Typical media folder | Extension |
+|---|---|---|---|
+| [Astro](/docs/getting-started/frameworks/astro) | `src/content/blog` | `public` | `.mdx` / `.md` |
+| [Next.js](/docs/getting-started/frameworks/nextjs) | `content/posts` | `public` | `.mdx` / `.md` |
+| [Hugo](/docs/getting-started/frameworks/hugo) | `content/posts` | `static` | `.md` |
+| [Docusaurus](/docs/getting-started/frameworks/docusaurus) | `docs`, `blog` | `static/img` | `.md` / `.mdx` |
+| [Starlight](/docs/getting-started/frameworks/starlight) | `src/content/docs` | `public` | `.mdx` / `.md` |
+| [Fumadocs](/docs/getting-started/frameworks/fumadocs) | `content/docs` | `public` | `.mdx` |
+| [TanStack Start](#tanstack-start) | `content/posts` | `public` | `.mdx` / `.md` |
+| [Jekyll](#jekyll) | `_posts` | `assets/images` | `.md` |
+| [Eleventy (11ty)](#eleventy) | `src/posts` | `public` | `.md` |
+| [Gatsby](#gatsby) | `content/blog` | `static` | `.md` / `.mdx` |
+| [Nuxt](#nuxt) | `content` | `public` | `.md` |
+| [SvelteKit](#sveltekit) | `src/content` | `static` | `.md` |
+| [VuePress](#vuepress) | `docs` | `docs/.vuepress/public` | `.md` |
+| [MkDocs](#mkdocs) | `docs` | `docs/assets` | `.md` |
 
 ## How GitCMS detects your framework
 
-GitCMS recognizes supported frameworks from your repository configuration and suggests content and media folders. Verify these suggestions against your actual project before saving.
+Only the framework's configuration files decide (such as `astro.config.mjs`, `hugo.toml`, `_config.yml`, or `.vuepress/config.ts`). Folder names alone don't trigger a framework: a `docs/` folder in a Hugo site stays Hugo, not VuePress. Hugo's split configuration (`config/_default/` and environment folders) stays grouped with the Hugo site above it.
 
-Using Claude Code, Codex or Cursor? See [coding agents setup](/docs/ai-mcp/coding-agents-setup).
+## Framework quick notes
+
+### TanStack Start
+
+Store Markdown or MDX content under a dedicated directory such as `content/` outside your route files and read it from route loaders. Match your collection's extension and fields to your loader, and keep static media in `public/`. See [GitCMS for TanStack Start](/git-based-cms-for-tanstack-start/).
+
+### Jekyll
+
+Point your collection at `_posts/` and configure the **filename pattern** in **Configure → Collections** to `{date.isoDate}-{slug}` so new posts match Jekyll's `YYYY-MM-DD-title.md` convention. Store media under `assets/` (often `assets/images/`). See [GitCMS for Jekyll](/git-based-cms-for-jekyll/).
+
+### Eleventy
+
+Point collections at the Markdown folders inside your Eleventy input directory (for example `src/posts/`). Keep templates and directory data files in code while editors update Markdown and frontmatter. Verify your `addPassthroughCopy` directory matches your GitCMS media folder. See [GitCMS for Eleventy](/git-based-cms-for-eleventy/).
+
+### Gatsby
+
+Point collections at the folders read by `gatsby-source-filesystem`. Keep frontmatter field names and types consistent so Gatsby's GraphQL schema stays valid across builds. See [GitCMS for Gatsby](/git-based-cms-for-gatsby/).
+
+### Nuxt
+
+With Nuxt Content, map each folder under `content/` to a collection and match frontmatter fields to what your queries read. Keep media in `public/`. Note that Nuxt MDC component syntax is supported in beta; check [editor compatibility](/docs/features/editor-compatibility). See [GitCMS for Nuxt.js](/git-based-cms-for-nuxtjs/).
+
+### SvelteKit
+
+Keep Markdown or `mdsvex` content in a shared directory such as `src/content/` instead of scattering `.md` files across route folders, and serve static uploads from `static/`. See [GitCMS for SvelteKit](/git-based-cms-for-svelte/).
+
+### VuePress
+
+Map your collection to `docs/` (or your configured source folder) and store uploads under `docs/.vuepress/public/`. Keep sidebar and theme config in `.vuepress/config.*`. See [GitCMS for VuePress](/git-based-cms-for-vuepress/).
+
+### MkDocs
+
+Map your collection to `docs/` and keep `mkdocs.yml` in code. GitCMS needs no Node.js runtime in your repository; it edits the Markdown files directly and your existing MkDocs build publishes them. See [GitCMS for MkDocs](/git-based-cms-for-mkdocs/).
 
 ## Other frameworks
 
-If your framework reads Markdown or MDX, choose the folder it reads, match its fields and configure media links that your site understands. If copy is hardcoded in components, move it into editable files first while preserving URLs and rendering.
+If your framework reads Markdown or MDX (such as Zola, VitePress, Nextra, or a custom build), connect the repository, point each collection at the folder your build reads, match its frontmatter format (YAML, TOML, or JSON), and configure [media links](/docs/features/media-management#links) to match how your site resolves assets.
 
 See [Quick Start](/docs/getting-started/quick-start) for the common setup flow.
