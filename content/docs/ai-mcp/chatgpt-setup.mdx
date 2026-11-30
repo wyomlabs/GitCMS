@@ -1,27 +1,15 @@
 ---
-title: ChatGPT Setup
-description: Connect GitCMS to ChatGPT and edit site content through GitCMS MCP.
+title: Connect ChatGPT
+description: Connect GitCMS to ChatGPT and edit website content directly in conversation.
 ---
-
-This guide shows how to connect GitCMS to ChatGPT and use it for content work. GitCMS follows each site's configured publishing mode.
-
-Once connected, GitCMS can open the editor inside ChatGPT so you can draft, revise, and review content alongside the conversation.
-
-You can speak naturally. You do not need to mention internal terms like collection, markdown file, or Git branch unless you want that precision.
+Use ChatGPT to write, edit and review website content with GitCMS. You can work in the visual editor alongside your conversation.
 
 ## Prerequisites
 
-- A GitCMS account with access to at least one repository or site.
-- A ChatGPT Plus, Team, or Enterprise subscription.
-- A **licensed** GitCMS site. MCP is not available in preview mode.
+- A GitCMS account with access to a connected, licensed website.
+- A ChatGPT account with access to custom connectors and Developer Mode.
 
-Before connecting ChatGPT, make sure:
-
-- `.gitcms` is initialized for the repository
-- your site configuration is in place
-- [`CONTENT.md`](/docs/ai-mcp/content-instructions) exists if you want reusable voice and audience guidance
-
-If you still need to initialize the repo, use [CLI Onboarding](/docs/getting-started/cli-onboarding) first.
+If you haven't set up a website, follow [Quick Start](/docs/getting-started/quick-start).
 
 ## Setup
 
@@ -37,105 +25,31 @@ https://mcp.gitcms.dev
 5. Click **Connect**, sign in to GitCMS with Google or GitHub, and allow access.
 6. Start a new chat and choose **GitCMS** from your tools.
 
-That&apos;s it. The GitCMS visual editor will open inside ChatGPT when you use the tool.
+GitCMS is connected. Ask it to find your website or open a page to start editing.
 
 <video src="/videos/guides/chatgpt-setup.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/guides/chatgpt-setup.webp">
   ChatGPT setup walkthrough
 </video>
 
+
 ## First workflow to try
 
-The best starting pattern is:
-
-1. brainstorm
-2. create a content task
-3. draft the first version
-4. revise
-5. submit for review
-
-Example:
-
 ```text
-Help me brainstorm three blog post ideas for technical buyers evaluating
-Git-based CMS tools. Do not create content yet.
+Using GitCMS, show me the websites I can edit.
 ```
 
-```text
-Create a content task for the strongest idea and include notes about
-audience, angle, and CTA.
-```
+Then try a read-only request:
 
 ```text
-Draft the first version for that content task in the posts collection.
-Keep it in draft and add the frontmatter fields we need.
+Read our getting-started page and suggest three improvements.
+Don't edit it yet.
 ```
 
-```text
-I want to edit this blog post:
-https://gitcms.dev/blog/content-is-just-code
+When you're ready to make a change, ask for the outcome you want. For example, "Rewrite the introduction and leave it ready for review."
 
-Please read it first and then tighten the opening section.
-```
+**Check your publishing mode first:** review-first sites keep changes in drafts; direct-publish sites may deploy changes when saved.
 
-See [Task-First AI Workflows](/docs/ai-mcp/task-first-workflows) for more prompt patterns.
-
-## Working with ChatGPT in GitCMS
-
-### Create a task after brainstorming
-
-```text
-Create a content task titled "2025 Product Roadmap".
-Include notes about target audience, product themes, and desired CTA.
-```
-
-### Draft from a task
-
-```text
-Draft the first version for content task #<task-id> in the posts collection.
-Set the date to today, tag it with "roadmap" and "product",
-and keep it ready for review.
-```
-
-### Continue an existing draft
-
-```text
-Open content task #<task-id> and rewrite the introduction to be more concise.
-Keep the rest of the draft intact.
-```
-
-### Edit from a live URL
-
-```text
-I want to edit this page:
-https://docs.example.com/getting-started/
-
-Read it first, then rewrite the first two sections to be clearer for beginners.
-```
-
-### Read before editing
-
-```text
-Read the current draft in content task #<task-id> and summarize what should
-change before editing it.
-```
-
-### Submit for review
-
-```text
-Submit content task #<task-id> for review and include a short summary
-of the major changes.
-```
-
-## Prompting tips
-
-- **Brainstorm before you draft.** Let ChatGPT help with angles and structure before it creates a task.
-- **Match the site's publishing mode.** Review-before-publish sites use content tasks; direct-publish sites write directly to the publishing branch.
-- **Be specific about collections.** Say "in the posts collection" instead of "create a post".
-- **Use plain language when that is easier.** "Edit this blog post" or "rewrite this live URL" works fine.
-- **Specify frontmatter values you care about.** Dates, tags, categories, authors, and draft status are worth naming.
-- **Mention locale explicitly.** For multilingual sites, say `use locale fr` or similar.
-- **Keep CONTENT.md current.** GitCMS loads those site instructions as part of site context during writing flows, so you do not need to ask ChatGPT to use them explicitly.
-- **Keep drafts in review flow.** Ask ChatGPT to leave work ready for review instead of assuming it should be published.
+See [what to ask AI to do](/docs/ai-mcp/task-first-workflows) for more examples and [writing guidelines](/docs/ai-mcp/content-instructions) to teach ChatGPT your voice.
 
 ## Troubleshooting
 
