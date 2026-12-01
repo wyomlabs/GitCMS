@@ -27,6 +27,7 @@ The settings page shows each type by its label. In the configuration, the `type`
 | Slug | `slug` |
 | Image | `image` |
 | File | `file` |
+| Reference | `reference` |
 | Group | `object` |
 | List | `list` |
 
@@ -184,6 +185,38 @@ routes:
 ```
 
 AI agents see a file field as a string path, with the allowed extensions in its description.
+
+### Reference
+
+Links an entry to entries of another collection, such as a post to its author or a guide to related guides. Editors pick entries by name, and GitCMS stores each one's id.
+
+| Option | Description |
+|--------|-------------|
+| `collection` | The name of the collection to pick from (**Collection** in Configure) |
+| `multiple` | `true` to pick several entries, stored as a list (**Allow several entries** in Configure) |
+
+```json
+{ "name": "author", "type": "reference", "collection": "authors" }
+```
+
+An entry's id is its path inside its collection, without the extension or a trailing `index`: `authors/sam-lee.md` is `sam-lee`, and `authors/team/ana-silva/index.md` is `team/ana-silva`. That's how Hugo, Nuxt Content and most hand-written loaders look entries up.
+
+On an Astro site (**Framework** set to Astro), GitCMS stores the id Astro's `reference()` expects instead: each part of the path is lowercased, with spaces turned into hyphens and punctuation dropped, so `authors/Team/Jane Doe.md` is `team/jane-doe`. An entry with a `slug` in its front matter is stored as that slug, as Astro does. For files already named in lowercase with hyphens, the two are the same:
+
+```yaml
+author: sam-lee
+coauthors:
+  - sam-lee
+  - team/ana-silva
+```
+
+The picker lists the collection's entries in the entry's language, plus the ones the current draft adds, and opens at once, even offline. Each shows by its title, with its photo when the collection has an image field: the one marked as the cover, or else the first. Without a title field, entries show by their file name. An id the collection no longer has, or a value that isn't an id, stays in the entry, marked, until someone removes it. Removing the only entry of a single reference leaves the key out of the file.
+
+In a collection's table, a reference column shows the referenced entries' titles, and you can sort, filter and group by it.
+
+A reference that names no collection, or a collection the site no longer has, never stops the site or an entry from opening: the editor shows its value as plain text. Configure won't save one, though, so repoint or remove those fields when you remove a collection.
+
+AI agents see a reference as an id (or a list of ids), with the referenced collection and how its ids are formed in its description.
 
 ### Group
 
