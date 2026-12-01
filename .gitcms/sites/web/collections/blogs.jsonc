@@ -1,4 +1,5 @@
 {
+  "label": "",
   "git_path": "/content/blog/",
   "file_extension": ".mdx",
   "filename_pattern": "",
@@ -31,6 +32,32 @@
       "options": [
         "Waishnav"
       ],
+      "color": "blue"
+    },
+    {
+      "name": "tags",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": false,
+      "options": [
+        "agencies",
+        "astro",
+        "claude-code",
+        "ai-agents",
+        "client-handoff",
+        "cms",
+        "comparison",
+        "security",
+        "wordpress",
+        "content-collections",
+        "editorial-workflow",
+        "git",
+        "headless-cms",
+        "mcp",
+        "php",
+        "review"
+      ],
+      "allowCustom": true,
       "color": "blue"
     }
   ]
