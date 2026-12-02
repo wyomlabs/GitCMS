@@ -56,7 +56,9 @@ Many frameworks give a folder its own page, which introduces the folder rather t
 - `_index`: Hugo and Zola section pages (`docs/guides/_index.md`).
 - `index`: Starlight, Docusaurus and VitePress folders (`docs/guides/index.md`). Not available when each entry is a folder, because there `index` is the entry itself.
 
-A folder page isn't listed among the folder's entries. Open it from the folder's **⋯** menu (**Edit folder page**), or with **Folder page** above the list while you're inside the folder.
+A folder page isn't one of the folder's entries. Inside the folder, it sits pinned as the first row of the list, outside sort, groups and filters. When a folder has no page yet, an **Add folder page** row lets you create one. You can also open a sub-folder's page from its **⋯** menu (**Edit folder page**).
+
+In collections whose entries live in sub-folders, the **New ▾** menu includes **New folder**, and each folder's **⋯** menu includes **New in this folder**. Creating a folder opens its folder page when folder pages are set, or a new entry inside it otherwise, because Git doesn't store empty folders.
 
 | Framework | Entry as a folder | Folder page | Images beside the entry |
 |---|---|---|---|
