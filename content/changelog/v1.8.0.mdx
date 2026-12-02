@@ -1,0 +1,65 @@
+---
+title: GitCMS v1.8
+version: v1.8.0
+date: 2026-12-02
+description: GitCMS v1.8 adds filters, sorting, and saved views to collections, find and replace across a site, SEO checks, safe renames that keep links working, and reference fields.
+---
+
+GitCMS v1.8 is for sites with a lot of content. Find the entries you need, change many at once, and rename a page without breaking the links to it.
+
+## What's new
+
+**Collections you can filter, sort, and group**
+
+A collection is now one table of your live site. Search covers titles, paths, every field, and the live address. Filter by stage, author, date, or any field, then **Sort**, **Group by**, and choose your columns under **View**. The view is kept for next time, and its link opens the same view for a teammate.
+
+Text, numbers, dates, and yes/no fields can be edited right in the table and saved together. Rows show which draft or review is changing an entry, and open it.
+
+Saved views are kept in the browser you set them in.
+
+**Find and replace across a site**
+
+Open **Find & replace** from the command palette. GitCMS shows every match by entry, with a checkbox on each, and replaces the ones you keep as a single change. Inside a task, it searches that task's draft.
+
+The command palette's **Pages** search now looks inside your content as well as at titles.
+
+**SEO checks and backlinks**
+
+An entry's panel checks title and description length, duplicates, missing alt text, heading order, and broken internal links, and lists the pages that link to it under **Backlinks**. Add the **Issues** column to a collection to see problems across every entry.
+
+The checks advise; they never stop you from publishing.
+
+**Rename a page without breaking links**
+
+**Rename or move…** shows the old and new address and how many links in other pages it will rewrite. Choose **Add a redirect** to keep the old address working, if your site has a redirects file.
+
+**Link entries to each other**
+
+A **Reference** field links an entry to entries in another collection: a post to its author, a guide to related guides. The picker shows titles and images, and you can filter and group a collection by what it references.
+
+**Lists in site data**
+
+Site data that is a list, such as team members or menu items, is edited like a collection: one row each, opened in a side sheet, with **Duplicate**, delete, and new.
+
+**Entries kept in their own folder**
+
+An entry stored as a folder with its images is one row. Renaming or deleting it moves or removes the whole folder, and uploads go beside the entry.
+
+**Reviewing and working in a task**
+
+- An entry in Review opens with its changes marked against the live page.
+- A task's **Checks** show its preview deployment, your site's build checks, and SEO. Publishing with a failed check asks first.
+- **Edit in** continues the draft that already exists for a page, so two people don't start two.
+- Links in the editor get a card on hover, with a fix when the link is broken.
+
+**Drafts that survive, lists that open at once**
+
+Unsaved work now survives a reload or a closed tab. Collection lists, the content board, and Media & files open immediately when you come back. If you open the same entry in two tabs, the second is read-only until you choose **Edit here**.
+
+**Media & files**
+
+Switch between **Grid** and **List**, filter by type, and use the menu on any file to preview, download, copy its link, or delete it. SVGs now preview.
+
+---
+
+[Try GitCMS →](https://gitcms.dev)
