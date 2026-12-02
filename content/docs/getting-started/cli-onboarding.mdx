@@ -34,7 +34,7 @@ The CLI inspects your repository and infers:
 - Site roots (single-site or monorepo)
 - Each site's website address, from the site's own config (Astro `site`, Hugo `baseURL`, Jekyll `url`, Docusaurus `url`, Gatsby `siteUrl`, `next-sitemap` `siteUrl`, or `package.json` `homepage`)
 - The framework, from its [configuration files](/docs/getting-started/frameworks#how-gitcms-detects-your-framework), and its defaults (repository media root, frontmatter format)
-- Collections, content paths, and each collection's [fields](/docs/features/collections#schema-inference)
+- Collections, content paths, and each collection's [fields](/docs/features/collections#schema-inference), from every entry on disk (up to about 500 per collection)
 - Languages, from the framework's language config or [language folders](/docs/features/localization-i18n#detection-during-onboarding)
 - [Site data](/docs/features/site-data#added-during-setup) from data files with named keys in `data/`, `_data/`, `src/data/`, and `src/_data/`
 
