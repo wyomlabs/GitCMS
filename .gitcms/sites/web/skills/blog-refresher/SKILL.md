@@ -6,8 +6,6 @@ metadata:
   prompt: "@GitCMS on {site}: use the Blog refresher skill on the post that has lost the most search traffic."
 ---
 
-# Blog refresher
-
 Update an existing post so it deserves to outrank the pages above it. Use real research: search the web for what ranks and read those pages. Never rely on memory for what competitors say.
 
 ## 1. Current state
