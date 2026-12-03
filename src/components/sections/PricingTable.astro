@@ -11,6 +11,9 @@ interface Props {
 const { dark = false, highlight = 'team' } = Astro.props
 const muted = dark ? 'text-neutral-400' : 'text-neutral-500'
 const rule = dark ? 'border-white/10' : 'border-neutral-200'
+const button = 'inline-flex w-full justify-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors'
+const primary = dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-neutral-900 text-white hover:bg-neutral-800'
+const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50'
 ---
 <div class="overflow-x-auto">
   <table class="w-full min-w-[720px] border-collapse text-sm">
@@ -25,15 +28,15 @@ const rule = dark ? 'border-white/10' : 'border-neutral-200'
               <span class:list={['text-sm font-normal', muted]}>{plan.key === 'agency' ? '/mo' : plan.monthlyPrice === 0 ? '' : '/site/mo'}</span>
             </div>
             <p class:list={['mt-1 min-h-10 text-[13px] leading-snug', muted]}>{plan.tagline}</p>
-            <a
-              href={loginUrl('/')}
-              class:list={[
-                'mt-3 inline-flex w-full justify-center rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
-                plan.key === highlight
-                  ? dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-neutral-900 text-white hover:bg-neutral-800'
-                  : dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50',
-              ]}
-            >{plan.key === 'preview' ? 'Explore free' : 'Start free trial'}</a>
+            {plan.key === 'preview' ? (
+              <a
+                href={loginUrl('/')}
+                class:list={['mt-3', button, plan.key === highlight ? primary : secondary]}
+              >Explore free</a>
+            ) : (
+              // Monthly plans can't be bought yet.
+              <span class:list={['mt-3 cursor-default', button, muted, 'border border-dashed', rule]}>Coming soon</span>
+            )}
           </th>
         ))}
       </tr>
