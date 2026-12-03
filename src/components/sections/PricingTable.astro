@@ -35,7 +35,7 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
               >Explore free</a>
             ) : (
               // Monthly plans can't be bought yet.
-              <span class:list={['mt-3 cursor-default', button, muted, 'border border-dashed', rule]}>Coming soon</span>
+              <button type="button" disabled class:list={['mt-3 cursor-not-allowed! border border-transparent', button, dark ? 'bg-[#DCF986]/15 text-[#DCF986]/70' : 'bg-[#DCF986]/50 text-neutral-500']}>Coming soon</button>
             )}
           </th>
         ))}

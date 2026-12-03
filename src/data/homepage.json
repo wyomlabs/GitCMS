@@ -81,8 +81,8 @@
       "answer": "Your site keeps working. Content was always files in your repository, and every change is already in its Git history."
     },
     {
-      "question": "Is the founding license still available?",
-      "answer": "Yes. We had planned to stop selling it after Black Friday, but monthly plans aren't ready yet, so it stays on sale until they launch. A founding license is a single payment per site, includes every future update, and never has to move to a monthly plan."
+      "question": "Is GitCMS a one-time purchase?",
+      "answer": "Yes, for now. A site license is a single payment per site, includes every future update, and never has to move to a monthly plan."
     }
   ]
 }
