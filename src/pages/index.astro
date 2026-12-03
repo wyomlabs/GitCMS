@@ -13,7 +13,6 @@ import { card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { FOUNDING_LICENSE } from '@/lib/pricing-plans'
-import { BLACK_FRIDAY } from '@/lib/promo'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
@@ -50,8 +49,7 @@ const tones: Record<string, string> = {
 }
 
 // The FAQ markup matches the questions on the page. The only offer is the
-// founding license, sold until the Black Friday sale ends: the monthly plans
-// in the table can't be bought yet.
+// founding license: the monthly plans in the table can't be bought yet.
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -70,7 +68,6 @@ const structuredData = {
         price: FOUNDING_LICENSE.sitePrice,
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        priceValidUntil: BLACK_FRIDAY.lastDay,
       },
     },
     { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS).mainEntity },
@@ -333,7 +330,7 @@ const structuredData = {
   <Section id="pricing">
     <SectionHeading eyebrow="Pricing" icon={Rocket} title="Pay for sites, not seats" description="Unlimited people and agents on paid plans. Bring your own AI; we don’t resell credits." />
     <div class="mt-16"><FoundingLicenseOffer /></div>
-    <p class="mt-12 flex items-center justify-center gap-2 text-[13px] font-medium text-neutral-500"><span class="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5">Monthly plans · for new sites after {BLACK_FRIDAY.endsDateLabel}</span></p>
+    <p class="mt-12 flex items-center justify-center gap-2 text-[13px] font-medium text-neutral-500"><span class="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5">Monthly plans · coming for new sites</span></p>
     <div class:list={['mt-4 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
 

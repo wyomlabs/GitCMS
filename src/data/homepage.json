@@ -81,8 +81,8 @@
       "answer": "Your site keeps working. Content was always files in your repository, and every change is already in its Git history."
     },
     {
-      "question": "What happens to the founding license after Black Friday?",
-      "answer": "It keeps working, and you never have to move to a monthly plan. A founding license is a single payment per site and includes every future update. The Black Friday sale is the last time it is sold: it ends on Cyber Monday, November 30, and new sites move to monthly plans after that."
+      "question": "Is the founding license still available?",
+      "answer": "Yes. We had planned to stop selling it after Black Friday, but monthly plans aren't ready yet, so it stays on sale until they launch. A founding license is a single payment per site, includes every future update, and never has to move to a monthly plan."
     }
   ]
 }
