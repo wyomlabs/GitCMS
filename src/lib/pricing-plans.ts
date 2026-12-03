@@ -1,7 +1,7 @@
 /**
  * Pricing shown in the landing pricing section. The founding license reads
- * from `LICENSE_PRICING` and is sold until the Black Friday sale ends; the
- * monthly plans are for new sites after that.
+ * from `LICENSE_PRICING` and is sold until the monthly plans, which are for
+ * new sites, launch.
  */
 import { LICENSE_PRICING } from '@/lib/positioning'
 

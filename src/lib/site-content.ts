@@ -1,11 +1,10 @@
 // Copy for the homepage and its demo mockups. Editorial copy lives in
 // `src/data/homepage.json` and `src/data/positioning.json` (GitCMS Site Data);
-// interactive mockup fixtures and promo-computed copy stay in TypeScript.
+// interactive mockup fixtures stay in TypeScript.
 // B and C (pages/redesign/_b, _c) still read a few of these until deleted.
 import homepageData from '@/data/homepage.json'
 import { EYEBROW_CATEGORY } from '@/lib/positioning'
 import { UPCOMING_PLANS } from '@/lib/pricing-plans'
-import { BLACK_FRIDAY } from '@/lib/promo'
 
 export const CATEGORY = EYEBROW_CATEGORY
 
@@ -127,10 +126,4 @@ export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanC
   { label: 'Extra sites', cells: ['—', '+$15', '+$29', '+$10/site'] },
 ]
 
-export const FAQS: ReadonlyArray<{ question: string; answer: string }> = [
-  ...homepageData.faqs,
-  {
-    question: 'Is there a discount for agencies?',
-    answer: `Yes, until ${BLACK_FRIDAY.endsLabel}, ${BLACK_FRIDAY.endsDateLabel}. Buy ${BLACK_FRIDAY.agency.minSites} or more site licenses in one order and code ${BLACK_FRIDAY.agency.code} takes ${BLACK_FRIDAY.agency.percentOff}% off them, for the first ${BLACK_FRIDAY.agency.maxAgencies} agencies. Each site license is a single payment, like any founding license.`,
-  },
-]
+export const FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.faqs

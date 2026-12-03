@@ -25,8 +25,7 @@ export const DEFAULT_SEO_TITLE: string = positioningData.seo.title
 export const DEFAULT_SEO_DESCRIPTION: string = positioningData.seo.description
 
 /**
- * Founding site license, sold for the last time until the Black Friday sale
- * ends (`BLACK_FRIDAY` in promo.ts). Display-only:
+ * Founding site license, sold until the monthly plans launch. Display-only:
  * checkout amounts live in the billing provider, and the product's billing
  * panel keeps its own copy. Change all three together.
  */
