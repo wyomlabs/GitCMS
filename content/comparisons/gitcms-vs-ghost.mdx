@@ -14,11 +14,13 @@ But Ghost is still a **Node.js application backed by a database**. It runs a ser
 
 For teams whose content is part of a broader site (docs alongside a blog, a changelog alongside marketing pages) GitCMS offers a simpler model: Markdown files in your repository, with one workflow for people and AI agents.
 
-## What changed in 2026
+## Standalone publication platform versus one repo for the whole site
 
-Ghost is a hosted platform for blogs, newsletters, and memberships. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+Ghost is purpose-built for publications whose core business is a blog, newsletter, and paid membership roster. If you are a startup or SaaS team using Ghost only as `/blog` beside a separate marketing site and docs hub, maintaining a separate Node/MySQL blog platform no longer pays off now that coding agents build unified Astro or Next.js sites in a day.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
+GitCMS lets your blog, docs, changelog, and marketing pages live under one custom design system in GitHub, with a hosted [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/) for content agents.
+
+![GitCMS content board showing ideas, drafts, review, and published content tasks](/images/docs/screenshots/content-board-1280.webp)
 
 ## The short verdict
 
@@ -218,3 +220,21 @@ GitCMS covers all of it in one admin: a visual editor, reviews in the editor, Go
 **Blog as the primary product with subscriber management:** Ghost is the better fit.
 
 **Startup or agency that wants AI agents and people working through one review workflow:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS include built-in newsletters and paid memberships like Ghost?
+
+No. Ghost bundles email newsletters, subscriber management, and Stripe-powered paid memberships out of the box. GitCMS focuses strictly on website content editing, review, and publishing in Git; pair it with a dedicated email tool like Resend, Buttondown, or ConvertKit if you run a newsletter.
+
+### When should a startup choose GitCMS over Ghost?
+
+Choose GitCMS when your blog belongs inside the same custom-coded website as your landing pages, docs, and changelog, and you want coding agents and marketers sharing one repository without managing Ghost hosting or member-tier pricing.
+
+### Does GitCMS charge more as your audience or subscriber count grows?
+
+No. Ghost(Pro) pricing scales with member count, whereas GitCMS uses a site license regardless of traffic or readers. See [GitCMS pricing](/#pricing).
+
+### Can you migrate posts from Ghost to Astro or Next.js with GitCMS?
+
+Yes. Ghost exports all posts and metadata as JSON, which can be converted cleanly into Markdown or MDX files with frontmatter inside your repository, then managed visually through GitCMS.

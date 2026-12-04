@@ -14,11 +14,13 @@ GitCMS starts from where client sites get built now: **in code**, often by a cod
 
 So the question for a Squarespace designer isn't "which builder is better." It's whether you still need a builder to give your client an editor.
 
-## What changed in 2026
+## Why designers no longer need Squarespace just for the client editor
 
 The expensive part of a client website used to be the build. A custom site meant days of development, so a template you could restyle in a visual editor was the efficient way to deliver. That math has flipped. A coding agent can build a fast, custom marketing site in an afternoon, and keep changing it whenever you ask.
 
-What a custom-coded site didn't come with is the part Squarespace is best at: **an editor the client can use without you**. That's Day Two, and it's the main reason many designers still deliver on a builder. GitCMS adds that editor to a site that lives in code, so you can build with an agent and still hand the site off.
+What a custom-coded site didn't come with is the part Squarespace is best at: **an editor the client can use without you**. That's Day Two, and it's the main reason many designers still deliver on a builder. GitCMS adds a [visual editor](/features/visual-editor/) and [review before publish](/docs/features/editorial-workflow/) to a site that lives in code, so you can build with an agent and still hand the site off.
+
+![GitCMS client handoff sidebar showing collections and site data](/images/docs/screenshots/client-handoff-sidebar-1280.webp)
 
 Squarespace sees the same shift. At its Circle Day partner event in October 2026, it announced:
 
@@ -204,3 +206,21 @@ GitCMS is better when the site is **already code**, or when you'd rather build i
 **Client who edits content but should never touch the design:** GitCMS is the better fit.
 
 **AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+
+## FAQ
+
+### Does Squarespace let clients review page edits before they go live?
+
+Blog posts support a "Needs Review" status, but standard Squarespace page edits publish immediately on save. GitCMS supports [review before publish](/docs/features/editorial-workflow/) across pages, posts, and [site data](/docs/features/site-data/) like menus and hours.
+
+### When should a small business stay on Squarespace instead of GitCMS?
+
+Stay on Squarespace if the client needs an all-in-one bundle covering an online store, Acuity appointment bookings, and built-in email campaigns in one bill, and wants to tweak templates themselves.
+
+### Can a non-technical client edit a custom-coded site with GitCMS without breaking the design?
+
+Yes. Clients sign in with Google, edit only the content collections and structured fields you configure, and never touch templates, components, or CSS.
+
+### How does leaving Squarespace work if I want to own the site in Git?
+
+Squarespace's export produces a partial WordPress XML file that omits styles, custom CSS, and several page types, so moving off Squarespace means rebuilding the site in a framework like [Astro](/git-based-cms-for-astro/) (which coding agents handle quickly), then connecting GitCMS. See [Squarespace alternatives](/alternatives/squarespace/) and [GitCMS pricing](/#pricing).

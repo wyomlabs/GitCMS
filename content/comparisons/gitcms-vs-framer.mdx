@@ -14,11 +14,13 @@ GitCMS is built for the other way sites get made now: **in code**, by developers
 
 The question is less "which CMS" and more "should your website be a Framer project or a codebase you own?"
 
-## What changed in 2026
+## Why custom code plus GitCMS now rivals Framer
 
-Framer won designers because the alternative, waiting on developers to build a custom site, was slow. That's no longer true. A designer can now describe a page to a coding agent and get real, shippable code in an afternoon, then keep iterating on it in plain language.
+Framer won designers because the alternative, waiting on developers to build a custom site, was slow. That's no longer true. A designer can now describe a page to a coding agent like Claude Code, Codex, or Cursor and get real, shippable code in an afternoon, then keep iterating on it in plain language.
 
-That custom-coded site is faster to change in the ways agents are good at: refactors, new sections, ten variants of a pricing page. What it doesn't come with is **the admin** for Day Two: the place where marketing edits copy, publishes posts, and reviews what an agent changed. GitCMS is that admin, on top of the repository.
+That custom-coded site is faster to refactor across dozens of pages and fully portable across hosts. What it doesn't come with is **the admin** for Day Two: a [visual editor](/features/visual-editor/) where marketing edits copy, publishes posts, and reviews what an agent changed through [review before publish](/docs/features/editorial-workflow/). GitCMS is that admin, on top of your repository.
+
+![GitCMS content board showing ideas, drafts, review, and published content tasks](/images/docs/screenshots/content-board-1280.webp)
 
 ## The short verdict
 
@@ -160,3 +162,21 @@ If your team never wants to touch code or review a pull request, Framer is a gre
 **Startup with a custom-coded site where marketing needs to edit and publish:** GitCMS is the better fit.
 
 **Team that wants its own AI agents working on the site, with review:** GitCMS is the better fit.
+
+## FAQ
+
+### Can I export my Framer site to GitHub and use GitCMS?
+
+Framer does not export clean, editable React or Astro source code. Moving off Framer means rebuilding the frontend in a framework like [Astro](/git-based-cms-for-astro/) or Next.js (often using a coding agent to recreate the design), exporting CMS collections as CSV/Markdown, and connecting GitCMS.
+
+### How does Framer's CMS compare to GitCMS for blogs and SEO?
+
+Framer caps CMS collections and items by plan tier and couples your site to Framer hosting. A custom-coded site with GitCMS stores unlimited Markdown and MDX entries in Git with full control over JSON-LD structured data, sitemaps, and redirects.
+
+### Does Framer charge per content editor seat?
+
+Yes, Framer charges per additional editor seat ($10/month for content editors on paid site plans) and limits staging workflows to higher tiers. See [GitCMS pricing](/#pricing) for site-based licensing with built-in review before publish.
+
+### When is Framer still better than a custom site with GitCMS?
+
+Choose Framer when a solo designer wants a Figma-like visual canvas with built-in animations and hosting and has no interest in owning a Git repository or codebase.

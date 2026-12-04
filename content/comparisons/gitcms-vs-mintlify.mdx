@@ -14,11 +14,13 @@ But Mintlify is a **docs platform**. On its standard plans it builds and hosts y
 
 GitCMS takes a different approach. It doesn't host your site or give you a theme. It gives your team a visual editor for the content files, review before publish, and a structured way for AI agents to draft through MCP. You bring your own site (Astro, Next.js, whatever) with your own design and your own deployment, and manage docs, blog, changelog, and marketing pages in one admin.
 
-## What changed in 2026
+## Hosted developer docs platform versus owning your docs and marketing site
 
-Mintlify is a hosted platform for developer documentation. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+Mintlify earns its reputation on polish: point it at a docs repo and you get sleek developer docs, OpenAPI playgrounds, and an AI assistant with minimal setup. Where teams pause is cost ($250+/month on Pro plans) and scope: Mintlify only hosts your docs, separate from your marketing site, blog, and changelog.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
+Today, coding agents can scaffold a custom [Fumadocs](/docs/getting-started/frameworks/fumadocs/) or [Astro Starlight](/docs/getting-started/frameworks/starlight/) site that matches your exact brand in an afternoon. GitCMS then plugs into that repository to give writers, engineers, and AI agents one [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP workflow](/docs/ai-mcp/ai-overview/) across docs, blog, and marketing pages.
+
+![GitCMS connected to a documentation framework repository with detected collections](/images/docs/screenshots/framework-docs-setup-1280.webp)
 
 ## The short verdict
 
@@ -227,3 +229,21 @@ GitCMS gives you:
 **Docs-specific analytics and feedback widgets are important:** Mintlify is the better fit.
 
 **AI agents helping across all content types, not just docs:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS render API references from OpenAPI specs like Mintlify?
+
+Not itself: GitCMS is the CMS editor and review layer, not the docs renderer. If you want OpenAPI playgrounds on a site you own, pair GitCMS with a docs framework like [Fumadocs](/docs/getting-started/frameworks/fumadocs/) or [Astro Starlight](/docs/getting-started/frameworks/starlight/) that generates API reference pages directly from your OpenAPI file.
+
+### When should a developer tools company pick Mintlify over GitCMS?
+
+Pick Mintlify when you want turnkey hosted developer docs, built-in reader AI chat, and zero frontend maintenance, and you are comfortable paying Mintlify's monthly platform fee for a standalone docs surface.
+
+### How does Mintlify pricing compare to a custom docs site with GitCMS?
+
+Mintlify's Pro plan starts at $250/month for custom domains, analytics, and team features. Pairing an open-source docs framework hosted on Cloudflare Pages or Vercel with [GitCMS pricing](/#pricing) eliminates recurring docs-platform fees and covers your blog, changelog, and marketing pages too.
+
+### Can non-technical teammates edit Mintlify-style MDX docs in GitCMS?
+
+Yes. GitCMS edits Markdown and MDX files visually with typed frontmatter fields and docs component presets, letting product managers and writers draft and submit updates for review without touching Git.

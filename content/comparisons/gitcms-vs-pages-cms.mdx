@@ -1,22 +1,20 @@
 ---
 title: 'GitCMS vs Pages CMS'
-description: 'Pages CMS is a free, lightweight GitHub-based CMS. GitCMS adds review before publish, roles, and AI agents for teams and clients. Here''s when each fits.'
+description: 'Pages CMS is a lightweight GitHub CMS with Free and $29/repo Pro plans. GitCMS adds grouped review tasks, roles, and MCP drafting for teams and clients.'
 competitor: 'Pages CMS'
 category: 'Git-based CMS'
 cta: 'Same files in GitHub. Add review, roles, and AI agents when the site has more than one editor.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-01'
 order: 14
 ---
 
-Pages CMS has an honest pitch: "the simplest CMS you'll ever need." You manage content and media right in your GitHub repo, with no database and nothing in your site beyond a `.pages.yml` config file. It is free, MIT-licensed, works with Astro, Hugo, Jekyll, Eleventy, Next.js, and more, and you can use the hosted app or self-host it. For personal sites and simple projects, it is a genuinely good answer.
+Pages CMS has an honest pitch: "the simplest CMS you'll ever need." You manage content and media right in your GitHub repo, with no database and nothing in your site beyond a `.pages.yml` config file. It is MIT-licensed, works with Astro, Hugo, Jekyll, Eleventy, Next.js, and more, and offers a hosted Free plan, a hosted Pro plan ($29/repo/month), or self-hosting. For personal sites and straightforward edits, it is a genuinely good answer.
 
-GitCMS solves a bigger problem. It sits on the same foundation and adds what a site needs once clients, marketers, and AI agents are changing it: a content board, review before publish, reviews in the editor, and MCP access for agents. That extra surface area has a cost, in price and in concepts, and for some sites it's unnecessary. For others, it's what turns "Markdown files in a repo" into a site a team can run.
+GitCMS solves a bigger problem. It sits on the same GitHub foundation and adds what a site needs once clients, marketers, and AI agents are changing it together: a [content board](/docs/features/editorial-workflow/), review before publish, inline reviews in the editor, and scoped [MCP access](/docs/ai-mcp/ai-overview/) for agents. That extra structure is unnecessary for a personal blog. For agencies and product teams, it is what turns Markdown files in a repo into a site a team can safely run.
 
-## What changed in 2026
+## When a thin GitHub editor stops being enough
 
-Git-based CMSs started as tools for developers who already preferred static sites and Markdown. That audience still exists. But a much larger group now arrives at the same architecture by a different road: they had Claude Code, Codex, or Cursor build the site, and the site naturally lives in Git.
-
-That group doesn't mainly need a nicer way for developers to edit Markdown. They need **Day Two**: a way for clients and marketers to run the site without Git, and a way to review what AI agents change before it goes live. Pages CMS is a free, lightweight editor for GitHub repositories. GitCMS is built around that Day Two workflow: a hosted admin you connect to an existing repo, review before publish, and bring-your-own agents through MCP.
+Pages CMS stays deliberately close to individual files and branches. That makes it fast to adopt on a solo site. The friction arrives once a custom-coded or AI-built website (built with Claude Code, Codex, or Cursor) gets handed to clients, marketers, and AI agents. Editing three files together for a launch, letting a client review changes before they go live, and controlling per-site access across multiple repositories are workflow problems, not file-editing problems. GitCMS is built around that Day Two handoff.
 
 ## The short verdict
 
@@ -43,31 +41,33 @@ The difference is how much workflow sits on top.
 
 ### Pages CMS: keep it minimal
 
-Pages CMS gives you configurable content types, a rich-text editor, a drag-and-drop media manager, and search, all mapped to files in the repo. You can invite collaborators by email, and they don't need a GitHub account. Saves commit straight to the repository. There are no drafts or review step; its "coming soon" list covers scheduling, granular permissions, S3 and R2 media storage, and inline comments.
+Pages CMS gives you configurable content types, a rich-text editor, a drag-and-drop media manager, and search, all mapped to files in the repo via `.pages.yml`. On the Free plan, you can invite collaborators by email without a GitHub account, and saves commit straight to the chosen branch. The hosted Pro plan ($29/repo/month or $288/year) adds custom roles, branch restrictions, external media storage, and higher REST and MCP allowances.
 
-This is the right model when the workflow is simple: one person edits, the change goes live.
+This is the right model when edits happen one file at a time and either publish directly or rely on GitHub pull requests for review.
 
 ### GitCMS: add structure where it helps
 
 GitCMS adds the layers that matter once more than one person, or an agent, changes the site:
 
-- **Content board.** Content tasks move through Ideas, Draft, Review, and Published. With review before publish, drafts stay off the live site until approved; direct publish is there for sites that don't need it.
+- **Content board.** [Content tasks](/docs/features/editorial-workflow/) move through Ideas, Draft, Review, and Published, bundling multi-file changes together. With review before publish, drafts stay off the live site until approved; direct publish is there for sites that don't need it.
 - **Reviews in the editor.** Inline comments beside the text, changes marked inline, approve or request changes.
-- **A document-style visual editor** with slash commands, drag-and-drop blocks, tables, and callouts, plus forms for site data like menus and footers.
-- **Roles and per-site access**, with Google sign-in for invited editors.
-- **Setup by a coding agent.** `create-gitcms` detects collections and writes the config, including for repos with several sites.
+- **A document-style visual editor** with slash commands, drag-and-drop blocks, tables, and callouts, plus forms for [site data](/docs/features/site-data/) like menus and footers.
+- **Roles and per-site access**, with Google sign-in for invited editors via [access control](/docs/features/access-control/).
+- **Setup by a coding agent.** `npx create-gitcms@latest` detects collections and writes the config, including for repos with several sites.
 
-That structure is unnecessary for a personal blog. It's essential for an agency handing a site to a client, or a startup publishing docs, blog, and changelog as a team.
+![GitCMS inline review comments and approval workflow on a draft entry](/images/docs/screenshots/review-inline-comments-approval-1280.webp)
+
+That structure is unnecessary for a personal blog. It's essential for an [agency handing a site to a client](/for-agencies/), or a startup publishing docs, blog, and changelog as a team.
 
 ## AI agents and the workflow gap
 
-Coding agents work natively with Markdown files in a repository. That's true under both tools.
+Coding agents work natively with Markdown files in a repository under both tools. Hosted Pages CMS also added REST and MCP integrations with plan-based usage limits, so AI compatibility alone is no longer exclusive to GitCMS.
 
-The difference is what happens after the edit. With Pages CMS, there's no draft state or review step to route an agent's change through. It's a commit.
+The difference is governance after the edit. Compare what an agent is allowed to touch and how its work gets reviewed:
 
-GitCMS gives **content agents** a structured path. ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. Developers get two more tools for client work, both in beta: **preview deployments**, so reviewers see drafts on the real site, and **Change Requests**, where clients pin feedback on the live site and it becomes a GitHub issue your coding agent can pick up.
+GitCMS gives **content agents** a task-first path. ChatGPT, Claude, and other [MCP clients](/docs/ai-mcp/ai-overview/) read and edit configured entries and site data, draft inside content tasks, and submit for review. A person approves and publishes. Developers also get preview deployments so reviewers inspect drafts on the live build, plus Change Requests for pinning visual feedback on the site.
 
-For solo projects, commit-and-publish works. For teams and clients, review keeps an agent's draft from going live unseen.
+For solo projects, direct branch commits work fine. For teams and clients, review keeps an agent's draft from going live unseen.
 
 ## Content as code
 
@@ -98,9 +98,9 @@ Content is files. The workflow is Git. Neither tool locks you in.
     },
     {
       category: 'Drafts and review',
-      gitcms: 'Content board, reviews in the editor',
-      competitor: 'not-core',
-      note: 'Pages CMS commits saves directly',
+      gitcms: 'Content board, grouped multi-file tasks, inline reviews',
+      competitor: 'Direct branch saves (branch restrictions on Pro)',
+      note: 'Pages CMS relies on GitHub branches/PRs rather than a built-in review board',
     },
     {
       category: 'Editor experience',
@@ -115,7 +115,7 @@ Content is files. The workflow is Git. Neither tool locks you in.
     {
       category: 'Roles and permissions',
       gitcms: 'Roles, per-site access',
-      competitor: 'Granular permissions listed as coming soon',
+      competitor: 'Basic on Free; custom roles and branch restrictions on Pro',
     },
     {
       category: 'Git providers',
@@ -125,12 +125,12 @@ Content is files. The workflow is Git. Neither tool locks you in.
     {
       category: 'Media management',
       gitcms: 'Media library; R2 or S3 storage',
-      competitor: 'Drag-and-drop media manager; S3 and R2 coming soon',
+      competitor: 'Drag-and-drop media manager; external storage on Pro',
     },
     {
       category: 'AI agent workflow',
       gitcms: 'MCP for ChatGPT, Claude, and other clients; drafts go to review',
-      competitor: 'not-core',
+      competitor: 'Hosted REST and MCP integrations (usage allowances by plan)',
     },
     {
       category: 'Self-hosting',
@@ -159,61 +159,79 @@ Content is files. The workflow is Git. Neither tool locks you in.
     note: 'Hosted admin with the visual editor, review workflow, and MCP access.',
   }}
   competitor={{
-    free: 'Free (MIT licensed)',
-    paid: 'No paid tier',
-    note: 'As of October 2026. Use the hosted app, deploy it to Vercel, or self-host it.',
+    free: 'Hosted Free plan + MIT open-source core (self-hostable)',
+    paid: 'Hosted Pro: $29/repo/month or $288/year per repository',
+    note: 'Checked December 1, 2026. Pro adds custom roles, branch restrictions, external media storage, and higher REST/MCP allowances. Business plan not yet available.',
   }}
 />
 
-Pages CMS is free. Full stop. If your project has no budget and your workflow is simple, that's an advantage GitCMS can't match.
+Pages CMS's Free plan is genuinely useful for personal sites and simple blogs where basic email collaboration is enough. Once you need custom roles, branch restrictions, or external storage across multiple client repositories, Pro's `$29/repo/month` fee adds up quickly.
 
-GitCMS is a paid hosted product. You're paying for the review workflow, the editor, and MCP access, not for content storage; both store content the same way. See pricing above.
+GitCMS uses a per-site license with review before publish and MCP included on every site; see [GitCMS pricing](/#pricing).
 
 ## Where Pages CMS is genuinely better
 
-Pages CMS is the stronger choice when **simplicity and zero cost are the priorities**.
+Pages CMS is the stronger choice when **simplicity, open source, and a free hosted tier are the priorities**.
 
-- **Free and open source**, hosted or self-hosted.
-- **Very little to learn.** Configure content types, edit, save.
-- **No account for collaborators.** Email invites, no GitHub account needed.
-- **A thin layer over GitHub**: one `.pages.yml` file and you're editing.
+- **Free hosted plan and MIT open source**, self-hostable if you are willing to run PostgreSQL and a GitHub App.
+- **Very little to learn.** Add one `.pages.yml` file, edit, and save.
+- **No GitHub account for collaborators.** Email invites work out of the box on Free.
+- **Hosted REST and MCP access** available without leaving a lightweight YAML workflow.
 
-Its last release was 2.1.8 in June 2026, so expect a steady tool rather than a fast-moving one. For a personal site, portfolio, or small docs site, Pages CMS is not a compromise. Its simplicity is the feature.
+For a personal site, portfolio, or small docs site, Pages CMS is not a compromise. Its simplicity is the feature.
 
 ## Where GitCMS is better
 
-GitCMS is better when **the site needs a workflow, not just an editor**.
+GitCMS is better when **the site needs a multi-person review workflow, not just a branch editor**.
 
 Once a client, a team, or an agent is involved, the questions change:
 
-- Who reviewed this post before it went live?
-- Where are the drafts that are in progress?
-- Can an AI agent draft content without it going live immediately?
-- How does a client tell the developer that the hero image is wrong?
+- Who reviewed this launch across the blog post, pricing data, and navigation before it went live?
+- Where are the drafts currently in progress?
+- Can an AI agent draft content into a reviewable task instead of committing directly?
+- How does a client pin visual feedback on the live site for a developer?
 
-These are workflow questions, not storage questions. Pages CMS stores content the way GitCMS does. GitCMS adds the content board, reviews, agent access, and Change Requests (alpha) that answer them.
+These are workflow questions, not storage questions. Pages CMS stores content the way GitCMS does. GitCMS adds the content board, inline reviews, scoped MCP task workflows, and Change Requests that answer them.
 
 <Tradeoffs>
   <p>Choosing GitCMS over Pages CMS is a real tradeoff:</p>
   <ul>
-    <li>Pages CMS is free. GitCMS is a paid product. For zero-budget projects, Pages CMS has the advantage.</li>
-    <li>Pages CMS is simpler: less to learn, less to configure, less that can go wrong.</li>
-    <li>If your workflow is "edit and publish" with no review needed, Pages CMS does exactly that.</li>
-    <li>Pages CMS is open source and self-hostable. GitCMS is a hosted product from a company.</li>
+    <li>Pages CMS has a free hosted tier and an MIT open-source core. GitCMS requires a paid site license to save and publish.</li>
+    <li>Pages CMS is simpler to pick up: one `.pages.yml` file and fewer workflow concepts.</li>
+    <li>If your workflow is "edit a file and commit to a branch" with no review board needed, Pages CMS already does that cleanly.</li>
+    <li>Pages CMS can be self-hosted (with PostgreSQL and a GitHub App). GitCMS is hosted only.</li>
   </ul>
-  <p>For agencies, teams, and anyone letting AI agents draft changes, these tradeoffs are usually worth it: review before publish, client access, and agents that propose instead of publish.</p>
+  <p>For agencies, teams, and anyone letting AI agents draft changes across multiple files, these tradeoffs are usually worth it: review before publish, client access, and predictable site licensing instead of per-repo monthly Pro fees.</p>
 </Tradeoffs>
 
 ## Decision by use case
 
-**Personal site, portfolio, or simple documentation:** Pages CMS is a great choice.
+**Personal site, portfolio, or simple documentation on zero budget:** Pages CMS Free is a great choice.
 
-**Zero budget, simple editing needs:** Pages CMS is the right answer.
+**Need an open-source, self-hostable GitHub editor:** Pages CMS is the right answer.
 
-**One editor, no review workflow needed:** Pages CMS is plenty.
+**One editor, direct branch commits with no review board needed:** Pages CMS is plenty.
 
 **Agency handing a Claude Code or Astro site to a client:** GitCMS is the better fit.
 
 **AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
 
 **Startup publishing docs, blog, and changelog as a team:** GitCMS is the better fit.
+
+## FAQ
+
+### Is Pages CMS completely free?
+
+Pages CMS has a free MIT-licensed open-source core and a hosted Free plan with basic file editing and email collaborators. Its hosted Pro plan costs $29 per repository per month ($288 per year) and adds custom roles, branch restrictions, external media storage, and higher REST and MCP limits.
+
+### Does Pages CMS have editorial review before publish?
+
+Pages CMS commits edits directly to the selected Git branch. On Pro, you can combine branch restrictions with GitHub pull requests, though it does not offer a built-in content board with grouped multi-file tasks and inline reviews like GitCMS.
+
+### Can you migrate from Pages CMS to GitCMS without moving content?
+
+Yes. Both tools read and write Markdown, MDX, and data files directly in your GitHub repository. Connect the repo to GitCMS, run `npx create-gitcms@latest` to map your collections from `.pages.yml`, verify one entry, and delete `.pages.yml` once your team is live.
+
+### How does Pages CMS MCP compare to GitCMS MCP?
+
+Hosted Pages CMS offers REST and MCP integrations with plan-based usage limits. GitCMS scopes MCP agents to configured site collections and routes agent drafts into reviewable content tasks when review before publish is enabled, so a human approves before anything ships.

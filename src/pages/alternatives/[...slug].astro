@@ -8,6 +8,12 @@ import { card, prose } from '@/components/site/styles'
 import { formatDate } from '@/lib/format-date'
 import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
 import CostComparator from '@/components/sections/CostComparator.astro'
+import {
+  extractAlternativePicksFromMarkdown,
+  extractFaqsFromMarkdown,
+  faqGraphNode,
+  itemListGraphNode,
+} from '@/lib/structured-data'
 
 export async function getStaticPaths() {
   const comparisonSlugs = new Set((await getCollection('comparisons')).map((entry) => entry.id.replace(/\.mdx?$/, '')))
@@ -23,6 +29,8 @@ export async function getStaticPaths() {
 const { alternative, comparisonSlug } = Astro.props
 const { Content } = await render(alternative)
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+const faqs = extractFaqsFromMarkdown(alternative.body ?? '')
+const picks = extractAlternativePicksFromMarkdown(alternative.body ?? '')
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -56,6 +64,8 @@ const structuredData = {
         },
       ],
     },
+    ...(picks.length > 0 ? [itemListGraphNode(alternative.data.title, picks)] : []),
+    ...(faqs.length > 0 ? [faqGraphNode(faqs)] : []),
   ],
 }
 ---
