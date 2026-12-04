@@ -1,166 +1,212 @@
 ---
-title: 'Best Pages CMS Alternatives for 2027'
-description: 'Compare Pages CMS alternatives for GitHub sites: editorial review, client access, visual editing, open-source options, and migration without moving your files.'
+title: 'Best Pages CMS Alternatives for GitHub Sites (2027)'
+description: 'Compare five Pages CMS alternatives for GitHub sites on editorial review, client access, MCP agents, self-hosting, and switching off .pages.yml without moving files.'
 competitor: 'Pages CMS'
-cta: 'Keep the files. Add a workflow that fits your team.'
+cta: 'Keep your GitHub files. Add review, roles, and agent workflows that fit your team.'
 lastReviewed: '2026-12-01'
 order: 7
 ---
 
-**The short answer:** GitCMS is worth evaluating if your GitHub-backed website needs a dedicated task and review workflow for clients and AI agents. Sveltia CMS or Decap CMS fit teams that prefer to operate an open-source admin. Keystatic fits developers who want a typed schema in the application. CloudCannon is the option to evaluate when editing on the rendered page matters.
+**The short answer:** pick **GitCMS** if your GitHub site outgrew single-file saves and needs grouped content tasks, review before publish, and MCP access for AI agents. Pick **Sveltia CMS** or **Decap CMS** if you want a free, self-hosted open-source admin with branch-based editorial workflows. Pick **Keystatic** if your developers want TypeScript schemas and local filesystem editing. Pick **CloudCannon** when clients need click-to-edit on the rendered page.
 
-Pages CMS alternatives are not necessarily cheaper or better. Pages CMS is already a capable editor for repository files. Its hosted service now has a Free plan and a Pro plan, and its open-source core can be self-hosted. If it meets your needs, there is no reason to move.
+Pages CMS is already a capable editor for `.pages.yml`-configured GitHub repositories. Its hosted service now has both a Free plan and a Pro plan, and the MIT-licensed core can still be self-hosted. If direct branch saves and email collaborators already cover your workflow, there is no reason to migrate.
 
-## Why look for Pages CMS alternatives?
+## Why teams look for Pages CMS alternatives
 
-Three questions matter more than the feature count.
+### Single-file branch saves break down on multi-page launches
 
-### Do edits need to become a reviewable task?
+Pages CMS writes edits straight to the selected Git branch. You can pair branch restrictions with pull requests, but a client or marketer still experiences every file edit as an isolated save. When a launch touches a blog post, pricing copy, and site navigation together, reviewers want one grouped task they can inspect and approve as a unit before anything goes live.
 
-Pages CMS saves to the selected Git branch. A developer can arrange branch restrictions and a pull-request workflow, but that is not the same experience as grouping several changes into one editorial task and handing it to a client for review. If you update a launch announcement, pricing copy and navigation together, review the entire proposed change rather than evaluating three isolated saves.
+### Per-repository Pro pricing adds up for agencies
 
-### What is the cost of managing several repositories?
+Pages CMS keeps basic file editing and email collaborators on its Free plan. Pages CMS Pro is listed at $29 per repository per month ($288 per year) and unlocks granular collaborator controls, branch restrictions, external media storage, and higher REST and MCP allowances. For an agency running ten or twenty client repositories that need role boundaries, per-repository monthly fees grow quickly. (The advertised Business plan is not yet available.)
 
-Pages CMS Pro is listed at US$29 per repository per month, or US$288 per year. It includes more granular collaborator controls, external media storage and higher integration allowances. Basic email collaboration and file editing remain available on Free. Compare the actual repositories and features you need rather than assuming every client needs Pro. The advertised Business plan is not yet available.
+### Hosted REST and MCP still leave the review question open
 
-### Is AI access or on-page editing the deciding factor?
+Hosted Pages CMS added REST and MCP integrations with usage limits, so AI compatibility alone is no longer a reason to leave. The real question is governance: what collections an agent can touch, whether its edits stay in a draft task, and whether a human must approve before publishing.
 
-Hosted Pages CMS now has REST and MCP integrations with usage limits. It would be wrong to switch solely because you think Pages CMS cannot work with AI agents. Compare what the agent is permitted to change, the branch it writes to, and who reviews it. For editing directly on the rendered page, evaluate visual editing products separately.
+### Self-hosting is not zero-maintenance
 
-## Pages CMS alternatives compared
+Pages CMS is open source (MIT), so you can run it yourself to avoid hosted limits. In practice, self-hosting means operating your own app deployment, a PostgreSQL database, and a GitHub App. Teams that want zero infrastructure either pay for a hosted workflow or switch to a browser-only admin like Sveltia CMS.
 
-| Option | Main reason to choose it | Setup tradeoff |
-| --- | --- | --- |
-| GitCMS | Task-based client and agent review | Hosted paid CMS |
-| Sveltia CMS | Open-source editor with backend choices | Admin and optional team service |
-| Decap CMS | Familiar YAML editorial workflow | Auth and admin setup |
-| Keystatic | Typed content model | App integration |
-| CloudCannon | Rendered-page editing | Build and visual region setup |
+## How we ranked them
 
-The ranking is for existing client sites, not every personal project. I build GitCMS, so this is a disclosed recommendation, not an independent benchmark. Facts were checked against the vendors' documentation on December 1, 2026; the 2027 guide is prospective.
+I build GitCMS, so treat this ranking as a founder's opinion shaped around agencies and product teams handing off existing GitHub sites. Every option below keeps your content as plain files in Git. The ranking weights four criteria that decide whether moving off Pages CMS pays off:
 
-## The best Pages CMS alternatives
+1. **Grouped drafts and review before publish.** Multi-file edits and AI drafts can wait for approval instead of landing straight on the live branch.
+2. **Non-technical editor access.** Clients and marketers sign in without needing GitHub accounts or repo write permissions.
+3. **Zero CMS infrastructure to host.** No PostgreSQL database, OAuth proxy, or custom `/admin` bundle to keep patched.
+4. **Scoped AI agent workflows.** Content agents can draft inside the same review rules as humans.
 
-<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Existing custom-coded client and team websites" pricing="Paid site license; preview before buying">
+Facts and vendor pricing were checked on December 1, 2026.
+
+| Tool | Review before publish | Non-GitHub editor login | Infrastructure to host | AI agent workflow |
+| --- | --- | --- | --- | --- |
+| **1. GitCMS** | ✓ Content tasks and inline reviews | ✓ Google sign-in, site-scoped roles | ✓ Hosted app | ✓ Scoped MCP drafting into tasks |
+| **2. Sveltia CMS** | ✓ Branch editorial workflow | Via self-hosted Additions service | Admin bundle + optional Additions | Docs MCP and setup skill only |
+| **3. Decap CMS** | ✓ Branch editorial workflow | Via Decap Turbo hosted backend | Admin bundle + auth (or Turbo) | None built in |
+| **4. Keystatic** | Branches in GitHub mode | Via Keystatic Cloud | Admin inside Astro/Next.js/Remix app | None built in |
+| **5. CloudCannon** | Team plan and up | ✓ Invited editors | ✓ Hosted, builds your site | Plain files for coding agents |
+
+## The best Pages CMS alternatives, ranked
+
+<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" pick="Best for client handoffs and agent review" bestFor="Agencies, freelancers, and startups running existing custom-coded GitHub sites with clients and AI agents" pricing="Free to connect and preview; paid site license (see pricing)">
 
 GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
 
-Use GitCMS when the difficult part is coordinating the work after the site has been built. A task can contain edits to several configured entries and site data. On a review-mode site, a reviewer can inspect the proposed changes before publication. A solo builder can instead choose direct publishing.
+Compared with Pages CMS, the shift is moving from a file editor to a full publishing workflow. One [content task](/docs/features/editorial-workflow/) can bundle changes to Markdown posts, MDX pages, and [site data](/docs/features/site-data/) like menus and footers. On sites using review before publish, reviewers leave inline comments and approve the whole change before it merges. Solo builders who prefer Pages CMS's faster cadence can switch a site to direct publish at any time.
 
-![GitCMS content board showing ideas, drafts, review and published content tasks](/images/docs/screenshots/content-board-1280.webp)
-
-[See how Content Tasks work](/docs/features/editorial-workflow/).
+![GitCMS inline review comments and approval workflow on a draft entry](/images/docs/screenshots/review-inline-comments-approval-1280.webp)
 
 <Strengths>
 
-- Hosted editor for configured Markdown, MDX and site data
-- Optional review before publishing; direct publishing also available
-- Site-scoped access and MCP for content tasks
+- Groups multi-file content and site data edits into one reviewable task instead of isolated branch commits.
+- Invited editors sign in with Google and see only the sites and roles you assign, with no GitHub account required.
+- Scoped [MCP access](/docs/ai-mcp/ai-overview/) lets ChatGPT, Claude, and other agents draft inside tasks while a human publishes.
+- Supports multiple sites inside one repository, configured via `npx create-gitcms@latest`.
 
 </Strengths>
 
 <Limits>
 
-- GitHub repositories only
-- Not an on-page layout builder or website host
-- Paid license to save and publish
+- Paid site license to save and publish, whereas Pages CMS has a free hosted tier for simple setups.
+- Hosted product only; cannot be self-hosted like Pages CMS's MIT core.
+- GitHub repositories only, and not an on-page layout builder.
 
 </Limits>
 
+**Choose it if** clients, marketers, or AI agents are editing the site and you want review before publish without paying per-repo Pro fees or hosting your own backend. [See GitCMS pricing](/#pricing) or read [GitCMS for agencies](/for-agencies/).
+
 </AlternativePick>
 
-<AlternativePick rank={2} name="Sveltia CMS" bestFor="Open-source teams needing Git backend flexibility" pricing="Free open-source core; self-hosted Additions optional" compareHref="/compare/gitcms-vs-sveltia-cms/">
+<AlternativePick rank={2} name="Sveltia CMS" bestFor="Open-source teams moving off Pages CMS who want branch editorial workflows or GitLab support" pricing="Free and open source (MIT); self-hosted Additions optional" compareHref="/compare/gitcms-vs-sveltia-cms/">
 
-Sveltia is useful if you want a browser admin that you deploy yourself. Its optional Additions service supplies team accounts, roles and comments, but you own the deployment.
+Sveltia CMS is a fast, browser-based open-source CMS that uses YAML configuration similar to Decap CMS. Unlike Pages CMS, it includes a built-in editorial workflow for staging drafts and supports GitHub, GitLab, and Gitea/Forgejo. Its optional self-hosted Additions service adds team accounts, roles, entry locks, and comments for GitHub repositories.
 
 <Strengths>
 
-- Editorial workflow on supported Git backends
-- Optional Additions service for roles and comments
+- Free, MIT-licensed, and avoids Pages CMS Pro's $29/repo/month fee.
+- Built-in editorial workflow and strong multi-language (i18n) support.
+- Works with GitLab and Gitea/Forgejo if you are leaving GitHub too.
 
 </Strengths>
 
 <Limits>
 
-- You operate the admin and any Additions service
-- Documentation MCP is not a content-editing server
+- You deploy and maintain the `/admin` entry point, auth helper, and any Additions service yourself.
+- Its official MCP server only searches Sveltia documentation; it does not edit your site's content like hosted Pages CMS MCP.
+- Requires converting `.pages.yml` into Sveltia's `config.yml` format.
 
 </Limits>
 
+**Choose it if** you want zero CMS subscription cost, branch-based drafts, or non-GitHub repository support. See our full [Sveltia CMS alternatives guide](/alternatives/sveltia-cms/).
+
 </AlternativePick>
 
-<AlternativePick rank={3} name="Decap CMS" bestFor="Developers who want an open-source admin and editorial workflow" pricing="Open-source core; hosting and authentication costs vary" compareHref="/compare/gitcms-vs-decap-cms/">
+<AlternativePick rank={3} name="Decap CMS" bestFor="Teams wanting a mature open-source YAML workflow with an optional hosted login backend" pricing="Free (MIT); Decap Turbo free for 1 site/1 seat, Pro €19/mo (1 site, 5 seats)" compareHref="/compare/gitcms-vs-decap-cms/">
 
-Choose Decap if you want a mature configuration-driven admin and already know how to run its authentication flow. It supports an editorial mode instead of requiring every edit to publish directly.
+Decap CMS (formerly Netlify CMS) trades Pages CMS's minimal `.pages.yml` setup for a longer-established YAML widget system and branch editorial mode. If you don't want to manage OAuth yourself, Decap Turbo provides a hosted login and caching backend for GitHub and GitLab without requiring editors to own Git accounts.
 
 <Strengths>
 
-- YAML collections and custom fields
-- Branch-based editorial workflow with supported backends
+- Mature editorial workflow (Draft, In Review, Ready) on supported Git backends.
+- Broad Git host support: GitHub, GitLab, Bitbucket, Azure, and Gitea/Forgejo.
+- Decap Turbo removes the need for GitHub accounts and speeds up large collections.
 
 </Strengths>
 
 <Limits>
 
-- Requires admin deployment and authentication setup
-- Preview and widget configuration may need developer work
+- Widget-heavy form UI feels stiffer for long-form writing than Pages CMS's cleaner editor.
+- Self-hosted setups require maintaining an `/admin` bundle and auth flow.
+- No built-in MCP server for AI content agents.
 
 </Limits>
 
+**Choose it if** you need Bitbucket or Azure support, or want a well-known open-source editorial workflow. Read [Decap CMS alternatives](/alternatives/decap-cms/) for a closer look at Decap Turbo.
+
 </AlternativePick>
 
-<AlternativePick rank={4} name="Keystatic" bestFor="Developers who prefer TypeScript schemas and local editing" pricing="Open-source core; optional Cloud service" compareHref="/compare/gitcms-vs-keystatic/">
+<AlternativePick rank={4} name="Keystatic" bestFor="Developer-led Astro, Next.js, or Remix sites that want TypeScript schemas instead of .pages.yml" pricing="Free (MIT); Keystatic Cloud free for 3 users, Pro from $10/mo + $5/extra user" compareHref="/compare/gitcms-vs-keystatic/">
 
-Keystatic gives developers more control over content schemas than a simple YAML editor. The tradeoff is bringing the admin and schema into the application.
+If your frustration with Pages CMS is untyped YAML configuration rather than missing approval queues, Keystatic goes the other direction: you define collections and singletons in TypeScript inside your app and query them with a typed Reader API. Local mode writes directly to disk during development.
 
 <Strengths>
 
-- Local and GitHub storage modes
-- Typed fields and framework integration
+- TypeScript schema validation and a typed Reader API replace manual `.pages.yml` mapping.
+- Local mode edits repository files offline with zero remote service during development.
+- Keystatic Cloud lets up to 3 non-GitHub users edit for free on GitHub-backed sites.
 
 </Strengths>
 
 <Limits>
 
-- Admin and schema are application code
-- Check Cloud authentication and deployment requirements
+- Embeds the admin UI and config package inside your application codebase, limiting you to supported frameworks (Astro, Next.js, Remix).
+- GitHub mode gives you a branch picker rather than a structured review queue.
+- No built-in MCP server for content agents.
 
 </Limits>
 
+**Choose it if** developers own the content model and want typed schemas in code. Compare more options in [Keystatic alternatives](/alternatives/keystatic/).
+
 </AlternativePick>
 
-<AlternativePick rank={5} name="CloudCannon" bestFor="Teams prioritizing editing on a rendered site" pricing="Commercial plans; check current pricing" compareHref="/compare/gitcms-vs-cloudcannon/">
+<AlternativePick rank={5} name="CloudCannon" bestFor="Agencies whose clients want to click and edit directly on the rendered website" pricing="Standard $55/mo for 3 users ($49 billed yearly); extra users $10/mo" compareHref="/compare/gitcms-vs-cloudcannon/">
 
-For an agency whose client asks to click the headline on the rendered page, CloudCannon is a better fit than replacing one file editor with another.
+Pages CMS, GitCMS, Sveltia, and Keystatic all separate editing from the live layout. CloudCannon builds your static site and lets clients edit directly on the rendered page when you wire up editable regions.
 
 <Strengths>
 
-- Visual editing, content and data editors
-- Git-backed branch and publishing workflows
+- On-page visual editing across Astro, Hugo, Eleventy, Jekyll, Next.js, and other SSGs.
+- Supports GitHub, GitLab, and Bitbucket with built-in hosting and preview builds.
+- Mature agency workflow with branching and publishing queues on higher plans.
 
 </Strengths>
 
 <Limits>
 
-- Visual editing requires build and editable-region setup
-- Commercial subscription; verify workflow features by plan
+- Higher starting cost ($49 to $55/mo minimum) with no free tier, making small sites expensive compared to Pages CMS Free.
+- Visual editing requires CloudCannon to build the site and developers to annotate editable regions.
+- Branching review workflows require upgrading to the Team plan.
 
 </Limits>
 
+**Choose it if** the client's main complaint about Pages CMS is not seeing the live page while typing. See [CloudCannon alternatives](/alternatives/cloudcannon/) if its pricing is too steep.
+
 </AlternativePick>
 
-## How to switch without rebuilding your website
+## How to switch off Pages CMS without rebuilding your site
 
-1. Inventory the paths, fields and media settings in your existing Pages CMS configuration.
-2. Create a branch and map those fields into the replacement CMS. Do not delete the existing Markdown or JSON files.
-3. Check nested fields, references, filenames, rich text and asset URLs with a representative entry.
-4. Rebuild the site and compare the rendered page. Keep the public URLs and deployment branch unchanged.
-5. Test collaborator access and review before retiring the previous admin.
+Because Pages CMS edits ordinary files in GitHub, your Markdown, MDX, JSON, and media stay where they are. Only the CMS configuration changes.
 
-For GitCMS, start with the [existing website setup guide](/docs/getting-started/quick-start/) and [site data guide](/docs/features/site-data/). You can keep the existing framework and host.
+1. **Audit `.pages.yml`.** List every collection path, singleton file, media folder, filename pattern, and custom field type.
+2. **Configure the new CMS on a branch.** For GitCMS, connect the repository and run `npx create-gitcms@latest` (or have Claude Code, Codex, or Cursor run it) to generate `.gitcms/`. Compare the detected fields against `.pages.yml`.
+3. **Test one complex entry end to end.** Pick a post with frontmatter arrays, nested objects, rich text, and uploaded images. Edit and save it on a draft branch, then verify the Git diff and rendered build match your existing output.
+4. **Verify editor login and permissions.** Invite one real non-technical editor and run a full draft, review, and publish cycle.
+5. **Remove `.pages.yml` last.** Delete the old config only after your team has published live edits cleanly through the replacement.
 
-## Should you stay with Pages CMS?
+Start with the [GitCMS quick start](/docs/getting-started/quick-start/) and [site data guide](/docs/features/site-data/) if you are moving an existing Astro, Next.js, or Hugo site.
 
-Yes, if free file editing, email collaborators and your current Git workflow are enough. Paying for a more elaborate CMS is only worthwhile if it reduces coordination work or gives editors capabilities they actually need. For the two-product decision, see [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+## When to stay on Pages CMS
 
-**Research basis:** Pages CMS Pricing, Plans and billing, How it works and MCP docs; Sveltia editorial workflow and Additions; Keystatic storage modes; Decap editorial workflow; CloudCannon visual editing. Reviewed December 1, 2026. Pricing can change.
+Stay on Pages CMS if the Free plan already fits your site, edits can publish directly to a branch without review, and you like maintaining one small `.pages.yml` file. Moving to a paid workflow only pays back when team coordination, client sign-off, or multi-repo Pro billing has become a real bottleneck. For the head-to-head breakdown, read [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+## FAQ
+
+### Is Pages CMS still free?
+
+Yes. Pages CMS remains MIT-licensed and keeps a hosted Free plan with basic file editing and email collaborators. Its hosted Pro plan ($29 per repository per month, or $288 per year) adds granular permissions, branch restrictions, external media storage, and higher REST and MCP limits.
+
+### Does Pages CMS support editorial review or drafts?
+
+Pages CMS lets you edit on a chosen Git branch, and Pro adds branch restrictions so you can enforce pull-request reviews in GitHub. It does not provide a dedicated editorial content board that groups multi-file changes with inline editor reviews for non-technical clients.
+
+### Does Pages CMS have an MCP server?
+
+Yes. Hosted Pages CMS offers REST and MCP integrations with plan-based usage limits. When comparing MCP options, check whether agent edits commit straight to a branch or enter a reviewable draft task that requires human approval.
+
+### Do I have to migrate my Markdown files to leave Pages CMS?
+
+No. Pages CMS stores content directly as Markdown, YAML, or JSON files in your GitHub repository. Any Git-backed alternative reads those same files once you map your collections from `.pages.yml` to the new tool's configuration.
+
+**Research basis:** Pages CMS Pricing, Plans and billing, How it works, and MCP documentation; Sveltia CMS Editorial Workflow and Additions docs; Decap CMS and Decap Turbo release docs; Keystatic storage modes; CloudCannon pricing and visual editing docs. Checked December 1, 2026.
