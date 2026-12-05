@@ -94,6 +94,17 @@ The CLI ends with the next steps: commit and push the `.gitcms` folder, then ope
 
 New to GitCMS? Open the same link. After you sign in, GitCMS asks for your website and who it's for, then returns you to **Add site** for that repository. See [Quick Start](/docs/getting-started/quick-start/).
 
+## A skill for coding agents
+
+The CLI also writes a skill for coding agents into the repository, at `.agents/skills/gitcms/SKILL.md` (read by Codex and Cursor) and a copy at `.claude/skills/gitcms/SKILL.md` (read by Claude Code). It's a copy rather than a symlink so it works on Windows too. It tells an agent working in the repository:
+
+- which files writers edit through GitCMS, per site: collections, site data, media and settings;
+- that content tasks are GitHub issues labelled `gitcms:board`, and that a pull request with `Closes #<task number>` in its description shows up on that task;
+- never to rebase or force-push `gitcms-draft-*` branches, since writers may be saving to them; merge into them instead;
+- to use the [GitCMS MCP connector](/docs/ai-mcp/coding-agents-setup) for search data and editorial work.
+
+Every run updates the skill for the sites `.gitcms` lists. GitCMS owns only the part between `<!-- gitcms:begin … -->` and `<!-- gitcms:end -->`; anything you add outside those markers is kept. Commit the skill with `.gitcms`.
+
 ## Agentic onboarding
 
 Use this prompt with a coding agent:
@@ -121,7 +132,7 @@ Ask the user only if:
 - multiple site-root choices are plausible and inspection cannot resolve them safely
 - website_url is unclear or cannot be inferred safely
 
-After running the CLI, report the created or updated `.gitcms` paths and any warnings, then commit and push `.gitcms`.
+After running the CLI, report the created or updated `.gitcms` paths and any warnings, then commit and push `.gitcms` and the skill folders `.agents/skills/gitcms` and `.claude/skills/gitcms`.
 ```
 
 ## Safety flags
@@ -150,4 +161,4 @@ It also warns about what the configuration can't express: [pages that aren't in 
 
 ## Output locations
 
-The CLI creates or updates the repository's `.gitcms/` folder and site writing instructions. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration.
+The CLI creates or updates the repository's `.gitcms/` folder, site writing instructions, and the coding-agent skill in `.agents/skills/gitcms` and `.claude/skills/gitcms`. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration.
