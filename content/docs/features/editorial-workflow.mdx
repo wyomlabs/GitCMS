@@ -67,7 +67,63 @@ When someone with **publish access** publishes, GitCMS sends the approved change
 
 Check the live page after your hosting provider finishes deploying.
 
+Site Home's **Recently published** lists what went live, newest first. Pages published without GitCMS — a developer's or coding agent's change merged on GitHub, or a direct push — show there too, marked **· Outside GitCMS**, with who changed which pages.
+
 ![Review view showing inline edits, open comments, and the approval action](/images/docs/screenshots/review-inline-comments-approval.webp)
+
+## When the live site changes
+
+Other people keep publishing while you write. GitCMS keeps your task current with the live site, so you see trouble before it blocks you.
+
+- **In Draft, it's automatic.** Opening a task or saving brings the draft up to date when the live site changed other things. Nothing to click.
+- **Saving never fails because of the live site.** If someone changed the same page you're editing, your save still goes through, and the page is marked as clashing.
+- **In Review, you decide.** A task in Review shows **Live site changed** in its checks, with **Update**. Update asks first, because reviewers will need to approve the new version again. GitCMS never updates a review on its own.
+
+When a change lands on a page in the task, the page shows where to look:
+
+- The task's checks show how many pages clash, and each page in the task is marked.
+- A notice above the editor says the page changed on the live site.
+- The board card and Home's **Needs attention** flag the task.
+- The task's main button becomes **Resolve**, and **Publish** asks first, with **Resolve** or **Publish anyway**.
+
+### Resolving pages that clash
+
+If you and the live site changed different parts of a page, GitCMS combines them for you and says **Live changes combined**. When you both changed the same thing, choose **Resolve**:
+
+- For each place both sides changed — a field, a paragraph, a block — you see **Yours** beside **Live**. Pick one, or **Both** where keeping both makes sense. **Next clash** moves on.
+- When a whole page can't be combined (an image, or a page deleted on the live site), pick **Keep mine** or **Keep live** after comparing them side by side.
+- Nothing is saved until you choose **Apply choices**. In Review, applying asks reviewers to approve again.
+
+If the clash involves code files, not just content, the task says it **Needs a developer**. [Hand it off](#handing-off-code-work).
+
+## If a draft or review is closed on GitHub
+
+Someone working in the repository can remove a draft or close a review on GitHub. Your work isn't lost:
+
+- **This draft was removed on GitHub** — choose **Restore draft** to bring the work back.
+- **This review was closed on GitHub** — choose **Reopen review** to put it back in Review.
+
+## Handing off code work
+
+Some work needs a developer: a layout or component that doesn't exist, failing site checks, a draft that also changes code, or a clash in code files. On a licensed site, choose **Hand off** in the task and describe what's needed in one line. GitCMS records it in the repository with the task, its pages and what happened, then:
+
+- The task shows **Waiting on code**, on the task and on its board card.
+- **Copy prompt for coding agent** gives a developer or an AI coding agent the full context. **Send to developer** assigns it to someone with access to the repository.
+- When the code is ready, the task shows **Code ready to review**, with a way to review it in GitCMS when it changes your pages.
+- When it's published, the task shows **… is live** and stops waiting.
+
+Coding agents can do the same from MCP with `gitcms task handoff`.
+
+## Changes made on GitHub
+
+Developers and coding agents also change the site outside GitCMS. Their open changes show up inside it:
+
+- **From GitHub** on the board and on Home lists open changes that touch this site's pages, with who made them and how many pages they change. Changes that also touch code say **Includes code changes**.
+- A page someone is changing on GitHub says **Also being changed on GitHub by @…** above the editor, so two people don't rewrite the same page unknowingly.
+- **Open a change** to review it like a task: read what changed on each page, comment on the text, and approve or request changes. Comments and approvals land on GitHub.
+- **Fix text** corrects a typo or a sentence on a page the change already touches. Changes from another copy of the repository (a fork), and changes on a branch others publish from, are read-only.
+
+GitCMS doesn't publish changes made on GitHub. A developer publishes them; changes that include code say **a developer publishes this**.
 
 ## The content board
 
@@ -152,3 +208,5 @@ You can change publishing mode in Settings; existing files are not rewritten.
 ## Where changes are saved
 
 Your content and review history stay in the repository. GitCMS handles the Git workflow for you; you don't need to manage it from the editor.
+
+Every commit GitCMS writes ends with a `Saved-with: GitCMS` trailer. That's how GitCMS tells its own saves from changes made elsewhere, for example in **Recently published**. Commits without it, including ones a developer rewrites or squashes, count as changes made outside GitCMS.
