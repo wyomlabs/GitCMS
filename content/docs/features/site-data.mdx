@@ -44,7 +44,7 @@ Some data files hold records rather than settings: a list of team members, or bl
 
 `kind` is `object` (the default), `list` or `map`. In a list, each item's id is its `id` field; set `id_key` when it's another field, such as `slug`. In a map, the key is the id: changing an item's id renames its key where it stands. Two items can't share an id.
 
-A [Reference](/docs/features/field-reference#reference) field can point at a list or map with `"data": "authors"` instead of `"collection"`, and stores the item's id: `authors: [slorber]` in Docusaurus, or what Astro's `reference('authors')` resolves. Setup finds Docusaurus `blog/authors.yml`, Astro `file()` collections (wiring `reference()` fields to them), and lists or maps of records in Hugo and Jekyll data folders.
+A [Reference](/docs/features/field-reference/#reference) field can point at a list or map with `"data": "authors"` instead of `"collection"`, and stores the item's id: `authors: [slorber]` in Docusaurus, or what Astro's `reference('authors')` resolves. Setup finds Docusaurus `blog/authors.yml`, Astro `file()` collections (wiring `reference()` fields to them), and lists or maps of records in Hugo and Jekyll data folders.
 
 ## Supported files and limitations
 
@@ -54,4 +54,4 @@ If a file isn't detected, check the setup's skipped-file reasons or add it manua
 
 ## Tips
 
-Give each editable section a clear name. Use Groups and Lists for repeated items, and Select fields for values that should come from a fixed set. See the [field reference](/docs/features/field-reference).
+Give each editable section a clear name. Use Groups and Lists for repeated items, and Select fields for values that should come from a fixed set. See the [field reference](/docs/features/field-reference/).

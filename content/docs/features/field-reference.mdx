@@ -150,7 +150,7 @@ The stored value is the file path relative to the repository root.
 
 ### File
 
-A file picker for downloads and other non-image files: a PDF, a GPX route, a spreadsheet. It opens the [media library](/docs/features/media-management) filtered to the file types you allow, and users can upload a new file or choose an existing one.
+A file picker for downloads and other non-image files: a PDF, a GPX route, a spreadsheet. It opens the [media library](/docs/features/media-management/) filtered to the file types you allow, and users can upload a new file or choose an existing one.
 
 | Option | Description |
 |--------|-------------|
@@ -162,7 +162,7 @@ A file picker for downloads and other non-image files: a PDF, a GPX route, a spr
 
 Extensions are case-insensitive. Type them with or without the leading dot (`GPX`, `.gpx`, and `gpx` are the same); GitCMS stores them lowercase without the dot. In settings, enter them in **Allowed extensions**, separated by commas.
 
-The stored value is the file's path in the format set by [Links](/docs/features/media-management#links), such as `/files/route.gpx`:
+The stored value is the file's path in the format set by [Links](/docs/features/media-management/#links), such as `/files/route.gpx`:
 
 ```yaml
 route: /files/route.gpx
@@ -193,7 +193,7 @@ Links an entry to entries of another collection, such as a post to its author or
 | Option | Description |
 |--------|-------------|
 | `collection` | The name of the collection to pick from (**Pick from** in Configure) |
-| `data` | Instead of `collection`: a site data list or map to pick items from (**Pick from** in Configure). The stored value is the item's id; see [lists and maps](/docs/features/site-data#lists-and-maps-of-items) |
+| `data` | Instead of `collection`: a site data list or map to pick items from (**Pick from** in Configure). The stored value is the item's id; see [lists and maps](/docs/features/site-data/#lists-and-maps-of-items) |
 | `multiple` | `true` to pick several entries, stored as a list (**Allow several entries** in Configure) |
 
 ```json

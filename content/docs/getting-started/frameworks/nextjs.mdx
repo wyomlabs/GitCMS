@@ -6,7 +6,7 @@ Use GitCMS to edit file-backed Markdown or MDX in a Next.js repository without c
 
 ## Before you start
 
-You need an existing Next.js website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+You need an existing Next.js website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing/).
 
 Next.js doesn't enforce one content layer. GitCMS works with `content/` folders read via `next-mdx-remote`, Velite, Content Collections, Contentlayer, or custom filesystem loaders. Hardcoded JSX inside `app/` isn't automatically editable.
 
@@ -29,9 +29,9 @@ Review the suggested collections before finishing setup:
 
 Watch for these Next.js details:
 
-- **App Router vs content:** Keep routing in `app/` and prose in `content/`. If your marketing pages currently live as hardcoded JSX in `app/**/page.tsx`, extract the copy into Markdown or [site data](/docs/features/site-data) first.
-- **Custom MDX components:** If your MDX pages use custom React components, register them under **Configure → Components** so writers can edit props visually. See [custom components and Markdown compatibility](/docs/features/editor-compatibility).
-- **Fumadocs sites:** Follow the [Fumadocs guide](/docs/getting-started/frameworks/fumadocs) for built-in callout, tab, and step editing.
+- **App Router vs content:** Keep routing in `app/` and prose in `content/`. If your marketing pages currently live as hardcoded JSX in `app/**/page.tsx`, extract the copy into Markdown or [site data](/docs/features/site-data/) first.
+- **Custom MDX components:** If your MDX pages use custom React components, register them under **Configure → Components** so writers can edit props visually. See [custom components and Markdown compatibility](/docs/features/editor-compatibility/).
+- **Fumadocs sites:** Follow the [Fumadocs guide](/docs/getting-started/frameworks/fumadocs/) for built-in callout, tab, and step editing.
 
 ## Step 3: Verify your first edit
 
@@ -45,8 +45,8 @@ Markdown/MDX loader first. Preserve routes, frontmatter types, and build
 behavior. Run npx create-gitcms@latest --yes and verify the build passes.
 ```
 
-See [CLI onboarding](/docs/getting-started/cli-onboarding).
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
 
 ## Next steps
 
-[Hand off a website to a client](/docs/getting-started/client-handoff), [edit pages and posts](/docs/features/markdown-editor), or [connect AI](/docs/ai-mcp/ai-overview).
+[Hand off a website to a client](/docs/getting-started/client-handoff/), [edit pages and posts](/docs/features/markdown-editor/), or [connect AI](/docs/ai-mcp/ai-overview/).
