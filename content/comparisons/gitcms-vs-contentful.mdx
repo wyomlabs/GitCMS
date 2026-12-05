@@ -16,15 +16,13 @@ Contentful answers "yes, put it in our platform." GitCMS answers "keep it in you
 
 Both are valid. But the tradeoffs are real, and for content-heavy sites, they are often larger than teams expect.
 
-## What changed in 2026
+## Salesforce, coding agents, and why Contentful is overkill for most websites
 
-Two things changed this year, and they pull in opposite directions.
+Two shifts pull Contentful and GitCMS further apart. First, Salesforce completed its acquisition of Contentful in September 2026, making Contentful an enterprise content layer tied tightly into Customer 360 and Agentforce. If your company is already standardized on Salesforce, that alignment is a real advantage.
 
-Contentful became part of Salesforce: the acquisition closed on September 1, 2026, and Salesforce plans to make Contentful the content layer across Customer 360 and Agentforce. For companies already running on Salesforce, that makes Contentful an even more natural choice.
+Second, for startups and agencies building websites with coding agents directly in Git, storing marketing pages and blog posts in Contentful introduces a second source of truth and enterprise pricing tiers. Keeping content as files in the repository lets coding agents work in one place while GitCMS provides the [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/) without a headless content API.
 
-Meanwhile, more and more websites are built and maintained by coding agents working directly in a repository. For those sites, content in Contentful is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Contentful's hosted MCP server lets agents reach that content, but an agent building or changing a page still works across two systems.
-
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+![GitCMS inline review comments and approval workflow on a draft entry](/images/docs/screenshots/review-inline-comments-approval-1280.webp)
 
 ## The short verdict
 
@@ -246,3 +244,21 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit visuall
 **Content operations at enterprise scale with roles, automation, and approval chains:** Contentful is the better fit.
 
 **Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+
+## FAQ
+
+### When is Contentful the better choice over GitCMS?
+
+Contentful wins for enterprise omnichannel operations where mobile apps, web apps, and regional teams consume relational content via API, or where Salesforce Customer 360 integration and complex approval chains are required.
+
+### How does Contentful pricing compare to GitCMS for a marketing site?
+
+Contentful's paid Lite plan starts at $300/month once you outgrow the free tier's limits on locales, roles, and API usage. GitCMS uses a simple site license with zero API or bandwidth overages because your site builds from files in Git. See [GitCMS pricing](/#pricing) and [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/).
+
+### Can non-technical marketers review content in GitCMS without Contentful?
+
+Yes. Editors sign in with Google, write in a document-style editor, edit menus and shared fields via [site data](/docs/features/site-data/), and submit changes into reviewable content tasks before publishing.
+
+### Does moving off Contentful require rewriting our frontend?
+
+Only the data-fetching layer changes: instead of calling Contentful's REST or GraphQL API at build time, your Astro or Next.js templates read local Markdown, MDX, and JSON files from your repo. Your components and CSS stay intact.

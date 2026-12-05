@@ -14,13 +14,13 @@ But Drupal is still a **PHP application backed by a database**, with a real lear
 
 GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
 
-## What changed in 2026
+## Enterprise PHP platform versus custom-coded static sites
 
 For two decades, choosing Drupal made sense for one reason: building a custom website in code was slow and expensive, and Drupal gave non-developers a structured way to run the site.
 
-That trade has flipped. Coding agents like Claude Code, Codex, and Cursor now build custom sites in hours, and designers, growth teams, and agencies iterate on pages directly in code. The result is faster, fully owned, and keeps improving because an agent can keep working on it.
+That trade has flipped for marketing sites, blogs, and documentation. Coding agents like Claude Code, Codex, and Cursor now build custom sites in hours, and teams iterate on templates directly in code without running PHP, Composer modules, or a SQL database. What a custom-coded site still needs is **the admin**: a safe place for editors to update copy, publish posts, and review what agents changed. GitCMS provides that [visual editor](/features/visual-editor/) and [review workflow](/docs/features/editorial-workflow/) directly over your GitHub repository.
 
-What a custom-coded site doesn't come with is **the admin**: a safe place for editors to change copy, publish posts, and review what agents changed. That's Day Two, and for many teams it's the main thing they still need Drupal for. GitCMS gives a custom-coded site that admin, so you can keep the code and still hand the website to the people who run it.
+![GitCMS member invite dialog showing site-scoped roles and access control](/images/docs/screenshots/invite-member-role-site-access-1280.webp)
 
 ## The short verdict
 
@@ -227,3 +227,21 @@ If your Drupal 10 site needs an upgrade project anyway, it's a natural moment to
 **Multilingual content management at enterprise scale:** Drupal is the better fit.
 
 **Startup or agency that wants AI agents and people working through one review workflow:** GitCMS is the better fit.
+
+## FAQ
+
+### When is Drupal clearly better than GitCMS?
+
+Drupal wins for large government, university, and enterprise media portals that require complex multi-step moderation states, granular field-level permissions, hundreds of sites on one shared taxonomy, and strict compliance audit trails.
+
+### Is moving from Drupal to Astro and GitCMS worth it before a major Drupal upgrade?
+
+If your Drupal site is primarily marketing pages, news, blog posts, or documentation rather than a dynamic portal, migrating to a static [Astro](/git-based-cms-for-astro/) or Next.js site with GitCMS eliminates ongoing Drupal security updates, PHP hosting, and database maintenance.
+
+### Does GitCMS support roles and content review like Drupal?
+
+GitCMS supports [site-scoped roles](/docs/features/access-control/) and [review before publish](/docs/features/editorial-workflow/) with inline review comments and approvals, covering most marketing and agency teams without Drupal's configuration complexity.
+
+### How does total cost compare between Drupal and GitCMS?
+
+Drupal software is free (GPL), but hosting, security patching, module upgrades, and specialized Drupal developer hours are expensive. Static hosting plus [GitCMS pricing](/#pricing) keeps operational cost predictable for content sites.

@@ -16,11 +16,13 @@ GitBook content lives in GitBook spaces. Git Sync mirrors it both ways with a re
 
 GitCMS inverts this. Your site is your own code in your own repository, and the content is Markdown files inside it. GitCMS is the editing and review layer on top. If you leave GitCMS, the site and its content are still right there in the repo, untouched.
 
-## What changed in 2026
+## Synced docs platform versus owning the repository directly
 
-GitBook is a hosted platform for documentation and knowledge bases. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+GitBook treats GitHub as a sync mirror for content authored, styled, and hosted inside GitBook spaces. That is convenient for standalone product docs or internal knowledge bases. The tradeoff is owning a second design system, per-user seat fees, and occasional sync friction when your main website, blog, and changelog already live in Git.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
+With coding agents building polished [Astro Starlight](/docs/getting-started/frameworks/starlight/) or [Fumadocs](/docs/getting-started/frameworks/fumadocs/) sites in an afternoon, keeping docs in your own repository is far simpler. GitCMS adds the browser [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/) directly on top of those Markdown and MDX files.
+
+![GitCMS connected to a documentation framework repository with detected collections](/images/docs/screenshots/framework-docs-setup-1280.webp)
 
 ## The short verdict
 
@@ -220,3 +222,21 @@ If you want them in your own site, GitCMS gives you:
 **Docs-specific analytics, feedback, and API reference are important:** GitBook is the better fit.
 
 **Team that wants to own the design, branding, and hosting of their docs:** GitCMS is the better fit.
+
+## FAQ
+
+### How is GitCMS different from GitBook's Git Sync?
+
+GitBook's Git Sync mirrors GitBook spaces back and forth with a repository, while GitBook remains the primary authoring and hosting platform. GitCMS has no shadow database or sync layer: your GitHub repository is the only source of truth, and your framework renders the docs.
+
+### When is GitBook the better choice over GitCMS?
+
+Choose GitBook when you want a managed docs and internal knowledge platform with built-in reader AI answers, page feedback widgets, and OpenAPI blocks without maintaining your own docs framework.
+
+### Which docs frameworks pair best with GitCMS?
+
+GitCMS works directly with [Astro Starlight](/docs/getting-started/frameworks/starlight/), [Fumadocs](/docs/getting-started/frameworks/fumadocs/), [Docusaurus](/docs/getting-started/frameworks/docusaurus/), VitePress, and custom Astro or Next.js docs.
+
+### How does GitBook pricing compare to GitCMS for growing teams?
+
+GitBook bills per site and per editor seat on paid plans. Hosting your own static docs on Cloudflare Pages or Vercel alongside [GitCMS pricing](/#pricing) keeps costs predictable while letting you manage blog, docs, and marketing in one workspace.

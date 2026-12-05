@@ -14,11 +14,9 @@ GitCMS was directly inspired by this approach. Content as Markdown files. Git as
 
 The difference is who each tool is built for. Decap is a free, open-source admin a developer adds to a static site and configures in YAML: a widget-based form editor that works with almost any Git host. GitCMS is built for the people and agents who run a site after launch: clients and marketers who should never see Git, and AI agents whose changes someone needs to review.
 
-## What changed in 2026
+## From developer YAML admin to Day Two workflow
 
-Git-based CMSs started as tools for developers who already preferred static sites and Markdown. That audience still exists. But a much larger group now arrives at the same architecture by a different road: they had Claude Code, Codex, or Cursor build the site, and the site naturally lives in Git.
-
-That group doesn't mainly need a nicer way for developers to edit Markdown. They need **Day Two**: a way for clients and marketers to run the site without Git, and a way to review what AI agents change before it goes live. Decap CMS is a free, proven open-source Git CMS configured in YAML. GitCMS is built around that Day Two workflow: a hosted admin you connect to an existing GitHub repo, review before publish, and bring-your-own agents through MCP.
+Decap CMS was designed when static sites were built and maintained mostly by developers comfortable hand-editing `config.yml` and running an OAuth proxy. Now a much larger share of custom-coded sites are built with Claude Code, Codex, or Cursor and handed directly to clients, marketers, and content agents. That audience doesn't want a form admin inside `/admin`; it needs a hosted [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and scoped [MCP agent access](/docs/ai-mcp/ai-overview/).
 
 ## The short verdict
 
@@ -77,7 +75,9 @@ GitCMS builds the whole product around review, because that's the problem client
 - **Preview deployments (beta).** Reviewers see drafts on Vercel- or Netlify-style preview builds before publishing.
 - **Change Requests (alpha).** Clients pin feedback on the live website; it arrives as a GitHub issue that "Copy prompt" hands to Claude Code, Codex, or Cursor.
 
-On the agent side, any coding agent can edit Decap's Markdown files, and that's true for GitCMS too. GitCMS adds a structured path for **content agents**: ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. Decap has no MCP server or AI integration layer.
+![GitCMS content board showing ideas, drafts, reviews, and published content tasks](/images/docs/screenshots/content-board-1280.webp)
+
+On the agent side, any coding agent can edit Decap's Markdown files, and that's true for GitCMS too. GitCMS adds a structured path for **content agents**: ChatGPT, Claude, and other MCP clients read and edit entries and [site data](/docs/features/site-data/), draft inside content tasks, and submit for review. A person publishes. Decap has no MCP server or AI integration layer.
 
 ## Content as code
 
@@ -224,3 +224,21 @@ If you believe in Markdown in Git but the site is run by clients, marketers, and
 **Zero-budget project that needs a Git CMS today:** Decap CMS is the right answer.
 
 **Marketing team publishing blog posts and case studies without Git:** GitCMS is the better fit.
+
+## FAQ
+
+### Is Decap CMS the same as Netlify CMS?
+
+Yes. Netlify CMS was renamed Decap CMS in 2023. It uses the same `config.yml` architecture, remains MIT-licensed, and now offers an optional hosted backend called Decap Turbo.
+
+### Do I need to move my Markdown files to switch from Decap CMS to GitCMS?
+
+No. Both read and write plain Markdown and data files directly in your GitHub repository. Connect your repo, run `npx create-gitcms@latest` to map collections, and delete your `/admin` folder once editors are publishing cleanly.
+
+### What if my repository is on GitLab or Bitbucket?
+
+Stay on Decap CMS (or Sveltia CMS for GitLab). GitCMS currently supports GitHub repositories only. For a wider comparison across Git hosts, see our [Decap CMS alternatives guide](/alternatives/decap-cms/) and [GitCMS pricing](/#pricing).
+
+### How does Decap Turbo compare to GitCMS?
+
+Decap Turbo (€19/month Pro for 1 site and 5 seats) adds hosted non-Git login, roles, and collection caching on top of Decap's existing widget form UI. GitCMS replaces the `/admin` widget form with a hosted document editor, inline review comments, and MCP access for AI agents.

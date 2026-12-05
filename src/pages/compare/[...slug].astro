@@ -8,6 +8,7 @@ import { card, prose } from '@/components/site/styles'
 import { formatDate } from '@/lib/format-date'
 import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
 import CostComparator from '@/components/sections/CostComparator.astro'
+import { extractFaqsFromMarkdown, faqGraphNode } from '@/lib/structured-data'
 
 export async function getStaticPaths() {
   const alternativeSlugs = new Set((await getCollection('alternatives')).map((entry) => entry.id.replace(/\.mdx?$/, '')))
@@ -22,8 +23,13 @@ export async function getStaticPaths() {
 }
 const { comparison, alternativeSlug } = Astro.props
 const { Content } = await render(comparison)
-const slug = comparison.id.replace(/\.mdx?$/, '')
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+const faqs = extractFaqsFromMarkdown(comparison.body ?? '')
+const seoTitle = comparison.data.title.includes(':')
+  ? comparison.data.title
+  : /\bGitCMS\b/i.test(comparison.data.title)
+    ? `${comparison.data.title}: Honest CMS Comparison`
+    : `${comparison.data.title} — GitCMS`
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -57,11 +63,12 @@ const structuredData = {
         },
       ],
     },
+    ...(faqs.length > 0 ? [faqGraphNode(faqs)] : []),
   ],
 }
 ---
 <MarketingLayout
-  title={`${comparison.data.title} — GitCMS`}
+  title={seoTitle}
   description={comparison.data.description}
   structuredData={structuredData}
 >

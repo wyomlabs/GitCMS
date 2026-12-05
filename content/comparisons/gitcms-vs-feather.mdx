@@ -14,11 +14,13 @@ GitCMS shares some of the same goals (a good writing experience for blogs, chang
 
 Both tools are for teams that want to publish without heavy infrastructure. The question is whether your content should live in Notion or in your repo.
 
-## What changed in 2026
+## Why Notion blog wrappers face a new tradeoff
 
-Feather is a hosted platform for Notion-powered blogs. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+Feather made a clear deal: pay monthly traffic-based fees so your team can turn Notion databases into a hosted blog without building a site. Coding agents changed half of that equation. Today, Claude Code, Codex, or Cursor can ship a branded Astro or Next.js site with marketing pages, blog, changelog, and docs in an afternoon.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
+Once you own that custom site, moving your blog onto a separate Notion wrapper splits your brand and adds recurring pageview billing. GitCMS keeps the Notion-familiar [visual editor](/features/visual-editor/) while storing every post in your repository, with [review before publish](/docs/features/editorial-workflow/) and [MCP agent drafting](/docs/ai-mcp/ai-overview/) included.
+
+![GitCMS visual Markdown editor showing frontmatter fields and rich formatting](/images/docs/screenshots/visual-editor-page-details-1280.webp)
 
 ## The short verdict
 
@@ -248,3 +250,21 @@ Feather is a bridge between Notion and a blog. GitCMS is the admin for your whol
 **Traffic is growing and pageview-based pricing is a concern:** GitCMS with your own host is more predictable.
 
 **Team wants AI agents drafting content with review before publish:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS charge by pageviews like Feather?
+
+No. Feather's pricing scales with traffic ($39/month for 10K pageviews up to $299/month for 500K pageviews). GitCMS uses a site license regardless of traffic, and your static blog hosts on Cloudflare Pages, Vercel, or Netlify. See [GitCMS pricing](/#pricing).
+
+### Can GitCMS feel familiar to writers used to Notion and Feather?
+
+Yes. GitCMS gives writers a document-style editor with slash commands, blocks, callouts, and typed frontmatter fields, while saving plain Markdown and MDX to your Git repository instead of locking content inside Notion databases.
+
+### When should I pick Feather over GitCMS?
+
+Pick Feather if your team refuses to leave Notion's workspace, only needs a standalone blog live in minutes, and wants built-in analytics and newsletter signup forms without touching a repository.
+
+### Can you host blog, docs, and marketing pages together with GitCMS?
+
+Yes. Unlike Feather, which is focused on blogs, GitCMS manages blog posts, documentation, changelogs, landing pages, and [site data](/docs/features/site-data/) inside one custom-coded repository.

@@ -14,13 +14,15 @@ GitCMS starts from a different place. It assumes the website is **code** — bui
 
 So the real question isn't "which CMS is better." It's whether your website should be a Webflow project or a codebase you own.
 
-## What changed in 2026
+## Why coding agents change the Webflow equation
 
 For years, choosing Webflow over a custom site was an easy call: building in code was slow and expensive, and Webflow gave designers and marketers a site they could run without developers.
 
 That trade has flipped. Coding agents like Claude Code, Codex, and Cursor now build custom sites in hours, and designers and growth teams iterate on pages directly in code. The result is fast, fully owned, portable across hosts, and keeps improving because an agent can keep working on it.
 
-What a custom-coded site doesn't come with is **the admin**: the place where marketing changes copy, publishes a case study, and reviews what an agent changed. That's Day Two, and for many teams it's the main reason they still pay for a builder. GitCMS gives a custom-coded site that admin, so you can keep the code and still hand the website to the people who run it.
+What a custom-coded site doesn't come with is **the admin**: the place where marketing changes copy, publishes a case study, updates navigation through [site data](/docs/features/site-data/), and reviews what an agent changed. That's Day Two, and for many [agencies](/for-agencies/) it's the main reason they still pay for a builder. GitCMS gives a custom-coded site that admin, so you can keep the code and still hand the website to the people who run it.
+
+![GitCMS inline review comments and approval workflow on a draft entry](/images/docs/screenshots/review-inline-comments-approval-1280.webp)
 
 ## The short verdict
 
@@ -178,3 +180,21 @@ GitCMS is better when the site is **already code**, or when you'd rather it be.
 **Startup whose site is a Next.js or Astro codebase and marketing needs to edit it:** GitCMS is the better fit.
 
 **AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+
+## FAQ
+
+### Does Webflow include review before publish on standard plans?
+
+No. Webflow's publishing approval workflows start on its Enterprise/Team tier ($2,500/month), whereas GitCMS includes [review before publish](/docs/features/editorial-workflow/) on every licensed site.
+
+### Can GitCMS edit layouts visually like Webflow Designer?
+
+No. GitCMS edits content (Markdown, MDX, frontmatter, and JSON/YAML site data) while layouts and components stay in code. That prevents clients from accidentally breaking design systems while developers or coding agents iterate on design.
+
+### How much do agencies save moving client sites off Webflow to Astro and GitCMS?
+
+Webflow bills a separate site plan ($25/month CMS) plus paid workspace seats for every client site. Moving to static hosting (usually free on Cloudflare Pages or Netlify) plus [GitCMS pricing](/#pricing) removes per-site monthly builder fees. See [Webflow alternatives](/alternatives/webflow/) for a full multi-site comparison.
+
+### Can you export a Webflow site directly into GitCMS?
+
+Webflow exports static HTML/CSS and CSVs for CMS items, not an Astro or Next.js codebase. Most teams use a coding agent to convert the design and CSV entries into clean components and Markdown files, then connect GitCMS via `npx create-gitcms@latest`.

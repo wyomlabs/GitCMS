@@ -14,13 +14,15 @@ So the question is not whether WordPress is proven. It is whether you still need
 
 For many content-heavy sites (marketing pages, blogs, docs, changelogs) WordPress means running a PHP application, a MySQL database, a plugin stack, and a security surface that needs ongoing maintenance. All to serve content that could live as Markdown files in a Git repository.
 
-## What changed in 2026
+## Why coding agents change the WordPress equation
 
 For two decades, choosing WordPress made sense for one reason: building a custom website in code was slow and expensive, and WordPress gave non-developers a way to run the site.
 
 That trade has flipped. Coding agents like Claude Code, Codex, and Cursor now build custom sites in hours, and designers, growth teams, and agencies iterate on pages directly in code. The result is faster, fully owned, and keeps improving because an agent can keep working on it. WordPress's share of the web is shrinking too: [W3Techs](https://w3techs.com/technologies/history_overview/content_management/all/y) measured it at 43.0% of all websites on 1 January 2026 and 39.5% on 28 October 2026.
 
-What a custom-coded site doesn't come with is **the admin**: a safe place for clients and marketers to change copy, publish posts, update the menu, and review what agents changed. That's Day Two, and for most agencies it's the main thing they still need WordPress for. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+What a custom-coded site doesn't come with is **the admin**: a safe place for clients and marketers to change copy, publish posts, update menus via [site data](/docs/features/site-data/), and review what agents changed. That's Day Two, and for most [agencies](/for-agencies/) it's the main thing they still need WordPress for. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+![GitCMS visual Markdown editor showing frontmatter fields and rich formatting](/images/docs/screenshots/visual-editor-page-details-1280.webp)
 
 ## The short verdict
 
@@ -237,3 +239,21 @@ No PHP. No MySQL. No plugin updates.
 **Marketing site, blog, and docs where clients edit copy, menus, and posts:** GitCMS is the better fit.
 
 **Team that wants AI agents drafting changes with review before publish:** GitCMS is the better fit.
+
+## FAQ
+
+### Can non-technical clients edit a GitCMS site as easily as wp-admin?
+
+Yes, for content. Clients sign in with Google, edit posts and pages in a document-style [visual editor](/features/visual-editor/), and update menus or footers through structured forms without touching Git, plugins, or theme layouts.
+
+### When should a site stay on WordPress instead of moving to GitCMS?
+
+Stay on WordPress if the site depends on WooCommerce, paid memberships, community forums, or a complex plugin ecosystem where dynamic server-side features matter more than static speed and code ownership.
+
+### How does migrating from WordPress to Astro and GitCMS work?
+
+Export your WordPress posts to Markdown, build or convert your theme into an [Astro](/git-based-cms-for-astro/) or Next.js site (a coding agent can handle the conversion cleanly), map old URLs with 301 redirects, and connect GitCMS via `npx create-gitcms@latest`. See [WordPress alternatives](/alternatives/wordpress/) and [GitCMS pricing](/#pricing).
+
+### Does GitCMS eliminate WordPress security and plugin maintenance?
+
+Yes. Because a GitCMS-managed site compiles to static files or your own framework app with no PHP runtime, MySQL database, or third-party WordPress plugins exposed to the web, routine plugin patching disappears.

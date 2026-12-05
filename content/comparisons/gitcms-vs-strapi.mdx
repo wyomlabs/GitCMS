@@ -14,13 +14,13 @@ But "open-source" and "self-hosted" do not mean "simple." Running Strapi means r
 
 GitCMS asks: if your content is text-heavy and your site is already in Git, why run a content server at all?
 
-## What changed in 2026
+## Self-hosted content server versus Git repository files
 
-Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. But in 2026, more and more websites are built and maintained by coding agents working directly in a repository.
+Strapi exists to give you a self-hosted Node.js API and relational database admin you fully control. That is the right tool when multiple applications need a custom backend with plugins, webhooks, and SQL tables. For a marketing site, blog, or docs hub maintained by coding agents in Git, running a Strapi server plus Postgres/MySQL adds a second source of truth and ongoing server maintenance that plain Markdown files avoid.
 
-That changes the math on a self-hosted content server. Content in Strapi is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Strapi's MCP server, generally available since September 2026, lets agents reach that content, but an agent building or changing a page still works across two systems.
+GitCMS keeps every entry and [site data](/docs/features/site-data/) file in your GitHub repository so coding agents work in one place, while marketers get a hosted [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP drafting](/docs/ai-mcp/ai-overview/) with no backend server to patch.
 
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+![GitCMS connected to an Astro website repository with detected collections](/images/docs/screenshots/framework-astro-setup-1280.webp)
 
 ## The short verdict
 
@@ -240,3 +240,21 @@ And one repository can hold several separately configured sites, so an agency or
 **Relational content with a database backend:** Strapi is the better fit.
 
 **Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+
+## FAQ
+
+### Is Strapi cheaper than GitCMS because Strapi is open source?
+
+Strapi's Community Edition is MIT-licensed and free to self-host, though you pay for server hosting, database hosting, upgrades, and maintenance (or Strapi Cloud starting at $15 to $99+/month). GitCMS requires no CMS server or database at all; see [GitCMS pricing](/#pricing).
+
+### When should I choose Strapi over GitCMS?
+
+Pick Strapi when you need a relational database backend, custom Node.js middleware and plugins, strict on-premises data residency, or a shared REST/GraphQL API serving mobile and web apps.
+
+### Can GitCMS replace Strapi for a blog, docs, and marketing site?
+
+Yes. If Strapi is only storing articles, docs, and page copy for one website, moving those entries to Markdown and JSON in Git removes your backend server and lets your frontend deploy statically. Read [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) for the full breakdown.
+
+### How does Strapi's MCP server compare to GitCMS's MCP server?
+
+Strapi's MCP server reads and writes records inside your Strapi backend database. GitCMS's MCP server drafts changes to Markdown, MDX, and site data directly into Git-backed content tasks that wait for human review before merging.

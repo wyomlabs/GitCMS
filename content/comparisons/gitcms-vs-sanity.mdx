@@ -14,13 +14,13 @@ But flexibility has a cost. And for content-heavy sites — docs, blogs, changel
 
 GitCMS is built for teams who answer "no."
 
-## What changed in 2026
+## Why teams replace Sanity with repo files
 
-Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. But in 2026, more and more websites are built and maintained by coding agents working directly in a repository.
+Sanity's Content Lake and GROQ API make sense when multiple mobile apps, storefronts, and websites share one relational data model. When a single website is built and iterated by coding agents inside Git, keeping blog posts and docs in Sanity creates a second source of truth. Even with Sanity's hosted MCP server, an agent still works across two systems, and every page load or build depends on an external API and CDN meter.
 
-That changes the math on a programmable content platform. Content in Sanity is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Sanity's hosted MCP server lets agents reach that content, but an agent building or changing a page still works across two systems.
+For content-heavy websites, keeping Markdown and MDX in the repo removes the sync layer completely. Coding agents see code and copy together, while GitCMS adds the [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP drafting](/docs/ai-mcp/ai-overview/) that teams used to adopt Sanity Studio for.
 
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+![GitCMS content board showing ideas, drafts, review, and published content tasks](/images/docs/screenshots/content-board-1280.webp)
 
 ## The short verdict
 
@@ -273,3 +273,21 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit in a vi
 **Structured content operations at scale with real-time collaboration:** Sanity is the better fit.
 
 **Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+
+## FAQ
+
+### When should I choose Sanity over GitCMS?
+
+Choose Sanity when multiple apps or channels consume the same relational content through an API, when you need GROQ queries and real-time multiplayer editing, or when your team wants to build a deeply customized React admin in Sanity Studio.
+
+### Does GitCMS charge for API requests or CDN bandwidth like Sanity?
+
+No. GitCMS writes plain Markdown, MDX, and JSON/YAML files straight into your GitHub repository, and your static host (Cloudflare Pages, Vercel, or Netlify) serves the built site. There is no content API or CMS bandwidth meter. See [GitCMS pricing](/#pricing) and [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/).
+
+### How does GitCMS handle structured data without Sanity's Content Lake?
+
+Collection entries use typed frontmatter fields, and standalone JSON, YAML, or TOML files (menus, footers, pricing tables, team lists) are edited as structured forms through [GitCMS site data](/docs/features/site-data/).
+
+### Can I migrate content out of Sanity into GitCMS?
+
+Yes. Export your Sanity documents to Markdown and JSON/YAML files inside your Astro or Next.js repository, verify the local build, and connect GitCMS with `npx create-gitcms@latest` so editors can manage those files visually.

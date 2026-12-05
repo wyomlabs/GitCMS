@@ -16,13 +16,13 @@ It is for teams whose content is fundamentally **text** — docs, blog posts, ch
 
 If your content is component-heavy, Storyblok is likely the better fit. If your content is text-heavy, keep reading.
 
-## What changed in 2026
+## Visual block composer versus code components plus repo content
 
-Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. But in 2026, more and more websites are built and maintained by coding agents working directly in a repository.
+Storyblok's signature feature is its Visual Editor: marketers drag and drop nested developer-defined blocks and see live previews while editing. That shines when marketing teams assemble unique landing-page layouts every week without developers. The downside shows up when coding agents maintain the site in Git: components live in your repository, while page content lives behind Storyblok's API.
 
-That changes the math on a visual, component-based headless CMS. Content in Storyblok is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Storyblok's hosted MCP server lets agents work in a space, but an agent building or changing a page still works across two systems: components in the repo, content in Storyblok.
+For sites where developers and coding agents own the components and marketers edit copy, posts, docs, and [site data](/docs/features/site-data/), keeping everything in Git removes the two-system split. GitCMS adds a [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/) directly over your repository files.
 
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+![GitCMS site data editor updating website navigation links in structured forms](/images/docs/screenshots/site-data-navigation-editor-1280.webp)
 
 ## The short verdict
 
@@ -263,3 +263,21 @@ Then a visual component CMS adds complexity without adding value. GitCMS gives y
 **Multi-language content with built-in localization management:** Storyblok is the better fit.
 
 **Agency handing a coded site to a client who should edit copy, not layouts:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS offer a drag-and-drop visual page builder like Storyblok?
+
+No. Storyblok lets marketers rearrange page sections and preview blocks live. GitCMS keeps layout and components in your codebase so clients and writers edit copy, posts, and [site data](/docs/features/site-data/) without breaking design consistency.
+
+### How does Storyblok pricing compare to GitCMS for agencies?
+
+Storyblok's team plans scale per space and seat (starting at €99/month for Growth and higher for multi-space agency needs). GitCMS uses a site license with no per-API-call fees and keeps hosting on your own stack; see [GitCMS pricing](/#pricing) and [GitCMS for agencies](/for-agencies/).
+
+### When is Storyblok clearly better than GitCMS?
+
+Choose Storyblok when non-technical marketers must compose arbitrary landing-page layouts from nested components, or when you need Storyblok's built-in visual localization workflow across many markets.
+
+### Can GitCMS handle multi-language sites like Storyblok?
+
+GitCMS supports per-site [locales and i18n](/docs/features/localization-i18n/) stored as localized files in your repository, though Storyblok has deeper built-in enterprise translation management.
