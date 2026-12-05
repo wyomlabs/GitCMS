@@ -1,0 +1,205 @@
+---
+title: 'GitCMS vs Notion Sites'
+description: 'Notion Sites publishes workspace pages fast, but they still look like docs. GitCMS adds a Notion-familiar editor and review workflow to a branded site you own.'
+competitor: 'Notion Sites'
+category: 'Docs and publishing platforms'
+cta: 'Keep the clean writing experience. Own the branded website.'
+lastReviewed: '2026-12-01'
+order: 22
+---
+
+Notion Sites is the fastest way to turn a Notion page into a public URL. For an internal handbook made public, a job board, or an early five-page resource hub, clicking Publish inside Notion beats spinning up a website project.
+
+The problem shows up the moment that site needs to represent your brand and convert visitors. Notion Sites still looks and behaves like a shared workspace document, with limited layout freedom, stacked custom-domain fees, and constrained technical SEO. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+Pick **Notion Sites** if you just want to publish Notion pages with zero setup. Pick **GitCMS** if you want a custom-coded, branded website that converts like a real product site while giving writers a Notion-familiar editor and review workflow.
+
+## The short verdict
+
+<Verdict>
+  <VerdictCompetitor title="Notion Sites">
+    - Your content already lives in Notion and looks fine as a clean document
+    - You want to publish an internal handbook, public wiki, or simple resource page in minutes
+    - You do not need custom landing-page layouts, design systems, or full technical SEO control
+    - Zero repository or hosting setup matters more than owning the frontend
+  </VerdictCompetitor>
+  <VerdictGitCMS>
+    - You want a branded Astro, Next.js, or custom-coded site that converts better than a shared doc
+    - You want blog, docs, changelog, and marketing pages under one design system and domain
+    - Writers need a browser editor without touching Git, with optional review before publish
+    - You want full technical SEO control, Git history, and MCP access for AI agents
+  </VerdictGitCMS>
+</Verdict>
+
+## Why teams outgrow Notion Sites
+
+People used to settle for Notion Sites (or Notion wrappers like [Feather](/compare/gitcms-vs-feather/) and Super.so) because building a custom branded website took weeks of engineering time. That tradeoff changed. With Claude Code, Codex, or Cursor, a founder or agency can build a fast, branded Astro or Next.js site in an afternoon, then run `npx create-gitcms@latest` so non-technical writers can edit it visually.
+
+Once the build is cheap, keeping a public marketing site inside Notion costs you on three fronts:
+
+- **Conversion and brand trust.** Visitors immediately recognize a Notion page. A custom-coded site lets you control hero layouts, interactive demos, pricing calculators, and CTAs built to convert.
+- **Content ownership.** With Notion Sites, your public site is locked inside Notion's workspace and publishing model. With GitCMS, every post, page, and [site data](/docs/features/site-data/) file lives as plain Markdown, MDX, JSON, or YAML in your GitHub repository.
+- **One site for everything.** Instead of splitting marketing pages on one host, a blog on Feather, and docs on Notion, one repository holds all of them under the same design system.
+
+## Design control and technical SEO
+
+Notion Sites includes search engine indexing and basic site customization, and simple Notion pages can certainly get indexed. Where Notion Sites hits a wall is serious search and answer-engine optimization:
+
+- **Structured data and metadata.** On a custom-coded site, your framework controls JSON-LD (`FAQPage`, `Article`, `SoftwareApplication`), canonical tags, Open Graph images, and `llms.txt`.
+- **URL structure and redirects.** Custom hosts like Cloudflare Pages, Vercel, or Netlify let you enforce clean paths, trailing slashes, and 301 redirect rules when pages move.
+- **Performance and Core Web Vitals.** Static HTML rendered by Astro or Next.js loads far faster than Notion's client-heavy page wrapper.
+
+GitCMS does not magically make a site rank on its own; your framework and writing do that. What GitCMS does is keep your layout code untouched while letting editors update titles, meta descriptions, posts, and navigation menus safely in the browser.
+
+![GitCMS site data editor updating website navigation links in structured forms](/images/docs/screenshots/site-data-navigation-editor-1280.webp)
+
+## Collaboration, review, and AI agents
+
+Notion is an excellent internal workspace for notes, comments, and team wikis. For a public website, however, workspace permissions and public subpages are easy to mix up, and edits to a published page go live directly without a dedicated website staging and approval queue.
+
+GitCMS separates internal brainstorming from website publishing:
+
+- **Document-style browser editor:** writers get slash commands, blocks, tables, and typed frontmatter fields that feel familiar to Notion users while saving clean Markdown and MDX to Git.
+- **Review before publish:** on review-mode sites, [content tasks](/docs/features/editorial-workflow/) group multi-page edits with inline comments and approval before anything goes live. Direct publish is also available for solo teams.
+- **MCP for AI agents:** ChatGPT, Claude, and other [MCP clients](/docs/ai-mcp/ai-overview/) draft entries and site data updates inside content tasks under scoped permissions, so a human approves before publishing.
+
+You do not have to abandon Notion internally. Many teams keep Notion for roadmaps and briefs, then publish the public website through GitCMS.
+
+## Feature comparison
+
+<FeatureTable
+  competitor="Notion Sites"
+  rows={[
+    {
+      category: 'Content storage',
+      gitcms: 'Markdown, MDX, and JSON/YAML data files in GitHub',
+      competitor: 'Notion workspace pages and databases',
+    },
+    {
+      category: 'Website setup',
+      gitcms: 'Bring an existing repo (or scaffold one with a coding agent)',
+      competitor: 'One-click publish from any Notion page',
+    },
+    {
+      category: 'Hosting',
+      gitcms: 'Your own host (Cloudflare, Vercel, Netlify)',
+      competitor: 'Included',
+    },
+    {
+      category: 'Design and conversion',
+      gitcms: 'Full control over custom templates, components, and CTAs',
+      competitor: 'Notion document layout with limited site customization',
+    },
+    {
+      category: 'Technical SEO',
+      gitcms: 'Full control over HTML, JSON-LD, redirects, and Core Web Vitals',
+      competitor: 'Search indexing and basic page metadata settings',
+    },
+    {
+      category: 'Writing experience',
+      gitcms: 'Document-style browser editor for configured site content',
+      competitor: 'Notion workspace editor',
+    },
+    {
+      category: 'Drafts and review',
+      gitcms: 'Content board, inline reviews, optional review before publish',
+      competitor: 'Workspace permissions; edits publish directly on live pages',
+    },
+    {
+      category: 'Custom domains',
+      gitcms: 'Free via your website host',
+      competitor: '$8/mo annual or $10/mo monthly per domain on paid plans',
+    },
+    {
+      category: 'Version history',
+      gitcms: 'Full Git commit diffs and blame',
+      competitor: 'Workspace page history (retention varies by plan)',
+    },
+    {
+      category: 'AI agent workflow',
+      gitcms: 'Scoped MCP drafting into reviewable website tasks',
+      competitor: 'Notion AI inside workspace pages',
+    },
+  ]}
+/>
+
+## Pricing
+
+<PricingCompare
+  competitorName="Notion Sites"
+  gitcms={{
+    note: 'One-time founding site license for the visual editor, review workflow, and MCP access. Static hosting and custom domains on Cloudflare Pages or Netlify are free.',
+  }}
+  competitor={{
+    free: 'Free publishing on a notion.site subdomain',
+    paid: 'Custom domain add-on is $8/mo billed annually ($10/mo monthly) per domain, on top of a paid Notion workspace plan',
+    note: 'Checked December 1, 2026. Workspace seat fees are billed separately from the custom domain add-on.',
+  }}
+/>
+
+On a free `notion.site` link, Notion Sites costs nothing. Once you add a paid Notion workspace plus `$96 to $120/year` per custom domain, you are paying recurring fees every year to keep your site on a doc layout. With a custom-coded site and GitCMS, your hosting and custom domain cost $0 on Cloudflare Pages or Netlify and you keep the code forever.
+
+## Where Notion Sites is genuinely better
+
+- **Live in two minutes.** Publish an existing workspace page with zero repository, framework, or deployment work.
+- **Single tool for internal docs made public.** Ideal for hiring pages, investor updates, or open company handbooks that already live in Notion.
+- **Built-in multiplayer collaboration.** Real-time co-editing and comments are native to Notion's core app.
+- **Free on `notion.site`.** If you don't need a custom domain or custom design, the cost is zero.
+
+## Where GitCMS is better
+
+- **Higher-converting branded websites.** Own every layout, component, and CTA instead of shipping pages that look like shared docs.
+- **Full technical SEO and speed.** Static HTML, structured JSON-LD, custom redirects, and fast Core Web Vitals under your framework.
+- **Editorial guardrails.** Separate public website drafts from internal notes with [review before publish](/docs/features/editorial-workflow/) and per-site roles.
+- **Agent-native workflows.** Coding agents update templates directly in Git, and MCP content agents draft posts for human approval.
+
+<Tradeoffs>
+  <p>Choosing GitCMS over Notion Sites involves real tradeoffs:</p>
+  <ul>
+    <li>GitCMS requires an actual website codebase and host; Notion Sites needs neither.</li>
+    <li>If your team refuses to leave Notion's workspace, a Notion-to-blog bridge like <a href="/compare/gitcms-vs-feather/">Feather</a> removes the editor switch (at the cost of ongoing traffic-based pricing and Notion lock-in).</li>
+    <li>For a quick 3-page internal resource shared externally, setting up Astro and GitCMS is more work than clicking Publish in Notion.</li>
+  </ul>
+  <p>For your main marketing site, blog, and docs, owning the branded site and pairing it with GitCMS beats living inside Notion's template box.</p>
+</Tradeoffs>
+
+## Decision by use case
+
+**Public handbook, job board, or quick internal wiki:** Notion Sites is the faster choice.
+
+**Branded marketing site, blog, and docs designed to convert:** Custom-coded site + GitCMS is the better fit.
+
+**SEO-focused content site needing JSON-LD, redirects, and fast load times:** Custom-coded site + GitCMS is the better fit.
+
+**Team already built an Astro or Next.js site with Claude Code or Cursor:** GitCMS connects directly without moving content into Notion.
+
+**Want AI agents drafting website updates with human approval:** GitCMS is the better fit.
+
+## How to move from Notion Sites to a custom website with GitCMS
+
+Notion exports pages and databases as Markdown, CSV, and HTML. Treat that export as raw content rather than a finished website:
+
+1. **Export only the pages meant to be public**, along with their embedded images.
+2. **Scaffold the branded frontend** in Astro or Next.js (a coding agent can turn your brand design and exported Markdown into clean collections in an afternoon; see [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/)).
+3. **Map URLs, metadata, and redirects** so existing indexed links keep working when you point your custom domain to the new host.
+4. **Connect GitCMS** via the [quick start guide](/docs/getting-started/quick-start/) and configure collections plus [site data](/docs/features/site-data/) so writers can edit without touching code.
+
+## FAQ
+
+### Is Notion Sites good for SEO?
+
+Notion Sites supports search engine indexing and basic page metadata, so pages can get indexed. However, compared with a custom-coded Astro or Next.js site, Notion Sites gives you much less control over JSON-LD structured data, custom 301 redirects, URL architecture, and Core Web Vitals performance.
+
+### Can I keep Notion for internal docs and use GitCMS for my public website?
+
+Yes. That is one of the cleanest setups: keep Notion as your internal wiki and planning workspace, and keep your public marketing site, blog, and docs in Git with GitCMS so public content gets custom branding, technical SEO, and review before publish.
+
+### How much does a custom domain cost on Notion Sites vs GitCMS?
+
+Notion Sites charges $8/month billed annually ($10/month monthly) per custom domain on top of a paid Notion workspace plan. With GitCMS, your custom domain connects directly to your static host (Cloudflare Pages, Vercel, or Netlify, usually free) alongside your [GitCMS site license](/#pricing).
+
+### How do I move off Notion Sites without losing search rankings?
+
+Export your public Markdown and assets into a Git-backed framework, match your old URL slugs or add 301 redirects on your host for any changed paths, preserve title tags and meta descriptions, and verify the new sitemap before switching DNS.
+
+Disclosure: I build GitCMS. Notion Sites availability, publishing, custom-domain pricing, and export details were checked against Notion's official help documentation on December 1, 2026.

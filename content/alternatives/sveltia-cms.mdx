@@ -1,0 +1,212 @@
+---
+title: 'Best Sveltia CMS Alternatives for Git-Backed Sites (2027)'
+description: 'Compare five Sveltia CMS alternatives on hosted operations, non-GitHub client access, editorial review, GitLab support, i18n, and migrating off config.yml.'
+competitor: 'Sveltia CMS'
+cta: 'Keep your Git workflow. Pick the admin your team and clients will actually use.'
+lastReviewed: '2026-12-01'
+order: 9
+---
+
+**The short answer:** pick **GitCMS** if your site is on GitHub and you want a hosted document editor, grouped content tasks, Google sign-in for clients, and MCP agent drafting without operating an admin or Additions server. Pick **Decap CMS** if you want the closest `config.yml` and multi-Git-host parity (with optional Decap Turbo login). Pick **Pages CMS** for a smaller GitHub-only YAML setup, **Keystatic** for TypeScript schemas and local editing, and **CloudCannon** for click-to-edit on rendered pages.
+
+Sveltia CMS is the fastest, cleanest open-source successor to Decap CMS (formerly Netlify CMS). Its capabilities are also broader than older write-ups suggest: it supports branch editorial workflows, first-class i18n, an official documentation MCP server, and an optional self-hosted Additions service for team roles and comments. Teams look for Sveltia alternatives when self-hosting auth and team infrastructure, or handing a form-based admin to non-technical clients, stops being worth the upkeep.
+
+## Why teams look for Sveltia CMS alternatives
+
+### Self-hosted Additions still means you run the server
+
+Sveltia's browser admin deploys as a static bundle, and its optional **Additions** service (free and self-hosted) adds team accounts, roles, entry locks, and comments for GitHub setups. That closes a real gap for agencies, but it also means your team deploys, secures, and updates an extra service. A hosted CMS trades that ongoing maintenance for a license or subscription.
+
+### Form widgets versus a document editor for clients
+
+Even with Sveltia's modernized UI, the editing model inherits Decap's stack of YAML-configured widgets. Developers and structured-data editors like it. Clients and marketers writing long blog posts, docs, and landing pages often prefer a document-style editor with grouped multi-file review tasks instead of editing one YAML entry at a time.
+
+### Sveltia's MCP server is for docs, not content editing
+
+Sveltia publishes an official documentation MCP server, an Agent Skill, and plain-text docs so coding assistants can configure and debug `config.yml`. That is great for developer setup, but it does not let ChatGPT or Claude connect to your site, draft a blog post, and submit it for human approval. Compare what the MCP server is actually allowed to do before picking a tool for AI workflows.
+
+### Check Git provider and i18n requirements before moving
+
+Sveltia supports GitHub, GitLab, and Gitea/Forgejo, and has stronger built-in internationalization than most Git CMSs. GitCMS and Pages CMS are GitHub-only. Do not switch off Sveltia if GitLab support or Sveltia's i18n model is a hard requirement unless you are deliberately changing that stack.
+
+## How we ranked them
+
+I build GitCMS, so treat this ranking as a founder's opinion centered on agencies and teams running GitHub-backed client websites. If open source, GitLab, or zero budget is mandatory, Decap CMS moves to the top. We weighed four criteria:
+
+1. **Zero CMS infrastructure to run.** Hosted login, roles, and editor updates without deploying OAuth helpers or Additions.
+2. **Client-friendly editing and review.** Non-technical editors sign in without Git accounts and submit grouped changes for approval.
+3. **Real content-editing AI access.** Agents draft content inside review rules, not just search CMS docs.
+4. **Migration effort from `config.yml`.** How cleanly your existing Markdown, frontmatter, and media carry over.
+
+Facts and vendor pricing were checked on December 1, 2026.
+
+| Tool | Hosted without self-ops | Client login without Git | Git providers | AI content workflow |
+| --- | --- | --- | --- | --- |
+| **1. GitCMS** | ✓ Hosted app | ✓ Google sign-in | GitHub only | ✓ Authenticated MCP content tasks |
+| **2. Decap CMS** | With Decap Turbo | With Decap Turbo | GitHub, GitLab, Bitbucket, Azure, Gitea | None built in |
+| **3. Pages CMS** | ✓ Hosted (or self-host) | ✓ Email invites | GitHub only | Hosted REST/MCP (usage limits) |
+| **4. Keystatic** | Admin in app + Cloud | With Keystatic Cloud | GitHub + local mode | None built in |
+| **5. CloudCannon** | ✓ Hosted + builds site | ✓ Invited editors | GitHub, GitLab, Bitbucket | Plain files for coding agents |
+
+## The best Sveltia CMS alternatives, ranked
+
+<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" pick="Best hosted alternative for GitHub client sites" bestFor="Agencies and teams on GitHub that want hosted client editing, review before publish, and content MCP" pricing="Free to connect and preview; paid site license (see pricing)">
+
+GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+The practical difference from Sveltia CMS is who operates the workflow and how editors interact with it. GitCMS hosts the document-style [visual editor](/features/visual-editor/), handles [site-scoped roles and Google sign-in](/docs/features/access-control/), and bundles edits across Markdown, MDX, and site data into [content tasks](/docs/features/editorial-workflow/). With review before publish enabled, human and [MCP agent](/docs/ai-mcp/ai-overview/) drafts wait for inline approval before merging. Direct publish is also available when you want immediate saves.
+
+![GitCMS member invite dialog showing site-scoped roles and access control](/images/docs/screenshots/invite-member-role-site-access-1280.webp)
+
+<Strengths>
+
+- No `/admin` bundle, OAuth proxy, or self-hosted Additions service to deploy and maintain.
+- Document-style writing experience with grouped multi-file content tasks and inline editor reviews.
+- Authenticated MCP server lets ChatGPT and Claude draft entries and site data under site permissions.
+- Per-site locales and multi-site monorepo support configured with `npx create-gitcms@latest`.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only: cannot replace Sveltia on GitLab, Gitea, or Forgejo repositories.
+- Paid hosted product, not a free MIT package you can self-host.
+- Sveltia's `config.yml` does not import directly; you configure collections in `.gitcms/`.
+
+</Limits>
+
+**Choose it if** your sites live on GitHub and maintaining self-hosted auth, Additions, or client onboarding has become recurring agency overhead. [See GitCMS pricing](/#pricing) or read [GitCMS for agencies](/for-agencies/).
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Decap CMS" bestFor="Teams leaving Sveltia who want config.yml familiarity, stable releases, or broader Git host support" pricing="Free (MIT); Decap Turbo free for 1 site/1 seat, Pro €19/mo (1 site, 5 seats)" compareHref="/compare/gitcms-vs-decap-cms/">
+
+Because Sveltia was designed around Decap's configuration format, Decap CMS (formerly Netlify CMS) is the lowest-friction switch if you want a stable major-version release or need Bitbucket or Azure support. Decap Turbo also provides a hosted login and caching option so you don't have to self-host Sveltia Additions for non-GitHub editors.
+
+<Strengths>
+
+- Closest `config.yml` compatibility with Sveltia, plus branch editorial workflows.
+- Broadest Git backend support: GitHub, GitLab, Bitbucket, Azure, and Gitea/Forgejo.
+- Optional Decap Turbo hosted backend removes self-hosted OAuth and speeds up large collections.
+
+</Strengths>
+
+<Limits>
+
+- Slower collection loading and older widget UX than Sveltia unless paired with Decap Turbo.
+- Not every Sveltia extension, widget option, or i18n convenience translates back 1:1.
+- No MCP server for AI agents.
+
+</Limits>
+
+**Choose it if** you want to stay in the open-source `config.yml` ecosystem with a hosted backend option or need Bitbucket/Azure. See [Decap CMS alternatives](/alternatives/decap-cms/).
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Pages CMS" bestFor="GitHub sites that want a hosted editor with a simpler YAML config than Sveltia" pricing="Hosted Free or Pro ($29/repo/mo or $288/yr); self-hostable MIT core" compareHref="/compare/gitcms-vs-pages-cms/">
+
+Pages CMS swaps Sveltia's Decap-style `config.yml` for a compact `.pages.yml` file and a hosted GitHub editor. Its hosted setup can import existing Decap or Sveltia configs as a starting point, and unlike Sveltia's documentation-only MCP, hosted Pages CMS provides REST and MCP endpoints that operate on content (within plan allowances).
+
+<Strengths>
+
+- Hosted editor with email collaborators on the Free plan, no OAuth proxy required.
+- Can import Sveltia or Decap YAML configs as a migration starting point.
+- Hosted REST and MCP integrations for content operations.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only; drops Sveltia's GitLab and Gitea/Forgejo support.
+- No built-in editorial review board; granular roles and branch restrictions require Pro ($29/repo/mo).
+- Lighter i18n and field configuration than Sveltia.
+
+</Limits>
+
+**Choose it if** you want a simple hosted GitHub editor without running auth or Additions. Read [Pages CMS alternatives](/alternatives/pages-cms/).
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Keystatic" bestFor="Astro, Next.js, or Remix developers who prefer TypeScript schemas and local mode over YAML" pricing="Free (MIT); Keystatic Cloud free for 3 users, Pro from $10/mo + $5/extra user" compareHref="/compare/gitcms-vs-keystatic/">
+
+If you are leaving Sveltia because YAML config files feel fragile next to a typed codebase, Keystatic moves content schemas into TypeScript inside your app and adds offline local editing plus a typed Reader API.
+
+<Strengths>
+
+- TypeScript collection and singleton schemas with a typed build-time Reader API.
+- Local mode edits repository files directly on disk during development.
+- Keystatic Cloud supports up to 3 non-GitHub editors on its free tier.
+
+</Strengths>
+
+<Limits>
+
+- Embeds the admin inside Astro, Next.js, or Remix rather than running as a framework-agnostic `/admin`.
+- GitHub only (plus local mode); no GitLab or Gitea support.
+- Branch picker rather than Sveltia's editorial workflow columns.
+
+</Limits>
+
+**Choose it if** developers own the site and want schema-as-code instead of YAML. See [Keystatic alternatives](/alternatives/keystatic/).
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="CloudCannon" bestFor="Teams replacing Sveltia's form widgets with visual editing on the rendered page" pricing="Standard $55/mo for 3 users ($49 billed yearly); extra users $10/mo" compareHref="/compare/gitcms-vs-cloudcannon/">
+
+CloudCannon keeps your Git backend (including GitHub, GitLab, and Bitbucket) while replacing form-based editing with click-to-edit on the built website. It is the clearest upgrade when clients want to see layout changes live as they type.
+
+<Strengths>
+
+- Visual on-page editing plus structured data editors across major static site generators.
+- Keeps GitLab and Bitbucket support if you rely on non-GitHub repositories.
+- Managed hosting, previews, and agency partner tooling with no self-hosted auth.
+
+</Strengths>
+
+<Limits>
+
+- Starts at $49 to $55/mo with no free tier, a steep jump from free open-source Sveltia.
+- Visual editing requires CloudCannon to build your site and editable-region markup.
+- Branching review workflows require the Team plan.
+
+</Limits>
+
+**Choose it if** on-page visual editing matters more than keeping a free, self-managed admin. Read [CloudCannon alternatives](/alternatives/cloudcannon/).
+
+</AlternativePick>
+
+## Migration checklist for leaving Sveltia CMS
+
+Your content files and Git history stay intact. Plan the move around configuration, backends, and any Additions state:
+
+1. **Back up `config.yml`, auth settings, and backend details.** Confirm the replacement supports your Git host (especially if you use GitLab or Gitea/Forgejo) and publishing mode before making changes.
+2. **Inventory Sveltia Additions separately.** Roles, comments, entry locks, and team accounts live in your Additions deployment, not inside your Markdown files.
+3. **Map collections, media paths, relations, and i18n.** For GitCMS, connect the GitHub repo and run `npx create-gitcms@latest`, then verify locale folders and field mappings against `config.yml`.
+4. **Test one localized and media-heavy entry on a branch.** Rebuild the site and verify URLs, language variants, frontmatter formatting, and image paths match production.
+5. **Retire `/admin` and Additions after a real publish cycle.** Keep the old admin running until editors have drafted, reviewed, and published successfully in the new CMS.
+
+Read [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/) for a deeper side-by-side view and check the [roles and access guide](/docs/features/access-control/) for client permissions.
+
+## When to stay on Sveltia CMS
+
+Stay on Sveltia if it already works for your team, if you require open-source software you control completely, if your repositories live on GitLab or Gitea/Forgejo, or if you rely heavily on Sveltia's built-in i18n. Switch only when hosting auth/Additions, client writing UX, or content-editing MCP workflows have become real friction.
+
+## FAQ
+
+### Is Sveltia CMS production ready?
+
+Sveltia CMS is actively maintained with frequent releases and covers Decap CMS's core feature set, including editorial workflows and nested collections. It is still pre-1.0, so check its release notes before pinning critical client sites without testing updates first.
+
+### Does Sveltia CMS support GitLab and Gitea?
+
+Yes. Sveltia documents backends for GitHub, GitLab, and Gitea/Forgejo, with editorial workflow support depending on the backend. If you rely on GitLab or Gitea, avoid GitHub-only replacements like GitCMS or Pages CMS unless you plan to move repositories too.
+
+### How does Sveltia Additions work for non-technical editors?
+
+Sveltia Additions is a free, self-hosted companion service for GitHub-backed Sveltia sites that adds team accounts, roles, entry locks, and comments. It lets teams add collaboration without paying for SaaS, in exchange for deploying and maintaining the service yourself.
+
+### Can Sveltia's MCP server draft or publish blog posts?
+
+No. Sveltia's official MCP server reads and searches Sveltia CMS documentation to help coding assistants configure and troubleshoot the CMS. To have ChatGPT or Claude draft entries and submit them for approval, you need a content-editing MCP server such as GitCMS or hosted Pages CMS.
+
+**Research basis:** Sveltia CMS Getting Started, Editorial Workflow, GitHub/GitLab backends, Additions, and Working with AI documentation; Decap CMS and Decap Turbo docs; Pages CMS pricing and MCP docs; Keystatic and CloudCannon official docs. Checked December 1, 2026.
