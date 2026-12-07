@@ -72,6 +72,21 @@
       "highlight": "GitCMS’s Notion-like editor is super simple to work with.",
       "quote": "GitCMS’s Notion-like editor is super simple to work with.",
       "approved": true
+    },
+    {
+      "approved": false,
+      "id": "belleau",
+      "name": "Belleau Studio",
+      "role": "Web Designer",
+      "persona": "agency",
+      "context": "Design studio",
+      "avatarSrc": "/images/landing/users/louis-belleau-studio.avif",
+      "site": {
+        "label": "Belleau Studio",
+        "href": "https://belleau.studio/"
+      },
+      "highlight": "Since AI has changed how I build and maintain websites, I've been looking for a CMS that fits that new way of working, and GitCMS is it.",
+      "quote": "AI has changed how I build websites, and GitCMS fits that new way of working. I can ask Claude to make a change or do it myself in the editor, and either way it lands as a draft I review before it goes live. Every change is saved in the site's GitHub repo, and I run three sites on it."
     }
   ]
 }
