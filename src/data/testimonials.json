@@ -1,18 +1,19 @@
 {
   "items": [
     {
-      "id": "phil",
-      "name": "Phil Henry",
-      "role": "Founder",
-      "site": {
-        "label": "WebSynergetics"
-      },
-      "avatarSrc": "/images/landing/users/phil-henry.webp",
-      "context": "Agency handoff",
+      "approved": true,
+      "id": "belleau",
+      "name": "Belleau Studio",
+      "role": "Web Designer",
       "persona": "agency",
-      "highlight": "Colleagues asked, “Can’t we do it like WordPress?” Now I say, “Yes, but better, with Astro.”",
-      "quote": "Before GitCMS, my Markdown-averse colleagues would send content for placement and then ask, “Can’t we do it like WordPress?” With GitCMS I can say, “Yes, but better, with Astro.” Now I don’t get involved until final editing and publishing.",
-      "approved": true
+      "context": "Design studio",
+      "avatarSrc": "/images/landing/users/louis-belleau-studio.avif",
+      "site": {
+        "label": "Belleau Studio",
+        "href": "https://belleau.studio/"
+      },
+      "highlight": "Since AI has changed how I build and maintain websites, I've been looking for a CMS that fits that new way of working, and GitCMS is it.",
+      "quote": "AI has changed how I build websites, and GitCMS fits that new way of working. I can ask Claude to make a change or do it myself in the editor, and either way it lands as a draft I review before it goes live. Every change is saved in the site's GitHub repo, and I run three sites on it."
     },
     {
       "id": "nicole",
@@ -45,6 +46,20 @@
       "approved": true
     },
     {
+      "id": "chinmay",
+      "name": "Chinmay Joshi",
+      "role": "CTO",
+      "site": {
+        "label": "ACTUAL Inc"
+      },
+      "avatarSrc": "/images/landing/users/chinmay-joshi.webp",
+      "context": "Startup team",
+      "persona": "startup",
+      "highlight": "GitCMS’s Notion-like editor is super simple to work with.",
+      "quote": "GitCMS’s Notion-like editor is super simple to work with.",
+      "approved": true
+    },
+    {
       "id": "sandra",
       "name": "Sandra Vu",
       "role": "Co-founder",
@@ -60,33 +75,18 @@
       "approved": true
     },
     {
-      "id": "chinmay",
-      "name": "Chinmay Joshi",
-      "role": "CTO",
+      "id": "phil",
+      "name": "Phil Henry",
+      "role": "Founder",
       "site": {
-        "label": "ACTUAL Inc"
+        "label": "WebSynergetics"
       },
-      "avatarSrc": "/images/landing/users/chinmay-joshi.webp",
-      "context": "Startup team",
-      "persona": "startup",
-      "highlight": "GitCMS’s Notion-like editor is super simple to work with.",
-      "quote": "GitCMS’s Notion-like editor is super simple to work with.",
-      "approved": true
-    },
-    {
-      "approved": true,
-      "id": "belleau",
-      "name": "Belleau Studio",
-      "role": "Web Designer",
+      "avatarSrc": "/images/landing/users/phil-henry.webp",
+      "context": "Agency handoff",
       "persona": "agency",
-      "context": "Design studio",
-      "avatarSrc": "/images/landing/users/louis-belleau-studio.avif",
-      "site": {
-        "label": "Belleau Studio",
-        "href": "https://belleau.studio/"
-      },
-      "highlight": "Since AI has changed how I build and maintain websites, I've been looking for a CMS that fits that new way of working, and GitCMS is it.",
-      "quote": "AI has changed how I build websites, and GitCMS fits that new way of working. I can ask Claude to make a change or do it myself in the editor, and either way it lands as a draft I review before it goes live. Every change is saved in the site's GitHub repo, and I run three sites on it."
+      "highlight": "Colleagues asked, “Can’t we do it like WordPress?” Now I say, “Yes, but better, with Astro.”",
+      "quote": "Before GitCMS, my Markdown-averse colleagues would send content for placement and then ask, “Can’t we do it like WordPress?” With GitCMS I can say, “Yes, but better, with Astro.” Now I don’t get involved until final editing and publishing.",
+      "approved": true
     }
   ]
 }
