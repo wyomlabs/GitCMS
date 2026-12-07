@@ -74,7 +74,7 @@
       "approved": true
     },
     {
-      "approved": false,
+      "approved": true,
       "id": "belleau",
       "name": "Belleau Studio",
       "role": "Web Designer",
