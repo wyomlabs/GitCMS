@@ -1,0 +1,61 @@
+---
+title: GitCMS v1.9
+version: v1.9.0
+date: 2026-12-07
+description: GitCMS v1.9 adds scheduled publishing, a content calendar, a Home that shows what's due, AI skills for your connected agents, and Cloudflare and Vercel previews.
+---
+
+GitCMS v1.9 helps you run the week ahead: schedule a publish, plan work on a calendar, and see what needs you today. Your AI agents get skills to follow, too.
+
+## What's new
+
+**Schedule a publish**
+
+A task in Review can publish at a time you choose. Open **Publish** and choose **Schedule…**, or **Submit and schedule…** from a draft. Pick a date, a time, and a time zone. GitCMS publishes exactly the version you scheduled.
+
+Until then you can **Change time…**, **Publish now**, or **Unschedule**. A few rules keep it safe:
+
+- Scheduling needs permission to publish.
+- On sites that require approval, it publishes only if it was approved before the time. An agent can never skip an approval.
+- If someone saves a change afterwards, the schedule shows **Paused**, and one click schedules it again.
+- If a publish can't go through, GitCMS retries, then shows **Didn't publish**.
+
+There are no email alerts for schedules yet.
+
+**Plan the work on a calendar**
+
+Ideas, drafts, and reviews can carry a planned date. It's a target, and triggers nothing by itself. Set it from **Plan for…** under the task's title.
+
+**Content tasks** has **Board** and **Calendar** views. Drag a task from the **Unplanned** tray onto a day to plan it.
+
+**A Home that shows what's due**
+
+![The site Home in GitCMS, with recent updates, search performance, site suggestions, and AI skills](/images/changelog/v1-9-home.webp)
+
+Each site's Home now leads with the work:
+
+- **Coming up**: the next seven days of dated tasks.
+- **Needs attention**: schedules that paused or didn't publish, scheduled tasks due within a day that still need approval, and planned tasks that are overdue.
+- What's in progress, and what was recently published.
+
+**Skills for your AI agents**
+
+On a site's **AI & Skills** page, write a workflow once (a name, a description, and the steps) and every connected agent reads it before starting work. A starter library has 11 content SEO workflows to add, such as a title rewrite, a blog refresher, and internal linking.
+
+Skills work in any agent connected to GitCMS, including ChatGPT and Claude. You don't need a coding agent.
+
+**Previews from Cloudflare and Vercel**
+
+Draft previews are now found for Cloudflare Pages, Cloudflare Workers Builds, and more Vercel projects. Open a task's preview in a new tab from its **Checks** panel once it's ready.
+
+Previews behind Vercel Deployment Protection or Cloudflare Access still show the host's sign-in page.
+
+**Find things faster**
+
+The command palette shows a preview of what you've selected, finds a task by its number with `#`, and opens a result in a new tab with ⌘/Ctrl+Enter.
+
+**Add site** lists every website in each repository, the ones already set up and the new ones. Lists in site data can be reordered by dragging.
+
+---
+
+[Try GitCMS →](https://gitcms.dev)
