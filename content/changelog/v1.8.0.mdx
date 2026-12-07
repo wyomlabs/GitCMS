@@ -1,0 +1,72 @@
+---
+title: GitCMS v1.8
+version: v1.8.0
+date: 2026-12-07
+description: GitCMS v1.8 adds scheduled publishing, planned dates with a calendar, a Home that shows what's due, AI skills your agents read before they start, and previews for Cloudflare and Vercel.
+---
+
+GitCMS v1.8 is about the week ahead: what's planned, what's scheduled, and what needs you today.
+
+## What's new
+
+**Schedule a publish**
+
+A task in Review can be scheduled to publish at a time you choose. Open **Publish** and choose **Schedule…**, or **Submit and schedule…** from a draft. Pick a date, a time (09:00, 12:00, 17:00 or your own) and a time zone. GitCMS publishes exactly the version you scheduled.
+
+Once it's scheduled you can **Change time…**, **Publish now** or **Unschedule**. A few rules keep it safe:
+
+- Scheduling needs the right to publish, and a time at least two minutes away.
+- On sites that require approval, it publishes only if it was approved before the time. An agent can never skip an approval.
+- If someone saves a change after it was scheduled, the schedule shows **Paused**, and one click schedules it again.
+- If a publish can't go through, GitCMS retries, then shows **Didn't publish**.
+
+There are no email alerts for schedules yet.
+
+**Plan the work on a calendar**
+
+Ideas, drafts and reviews can carry a planned date. It's a target, and triggers nothing by itself. A task's date sits under its title, where it reads **Plan for…** until you set one.
+
+**Content tasks** now has **Board** and **Calendar** views. The calendar has an **Unplanned** tray; drag a task onto a day to plan it.
+
+**A Home that shows what's due**
+
+![The site Home in GitCMS, with recent updates, search performance, site suggestions and AI skills](/images/changelog/v1-8-home.webp)
+
+Each site's Home now leads with the work:
+
+- **Coming up**: the next seven days of dated tasks, with a link to the calendar.
+- **Needs attention**: schedules that paused or didn't publish, scheduled tasks due within a day that still need approval, and planned tasks that are overdue.
+- **In progress** by stage, and what was recently published.
+- A search card, once Google Search Console is connected.
+
+The sidebar is reordered around everyday work, and long lists of collections and site data fold away under **more**.
+
+**AI & Skills**
+
+Every site has an **AI & Skills** page. A skill is a workflow you write once (a name, a description and the steps) that connected agents read before they start work. A starter library has 11 content SEO workflows to add, such as a title rewrite, a blog refresher and internal linking.
+
+Skills work in any agent connected to GitCMS, including ChatGPT and Claude; you don't need a coding agent. The page also has your connector address, setup guides and the agents already connected. A site can have up to 50 skills, and writing them needs permission to manage the site.
+
+**A faster command palette**
+
+The palette shows a preview of what you've selected, filters by where to look, finds a task by its number with `#`, and opens a result in a new tab with ⌘/Ctrl+Enter.
+
+**Add site lists every website**
+
+**Add site** shows each repository's websites, the ones already set up and the new ones, with **Open**, **Add**, or **Preview** for public repositories. Websites pushed from outside GitCMS appear within about a minute.
+
+Setup also reads more of what your site declares, including Astro content collections, Docusaurus, Hugo, Jekyll and Fumadocs configuration. Loose pages become one **Pages** collection, and Hugo menus and Jekyll settings become site data.
+
+**Previews from Cloudflare and Vercel**
+
+Draft previews are now found for Cloudflare Pages, Cloudflare Workers Builds, and Vercel projects that don't send deployment events. A task's **Checks** panel has a button to open its preview in a new tab once it's ready.
+
+Previews behind Vercel Deployment Protection or Cloudflare Access still show the host's sign-in page.
+
+**Smaller things**
+
+Media folders are short tiles in a row above the files, so they no longer take the space of a file.
+
+---
+
+[Try GitCMS →](https://gitcms.dev)
