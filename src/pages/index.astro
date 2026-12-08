@@ -12,7 +12,7 @@ import CtaBand from '@/components/site/CtaBand.astro'
 import { card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
-import { FOUNDING_LICENSE } from '@/lib/pricing-plans'
+import { PLANS } from '@/lib/pricing-plans'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
@@ -27,7 +27,6 @@ import Testimonials from '@/components/sections/Testimonials.astro'
 import CostComparator from '@/components/sections/CostComparator.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
-import FoundingLicenseOffer from '@/components/sections/FoundingLicenseOffer.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
@@ -48,8 +47,8 @@ const tones: Record<string, string> = {
   orange: 'bg-white border border-neutral-200',
 }
 
-// The FAQ markup matches the questions on the page. The only offer is the
-// founding license: the monthly plans in the table can't be bought yet.
+// The FAQ markup matches the questions on the page. The offers are the plans
+// in the pricing table.
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -62,13 +61,14 @@ const structuredData = {
       operatingSystem: 'Web',
       description: DEFAULT_SEO_DESCRIPTION,
       publisher: { '@id': `${SITE_URL}/#organization` },
-      offers: {
+      offers: PLANS.map((plan) => ({
         '@type': 'Offer',
-        name: 'Founding site license',
-        price: FOUNDING_LICENSE.sitePrice,
+        name: plan.name,
+        description: plan.tagline,
+        price: plan.monthlyPrice,
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-      },
+      })),
     },
     { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS).mainEntity },
   ],
@@ -328,10 +328,10 @@ const structuredData = {
 
   <!-- Pricing -->
   <Section id="pricing">
-    <SectionHeading eyebrow="Pricing" icon={Rocket} title="Pay for sites, not seats" description="Unlimited people and agents on paid plans. Bring your own AI; we don’t resell credits." />
-    <div class="mt-16"><FoundingLicenseOffer /></div>
-    <p class="mt-12 flex items-center justify-center gap-2 text-[13px] font-medium text-neutral-500"><span class="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5">Monthly plans · coming for new sites</span></p>
-    <div class:list={['mt-4 p-5 sm:p-8', card]}><PricingTable /></div>
+    <SectionHeading eyebrow="Pricing" icon={Rocket} title="Pay for sites, not seats" description="Reviewers and clients are always free. Bring your own AI; we don’t resell credits.">
+      <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
 
   <!-- FAQ -->
