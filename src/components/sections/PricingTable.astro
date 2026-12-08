@@ -17,14 +17,15 @@ const primary = dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-ne
 const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50'
 ---
 <div class="overflow-x-auto">
-  <table class="w-full min-w-[720px] border-collapse text-sm">
+  <!-- Fixed layout: the four plans get equal columns, whatever their text. -->
+  <table class="w-full min-w-[720px] table-fixed border-collapse text-sm">
     <thead>
       <tr>
         <th class="w-[28%]"></th>
         {PRICING_PLANS.map((plan) => (
-          <th class:list={['px-4 pb-5 pt-5 text-left align-top font-normal', plan.key === highlight && (dark ? 'rounded-t-xl bg-white/[0.06]' : 'rounded-t-xl bg-neutral-50')]}>
+          <th class:list={['w-[18%] px-4 pb-5 pt-5 text-left align-top font-normal', plan.key === highlight && (dark ? 'rounded-t-xl bg-white/[0.06]' : 'rounded-t-xl bg-neutral-50')]}>
             <div class:list={['text-sm font-medium', dark ? 'text-white' : 'text-neutral-900']}>{plan.name}</div>
-            <div class:list={['mt-2 text-[28px] font-semibold tracking-tight', dark ? 'text-white' : 'text-neutral-900']}>
+            <div class:list={['mt-2 whitespace-nowrap text-[28px] font-semibold tracking-tight', dark ? 'text-white' : 'text-neutral-900']}>
               {plan.monthlyPrice === 0 ? '$0' : `$${plan.monthlyPrice}`}
               <span class:list={['text-sm font-normal', muted]}>{plan.key === 'agency' ? '/mo' : plan.monthlyPrice === 0 ? '' : '/site/mo'}</span>
             </div>
