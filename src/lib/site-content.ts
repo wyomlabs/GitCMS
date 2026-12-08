@@ -4,7 +4,7 @@
 // B and C (pages/redesign/_b, _c) still read a few of these until deleted.
 import homepageData from '@/data/homepage.json'
 import { EYEBROW_CATEGORY } from '@/lib/positioning'
-import { UPCOMING_PLANS } from '@/lib/pricing-plans'
+import { PLANS } from '@/lib/pricing-plans'
 
 export const CATEGORY = EYEBROW_CATEGORY
 
@@ -110,20 +110,22 @@ export const FRAMEWORKS = [
 
 type PlanCell = string | boolean
 
-export const PRICING_PLANS = UPCOMING_PLANS
+export const PRICING_PLANS = PLANS
 
+/** What each plan has, as the product's plan catalog says: every paid plan has every feature; they differ in sites and in who edits. */
 export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = [
-  { label: 'Sites', cells: ['1 preview', 'Pay per site', 'Pay per site', '5 included'] },
-  { label: 'People', cells: ['Unlimited, to explore', '1', 'Unlimited', 'Unlimited'] },
-  { label: 'AI agents over MCP', cells: ['Explore', 'Unlimited', 'Unlimited', 'Unlimited'] },
+  { label: 'Sites', cells: ['Explore yours', '$15 each', '$29 each', '5 included, then $10 each'] },
+  { label: 'People who edit', cells: ['1', '1', 'Unlimited', 'Unlimited'] },
+  { label: 'Reviewers and viewers', cells: ['Free', 'Free', 'Free', 'Free'] },
   { label: 'Visual editor and media', cells: [true, true, true, true] },
   { label: 'Save and publish', cells: [false, true, true, true] },
-  { label: 'Content board and reviews', cells: ['Preview', 'Basic', true, true] },
-  { label: 'SEO checks before publish', cells: ['Preview', true, true, true] },
+  { label: 'Content board and reviews', cells: ['Explore', true, true, true] },
+  { label: 'AI agents over MCP', cells: ['Read-only', true, true, true] },
+  { label: 'SEO checks before publish', cells: [true, true, true, true] },
   { label: 'Search Console insights', cells: [false, true, true, true] },
-  { label: 'Roles and permissions', cells: ['Preview', false, true, true] },
-  { label: 'Client sites in one workspace', cells: [false, false, false, true] },
-  { label: 'Extra sites', cells: ['—', '+$15', '+$29', '+$10/site'] },
 ]
 
 export const FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.faqs
+
+/** Questions the pricing page answers. */
+export const PRICING_FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.pricingFaqs

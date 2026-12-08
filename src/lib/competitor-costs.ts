@@ -4,7 +4,7 @@
  * yearly; WordPress plugins and upkeep are estimates, and the comparator says
  * so. Update `COMPETITOR_COSTS_AS_OF` whenever a price here is re-checked.
  */
-import { UPCOMING_PLANS, monthlyCost } from '@/lib/pricing-plans'
+import { PLANS, monthlyCost } from '@/lib/pricing-plans'
 
 export const COMPETITOR_COSTS_AS_OF = 'November 2026'
 
@@ -54,6 +54,6 @@ export function competitorMonthly(cost: CompetitorCost, sites: number, editors: 
 
 /** The cheapest GitCMS plan for this many sites and editors. Solo is single-editor. */
 export function gitcmsMonthly(sites: number, editors: number): number {
-  const eligible = UPCOMING_PLANS.filter((plan) => plan.key !== 'preview' && (editors === 1 || plan.key !== 'solo'))
+  const eligible = PLANS.filter((plan) => plan.key !== 'free' && (editors === 1 || plan.key !== 'solo'))
   return Math.min(...eligible.map((plan) => monthlyCost(plan, sites)))
 }

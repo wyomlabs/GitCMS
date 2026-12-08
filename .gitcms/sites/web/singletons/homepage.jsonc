@@ -1,6 +1,6 @@
 {
   "label": "Homepage",
-  "description": "Hero copy, proof points, pillars, WordPress comparison rows, and homepage FAQs.",
+  "description": "Hero copy, proof points, pillars, WordPress comparison rows, and the homepage and pricing FAQs.",
   "file": "src/data/homepage.json",
   "fields": [
     {
@@ -134,6 +134,29 @@
       "type": "list",
       "label": "FAQs",
       "description": "Homepage frequently asked questions (also rendered as FAQPage JSON-LD).",
+      "itemLabel": "{question}",
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": true,
+          "maxLength": 140
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "label": "Answer",
+          "required": true,
+          "maxLength": 600
+        }
+      ]
+    },
+    {
+      "name": "pricingFaqs",
+      "type": "list",
+      "label": "Pricing FAQs",
+      "description": "Questions answered on the pricing page (also rendered as FAQPage JSON-LD).",
       "itemLabel": "{question}",
       "fields": [
         {
