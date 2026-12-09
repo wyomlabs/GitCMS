@@ -276,7 +276,9 @@ const structuredData = {
 
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
-    <SectionHeading eyebrow="Calendar" icon={CalendarDays} titleKey="calendar.title" descriptionKey="calendar.description" />
+    <SectionHeading eyebrow="Calendar" icon={CalendarDays} titleKey="calendar.title" descriptionKey="calendar.description">
+      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
+    </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
       <CalendarMock />
     </AppWindow>

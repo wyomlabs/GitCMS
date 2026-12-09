@@ -8,11 +8,11 @@
  * anything unshipped with `soon`.
  */
 import type { LucideIcon } from 'lucide-react'
-import { MousePointerClick, SquareKanban, SquarePen, TrendingUp } from 'lucide-react'
+import { CalendarDays, MousePointerClick, SquareKanban, SquarePen, TrendingUp } from 'lucide-react'
 import type { DemoName } from '@/components/mock/DemoWindow.astro'
 import type { UseCaseSlug } from '@/lib/use-cases'
 
-export type FeatureSlug = 'visual-editor' | 'editorial-workflow' | 'seo' | 'change-requests'
+export type FeatureSlug = 'visual-editor' | 'editorial-workflow' | 'content-calendar' | 'seo' | 'change-requests'
 
 type Point = { title: string; body: string }
 
@@ -31,6 +31,8 @@ export type Feature = {
   /** Two sentences that define the feature; search and AI answers quote this. */
   description: string
   demo: DemoName
+  /** A sibling page worth one line under the opening, for features that are two sides of one thing. */
+  seeAlso?: { text: string; label: string; href: string }
   problemTitle: string
   problem: ReadonlyArray<string>
   stepsTitle: string
@@ -128,6 +130,7 @@ export const features: ReadonlyArray<Feature> = [
     title: 'Ideas to published, with review in between',
     description: 'GitCMS gives every site a content board with four stages: Ideas, Draft, Review and Published. Drafts stay off the live site until someone approves and publishes them, and the people writing never touch a branch or a pull request.',
     demo: 'board',
+    seeAlso: { text: 'The board is one view of your content tasks. The other plans and schedules them:', label: 'Content calendar', href: '/features/content-calendar/' },
     problemTitle: 'Review shouldn’t be a Slack thread and a hope',
     problem: [
       'On most custom-coded sites, review happens wherever it can. A draft gets pasted into a doc, comments land in Slack, and the final copy is typed into a Markdown file by whoever has repository access. Nobody can say what’s waiting, what’s approved, or why something went live.',
@@ -186,6 +189,79 @@ export const features: ReadonlyArray<Feature> = [
     ],
     ctaTitle: 'Put a review step between drafts and your live site',
     ctaDescription: 'Turn on review before publish for any site and see every task on one board.',
+  },
+  {
+    slug: 'content-calendar',
+    path: '/features/content-calendar/',
+    name: 'Content calendar',
+    blurb: 'Plan the work, schedule the publish',
+    icon: CalendarDays,
+    seoTitle: 'Content Calendar and Scheduled Publishing for Custom-Coded Sites — GitCMS',
+    seoDescription: 'Plan posts on a calendar and schedule them to publish on a static or custom-coded site. GitCMS publishes the reviewed version as a commit, with no cron jobs.',
+    title: 'A content calendar that publishes on schedule',
+    description: 'GitCMS gives every site a content calendar: ideas, drafts and reviews carry a planned date, and you drag a task onto a day to plan it. A task in review can be scheduled for a date and time you choose, and GitCMS publishes exactly the version that was reviewed, as a commit your host deploys.',
+    demo: 'calendar',
+    seeAlso: { text: 'The calendar is one view of your content tasks. The other is the board:', label: 'Editorial workflow', href: '/features/editorial-workflow/' },
+    problemTitle: 'A coded site has no “publish at 9 a.m.” button',
+    problem: [
+      'On WordPress, scheduling a post is a date picker. On a custom-coded site the post is a file, and it goes live when it’s merged. Publishing on Thursday morning means someone merges on Thursday morning, or you write a cron job that rebuilds the site and hope the draft flag was right.',
+      'Planning has the same gap. The launch post, the changelog entry and the pricing change live in a spreadsheet, a chat thread or someone’s head, away from the drafts themselves. Nobody can see that Thursday has three things on it and next week has none.',
+      'Agents add volume to both. They can draft five posts in an afternoon. Without dates and a schedule, five posts land on the same day, or sit unmerged.',
+    ],
+    stepsTitle: 'From an idea to a publish time',
+    steps: [
+      { title: 'Give the work a date', body: 'Open Content tasks and switch to Calendar. Drag a task from the Unplanned tray onto a day, or use Plan for… on the task. A planned date is a target: it reminds people, and triggers nothing.' },
+      { title: 'Schedule the reviewed version', body: 'When the task is in review, open Publish and choose Schedule…. Pick a date, a time and a time zone. From a draft, Submit and schedule… sends it to review with the time already set.' },
+      { title: 'It publishes on its own', body: 'At that time GitCMS publishes exactly the version you scheduled, and your host deploys it. If anyone edits the draft first, the schedule pauses until you confirm it.', inRepo: 'gitcms-draft-57 → main' },
+    ],
+    showcase: {
+      demo: 'board',
+      title: 'The same tasks, as a board',
+      description: 'Calendar and Board are two views of one page. The board shows where each task is, from idea to published; the calendar shows when. Planned dates and publish times appear on the cards in both.',
+    },
+    audiences: [
+      { useCase: 'solo-builders', body: 'Plan a post a week and see the gaps. Write three on a quiet Sunday, schedule them, and the site keeps publishing while you’re back on the product.' },
+      { useCase: 'startups', body: 'Marketing plans launch week on one calendar: the post, the changelog entry and the pricing page, each on its day. Everything goes out at the announced time, with no engineer waiting to merge.' },
+      { useCase: 'agencies', body: 'Each client site has its own calendar, and its Home leads with what’s due and what needs attention. A client can approve Thursday’s post on Monday and it still goes out on time.' },
+      { useCase: 'freelancers', body: 'Schedule a client’s changes for their launch day and stop being on call for it. If they edit the draft afterwards, the schedule pauses instead of publishing something nobody checked.' },
+    ],
+    underTheHood: {
+      title: 'What a schedule does in your repository',
+      intro: 'Dates and schedules are kept by GitCMS, not in your files. Your repository changes only when something publishes.',
+      rows: [
+        { action: 'Plan a task for a day', repo: 'Nothing. The planned date belongs to the task in GitCMS.' },
+        { action: 'Schedule a publish', repo: 'Nothing yet. GitCMS notes which version of `gitcms-draft-<task number>` was reviewed.' },
+        { action: 'Update the date in new entries', repo: 'One save on the draft: the publish day written into each new entry’s date field, if you tick the option.' },
+        { action: 'The time arrives', repo: 'The draft merged into your default branch, the same as Publish. Your host builds and deploys it.' },
+        { action: 'Someone edits after scheduling', repo: 'A new commit on the draft. The schedule pauses, and nothing is merged until it is confirmed again.' },
+      ],
+    },
+    detailsTitle: 'Rules that keep a schedule safe',
+    details: [
+      { title: 'Month or week', body: 'A month grid or a week of days, Monday first. Published tasks stay on the day they went live, ticked, and a plan whose day has passed shows in red.' },
+      { title: 'The exact version', body: 'A schedule holds the version that was reviewed. Any later save pauses it, and one click schedules it again.' },
+      { title: 'Approval still counts', body: 'On sites that require approval, a scheduled task publishes only if it was approved before its time. Until then it reads Needs approval.' },
+      { title: 'People schedule, agents plan', body: 'A connected agent can put a task on the calendar. Setting a publish time is for a person with permission to publish.' },
+      { title: 'A Home that shows what’s due', body: 'Each site opens on the next seven days, and on what needs you: a paused schedule, a publish that didn’t go through, a plan that has passed.' },
+      { title: 'Never a day late', body: 'If a publish can’t go through, GitCMS retries, then marks the task Didn’t publish. It would rather tell you than publish at the wrong time.' },
+    ],
+    faqs: [
+      { question: 'Can I schedule a post on a static site?', answer: 'Yes. GitCMS publishes the reviewed draft at the time you set by merging it into your default branch, and your host deploys it like any other push. There is no cron job or rebuild hook to maintain.' },
+      { question: 'Does scheduling work on every site?', answer: 'It works on sites that use review before publish, because a schedule publishes a reviewed draft. A site set to direct publish commits each save straight away, so there is nothing to schedule.' },
+      { question: 'What is the difference between a planned date and a schedule?', answer: 'A planned date is a target on the calendar and triggers nothing. A schedule is a publish time for a task in review, and GitCMS acts on it.' },
+      { question: 'What happens if someone edits the draft after it’s scheduled?', answer: 'The schedule pauses. GitCMS only publishes the version that was scheduled, so you confirm the new one with one click.' },
+      { question: 'Can an AI agent schedule a publish?', answer: 'No. Agents can create tasks, draft, submit for review and plan a date. Scheduling and publishing are for people with permission to publish.' },
+      { question: 'How exact is the time?', answer: 'GitCMS checks every minute and publishes at the time you set, in the time zone you chose. The page is live once your host finishes its build.' },
+      { question: 'Which plans include it?', answer: 'Every paid plan. The Preview plan can’t save or publish, so it can’t schedule.' },
+    ],
+    related: [
+      { label: 'Editorial workflow', href: '/features/editorial-workflow/' },
+      { label: 'Editorial workflow docs', href: '/docs/features/editorial-workflow/' },
+      { label: 'SEO and AEO', href: '/features/seo/' },
+      { label: 'AI agents', href: '/agents/' },
+    ],
+    ctaTitle: 'Put next month’s content on a calendar',
+    ctaDescription: 'Connect the repository behind your site, plan the work, and schedule the first publish.',
   },
   {
     slug: 'seo',
