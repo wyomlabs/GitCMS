@@ -2,40 +2,56 @@
 title: GitCMS v1.6
 version: v1.6.0
 date: 2026-11-22
-description: GitCMS v1.6 adds a File field for any file type, links for every media file, entry URLs that open the live page, and moves the app to app.gitcms.dev.
+description: GitCMS v1.6 brings Google Search Console into the editor, visual editing for docs components, a File field, and a link for every media file.
 ---
 
-GitCMS v1.6 is about the files and links around your content. Editors can attach any kind of file, copy a link to it, and jump from an entry to its live page.
+GitCMS v1.6 shows you how your pages do in search, right where you edit them. It also makes docs components editable without code, and lets entries hold any kind of file.
+
+<Callout type="info" title="The app moved to app.gitcms.dev">
+  GitCMS now runs at [app.gitcms.dev](https://app.gitcms.dev), and gitcms.dev
+  is the website. Sign in once at the new address, and reconnect your MCP
+  clients if they ask.
+</Callout>
 
 ## What's new
 
+**Search data from Google Search Console**
+
+Connect Google Search Console in **Settings → SEO**. GitCMS links each site to the property that covers its address, so there is nothing to match by hand. If the property belongs to a client, choose **Ask client**: they get a link, sign in with their own Google account, and don't need a GitCMS seat.
+
+Each site then has an **SEO** page: the searches people use, grouped by page, with position, impressions, and clicks. GitCMS marks the ones worth acting on, such as a page that is near page one or one that is losing clicks. Select a few and choose **Add to Ideas** to turn each page into an idea on your board.
+
+Search data runs about three days behind, as it does in Search Console.
+
+**Checks and search results beside the entry**
+
+An entry's side panel now shows how its page will look in a search result, and checks you can fix on the spot with **Edit field**: a missing or cut-off title or description, no share image, images without alt text, and skipped heading levels.
+
+Once search data is connected, the same panel shows how the page is doing, whether Google has indexed it, and what to improve. Collection lists get **Clicks** and **Trend** columns you can sort by.
+
+**Edit docs components without code**
+
+Callouts, tabs, steps, cards, and accordions from Fumadocs, Starlight, and Docusaurus open as visual blocks. Change a callout's type, add or reorder tabs, and move steps up and down. Type `/` to insert one of your site's components, with its imports added for you.
+
+Choose your framework in **Configure → Components**. GitCMS also finds components your pages already use and offers **Make editable** for them.
+
+Pages are saved back exactly as they were written, apart from what you changed.
+
 **A File field for any file**
 
-Fields can now be a **File**. It opens the media picker for any file type, and you can limit it with a list of allowed extensions: a route that must be a `.gpx` file, a brochure that must be a PDF. A file with the wrong extension is refused with a message that names the field and the extension it needs.
+Fields can now be a **File**. It opens the media picker for any file type, and you can limit it to the extensions you allow: a route that must be a `.gpx` file, a brochure that must be a PDF.
 
-A File field holds one file. Use a list field when an entry needs several.
+**A link for every media file**
 
-**Every media file has a link**
-
-Choose **Copy link** on any file in your media library. The link is written the way the library's "How links should look" setting says, so it works where you paste it.
-
-Uploads now accept any file type. Files that aren't images show as tiles with their icon, name and size.
+Choose **Copy link** on any file in your media library. Uploads now accept any file type.
 
 **Open an entry's live page**
 
-Set a collection's **Entry URL** in its settings, or choose **Detect** and GitCMS works out the pattern from your sitemap, such as `/blog/{slug}`. The entry header's **Live** link then opens the published page, and an AI agent given a page URL can find the entry behind it.
+GitCMS works out where your entries are published from your sitemap, so the **Live** link at the top of an entry opens the published page. Set a collection's **Entry URL** only if it guesses wrong.
 
-**Preview a pull request on a public repository**
+**More for your AI agents**
 
-A public repository's read-only preview can be pinned to a pull request by adding `?pr=<number>` to its address, including pull requests from forks. The header shows the pull request and links to it on GitHub. Collections still come from the default branch, so a pull request that moves collections isn't reflected.
-
-**The app has moved to app.gitcms.dev**
-
-GitCMS now lives at [app.gitcms.dev](https://app.gitcms.dev), and gitcms.dev is the website. You'll be asked to sign in once at the new address, and MCP clients may need to reconnect.
-
-**For agent builders**
-
-The GitCMS MCP server publishes a Server Card at `https://mcp.gitcms.dev/server-card`, so agents and registries can discover it.
+Connected agents can now look across every site they have access to, read an entry's history, and ask for the search opportunities on a site. Publishing from an agent follows the same permissions and approvals as publishing in the app.
 
 ---
 

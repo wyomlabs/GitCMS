@@ -2,56 +2,54 @@
 title: GitCMS v1.7
 version: v1.7.0
 date: 2026-11-29
-description: GitCMS v1.7 brings a new onboarding that asks who your workspace is for, one searchable Settings dialog, a rebuilt site Configure, a light default theme, and better tables and HTML blocks.
+description: GitCMS v1.7 improves everyday editing with tables you edit in place, images that keep their size, reusable snippets, media search, and searchable settings.
 ---
 
-GitCMS v1.7 rebuilds the first hour: getting a site set up, and finding the setting you need afterwards.
+GitCMS v1.7 is about everyday editing: tables, images, and reusable blocks behave the way you'd expect, and settings are easier to find.
 
 ## What's new
 
-**Onboarding that asks who the workspace is for**
+**Edit tables on the table**
 
-New accounts are asked a few questions before anything is created. Under **Who**, choose **My company**, **Just me** or **My clients**. **Just me** starts with publishing right away; the others start with review before publish.
+Add a row or column from the **+** on any edge, drag an edge to add several, and use the grips to move, duplicate, align, or delete. Wide tables scroll sideways instead of squeezing their columns.
 
-If you leave part way, you come back to the same step, on any device. **Skip for now** is there on the steps you can come back to.
+**Images keep their size**
 
-**See what GitCMS found before it saves**
+Set an image to Small, Medium, Large, or Full from its menu, or drag its handle, and choose how it aligns. The size and alignment are saved with the page. Images written as HTML open as normal images, with their other settings under **More image options**.
 
-**Add site** now shows a checklist of what it worked out from your repository: collections, site data, languages and docs components. Untick anything you don't want written.
+Sizing needs an image with a full path or address; images linked by a relative path keep their original size.
 
-Turn on **Open as pull request** to review the setup first; the button then reads **Open for review** rather than **Commit to main**. Review is the default for **My clients** workspaces and for repositories with a protected default branch. Sites that have only site data can now be set up too.
+**Snippets**
 
-Your first site ends on **You're set**, with what was set up and a button to open it.
-
-**One Settings dialog, with search**
-
-Account and workspace settings are one **Settings** dialog. Press `/` to search it. It has two groups: **Account** (Profile, Sessions & agents) and **Workspace** (General, Members, Billing, Websites, Search data, Media storage).
-
-MCP tokens have moved from Account Settings to **Settings → Sessions & agents**, and you can now rename a workspace.
-
-**A rebuilt Configure for each site**
-
-**Configure** is searchable and grouped into **Content** (Collections, Site data, Components) and **Site** (Languages, Media & files, Publishing, Website, Advanced). Each collection opens its own view with **Edit fields**, **All settings** and **Remove**.
-
-The new **Advanced** section lists the site's `.gitcms` files, read-only, with **View**. The save bar says where the change goes: **Save to** your branch.
-
-**Light by default**
-
-The app now opens in a light theme. Dark and System are still in the theme menu.
-
-**Tables that fit**
-
-Wide tables scroll sideways instead of squeezing their columns. Dragging a table's edge inward shows what it would remove, and only removes empty rows and columns. Row and column grips can be reached from the keyboard, and typing in large tables is faster.
+Define a reusable piece of code once, such as a newsletter signup or an include, under **Configure → Components**. Writers insert it from the `/` menu as a block they can move or delete but can't break.
 
 **HTML blocks that run**
 
-HTML blocks get **HTML**, **Style** and **Script** tabs, and scripts now run in the block's preview, so accordions and tabs behave as they will on your site. The file you save stays plain HTML.
+HTML in a page opens as a block with **Preview** and **Code** views, and **HTML**, **Style**, and **Script** tabs. Scripts run in the preview, so an accordion or a set of tabs behaves as it will on your site.
 
-The preview is still a check, not your site: links don't leave it, and widgets that need cookies or local storage won't work there.
+The preview is a check, not your site: links don't leave it, and widgets that need cookies or local storage won't work there.
 
-**Change Requests is labelled Alpha**
+**Search your media**
 
-Pointing at your live website to ask for a change is still being shaped, and the app now says so with an **Alpha** label.
+Media is now **Media & files**, with a search box for the folder you're in. A task also lists the media and files its draft adds or changes.
+
+**Search your settings**
+
+Account and workspace settings are one **Settings** dialog. Press `/` and type what you're looking for. Each site's **Configure** is searchable the same way.
+
+MCP tokens are now under **Settings → Sessions & agents**, and you can rename a workspace.
+
+**Check a new site before it's saved**
+
+**Add site** shows what GitCMS found in your repository as a checklist. Uncheck anything you don't want, and turn on **Open as pull request** to have the setup reviewed first. Menus, navigation, and footer files in your data folders are picked up as editable site data.
+
+**Clearer errors**
+
+When something fails, the message says why, and **Try again** appears only when trying again can help.
+
+**Light by default**
+
+GitCMS now opens in a light theme. Dark and System are still in the theme menu.
 
 ---
 
