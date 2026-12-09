@@ -35,8 +35,9 @@ export const COMPETITOR_COSTS: ReadonlyArray<CompetitorCost> = [
     name: 'Webflow',
     logo: '/logos/webflow.svg',
     perSite: 25,
-    perExtraEditor: 0,
-    note: 'Premium site plan $25 per site (Basic has no CMS); workspace seats extra',
+    // The cheapest seat that can edit content; a full seat is $39.
+    perExtraEditor: 15,
+    note: 'Premium site plan $25 per site (Basic has no CMS), plus a $15 limited seat for each extra person who edits',
   },
   {
     key: 'framer',

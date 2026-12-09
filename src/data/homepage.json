@@ -1,8 +1,8 @@
 {
   "hero": {
     "announcementBadge": "New",
-    "announcementLabel": "Change requests on preview deployments",
-    "announcementHref": "#change-requests",
+    "announcementLabel": "Search data and a content calendar",
+    "announcementHref": "#seo",
     "headline": "Your agent built the site.",
     "headlineMuted": "Now your team can run it.",
     "subhead": "Shipping a website with code is cheap now. Handing it over isn’t. GitCMS gives clients, teammates and AI agents one dashboard to edit, review and publish, while every change lands in your repository.",

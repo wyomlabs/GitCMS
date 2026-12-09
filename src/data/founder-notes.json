@@ -69,7 +69,7 @@
       "text": "gitcms started as a tool for me, long before wyom labs. i was a solo builder with a product site in a repo, and the blog, docs and changelog were always the thing i skipped. i’d ship a feature and never write about it."
     },
     {
-      "text": "the irony is that writing has never mattered more. **people find products through search and AI answers now**, and what they land on is your posts and docs, not your homepage. meanwhile the site itself is basically free: an agent builds it in an afternoon, so there’s no reason to rent a wordpress install or a no-code builder for it."
+      "text": "the irony is that writing has never mattered more. **people find products through search and AI answers now**, and what they land on is your posts and docs, not your homepage. meanwhile the build stopped being the hard part: an agent has the site up in an afternoon, so the build is no longer a reason to pick wordpress or a no-code builder."
     },
     {
       "text": "what i needed wasn’t another CMS with a database. i needed **a way to keep publishing**: see what’s working, let my agent draft, check the post before it ships, and have it land as a commit in the repo i already own."

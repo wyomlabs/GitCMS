@@ -390,7 +390,7 @@ export const features: ReadonlyArray<Feature> = [
       { question: 'Which hosts work with previews?', answer: 'Hosts that report a deployment or commit status to GitHub for each pull request, such as Vercel and Netlify. Owners can pick the deployment source or turn previews off in Site Settings → Preview deployments.' },
       { question: 'Which coding agents work with Copy prompt?', answer: 'Any agent that can work in your repository and open a pull request, including Claude Code, Codex and Cursor. The prompt is plain text.' },
       { question: 'What do the labels on a preview mean?', answer: 'Changed on preview means the element differs from when the feedback was left, so check it before resolving. Still matches means it hasn’t changed. Target not found means the element is no longer on that page.' },
-      { question: 'Is it on every plan?', answer: 'It’s in alpha. Everyone who can edit a site can explore it; submitting and discussing requests needs a licensed site. See pricing for what a license includes.' },
+      { question: 'Is it on every plan?', answer: 'It’s in alpha. Everyone who can edit a site can explore it; submitting and discussing requests needs a paid plan for the site.' },
     ],
     related: [
       { label: 'Previews and change requests docs', href: '/docs/features/editorial-workflow/' },
