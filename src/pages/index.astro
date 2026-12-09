@@ -48,6 +48,9 @@ const audiences = [
   { key: 'agency', label: 'Agencies', plan: 'Agency', href: '/for-agencies/' },
 ] as const
 
+// Hosts whose preview deployments GitCMS finds, circling it in the preview card.
+const previewHosts = [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']] as const
+
 const tones: Record<string, string> = {
   amber: 'bg-amber-500',
   sky: 'bg-sky-500',
@@ -191,14 +194,28 @@ const structuredData = {
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">03</span>
         <h3 class="mt-4 text-lg font-semibold tracking-tight">Review on a real preview</h3>
         <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Every draft gets the preview deployment your host already builds. GitCMS finds it for you.</p>
-        <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          <div class="flex items-center gap-2 whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-2"><span class="size-1.5 shrink-0 rounded-full bg-emerald-500"></span> Preview ready <span class="ml-auto min-w-0 truncate text-neutral-400">draft-57.pages.dev</span></div>
-          <div class="grid grid-cols-3 gap-1.5">
-            {[['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']].map(([name, logo]) => (
-              <span class="flex flex-col items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-1 py-2.5 text-neutral-600"><img src={logo} alt="" class="size-4" />{name}</span>
-            ))}
+        <!-- The hosts circle GitCMS, the way the social cards draw it: whichever one builds the site, its preview is the one GitCMS opens. -->
+        <div class="@container mt-8">
+        <!-- Side by side when the card has room; in a narrow card the orbit sits above the rows. -->
+        <div class="grid items-center gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px] @sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div class="min-w-0 space-y-2.5">
+            <div class="flex items-center gap-2 whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-2"><span class="size-1.5 shrink-0 rounded-full bg-emerald-500"></span> Preview ready</div>
+            <div class="truncate rounded-md border border-neutral-200 bg-white px-2.5 py-2 text-neutral-400">draft-57.pages.dev</div>
+            <div class="flex items-center gap-2 rounded-md bg-neutral-900 px-2.5 py-2 text-white">Open preview <ArrowRight className="ml-auto size-3.5" /></div>
           </div>
-          <div class="flex items-center gap-2 rounded-md bg-neutral-900 px-2.5 py-2 text-white">Open preview <ArrowRight className="ml-auto size-3.5" /></div>
+          <div class="orbit relative order-first mx-auto size-[150px] shrink-0 @sm:order-none" role="img" aria-label="Cloudflare, Vercel and Netlify around GitCMS">
+            <span class="absolute inset-[16px] rounded-full border border-dashed border-neutral-300"></span>
+            <span class="absolute inset-[44px] rounded-full border border-[#B5D74E]/60 bg-[#DCF986]/45"></span>
+            <span class="absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border-2 border-[#B5D74E] bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.25)]"><GitCMSLogo className="size-6" /></span>
+            <div class="orbit-ring absolute inset-0">
+              {previewHosts.map(([name, logo], index) => (
+                <span class="orbit-arm absolute left-1/2 top-1/2 size-0" style={`--angle: ${index * (360 / previewHosts.length)}deg`}>
+                  <span class="orbit-tile grid size-8 place-items-center rounded-[10px] border border-neutral-200 bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.18)]"><img src={logo} alt={name} class="size-4" /></span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -425,4 +442,25 @@ const structuredData = {
   .marquee { animation: a-marquee 36s linear infinite; }
   @keyframes a-marquee { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+  /* Orbit: the ring turns once in 28s. Each arm points out at its angle and
+     carries its tile to the dashed ring (59px from the centre); the tile
+     turns back by the same amount, so the logos stay upright. */
+  .orbit-ring { animation: orbit-turn 28s linear infinite; }
+  .orbit-arm { transform: rotate(var(--angle)) translateY(-59px); }
+  .orbit-tile {
+    translate: -50% -50%;
+    animation: orbit-upright 28s linear infinite;
+  }
+  .orbit:hover .orbit-ring,
+  .orbit:hover .orbit-tile { animation-play-state: paused; }
+  @keyframes orbit-turn { to { transform: rotate(360deg); } }
+  @keyframes orbit-upright {
+    from { rotate: calc(var(--angle) * -1); }
+    to { rotate: calc(var(--angle) * -1 - 360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-ring { animation: none; }
+    .orbit-tile { animation: none; rotate: calc(var(--angle) * -1); }
+  }
 </style>
