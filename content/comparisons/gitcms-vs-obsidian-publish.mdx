@@ -1,0 +1,202 @@
+---
+title: 'GitCMS vs Obsidian Publish'
+description: 'Obsidian Publish hosts connected notes from a local vault for $8/mo. GitCMS is a browser CMS for a custom-coded Markdown site in GitHub. Here is when each fits.'
+competitor: 'Obsidian Publish'
+category: 'Docs and publishing platforms'
+cta: 'Keep your Markdown. Run a branded website on your own terms.'
+lastReviewed: '2026-12-01'
+order: 21
+---
+
+Obsidian Publish and GitCMS both keep your writing in plain Markdown instead of locking it inside a proprietary database, but they do two different jobs. Obsidian Publish turns selected notes from a local Obsidian vault into a hosted connected-note website. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+Pick **Obsidian Publish** if you want a managed digital garden directly from your vault with backlinks and graph view. Pick **GitCMS** if you already have (or are building) a custom-coded marketing site, blog, or docs site in GitHub and want branded design, technical SEO control, and browser-based team review.
+
+## The short verdict
+
+<Verdict>
+  <VerdictCompetitor title="Obsidian Publish">
+    - Your notes already live in an Obsidian vault
+    - You want backlinks, graph view, and hover previews with zero build setup
+    - You want managed hosting and custom domains included in one $8 to $10/mo bill
+    - You are publishing a personal knowledge base or solo digital garden
+  </VerdictCompetitor>
+  <VerdictGitCMS>
+    - You want a branded website (blog, docs, landing pages, changelog) built in Astro, Starlight, Next.js, or Hugo
+    - Teammates or clients need to edit in a browser without installing or syncing Obsidian
+    - You want optional review before publish, site-scoped roles, and MCP access for AI agents
+    - You want full control over HTML output, structured SEO data, redirects, and hosting
+  </VerdictGitCMS>
+</Verdict>
+
+## Publishing notes versus running a branded website
+
+Obsidian Publish bundles the renderer, theme, and hosting. Its UI is built around connected notes: backlinks, hover previews, and an interactive graph. You can add custom CSS, JavaScript, and a custom domain, which makes it fast to launch a public knowledge base.
+
+That note-viewer layout is also its ceiling. When your site needs custom landing pages that convert visitors, a shared navigation bar across docs and blog, or strict brand typography, stretching a vault viewer gets brittle. Today, coding agents like Claude Code, Codex, or Cursor can build a custom [Astro](/docs/getting-started/frameworks/astro/) or [Astro Starlight](/docs/getting-started/frameworks/starlight/) website in an afternoon. GitCMS then plugs into that GitHub repository as the visual editor so writers and agents can keep shipping without opening an IDE.
+
+| Obsidian Publish workflow | Custom site + GitCMS workflow |
+| --- | --- |
+| Write notes in the Obsidian desktop/mobile app | Write in the GitCMS browser editor or directly in Git |
+| Pick notes inside Obsidian to publish | Group edits in a content task (or publish directly) |
+| Publish to Obsidian's managed host | Commit to GitHub and trigger your existing host build |
+| Obsidian renders connected notes | Your framework (Astro, Next.js, Hugo) renders the site |
+
+Both paths use Markdown, though formats are not automatically interchangeable. Obsidian wikilinks (`[[Note]]`), embeds, and custom callouts require a renderer or remark plugin that understands them; test a sample entry before assuming drop-in compatibility.
+
+## Technical SEO and site ownership
+
+Obsidian Publish gives you custom domains and basic page metadata, but you do not control the rendering pipeline. On a custom-coded site paired with GitCMS, your framework owns every technical SEO lever: clean static HTML, JSON-LD structured data, canonical URLs, custom `_redirects`, automated sitemaps, and edge caching on Cloudflare Pages, Vercel, or Netlify. GitCMS exposes the frontmatter fields and [site data](/docs/features/site-data/) your editors need without letting them break layout code.
+
+## Collaboration, review, and AI agents
+
+Obsidian Publish lets you invite collaborators without each person buying a Publish subscription. Collaborators still publish from their own Obsidian app, and Obsidian's docs note that changes published by another collaborator are not automatically synced back to your local vault. That means teammates have to coordinate manual syncs before publishing.
+
+GitCMS moves collaboration to a hosted browser workspace scoped by site:
+
+- **Google sign-in and roles:** invite editors and reviewers to specific sites via [access control](/docs/features/access-control/), with no Obsidian install or GitHub account needed.
+- **Review before publish:** on review-mode sites, [content tasks](/docs/features/editorial-workflow/) bundle multi-file changes with inline review comments before merging. Solo builders can choose direct publish instead.
+- **MCP for AI agents:** connect ChatGPT, Claude, and other [MCP clients](/docs/ai-mcp/ai-overview/) to draft content inside the same review rules.
+
+![GitCMS visual Markdown editor with typed frontmatter fields and clean preview formatting](/images/docs/screenshots/visual-editor-page-details-1280.webp)
+
+## Feature comparison
+
+<FeatureTable
+  competitor="Obsidian Publish"
+  rows={[
+    {
+      category: 'Source of truth',
+      gitcms: 'Website Markdown, MDX, and data files in GitHub',
+      competitor: 'Local Obsidian Markdown vault',
+    },
+    {
+      category: 'Website rendering',
+      gitcms: 'Your framework (Astro, Starlight, Next.js, Hugo)',
+      competitor: 'Managed connected-note renderer',
+    },
+    {
+      category: 'Hosting',
+      gitcms: 'Bring your own host (Cloudflare, Vercel, Netlify)',
+      competitor: 'Included',
+    },
+    {
+      category: 'Design and branding',
+      gitcms: 'Full control over components, layouts, and CSS',
+      competitor: 'Obsidian Publish theme plus custom CSS and JS',
+    },
+    {
+      category: 'Technical SEO',
+      gitcms: 'Full control over HTML, JSON-LD, redirects, and sitemaps',
+      competitor: 'Managed pages with custom domain and basic metadata',
+    },
+    {
+      category: 'Wikilinks and graph view',
+      gitcms: 'Depends on your framework or remark plugins',
+      competitor: 'native',
+    },
+    {
+      category: 'Editor',
+      gitcms: 'Hosted browser visual editor',
+      competitor: 'Obsidian desktop and mobile apps',
+    },
+    {
+      category: 'Collaboration and review',
+      gitcms: 'Site-scoped roles, content tasks, optional review before publish',
+      competitor: 'Invited Publish collaborators (manual local sync needed)',
+    },
+    {
+      category: 'AI agent workflow',
+      gitcms: 'Authenticated MCP for drafting configured content',
+      competitor: 'External vault plugins or local tools',
+    },
+    {
+      category: 'Version history',
+      gitcms: 'Full Git commit history for every published change',
+      competitor: 'Depends on your vault sync or Git plugin setup',
+    },
+  ]}
+/>
+
+## Pricing
+
+<PricingCompare
+  competitorName="Obsidian Publish"
+  gitcms={{
+    note: 'A monthly plan per site for the visual editor, review workflow, and MCP access. Static hosting (Cloudflare Pages, GitHub Pages, Vercel) is separate and often free.',
+  }}
+  competitor={{
+    free: 'No free tier',
+    paid: '$8/site/month billed annually ($96/year), or $10/site/month billed monthly',
+    note: 'Checked December 1, 2026. Hosting and custom domain support are included; collaborators do not need separate Publish subscriptions.',
+  }}
+/>
+
+For a personal digital garden, Obsidian Publish at $96/year with hosting included is simple and affordable. Do not move to GitCMS to save money: it costs more per site than Obsidian Publish, and hosting is separate. Choose GitCMS when you are building a real branded website that needs custom design, technical SEO, and team publishing workflows.
+
+## Where Obsidian Publish is genuinely better
+
+- **Zero website build.** Publish selected vault notes in minutes with no framework, repository, or CI pipeline.
+- **Connected-note UX out of the box.** Backlinks, graph view, and hover previews work with zero plugin configuration.
+- **Included hosting and custom domains.** One $8/month annual subscription covers rendering and delivery.
+- **Frictionless solo workflow.** If you already think and write inside Obsidian all day, publishing straight from the app removes context switching.
+
+## Where GitCMS is better
+
+- **Branded, higher-converting websites.** Run marketing pages, docs, blog, and changelog under one custom design system instead of a wiki layout.
+- **Browser editing for non-Obsidian teammates.** Clients, marketers, and writers sign in with Google without syncing local vaults.
+- **Editorial review and MCP agents.** Review drafts inline before publishing and let AI agents propose changes under the same rules.
+- **Full Git history and technical SEO.** Every save is a clean Git commit, and your framework controls performance, redirects, and structured data.
+
+<Tradeoffs>
+  <p>Choosing GitCMS over Obsidian Publish is a deliberate tradeoff:</p>
+  <ul>
+    <li>GitCMS does not generate or host your website; you bring an Astro, Next.js, Hugo, or other GitHub-backed site.</li>
+    <li>Obsidian wikilinks, embeds, and graph views are not built into GitCMS; your site generator handles them if you still want them.</li>
+    <li>For a solo note garden, Obsidian Publish is faster to launch and maintain.</li>
+  </ul>
+  <p>Once your site outgrows a personal note viewer and needs real branding, SEO control, and team collaboration, owning the website with GitCMS pays off.</p>
+</Tradeoffs>
+
+## Decision by use case
+
+**Personal digital garden or solo public vault:** Obsidian Publish (or Quartz if you want a free self-hosted generator) is the better fit.
+
+**Need backlinks and graph view with zero coding:** Obsidian Publish is the better fit.
+
+**Company docs, blog, and marketing site in one custom design:** GitCMS on a custom-coded site is the better fit.
+
+**Team or clients editing Markdown in a browser with review before publish:** GitCMS is the better fit.
+
+**AI agents drafting website updates through MCP:** GitCMS is the better fit.
+
+## How to move from Obsidian Publish to GitCMS
+
+Moving is a website migration rather than a one-click import:
+
+1. **Export only public notes and assets** out of your vault so private notes never enter a website repository.
+2. **Build your site frontend** in [Astro](/docs/getting-started/frameworks/astro/), [Starlight](/docs/getting-started/frameworks/starlight/), or another Markdown framework (or use a coding agent to scaffold it), resolving wikilinks and image paths.
+3. **Preserve existing URLs** with matching slugs or host redirects, then verify sitemaps and metadata.
+4. **Connect GitCMS** with the [quick start guide](/docs/getting-started/quick-start/) once the build is green.
+
+If you mainly want connected-note navigation without Obsidian Publish's monthly fee, read our [Obsidian Publish alternatives guide](/alternatives/obsidian-publish/) first.
+
+## FAQ
+
+### Can GitCMS publish directly from an Obsidian vault?
+
+No. GitCMS connects to a GitHub repository that powers an existing website (such as Astro, Starlight, Next.js, or Hugo). To publish directly from an Obsidian vault without building a site, use Obsidian Publish, Flowershow, or Quartz.
+
+### Does GitCMS support Obsidian wikilinks and callouts?
+
+GitCMS edits standard Markdown and MDX files in your repository. It does not render Obsidian-specific wikilinks (`[[Note]]`) or graph views itself; whether those render on your live site depends on your framework and Markdown plugins.
+
+### How does Obsidian Publish pricing compare to GitCMS?
+
+Obsidian Publish costs $8/site/month billed annually ($96/year) or $10/month monthly, with hosting included. GitCMS is a monthly plan per site that costs more (see [GitCMS pricing](/pricing/)), and you host the static site yourself, often free on Cloudflare Pages, GitHub Pages, or Netlify. Publish is the cheaper way to put notes online; GitCMS is for running a website.
+
+### Can I keep writing in Obsidian while using GitCMS?
+
+Yes, if your website repository's content folder is synced locally with Git. Keep in mind that concurrent unsynchronized edits can cause Git conflicts, and make sure Obsidian writes standard Markdown links your website build expects.
+
+Disclosure: I build GitCMS. Obsidian Publish pricing, custom-domain, and collaboration details were checked against Obsidian's official documentation on December 1, 2026.

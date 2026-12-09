@@ -1,0 +1,233 @@
+---
+title: 'Best Keystatic Alternatives for Astro & Next.js (2027)'
+description: 'Compare six Keystatic alternatives for Astro and Next.js on hosted client access, review workflows, TypeScript schemas, visual editing, and Markdoc migration.'
+competitor: 'Keystatic'
+cta: 'Keep your framework and content files. Move the admin out of your app.'
+lastReviewed: '2026-12-01'
+order: 8
+---
+
+**The short answer:** pick **GitCMS** if you want to pull the CMS out of your Astro or Next.js codebase and give clients and AI agents a hosted editor with review before publish. Pick **TinaCMS** if you want to keep TypeScript schemas and add click-to-edit visual editing. Pick **Pages CMS** for a minimal `.pages.yml` GitHub editor, **Sveltia CMS** or **Decap CMS** for a self-hosted YAML admin with editorial mode, and **CloudCannon** for on-page visual editing across static builds.
+
+Keystatic (built by Thinkmill) is a thoughtful, developer-first Git CMS. Teams rarely leave it because file-based content stopped working. They leave because maintaining an embedded admin route inside every client app, working around Markdoc, or handing a branch dropdown to non-technical clients starts costing more time than it saves.
+
+## Why teams look for Keystatic alternatives
+
+### The CMS lives inside your application codebase
+
+Keystatic defines collections, singletons, and fields in TypeScript and mounts its admin UI inside your Astro, Next.js, or Remix app. That tight integration gives developers a typed `createReader()` API and offline local mode. For a freelancer or agency maintaining a dozen client sites, it also means keeping Keystatic packages, routes, and framework adapters updated across every repo.
+
+### A branch picker is not a client review workflow
+
+In GitHub mode, Keystatic lets editors switch branches and commit changes, and Keystatic Cloud removes the need for GitHub accounts. What it does not include is a structured editorial board where a client drafts edits across several pages, leaves inline review comments, and waits for approval before the site publishes.
+
+### Pace and Markdoc lock-in concerns
+
+Keystatic's core release cadence slowed in 2026 (staying in 0.x), and projects that adopt Keystatic's Markdoc fields or custom component blocks take on format-specific syntax. Keeping standard Markdown, MDX, and framework-level validation (such as Astro Content Collections schemas) makes your content easier to edit in any tool later.
+
+## How we ranked them
+
+I build GitCMS, so treat this ranking as a founder's perspective tailored to agencies and teams handing off existing Astro and Next.js sites. Every option below keeps content as files in Git. The ranking weights four criteria:
+
+1. **Decoupled from your app code.** No CMS packages, admin routes, or framework adapter upgrades inside your website repo.
+2. **Client editing and review before publish.** Non-technical editors sign in without GitHub accounts and can submit drafts for approval.
+3. **Preserves Markdown, MDX, and framework validation.** You keep your Astro or Next.js build schemas without rewriting templates around a vendor reader API.
+4. **Works with AI agents.** Coding agents edit the repo directly, and content agents can draft through structured permissions.
+
+Facts and vendor pricing were checked on December 1, 2026.
+
+| Tool | Lives outside your app | Client review before publish | Non-GitHub login | Typed schema / AI agents |
+| --- | --- | --- | --- | --- |
+| **1. GitCMS** | ✓ Hosted app, `.gitcms/` config | ✓ Content tasks and inline review | ✓ Google sign-in | Framework schema + MCP for agents |
+| **2. TinaCMS** | No (lives in app + TinaCloud) | Team plan and up | ✓ Invited editors | ✓ TypeScript schema; AI coming soon |
+| **3. Pages CMS** | ✓ Hosted or self-hosted | Branch rules on Pro only | ✓ Email invites | YAML config; hosted REST/MCP |
+| **4. Sveltia CMS** | ✓ Static `/admin` bundle | ✓ Branch editorial workflow | Via Additions service | YAML config; docs MCP only |
+| **5. Decap CMS** | ✓ Static `/admin` bundle | ✓ Branch editorial workflow | Via Decap Turbo | YAML config; no MCP |
+| **6. CloudCannon** | ✓ Hosted + builds site | Team plan and up | ✓ Invited editors | Config schemas; plain files for coding agents |
+
+## The best Keystatic alternatives, ranked
+
+<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" pick="Best for handing off Astro & Next.js sites" bestFor="Agencies and product teams that want a hosted editor and review workflow outside their app codebase" pricing="Monthly plans, per site; preview on your own site first">
+
+GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+Moving from Keystatic to GitCMS removes the CMS dependency from your Astro or Next.js build. Your framework keeps its own content collection validation (like Astro's Zod schemas), while GitCMS exposes configured Markdown, MDX, and [site data](/docs/features/site-data/) through a browser editor. With [review before publish](/docs/features/editorial-workflow/), client edits and [MCP agent drafts](/docs/ai-mcp/ai-overview/) stay in a content task until approved.
+
+![GitCMS connected to an Astro website repository with detected collections](/images/docs/screenshots/framework-astro-setup-1280.webp)
+
+<Strengths>
+
+- Zero CMS runtime or `/keystatic` admin route inside your Astro or Next.js application.
+- Clients sign in with Google and use a document-style editor with grouped content tasks and inline reviews.
+- Authenticated MCP server lets ChatGPT and Claude propose drafts under the same review rules.
+- `npx create-gitcms@latest` scans existing collections and supports multiple sites in one monorepo.
+
+</Strengths>
+
+<Limits>
+
+- No local filesystem editing mode like Keystatic; GitCMS works against your GitHub repository.
+- Does not auto-translate Keystatic TypeScript schemas or Markdoc custom components; map collections intentionally.
+- GitHub only, and saving and publishing need a paid monthly plan.
+
+</Limits>
+
+**Choose it if** you want to keep Astro or Next.js clean and hand editing to clients or AI agents. [See GitCMS pricing](/pricing/) or explore [GitCMS for Astro](/git-based-cms-for-astro/) and [GitCMS for Next.js](/git-based-cms-for-nextjs/).
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="TinaCMS" logo="/logos/tina.svg" bestFor="React and Next.js teams that want to keep TypeScript schemas and add click-to-edit visual editing" pricing="Free (Apache-2.0) for 2 users; TinaCloud Team $29/project/mo" compareHref="/compare/gitcms-vs-tinacms/">
+
+If TypeScript schemas are the reason you picked Keystatic in the first place, TinaCMS is the closest architectural cousin, with the added payoff of contextual click-to-edit visual previews in React. Expect to migrate your Keystatic `createReader()` calls to Tina's GraphQL content layer rather than dropping schemas in unchanged.
+
+<Strengths>
+
+- Keeps content schemas defined in TypeScript alongside your repository code.
+- Live, on-page contextual editing for React and Next.js components.
+- Content stays in Git as Markdown, MDX, and JSON.
+
+</Strengths>
+
+<Limits>
+
+- Still couples your codebase to a CMS package and Tina's GraphQL query layer.
+- Per-project pricing ($29/project/mo on Team) adds up for agencies managing many small client sites.
+- Hosted AI workflow features are not yet comparable to native MCP task drafting.
+
+</Limits>
+
+**Choose it if** your site is built in React or Next.js and developers want schema-as-code plus on-page editing. See [TinaCMS alternatives](/alternatives/tinacms/) for deeper comparisons.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Pages CMS" bestFor="Small GitHub sites replacing Keystatic with one lightweight YAML file" pricing="Hosted Free or Pro ($29/repo/mo or $288/yr); self-hostable MIT core" compareHref="/compare/gitcms-vs-pages-cms/">
+
+Pages CMS strips the CMS back to a single `.pages.yml` file in your repo. If Keystatic felt heavy for a straightforward Astro blog or marketing site, Pages CMS removes all app-level CMS dependencies and lets you invite collaborators by email on the Free plan.
+
+<Strengths>
+
+- Completely removes CMS packages and routes from your Astro or Next.js build.
+- Fast setup via one `.pages.yml` file, with email collaborators on the Free plan.
+- Hosted product includes REST and MCP integrations (with higher limits on Pro).
+
+</Strengths>
+
+<Limits>
+
+- Loses Keystatic's TypeScript schema ergonomics and local filesystem mode.
+- No multi-file editorial review board; custom roles and branch restrictions require Pro ($29/repo/mo).
+- GitHub repositories only.
+
+</Limits>
+
+**Choose it if** you want the smallest possible hosted editor outside your app and don't need an approval board. Read [Pages CMS alternatives](/alternatives/pages-cms/) for more detail.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Sveltia CMS" bestFor="Open-source teams moving off Keystatic who want a fast static admin with editorial workflows" pricing="Free and open source (MIT); self-hosted Additions optional" compareHref="/compare/gitcms-vs-sveltia-cms/">
+
+Sveltia CMS moves the admin out of your framework build into a single static `/admin` page configured by YAML. It adds Decap-style editorial workflows and multi-backend Git support (GitHub, GitLab, Gitea/Forgejo) that Keystatic lacks.
+
+<Strengths>
+
+- Framework-independent static admin with strong built-in i18n and branch editorial mode.
+- Optional self-hosted Additions service brings roles, entry locks, and comments without a SaaS subscription.
+- Works on GitLab and Gitea/Forgejo as well as GitHub.
+
+</Strengths>
+
+<Limits>
+
+- Trades TypeScript schemas and Keystatic's Reader API for YAML configuration.
+- You host and maintain the auth helper and any Additions service yourself.
+- Its official MCP server only searches Sveltia documentation, not your site content.
+
+</Limits>
+
+**Choose it if** you want a free, fast open-source admin with editorial workflows and non-GitHub support. See [Sveltia CMS alternatives](/alternatives/sveltia-cms/).
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Decap CMS" bestFor="Teams wanting a proven open-source YAML admin with optional Decap Turbo login" pricing="Free (MIT); Decap Turbo free for 1 site/1 seat, Pro €19/mo (1 site, 5 seats)" compareHref="/compare/gitcms-vs-decap-cms/">
+
+Decap CMS (formerly Netlify CMS) is the original YAML-configured Git admin. Compared with Keystatic, it decouples the admin from Astro or Next.js code and supports five Git providers, while Decap Turbo gives editors a hosted login without GitHub accounts.
+
+<Strengths>
+
+- Decoupled from your framework; works across Astro, Next.js, Hugo, Eleventy, and Jekyll.
+- Built-in Draft, In Review, and Ready editorial stages on supported Git backends.
+- Broadest Git backend support: GitHub, GitLab, Bitbucket, Azure, and Gitea/Forgejo.
+
+</Strengths>
+
+<Limits>
+
+- Form-based widget UI is less refined for long-form writing than modern document editors.
+- No TypeScript schema API or offline local editing equivalent to Keystatic's Reader API.
+- Requires hosting `/admin` and auth unless you adopt Decap Turbo.
+
+</Limits>
+
+**Choose it if** you want a mature open-source YAML workflow across multiple Git hosts. Read [Decap CMS alternatives](/alternatives/decap-cms/).
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="CloudCannon" bestFor="Client sites where visual editing on the rendered page is the top requirement" pricing="Standard $55/mo for 3 users ($49 billed yearly); extra users $10/mo" compareHref="/compare/gitcms-vs-cloudcannon/">
+
+CloudCannon replaces Keystatic's field-form admin with direct editing on the rendered site. If clients struggle to connect Keystatic's admin fields to what appears on the page, CloudCannon solves that visual gap directly.
+
+<Strengths>
+
+- Visual on-page editing alongside structured content and data editors.
+- Works with GitHub, GitLab, and Bitbucket and includes hosting and preview builds.
+- Decouples the CMS runtime from your Astro or Next.js app dependencies.
+
+</Strengths>
+
+<Limits>
+
+- Visual editing requires CloudCannon to build your site and developers to mark up editable regions.
+- Starts at $49 to $55/mo with no free plan, a big jump from Keystatic's MIT core.
+- Branching review workflows start on the Team plan.
+
+</Limits>
+
+**Choose it if** seeing the live page while editing is the primary reason clients struggled with Keystatic. See [CloudCannon alternatives](/alternatives/cloudcannon/).
+
+</AlternativePick>
+
+## How to migrate from Keystatic without breaking your build
+
+Start with your content files and framework reader calls, not the admin route. Keystatic projects often mix standard Markdown/MDX with Markdoc (`.mdoc`) files and `createReader()` queries.
+
+1. **Audit file formats and reader calls.** Check whether collections are `.md`, `.mdx`, `.mdoc`, or `.json`/`.yaml`, and list every file importing `@keystatic/core/reader`.
+2. **Move reading and validation to your framework.** In Astro, switch to native Astro Content Collections with Zod schemas (see the [Astro CMS integration guide](https://docs.astro.build/en/guides/cms/)). In Next.js, read files directly with your existing Markdown/MDX pipeline so the build no longer depends on Keystatic.
+3. **Convert Markdoc only if your new editor requires it.** Test one complex entry containing custom blocks, assets, and relationships on a branch to confirm clean round-tripping.
+4. **Configure the new CMS and run a live editorial cycle.** Map fields, defaults, and media paths, invite a real editor, and verify draft-to-publish output matches production URLs.
+5. **Remove `@keystatic/*` packages and routes last.** Delete `keystatic.config.ts` and the `/keystatic` route only after the replacement is publishing cleanly.
+
+For a practical walkthrough on Astro, see [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/) and our head-to-head [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) comparison.
+
+## When to stay on Keystatic
+
+Stay on Keystatic if developers are the primary editors, you rely heavily on local filesystem mode during development, and having the TypeScript schema and `createReader()` API inside your Next.js or Astro codebase is an advantage rather than maintenance overhead.
+
+## FAQ
+
+### Is Keystatic still maintained?
+
+Keystatic remains usable and MIT-licensed, though its core release cadence slowed in 2026 while still on 0.x versions (`@keystatic/core` 0.6.9 in August 2026). Check its GitHub activity before betting a multi-year roadmap on new Keystatic features.
+
+### Can you migrate Keystatic Markdoc files to standard Markdown or MDX?
+
+Yes, though it is not always a blind find-and-replace. Plain text and standard frontmatter carry over cleanly, while Keystatic-specific Markdoc tags (`{% ... %}`) and custom component blocks need to be converted to standard MDX components or Markdown syntax and checked in your build.
+
+### Does Keystatic require GitHub accounts for editors?
+
+In standard GitHub mode, yes: every editor signs in with a GitHub account that has repository access. Keystatic Cloud removes that requirement (free for up to 3 users, Pro from $10/month plus $5 per extra user), letting non-GitHub teammates edit through Keystatic's hosted auth.
+
+### Do I lose typed content validation if I leave Keystatic?
+
+No. Keep validation inside your framework instead of tying it to the CMS. Astro Content Collections (Zod) or build-time schema checks in Next.js enforce required fields, dates, slugs, and references regardless of which hosted editor writes the files.
+
+**Research basis:** Keystatic Introduction, Configuration, GitHub mode, Local mode, and Cloud documentation; Astro Content Collections and Keystatic integration guides; TinaCMS, Pages CMS, Sveltia CMS, Decap CMS, and CloudCannon official docs. Checked December 1, 2026.
