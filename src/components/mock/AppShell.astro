@@ -45,11 +45,11 @@ const views = [
 ] as const
 
 // Tight rows: the real sidebar's twelve items have to fit a 440px demo.
-const item = 'flex items-center gap-2 rounded-md border px-2 py-[2px] leading-4'
-const current = 'border-neutral-200 bg-white font-medium'
-const idle = 'border-transparent text-neutral-600'
+const item = 'flex items-center gap-2 rounded-md px-2 py-[3px] leading-4'
+const current = 'bg-white font-medium shadow-[0_0_0_1px_rgb(0_0_0/0.07)]'
+const idle = 'text-neutral-600'
 // Sequenced items switch their highlight with the Sequencer's `.on` class.
-const sequenced = 'border-transparent text-neutral-600 [&.on]:border-neutral-200 [&.on]:bg-white [&.on]:font-medium [&.on]:text-neutral-800'
+const sequenced = 'text-neutral-600 [&.on]:bg-white [&.on]:font-medium [&.on]:text-neutral-800 [&.on]:shadow-[0_0_0_1px_rgb(0_0_0/0.07)]'
 function navItem(label: NavLabel) {
   if (navigateTo && label === active) return { class: [item, sequenced], 'data-at': 0, 'data-until': navigateTo.at, 'data-fx': 'state' }
   if (navigateTo && label === navigateTo.label) return { class: [item, sequenced], 'data-at': navigateTo.at, 'data-fx': 'state', 'data-cursor-at': navigateTo.at - 1 }
@@ -57,12 +57,12 @@ function navItem(label: NavLabel) {
 }
 ---
 <div class:list={['flex h-full min-h-0 text-[12px] text-neutral-800', className]}>
-  <aside class:list={['flex shrink-0 flex-col overflow-hidden border-r border-neutral-200 bg-neutral-50/80', compact ? 'w-[132px]' : 'w-[168px]']}>
+  <aside class:list={['flex shrink-0 flex-col overflow-hidden border-r border-black/[0.06] bg-[#f8f8f8]', compact ? 'w-[132px]' : 'w-[168px]']}>
     <div class="flex items-center gap-1.5 px-3 pb-2 pt-3">
       <GitCMSLogo className="size-5" />
       <span class="font-logo text-[15px] font-medium tracking-tight">GitCMS</span>
     </div>
-    <div class="mx-1.5 mb-1.5 flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-[3px] text-neutral-400">
+    <div class="mx-1.5 mb-1.5 flex items-center gap-1.5 rounded-md border border-black/[0.07] bg-white px-2 py-[3px] text-neutral-400">
       <Search className="size-3" /> <span class="truncate">Search site…</span>
       {!compact && <span class="ml-auto text-[9px]">⌘K</span>}
     </div>
@@ -73,7 +73,7 @@ function navItem(label: NavLabel) {
         return (
           <span class:list={classes} {...attrs}>
             <Icon className="size-3.5 shrink-0" /> <span class="truncate">{view.label}</span>
-            {'badge' in view && !compact && <span class="ml-auto rounded border border-neutral-200 px-1 text-[8.5px] font-normal leading-[13px] text-neutral-400">{view.badge}</span>}
+            {'badge' in view && !compact && <span class="ml-auto rounded border border-black/[0.07] px-1 text-[8.5px] font-normal leading-[13px] text-neutral-400">{view.badge}</span>}
           </span>
         )
       })}
@@ -97,11 +97,11 @@ function navItem(label: NavLabel) {
       </>
     )}
     <div class="mt-auto px-1.5 pb-2 pt-1">
-      <span class:list={[item, 'border-transparent text-neutral-500']}><SlidersHorizontal className="size-3.5" /> Site settings</span>
+      <span class:list={[item, 'text-neutral-500']}><SlidersHorizontal className="size-3.5" /> Site settings</span>
     </div>
   </aside>
   <div class="flex min-w-0 flex-1 flex-col">
-    <header class="flex h-10 shrink-0 items-center gap-2 border-b border-neutral-200 px-3">
+    <header class="flex h-10 shrink-0 items-center gap-2 border-b border-black/[0.07] px-3">
       <span class="flex min-w-0 items-center gap-1.5 truncate text-neutral-500">
         <span class="grid size-3.5 shrink-0 place-items-center rounded-[3px] bg-amber-500 text-[8px] font-bold uppercase text-white">{site[0]}</span>
         <span>{site}</span>

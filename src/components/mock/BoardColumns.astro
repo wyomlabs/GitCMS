@@ -28,7 +28,7 @@ const staticCards: Record<string, Array<{ title: string; id: number; who: string
 ---
 <div data-board class="relative grid h-full grid-cols-4 gap-2 p-3">
   {columns.map((column, index) => (
-    <div data-column={index} class="flex min-w-0 flex-col rounded-lg border border-neutral-200 bg-neutral-50/40 transition-colors duration-200 data-[target=true]:border-violet-300 data-[target=true]:bg-violet-50/40">
+    <div data-column={index} class="flex min-w-0 flex-col rounded-lg border border-black/[0.07] bg-neutral-50/40 transition-colors duration-200 data-[target=true]:border-violet-300 data-[target=true]:bg-violet-50/40">
       <div class:list={['flex items-center gap-1.5 rounded-t-lg border-b px-2 py-1.5 text-[11px] font-medium', column.head]}>
         <span class:list={['size-1.5 rounded-full', column.dot]}></span>
         {column.name}
@@ -37,9 +37,9 @@ const staticCards: Record<string, Array<{ title: string; id: number; who: string
       <div class="flex flex-col gap-1.5 p-1.5">
         <div data-slot={index} data-open={index === 0 ? 'true' : 'false'} class="-mb-1.5 h-0 shrink-0 rounded-md transition-[height,margin] duration-[600ms] ease-[cubic-bezier(0.22,0.8,0.24,1)] data-[open=true]:mb-0 data-[open=true]:h-[58px]"></div>
         {staticCards[column.name]?.map((card) => (
-          <div class="rounded-md border border-neutral-200 bg-white p-2">
+          <div class="rounded-md border border-black/[0.07] bg-white p-2">
             <div class="text-[11px] font-medium leading-snug text-neutral-800">{card.title}</div>
-            <div class="mt-1 text-[10px] text-neutral-500"><span class="rounded border border-neutral-200 px-1 font-medium text-neutral-700">#{card.id}</span> {card.who}</div>
+            <div class="mt-1 text-[10px] text-neutral-500"><span class="rounded border border-black/[0.07] px-1 font-medium text-neutral-700">#{card.id}</span> {card.who}</div>
           </div>
         ))}
       </div>
@@ -47,10 +47,10 @@ const staticCards: Record<string, Array<{ title: string; id: number; who: string
   ))}
 
   <!-- The card being dragged, positioned over a column's slot. -->
-  <div data-drag-card class="absolute left-0 top-0 z-20 h-[58px] rounded-md border border-neutral-200 bg-white p-2 transition-[transform,box-shadow,border-color] duration-[550ms] ease-[cubic-bezier(0.22,0.8,0.24,1)] data-[lifted=true]:border-violet-300 data-[lifted=true]:shadow-[0_12px_24px_-12px_rgba(76,29,149,0.35)]">
+  <div data-drag-card class="absolute left-0 top-0 z-20 h-[58px] rounded-md border border-black/[0.07] bg-white p-2 transition-[transform,box-shadow,border-color] duration-[550ms] ease-[cubic-bezier(0.22,0.8,0.24,1)] data-[lifted=true]:border-violet-300 data-[lifted=true]:shadow-[0_12px_24px_-12px_rgba(76,29,149,0.35)]">
     <div class="text-[11px] font-medium leading-snug text-neutral-900">Q4 pricing update</div>
     <div class="mt-1 flex items-center gap-1 text-[10px] text-neutral-500">
-      <span class="rounded border border-neutral-200 px-1 font-medium text-neutral-700">#57</span>
+      <span class="rounded border border-black/[0.07] px-1 font-medium text-neutral-700">#57</span>
       <img src="/ai-logos/claude-orange.svg" alt="" class="size-3" /> Claude
       <span data-drag-comment class="ml-auto inline-flex items-center gap-0.5 text-violet-600 opacity-0 transition-opacity duration-300"><MessageSquare className="size-3" /> 1</span>
     </div>

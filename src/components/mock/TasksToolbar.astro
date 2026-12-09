@@ -1,8 +1,9 @@
 ---
 // The Content tasks page's toolbar row (apps/web `tasks-toolbar.tsx`): Board
-// or Calendar, the filter chips, then Sort. Shared by the board and calendar
-// demos so both show the same page.
-import { CalendarDays, Columns3 } from 'lucide-react'
+// or Calendar, the filters, then Sort. Shared by the board and calendar demos
+// so both show the same page. The app outlines these controls with hairlines;
+// at a demo's size they read better without.
+import { ArrowUpDown, CalendarDays, Columns3, Plus } from 'lucide-react'
 
 interface Props {
   mode: 'board' | 'calendar'
@@ -24,6 +25,6 @@ const modes = [
       </span>
     ))}
   </span>
-  {['Stage', 'Author', 'Planned date'].map((filter) => <span class="rounded-md border border-dashed border-neutral-300 px-2 py-0.5 text-neutral-500">{filter}</span>)}
-  <span class="ml-auto rounded-md border border-neutral-200 px-2 py-0.5 text-neutral-600">Sort: {sort}</span>
+  {['Stage', 'Author', 'Planned date'].map((filter) => <span class="inline-flex items-center gap-1 px-1 py-0.5 text-neutral-500"><Plus className="size-2.5 text-neutral-400" />{filter}</span>)}
+  <span class="ml-auto inline-flex items-center gap-1 px-1 py-0.5 text-neutral-500"><ArrowUpDown className="size-2.5 text-neutral-400" />{sort}</span>
 </div>

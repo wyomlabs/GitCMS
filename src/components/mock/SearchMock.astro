@@ -27,7 +27,7 @@ const addAt = firstPick + picks.length
 const columns = 'grid grid-cols-[16px_1fr_104px_60px_80px_52px] items-center gap-3'
 ---
 <div data-seq={addAt + 1} data-final={addAt + 1} data-ms="1000" data-hold={`${addAt + 1}:2200`} class:list={['relative flex h-full flex-col bg-white text-[12px]', className]}>
-  <div class="flex items-center gap-2 border-b border-neutral-200 px-4 py-2.5">
+  <div class="flex items-center gap-2 border-b border-black/[0.07] px-4 py-2.5">
     <TrendingUp className="size-4 text-neutral-500" />
     <span class="font-medium text-neutral-900">SEO</span>
     <!-- The app's search source switch: one engine at a time, never summed. -->
@@ -38,7 +38,7 @@ const columns = 'grid grid-cols-[16px_1fr_104px_60px_80px_52px] items-center gap
         </span>
       ))}
     </span>
-    <span class="inline-flex items-center gap-1 rounded-md border border-neutral-200 px-2 py-1 text-[10.5px] text-neutral-600">Last 28 days <ChevronDown className="size-3" /></span>
+    <span class="inline-flex items-center gap-1 rounded-md border border-black/[0.07] px-2 py-1 text-[10.5px] text-neutral-600">Last 28 days <ChevronDown className="size-3" /></span>
     <!-- One button: Add to Ideas, counting the picks, then the result in green. -->
     <span class="[&.on>span]:!bg-emerald-600" data-at={addAt + 1} data-fx="state">
       <span data-cursor-at={addAt} data-at={firstPick} data-fx="state" class="[&.on>[data-base]]:hidden inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[10.5px] font-medium text-white transition-colors">
@@ -52,14 +52,14 @@ const columns = 'grid grid-cols-[16px_1fr_104px_60px_80px_52px] items-center gap
   </div>
   <div class="flex items-center gap-1.5 px-4 pt-2.5 text-[10.5px]">
     {SEO_OPPORTUNITY_FILTERS.map(([label, count], index) => (
-      <span class:list={['inline-flex items-center gap-1 rounded-full border px-2 py-0.5', index === 0 ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-200 text-neutral-600']}>
+      <span class:list={['inline-flex items-center gap-1 rounded-full border px-2 py-0.5', index === 0 ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-black/[0.07] text-neutral-600']}>
         {label} <span class="text-neutral-400">{count}</span>
       </span>
     ))}
-    <span class="ml-auto inline-flex w-40 items-center gap-1.5 rounded-md border border-neutral-200 px-2 py-1 text-neutral-400"><Search className="size-3" /> Filter</span>
+    <span class="ml-auto inline-flex w-40 items-center gap-1.5 rounded-md border border-black/[0.07] px-2 py-1 text-neutral-400"><Search className="size-3" /> Filter</span>
   </div>
   <div class="flex-1 overflow-hidden px-4 pt-2">
-    <div class:list={[columns, 'border-b border-neutral-200 py-1.5 text-[9.5px] font-medium uppercase tracking-wide text-neutral-400']}>
+    <div class:list={[columns, 'border-b border-black/[0.07] py-1.5 text-[9.5px] font-medium uppercase tracking-wide text-neutral-400']}>
       <span class="size-3 rounded-[3px] border border-neutral-300"></span>
       <span>What people searched</span><span>Problem</span><span class="text-right">Position</span><span class="text-right">Impressions</span><span class="text-right">Clicks</span>
     </div>
