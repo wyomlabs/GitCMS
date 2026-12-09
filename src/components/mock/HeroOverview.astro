@@ -4,9 +4,11 @@
 //   → Deploy (your host) → Live
 // A rail at the top shows the stage; the line to the next stage fills over
 // each handoff. Each scene has one caption and one action, so it reads at a glance.
-// A hero variant next to HeroWidget (see index.astro), designed at 548×408,
-// the width the hero card shows.
-import { Bot, Check, Globe, LoaderCircle, Sparkles } from 'lucide-react'
+// A hero variant next to HeroWidget (see index.astro), designed at 548×540:
+// the width the hero card shows, and about the height of the headline and
+// copy beside it. Every scene fills the scene area, so to resize it change
+// that area's height below and the frame's height in index.astro together.
+import { Bot, Check, Globe, LoaderCircle, Sparkles, TrendingUp } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 
@@ -38,6 +40,12 @@ const hosts = [
 const prompt = 'Build a site for Acme Roofing'
 const headline = 'Emergency roof repair, 24/7'
 const edited = 'Same-day roof repair, 24/7'
+// What the built site shows under its opening, in the Build and Live scenes.
+const services = [
+  { name: 'Roof repair', line: 'Leaks, storm damage' },
+  { name: 'Inspections', line: 'Free, in 48 hours' },
+  { name: 'Gutters', line: 'Clean and replace' },
+]
 
 const card = 'rounded-xl border border-black/[0.07] bg-white'
 const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking-tight text-neutral-900'
@@ -71,7 +79,7 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
     ))}
   </div>
 
-  <div class="relative h-[350px]">
+  <div class="relative h-[482px]">
     <!-- Build -->
     <div class="hov-exit absolute inset-0 p-5" data-at={BUILD.until} data-fx="state">
       <div class="hov-enter flex h-full flex-col" data-at={BUILD.from} data-fx="state">
@@ -89,12 +97,24 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
           </div>
           <div class="relative flex-1 bg-[#f7f4ee]">
             <div class="absolute inset-0 grid place-items-center" data-at={SEND + 1} data-until="3" data-fx="fade"><LoaderCircle className="rd-spin size-5 text-neutral-400" /></div>
-            <div class="p-6" data-at="3">
-              <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Contact</span></div>
+            <div class="flex h-full flex-col p-6" data-at="3">
+              <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
               <p class="mt-8 font-logo text-[28px] leading-tight text-neutral-900">{headline}</p>
               <p class="mt-2 text-[12.5px] text-neutral-600">Fast, insured repairs across Austin.</p>
-              <span class="mt-4 inline-flex rounded-md bg-neutral-900 px-3 py-1.5 text-[11.5px] font-medium text-white">Call (512) 555-0142</span>
+              <span class="mt-4 inline-flex w-fit rounded-md bg-neutral-900 px-3 py-1.5 text-[11.5px] font-medium text-white">Call (512) 555-0142</span>
+              <div class="mt-auto grid grid-cols-3 gap-2">
+                {services.map((service) => (
+                  <div class="rounded-lg bg-white/70 p-2.5">
+                    <span class="block size-5 rounded-md bg-[#e6dfd0]"></span>
+                    <p class="mt-2 text-[11.5px] font-medium text-neutral-900">{service.name}</p>
+                    <p class="text-[10.5px] text-neutral-500">{service.line}</p>
+                  </div>
+                ))}
+              </div>
             </div>
+          </div>
+          <div class="flex items-center gap-2 border-t border-black/[0.07] px-3 py-2 text-[11.5px] text-neutral-500" data-at="3">
+            <Check className="size-3.5 text-emerald-600" /> Astro · 14 pages · content in your repository
           </div>
         </div>
       </div>
@@ -129,9 +149,25 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
                 <span class="rounded-sm bg-[#DCF986]/40" data-type data-at="6" data-fx="collapse" data-speed="26" data-text={edited}></span>
               </p>
               <p class="mt-3 font-logo text-[13px] leading-relaxed text-neutral-500">Fast, insured repairs across Austin. Crews are on site within 60 minutes, day or night.</p>
-              <div class="mt-4 space-y-2" aria-hidden="true">
+              <div class="mt-5 space-y-2 text-[11.5px]">
+                <div class="flex items-center gap-2">
+                  <span class="w-[68px] shrink-0 text-neutral-400">Phone</span>
+                  <span class="flex-1 rounded-md bg-neutral-100/80 px-2 py-1 text-neutral-700">(512) 555-0142</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-[68px] shrink-0 text-neutral-400">Hero image</span>
+                  <span class="flex flex-1 items-center gap-1.5 rounded-md bg-neutral-100/80 px-2 py-1 text-neutral-700"><span class="size-4 rounded bg-gradient-to-br from-amber-200 to-orange-300"></span>crew-on-roof.jpg</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-[68px] shrink-0 text-neutral-400">Areas</span>
+                  <span class="flex flex-1 flex-wrap gap-1 rounded-md bg-neutral-100/80 px-1.5 py-1">{['Austin', 'Round Rock'].map((area) => <span class="rounded bg-white px-1.5 text-[10.5px] text-neutral-700 shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">{area}</span>)}</span>
+                </div>
+              </div>
+              <p class="mt-5 text-[11px] uppercase tracking-wide text-neutral-400">When to call us</p>
+              <div class="mt-2.5 space-y-2" aria-hidden="true">
                 <span class="block h-2 w-full rounded-full bg-neutral-100"></span>
                 <span class="block h-2 w-11/12 rounded-full bg-neutral-100"></span>
+                <span class="block h-2 w-3/4 rounded-full bg-neutral-100"></span>
               </div>
             </div>
             <!-- SEO, checked while you write -->
@@ -156,6 +192,18 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
                 <p class="font-medium text-neutral-900">2 internal links</p>
                 <p class="mt-0.5 text-[11px] leading-snug text-neutral-500">“inspection” → Inspection page</p>
               </div>
+              <!-- The page's own search data, as the editor's panel shows it. -->
+              <div class="mt-4 border-t border-black/[0.07] pt-3">
+                <div class="flex items-baseline justify-between"><span class="font-semibold text-neutral-900">In search</span><span class="text-[10px] text-neutral-400">28 days</span></div>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <div><p class="text-[10.5px] text-neutral-500">Clicks</p><p class="text-[15px] font-semibold tabular-nums text-neutral-900">539</p></div>
+                  <div><p class="text-[10.5px] text-neutral-500">Position</p><p class="text-[15px] font-semibold tabular-nums text-neutral-900">4.1</p></div>
+                </div>
+                <svg viewBox="0 0 120 26" class="mt-2 h-[26px] w-full" aria-hidden="true">
+                  <path d="M0 21 L15 19 L30 20 L45 15 L60 16 L75 11 L90 12 L105 6 L120 7 L120 26 L0 26 Z" fill="#DCF986" fill-opacity="0.45" />
+                  <path d="M0 21 L15 19 L30 20 L45 15 L60 16 L75 11 L90 12 L105 6 L120 7" fill="none" stroke="#9BC53D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
             </div>
           </div>
         </div>
@@ -172,6 +220,19 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
               <span class:list={['flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px]', index === 0 ? 'border-neutral-300 bg-neutral-50 font-medium text-neutral-900' : 'border-black/[0.07] text-neutral-500']}><img src={host.logo} alt="" class="size-4 object-contain" />{host.name}</span>
             ))}
           </div>
+          <ul class="w-64 space-y-2.5 text-[12.5px] text-neutral-700">
+            <li class="flex items-center gap-2"><Check className="size-4 shrink-0 text-emerald-600" /> Saved to your repository <span class="ml-auto font-mono text-[11px] text-neutral-400">main</span></li>
+            <li class="flex items-center gap-2">
+              <LoaderCircle className="rd-spin size-4 shrink-0 text-neutral-400" data-at={DEPLOY.from} data-until={DEPLOY.from + 1} data-fx="collapse" />
+              <Check className="size-4 shrink-0 text-emerald-600" data-at={DEPLOY.from + 1} data-fx="collapse" />
+              Site build <span class="ml-auto text-[11px] text-neutral-400">14 pages</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="grid size-4 shrink-0 place-items-center" data-at={DEPLOY.from} data-until={DEPLOY.from + 1} data-fx="collapse"><span class="size-1.5 rounded-full bg-neutral-300"></span></span>
+              <Check className="size-4 shrink-0 text-emerald-600" data-at={DEPLOY.from + 1} data-fx="collapse" />
+              acme-roofing.com <span class="ml-auto text-[11px] text-neutral-400">your host</span>
+            </li>
+          </ul>
           <div class="h-1.5 w-64 overflow-hidden rounded-full bg-neutral-100"><span class="hov-progress block h-full rounded-full bg-neutral-900" data-at={DEPLOY.from} data-fx="state"></span></div>
           <p class="text-[13px] text-neutral-500">
             <span data-at={DEPLOY.from} data-until={DEPLOY.from + 1} data-fx="collapse">Building…</span>
@@ -185,14 +246,31 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
     <div class="absolute inset-0 p-5">
       <div class="hov-enter flex h-full flex-col" data-at={LIVE.from} data-fx="state">
         <p class={caption}>Live, and still code you own</p>
-        <div class:list={[card, 'flex flex-1 flex-col overflow-hidden']}>
+        <div class:list={[card, 'flex min-h-0 flex-1 flex-col overflow-hidden']}>
           <div class="flex items-center border-b border-black/[0.07] px-3 py-2 text-[11.5px] text-neutral-500">acme-roofing.com<span class="ml-auto text-emerald-700">● live</span></div>
-          <div class="flex-1 bg-[#f7f4ee] p-6">
-            <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Contact</span></div>
-            <p class="mt-8 font-logo text-[28px] leading-tight text-neutral-900"><span class="hov-mark rounded px-1 -mx-1" data-at={LIVE.from + 1} data-fx="state">{edited}</span></p>
+          <div class="flex flex-1 flex-col bg-[#f7f4ee] p-6">
+            <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
+            <p class="mt-6 font-logo text-[28px] leading-tight text-neutral-900"><span class="hov-mark rounded px-1 -mx-1" data-at={LIVE.from + 1} data-fx="state">{edited}</span></p>
             <p class="mt-2 text-[12.5px] text-neutral-600">Fast, insured repairs across Austin.</p>
-            <span class="mt-4 inline-flex rounded-md bg-neutral-900 px-3 py-1.5 text-[11.5px] font-medium text-white">Call (512) 555-0142</span>
+            <span class="mt-4 inline-flex w-fit rounded-md bg-neutral-900 px-3 py-1.5 text-[11.5px] font-medium text-white">Call (512) 555-0142</span>
+            <div class="mt-auto grid grid-cols-3 gap-2">
+              {services.map((service) => (
+                <div class="rounded-lg bg-white/70 p-2.5">
+                  <p class="text-[11.5px] font-medium text-neutral-900">{service.name}</p>
+                  <p class="text-[10.5px] text-neutral-500">{service.line}</p>
+                </div>
+              ))}
+            </div>
           </div>
+        </div>
+        <!-- The loop starts again: the site's search data names the next piece of work. -->
+        <div class:list={[card, 'mt-2.5 flex items-center gap-2.5 px-3 py-2.5 text-[12px]']} data-at={LIVE.from + 1}>
+          <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-[#ecfcc2]"><TrendingUp className="size-3.5 text-neutral-800" /></span>
+          <div class="min-w-0 leading-tight">
+            <p class="truncate font-medium text-neutral-900">“metal roof cost texas” is near page one</p>
+            <p class="mt-0.5 text-[11px] text-neutral-500">Google Search Console · 5,900 impressions</p>
+          </div>
+          <span class="ml-auto shrink-0 rounded-md bg-neutral-900 px-2.5 py-1 text-[11.5px] font-medium text-white">Add to Ideas</span>
         </div>
       </div>
     </div>
