@@ -22,8 +22,6 @@ import { loginUrl } from '@/lib/start-login'
 import { faqStructuredData } from '@/lib/structured-data'
 import { publishedTestimonials } from '@/lib/testimonials'
 import type { UseCase } from '@/lib/use-cases'
-import Copy from '@/components/site/Copy.astro'
-import { isCopyKey } from '@/lib/positioning-variants'
 
 interface Props {
   useCase: UseCase
@@ -34,17 +32,12 @@ const prompts = (await getCollection('prompts'))
   .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
   .slice(0, 4)
 const testimonial = publishedTestimonials.find((item) => item.persona === useCase.testimonial)
-// The three audiences a plan is built for open with the positioning review's words.
-const reviewKey = (part: 'title' | 'description') => {
-  const key = `usecase.${useCase.slug}.${part}`
-  return isCopyKey(key) ? key : undefined
-}
 ---
 <MarketingLayout title={useCase.seoTitle} description={useCase.seoDescription} structuredData={faqStructuredData(useCase.faqs)}>
   <Section first>
-    <SectionHeading level={1} eyebrow={`For ${useCase.name.toLowerCase()}`} title={useCase.title} description={useCase.description} titleKey={reviewKey('title')} descriptionKey={reviewKey('description')}>
+    <SectionHeading level={1} eyebrow={`For ${useCase.name.toLowerCase()}`} title={useCase.title} description={useCase.description}>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={loginUrl('/')} class={primaryButton}><Copy k="hero.cta" /> <ArrowRight className="size-4" /></a>
+        <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </SectionHeading>

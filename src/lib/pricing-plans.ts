@@ -3,8 +3,6 @@
  * the amounts charged live in the billing provider and in the product's plan
  * catalog. Change all three together.
  */
-import { defaultCopy, type CopyKey } from '@/lib/positioning-variants'
-
 export type PlanKey = 'preview' | 'solo' | 'team' | 'agency'
 
 export interface Plan {
@@ -15,8 +13,6 @@ export interface Plan {
   /** Short price label, e.g. "$15/site/mo". */
   priceLabel: string
   tagline: string
-  /** The tagline's positioning-review string, shown in place of `tagline` while the review is on. */
-  taglineKey?: CopyKey
   /** Sites covered by the base price (Agency only). */
   includedSites?: number
   /** Monthly price of each site beyond the included ones. */
@@ -36,24 +32,21 @@ export const PLANS: ReadonlyArray<Plan> = [
     name: 'Solo',
     monthlyPrice: 15,
     priceLabel: '$15/site/mo',
-    tagline: defaultCopy('plan.solo'),
-    taglineKey: 'plan.solo',
+    tagline: 'For solo builders',
   },
   {
     key: 'team',
     name: 'Team',
     monthlyPrice: 29,
     priceLabel: '$29/site/mo',
-    tagline: defaultCopy('plan.team'),
-    taglineKey: 'plan.team',
+    tagline: 'For startup teams',
   },
   {
     key: 'agency',
     name: 'Agency',
     monthlyPrice: 79,
     priceLabel: '$79/mo',
-    tagline: defaultCopy('plan.agency'),
-    taglineKey: 'plan.agency',
+    tagline: 'For agencies and their clients',
     includedSites: 5,
     extraSitePrice: 10,
   },

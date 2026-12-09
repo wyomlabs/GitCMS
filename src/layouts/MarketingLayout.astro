@@ -9,8 +9,6 @@ import SiteNav from '@/components/site/SiteNav.astro'
 import SiteFooter from '@/components/site/SiteFooter.astro'
 import Sequencer from '@/components/site/Sequencer.astro'
 import DiscordSupportButton from '@/components/site/DiscordSupportButton.astro'
-import PositioningSwitcher from '@/components/site/PositioningSwitcher.astro'
-import { POSITIONING_REVIEW } from '@/lib/positioning-variants'
 import type { SeoOptions } from '@/lib/seo'
 
 interface Props extends SeoOptions {
@@ -18,7 +16,6 @@ interface Props extends SeoOptions {
 }
 ---
 <BaseLayout {...Astro.props}>
-  {POSITIONING_REVIEW && <PositioningSwitcher />}
   <div class="min-h-screen bg-[#f4f4f4] text-neutral-900">
     <SiteNav />
     <!-- The fixed header floats over this column; the top padding clears it. -->

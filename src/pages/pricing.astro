@@ -8,6 +8,7 @@ import FaqList from '@/components/site/FaqList.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
 import { card } from '@/components/site/styles'
 import { PRICING_FAQS } from '@/lib/site-content'
+import { PRICING_DESCRIPTION, PRICING_HEADING } from '@/lib/positioning'
 import { faqStructuredData } from '@/lib/structured-data'
 ---
 <MarketingLayout
@@ -16,7 +17,7 @@ import { faqStructuredData } from '@/lib/structured-data'
   structuredData={faqStructuredData(PRICING_FAQS)}
 >
   <Section first>
-    <SectionHeading level={1} eyebrow="Pricing" icon={Rocket} titleKey="pricing.title" descriptionKey="pricing.description" />
+    <SectionHeading level={1} eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION} />
     <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
   <Section>

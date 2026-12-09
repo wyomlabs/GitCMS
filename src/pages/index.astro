@@ -9,10 +9,9 @@ import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import Copy from '@/components/site/Copy.astro'
 import { card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
-import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
+import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
@@ -89,14 +88,14 @@ const structuredData = {
           {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
         </a>
         <h1 class:list={['mt-5 text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]}>
-          <Copy k="hero.headline" /> <span class="text-neutral-400"><Copy k="hero.headlineMuted" /></span>
+          {HERO_COPY.headline} <span class="text-neutral-400">{HERO_COPY.headlineMuted}</span>
         </h1>
-        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]"><Copy k="hero.subhead" /></p>
+        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800"><Copy k="hero.cta" /> <ArrowRight className="size-4" /></a>
+          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
           <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
-        <p class="mt-4 text-[14px] text-[#898989]"><Copy k="hero.subline" /></p>
+        <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
       </div>
       <div class="min-w-0">
         <!-- Bleeds past the card's right edge, which crops it (cal.com).
@@ -217,7 +216,7 @@ const structuredData = {
 
   <!-- Day One → Day Two -->
   <Section>
-    <SectionHeading eyebrow="After launch" icon={Terminal} titleKey="story.title" descriptionKey="story.description" />
+    <SectionHeading eyebrow="After launch" icon={Terminal} title="Agents build the site. Someone still has to run it, and grow it." description="Launch takes an afternoon. Then come the edits, the reviews, and the pages search is asking for. None of them should need your codebase, or you." />
     <!-- One left-to-right row at a fixed design size; ScaleFrame shrinks it
          whole on narrow screens, like the hero, instead of restacking it. -->
     <ScaleFrame width={960} height={224} class="mx-auto mt-16">
@@ -259,13 +258,13 @@ const structuredData = {
 
   <!-- Product tour -->
   <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={GitBranch} titleKey="loop.title" descriptionKey="loop.description" />
+    <SectionHeading eyebrow="One workflow" icon={GitBranch} title="One loop, every week" description="Search data shows what to write. People and agents draft it. Someone reviews it. It publishes on the day you planned." />
     <div class="mt-16 text-left"><ProductTour /></div>
   </Section>
 
   <!-- SEO + Search Console -->
   <Section id="seo">
-    <SectionHeading eyebrow="Search data" icon={Search} titleKey="seo.title" descriptionKey="seo.description">
+    <SectionHeading eyebrow="Search data" icon={Search} title="Know what to publish next" description="Connect Google Search Console and Bing Webmaster Tools. GitCMS marks the pages near page one, the ones losing clicks and the questions people search, and turns the ones you pick into ideas on your board.">
       <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
@@ -276,7 +275,7 @@ const structuredData = {
 
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
-    <SectionHeading eyebrow="Calendar" icon={CalendarDays} titleKey="calendar.title" descriptionKey="calendar.description">
+    <SectionHeading eyebrow="Calendar" icon={CalendarDays} title="Plan the month, schedule the publish" description="Give ideas and drafts a date on the calendar. Schedule a reviewed change to go live at a time you choose, and see what’s due on each site’s Home.">
       <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
@@ -359,7 +358,7 @@ const structuredData = {
 
   <!-- The three audiences, one per plan -->
   <Section id="who">
-    <SectionHeading eyebrow="Who it’s for" icon={Inbox} titleKey="icp.title" descriptionKey="icp.description" />
+    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for one person, one team, or every client you run." />
     <div class="mt-16"><AudienceCards /></div>
   </Section>
 
@@ -371,7 +370,7 @@ const structuredData = {
 
   <!-- Pricing -->
   <Section id="pricing">
-    <SectionHeading eyebrow="Pricing" icon={Rocket} titleKey="pricing.title" descriptionKey="pricing.description">
+    <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
       <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>

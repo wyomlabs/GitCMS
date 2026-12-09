@@ -30,5 +30,9 @@ export const DEFAULT_SEO_DESCRIPTION: string = positioningData.seo.description
  */
 export const PRICE_SUMMARY = 'From $15 per site a month; $79 a month covers 5 client sites'
 
+/** The pricing sections' heading and the line under it, on the homepage and /pricing/. */
+export const PRICING_HEADING = 'One price per site. Reviewers and clients are free.'
+export const PRICING_DESCRIPTION = 'Every paid plan has every feature. Bring your own AI; we don’t resell credits. If you cancel, your site and its content don’t change: they were always files in your repository.'
+
 /** How a paid plan is billed, said the same way wherever a price is shown. */
 export const BILLING_TERMS = 'Billed monthly. Cancel anytime.'

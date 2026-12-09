@@ -1,19 +1,45 @@
 ---
 // The three audiences, one per paid plan: a small picture of what the product
-// is for them on top, then the headline and copy from the positioning review.
+// is for them on top, then their headline and copy.
 // Solo builders see their search clicks climbing, startups a week of planned
 // work, agencies their client sites in one list. The figures match the SEO
 // and calendar demos elsewhere on the page.
 import { ArrowRight, Check, Clock, TrendingUp } from 'lucide-react'
-import Copy from '@/components/site/Copy.astro'
 import { card } from '@/components/site/styles'
 import { PLANS, type PlanKey } from '@/lib/pricing-plans'
 
-const audiences = [
-  { key: 'solo', label: 'Solo builders', plan: 'solo', href: '/for-solo-builders/', backdrop: 'from-[#f6fbe3] to-[#e9f5c4]' },
-  { key: 'startup', label: 'Startups', plan: 'team', href: '/for-startups/', backdrop: 'from-[#f1f5fd] to-[#dfe9fa]' },
-  { key: 'agency', label: 'Agencies', plan: 'agency', href: '/for-agencies/', backdrop: 'from-[#fbf6ea] to-[#f5e9cd]' },
-] as const
+type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanKey; href: string; backdrop: string; headline: string; body: string; aside?: string }
+
+const audiences: ReadonlyArray<Audience> = [
+  {
+    key: 'solo',
+    label: 'Solo builders',
+    plan: 'solo',
+    href: '/for-solo-builders/',
+    backdrop: 'from-[#f6fbe3] to-[#e9f5c4]',
+    headline: 'Get found while you build the product',
+    body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
+  },
+  {
+    key: 'startup',
+    label: 'Startups',
+    plan: 'team',
+    href: '/for-startups/',
+    backdrop: 'from-[#f1f5fd] to-[#dfe9fa]',
+    headline: 'Marketing ships without an engineering ticket',
+    body: 'Marketing plans the calendar, edits visually and reviews what agents draft. Engineering only sees real code changes.',
+  },
+  {
+    key: 'agency',
+    label: 'Agencies',
+    plan: 'agency',
+    href: '/for-agencies/',
+    backdrop: 'from-[#fbf6ea] to-[#f5e9cd]',
+    headline: 'Run every client site as a monthly service',
+    body: 'Clients edit and approve for free. You see every site, review and agent in one workspace, and bring each client the search opportunities worth acting on.',
+    aside: 'The WordPress admin your clients miss, on the Astro or Next.js site your agent built.',
+  },
+]
 
 const planOf = (key: PlanKey) => {
   const plan = PLANS.find((candidate) => candidate.key === key)
@@ -95,9 +121,9 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
         </div>
         <div class="flex flex-1 flex-col p-7">
           <span class="text-[12px] font-medium text-neutral-500">For {audience.label.toLowerCase()}</span>
-          <h3 class="mt-3 text-[20px] font-semibold leading-snug tracking-tight"><Copy k={`icp.${audience.key}.headline`} /></h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500"><Copy k={`icp.${audience.key}.body`} /></p>
-          {audience.key === 'agency' && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700"><Copy k="icp.agency.kicker" /></p>}
+          <h3 class="mt-3 text-[20px] font-semibold leading-snug tracking-tight">{audience.headline}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{audience.body}</p>
+          {audience.aside && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700">{audience.aside}</p>}
           <div class="mt-auto flex items-center justify-between gap-3 pt-6">
             <span class="inline-flex items-center gap-1.5 text-sm font-medium">See how <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
             <span class="text-[12px] text-neutral-400">{plan.name} · {plan.priceLabel}</span>
