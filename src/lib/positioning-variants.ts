@@ -68,7 +68,7 @@ export const copy = {
     c: 'Your agent built the site.',
   },
   'hero.headlineMuted': {
-    a: 'Now your team can run it.',
+    a: 'Now your team can run and grow it.',
     b: 'Now keep it publishing.',
     c: 'Now keep it publishing.',
   },
