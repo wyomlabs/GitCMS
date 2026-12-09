@@ -1,232 +1,176 @@
 ---
-title: 'GitCMS vs CloudCannon'
-description: 'CloudCannon is a Git-based CMS with visual page editing and hosting. GitCMS is the admin for AI-built sites, with review and your own agents. When each fits.'
+title: 'GitCMS vs CloudCannon (2027): Pricing, Hosting & MCP'
+description: 'Compare CloudCannon ($55–$350/mo with builds and visual page editing) against GitCMS on keeping your host, search data, scheduled publishing, and MCP.'
 competitor: 'CloudCannon'
 category: 'Git-based CMS'
-cta: 'The admin for the website you already built. Deploy wherever you already deploy.'
-lastReviewed: '2026-10-28'
+cta: 'Keep your existing host. Add search data, scheduled publishing, inline review, and governed MCP.'
+lastReviewed: '2026-12-10'
 order: 17
 ---
 
-CloudCannon is the most established commercial Git-based CMS. It has been around since 2013, supports a wide range of static site generators (Astro, Eleventy, Hugo, Jekyll, Next.js, Nuxt, SvelteKit, and others), connects to GitHub, GitLab, or Bitbucket, and offers visual editing with live preview, component-based page building, and hosting. It is a full platform: Git-backed content management with builds, hosting, and publishing in one product.
+**The short answer:** pick **CloudCannon** if you want one vendor for builds, hosting, and click-to-edit visual page building on the rendered site—or if your repositories live on GitLab or Bitbucket. Pick **GitCMS** if your custom-coded or AI-built site already deploys on Vercel, Netlify, or Cloudflare and you want Google Search Console/Bing data, scheduled publishing, grouped review before publish (without jumping to a \$350/mo Team plan), and live governed MCP with reusable AI Skills.
 
-GitCMS is the agent-first CMS for custom-coded and AI-built websites. It does not host your site or run your builds. It connects to the GitHub repository behind a site you or your coding agent already built, and gives your team, your clients, and AI agents one safe place to edit, review, and publish changes. The content stays in your repo and deploys wherever you already deploy.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-Both store content in Git, and both now talk about AI. The real difference is who sits at the center: CloudCannon is built around developers setting up a visual editing platform for their team. GitCMS is built around the people and agents who run a site after launch.
+Both tools keep content as plain files in Git. The real split is between **an all-in-one visual editing and hosting platform** and **a zero-hosting Day Two operating workspace**.
+
+## What is CloudCannon?
+
+CloudCannon is a commercial Git-based CMS platform (launched in 2013) supporting Astro, Eleventy, Hugo, Jekyll, Next.js, Nuxt, SvelteKit, and plain static sites across GitHub, GitLab, and Bitbucket. It builds and hosts your static site, pairs it with an in-page Visual Editor and Bookshop component page builder, and commits every edit back to Git.
 
 ## The short verdict
 
 <Verdict>
   <VerdictCompetitor title="CloudCannon">
-    - You want a full CMS platform with built-in builds, hosting, and publishing
-    - Editors need to edit on the rendered page and assemble pages from components
-    - Your repositories live on GitLab or Bitbucket
-    - You need custom permission groups, branching workflows, and scheduling on one platform
+    - You want builds, hosting, and on-page visual editing from one vendor
+    - Clients need to assemble landing pages from visual components on the rendered site
+    - Your repositories live on GitLab, Bitbucket, or GitHub Enterprise Server
+    - You run many sites with a small 3-person team (unlimited sites per plan)
   </VerdictCompetitor>
   <VerdictGitCMS>
-    - Your site was built with code or a coding agent and already deploys on Vercel, Netlify, or Cloudflare
-    - Clients and marketers edit without Git, and changes are reviewed before they publish
-    - You want ChatGPT, Claude, or other MCP agents drafting through the same review flow
-    - You need an admin for the site, not a hosting platform
+    - Your site already deploys on Vercel, Netlify, or Cloudflare and you don't want a second build pipeline
+    - You want grouped review before publish and scheduled publishing without jumping to CloudCannon's $350/mo Team plan
+    - You want Google Search Console and Bing data (with one-link "Ask client" onboarding) beside every entry
+    - You want ChatGPT, Claude, or other MCP agents running reusable AI Skills inside reviewable tasks
   </VerdictGitCMS>
 </Verdict>
 
-## Platform vs admin
+## Platform vs. Day Two admin
 
-This is the fundamental difference.
+### CloudCannon: visual page builder coupled to its build pipeline
 
-### CloudCannon: a CMS platform
+CloudCannon is strongest when you hand it the whole pipeline: it builds your static site on every push, hosts it on its CDN, and renders the live page inside the Visual Editor so editors can click headings, swap images, and assemble component sections.
 
-CloudCannon is a full stack. You connect your Git repo, CloudCannon builds your site, hosts it, and gives editors a visual interface to update content. It handles:
+The catch is coupling and pricing tiers:
+- **Visual editing requires CloudCannon builds.** You can run CloudCannon in Headless Mode to keep Vercel/Netlify hosting, but you give up the Visual Editor—the main reason teams pay for CloudCannon.
+- **Branching workflows and custom permissions sit on Team ($350/mo).** Standard ($55/mo) includes 3 users and default permissions; moving up to Team is a 6x jump.
+- **No Search Console data or content-editing MCP.** CloudCannon's AI story focuses on plain Git files and Astro migration skills for coding agents, not a hosted MCP server with editorial review or search-guided content planning.
 
-- **Builds and hosting**: CloudCannon builds your site on every push and serves it
-- **Visual editing**: editors see the rendered site and edit content in place, with a live preview they can share
-- **Page building**: developers define components, and editors assemble pages from them
-- **Team collaboration**: custom permission groups, content scheduling, and branching workflows on higher plans
+### GitCMS: keep your host, own Day Two
 
-This is convenient. One platform handles everything from editing to deployment. For teams that want a single vendor for their content workflow and hosting, CloudCannon simplifies the operational model.
+GitCMS does not build or host your site. Your existing Vercel, Netlify, Cloudflare Pages/Workers, or GitHub Pages setup stays untouched. Run `npx create-gitcms@latest` (or ask Claude Code, Codex, or Cursor to run it) to generate `.gitcms/` config—even for multi-site repositories.
 
-The tradeoff: content management is coupled to a hosting platform. CloudCannon's build output is static files, so you can deploy elsewhere, but the product is designed around running the whole pipeline.
+On top of your repository, GitCMS delivers the agency and team workflow that used to require an expensive all-in-one platform:
 
-### GitCMS: the admin for a site that already exists
+- **Search data + one-link client onboarding.** Connect Google Search Console (send clients a single "Ask client" link—no GitCMS seat required) and Bing to see queries, striking-distance pages, and indexing status right beside each entry, and turn opportunities into planned Ideas.
+- **Scheduled publishing, Calendar & Site Home.** Plan work on a calendar, schedule timezone-aware publishes (with approval enforced), and see what's coming up or needs attention from Home.
+- **Grouped review + Cloudflare/Vercel draft previews.** Bundle multi-file content and [site data](/docs/features/site-data/) edits into one [content task](/docs/features/editorial-workflow/) with inline comments, real preview deployments from your existing host, and automated build/SEO checks—included without a \$350/mo tier jump. Solo builders can switch to direct publish anytime.
+- **Content ops & docs components.** Document-style editor with in-place tables, visual editing for Fumadocs/Starlight/Docusaurus components, reusable Snippets, filterable/inline-editable collection tables, site-wide Find & Replace, broken-link/backlink checks, and safe page renames with redirects.
+- **Governed MCP + portable AI Skills.** Connect ChatGPT, Claude, or other MCP clients with 11 starter SEO Skills and custom workflows so agents draft inside reviewable tasks while humans approve and publish.
 
-GitCMS makes the content in your repo easy to write, review, and publish. It does not build or host your site. Your existing deployment on Vercel, Netlify, Cloudflare, or GitHub Pages stays exactly as it is.
-
-Setup is built for custom-coded sites. A coding agent like Claude Code, Codex, or Cursor runs `create-gitcms` in the repo, detects your collections, and writes the `.gitcms/` configuration. One repository can hold several websites, each configured separately.
-
-## The editor question
-
-CloudCannon's visual editor lets editors work directly on the rendered site. They see the page as it will look, click on elements, edit in place, and add sections from components. This is strong for pages where layout matters: landing pages, component-heavy marketing pages.
-
-GitCMS gives you a **document-style visual editor**. It is built for writing: slash commands, drag-and-drop blocks, tables, callouts, and frontmatter as typed form fields. Menus, footers, team lists, and theme settings in JSON, YAML, or TOML files are edited as forms, and only changed values are written back.
-
-For text-heavy content, a dedicated writing editor is often better than editing on the rendered page. For layout-heavy content, CloudCannon's visual editing has the edge.
-
-## Review: the Day Two question
-
-Most CloudCannon features answer "how does my team edit this site?" GitCMS answers a narrower question that matters more now that agents build sites: **how do changes from clients, marketers, and AI agents get reviewed before they go live?**
-
-- **Content board.** Work moves through Ideas, Draft, Review, and Published. With review before publish, drafts stay off the live site until someone approves them.
-- **Reviews in the editor.** Reviewers comment beside the text, see changes marked inline, and approve or request changes.
-- **Preview deployments (beta).** GitCMS finds Vercel- or Netlify-style preview builds, so reviewers see drafts on the real site before publishing.
-- **Change Requests (alpha).** Clients click an element on the live website and pin feedback. It reaches the developer as a GitHub issue, and "Copy prompt" hands it to Claude Code, Codex, or Cursor.
-
-CloudCannon has branching workflows on its Team plan. GitCMS makes review the default way a site is run.
-
-## AI agents and MCP
-
-CloudCannon's AI pitch is aimed at coding agents. It points out, correctly, that plain files in Git are what Cursor, Claude Code, and Copilot work best with, and it publishes open-source agent skills that migrate Astro projects onto CloudCannon. Agents propose changes on a branch and go through review like any pull request.
-
-GitCMS covers coding agents too, since your content is still plain files in your repo. It adds a path for **content agents**. ChatGPT, Claude, and other MCP clients connect to GitCMS, read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. You bring the agent you already use; GitCMS sells no AI credits.
-
-## Content as code
-
-Both tools deliver the content-as-code benefits:
-
-- **`grep` works.** Search your entire content library with standard dev tools.
-- **`git log` works.** Every content change has a commit, an author, a timestamp, and a diff.
-- **`git blame` works.** Trace any sentence to the person or agent that wrote it.
-- **Deploys are atomic.** Content and code ship together.
-
-This is shared ground. Both are better than database-backed CMSs for content portability and developer workflow.
+Managing a client site isn't just swapping hero copy—it's keeping the site fresh and accurate so traffic keeps coming from search engines and AI answer engines. If you're serious about growth, adopting a CMS with Google Search Console/Bing data, broken-link checks, safe renames, and repeatable AI Skills built in prepares your business (and your clients) to refresh and expand content every week instead of letting pages decay after launch.
 
 ## Feature comparison
+
+Facts and documentation checked December 10, 2026.
 
 <FeatureTable
   competitor="CloudCannon"
   rows={[
     {
       category: 'Content storage',
-      gitcms: 'Markdown, MDX, and data files in your repo',
-      competitor: 'Markdown and data files in your repo',
-      note: 'Same model: both store content as files in Git',
-    },
-    {
-      category: 'Version control',
-      gitcms: 'native',
-      competitor: 'native',
-    },
-    {
-      category: 'Drafts and review',
-      gitcms: 'Review before publish, with reviews in the editor',
-      competitor: 'Branching workflows (Team plan and up)',
+      gitcms: 'Markdown, MDX, and data files in GitHub',
+      competitor: 'Markdown, JSON, YAML, TOML in Git',
+      note: 'Same Git-backed file model',
     },
     {
       category: 'Editor experience',
-      gitcms: 'Document-style visual editor',
-      competitor: 'Visual editor on the rendered page',
-      note: 'CloudCannon edits in-page. GitCMS has a dedicated writing editor.',
+      gitcms: 'Document-style editor + Fumadocs/Starlight/Docusaurus components',
+      competitor: 'On-page Visual Editor + component page building',
+      note: 'CloudCannon wins for visual page building; GitCMS wins for writing & docs',
     },
     {
-      category: 'Page building from components',
-      gitcms: 'not-core',
-      competitor: 'native',
-      note: 'CloudCannon editors can assemble pages from developer-defined components',
+      category: 'Hosting & previews',
+      gitcms: 'Uses your existing host; automatic Cloudflare & Vercel draft previews',
+      competitor: 'Built-in builds & hosting (Visual Editor requires CloudCannon builds)',
     },
     {
-      category: 'Built-in hosting',
-      gitcms: 'not-core',
-      competitor: 'native',
-      note: 'CloudCannon builds and hosts your site. GitCMS uses your existing host.',
+      category: 'Search data & SEO checks',
+      gitcms: 'GSC & Bing beside entries, broken links, backlinks, safe renames',
+      competitor: 'not-core',
     },
     {
-      category: 'Content scheduling',
-      gitcms: 'not-core',
-      competitor: 'Basic on Standard, advanced on Team',
+      category: 'Drafts, review & scheduling',
+      gitcms: 'Grouped tasks, inline reviews, calendar, scheduled publishing',
+      competitor: 'Scheduling on Standard; branching review workflows start on Team ($350/mo)',
     },
     {
-      category: 'Framework support',
-      gitcms: 'Astro, Next.js, Hugo, Eleventy, Jekyll, and most SSGs',
-      competitor: 'Astro, Eleventy, Hugo, Jekyll, Next.js, Nuxt, SvelteKit, and others',
+      category: 'AI agents & MCP',
+      gitcms: 'Hosted MCP + 11 starter AI Skills drafting into reviewable tasks',
+      competitor: 'Plain files for coding agents + Astro setup skills; no content MCP',
     },
     {
       category: 'Git providers',
       gitcms: 'GitHub',
-      competitor: 'GitHub, GitLab, Bitbucket',
-      note: 'GitCMS is GitHub-only today',
+      competitor: 'GitHub, GitLab, Bitbucket (Enterprise adds self-hosted)',
     },
     {
-      category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; drafts go to review',
-      competitor: 'Plain files for coding agents; agent skills for migrating Astro sites',
-    },
-    {
-      category: 'Team permissions',
-      gitcms: 'Roles, invites, per-site access',
-      competitor: 'Custom permission groups (Team plan and up)',
-      note: 'CloudCannon has more granular permission controls',
-    },
-    {
-      category: 'Vendor lock-in',
-      gitcms: 'Low (content portable, deploy anywhere)',
-      competitor: 'Low-medium (content portable, hosting usually coupled)',
+      category: 'Pricing model',
+      gitcms: 'Monthly per-site plans (Solo, Team, Agency); Preview available first',
+      competitor: 'No free plan (21-day trial); Standard $55/mo (3 users), Team $350/mo (15 users)',
     },
   ]}
 />
 
-## Pricing
+## CloudCannon pricing vs. GitCMS
 
 <PricingCompare
   competitorName="CloudCannon"
   gitcms={{
-    note: 'Content workflow only. No hosting costs: deploy wherever you already deploy.',
+    note: 'Hosted monthly per-site plans (Solo, Team, Agency) with review before publish, scheduled publishing, search data, and MCP. Try Preview on your own site first.',
   }}
   competitor={{
     free: 'No free plan (21-day trial)',
-    paid: 'Standard $55/mo or $49/mo billed annually (3 users); Team $350/mo or $300/mo billed annually (15 users); Enterprise custom',
-    note: 'As of October 2026. Includes builds and hosting. Extra users $10/mo. 110 GB bandwidth on Standard, then $15 per 100 GB. A $10/mo Lite plan is for partner agencies.',
+    paid: 'Standard $55/mo ($49/mo billed yearly, 3 users, unlimited sites); Team $350/mo ($300/mo yearly, 15 users, branching & 10 custom permission groups); extra users $10/mo; Partner Lite $10/mo',
+    note: 'Checked December 10, 2026 on CloudCannon Pricing. Includes hosting/builds; custom domains $2/mo, bandwidth overage $15/100 GB.',
   }}
 />
 
-CloudCannon includes hosting and builds in the price, so the comparison is not apples-to-apples. If you need a hosting platform plus a CMS, CloudCannon's Standard plan covers both. If you already host on Vercel, Netlify, or Cloudflare, part of what you pay for is hosting you already have.
+CloudCannon's unlimited-sites model is great if a 3-person agency manages dozens of sites without needing Team-tier branching. The bill jumps sharply the moment you add client logins ($10/user/mo) or need branching review workflows and custom permission groups ($350/mo Team). Cancelling GitCMS leaves your repository, hosting, and content completely untouched. See [GitCMS pricing](/pricing/).
 
-The jump from Standard (3 users) to Team (15 users) is steep, and branching workflows and custom permission groups sit on Team. GitCMS includes review before publish on every site; see the pricing above.
+## How to switch from CloudCannon to GitCMS
+
+Because CloudCannon stores plain files in Git, switching takes **30 to 60 minutes** (plus DNS cutover if CloudCannon currently hosts your site):
+
+1. **Move hosting first (if hosted on CloudCannon).** Connect your repo to Vercel, Netlify, or Cloudflare Pages and verify the build matches production before changing DNS.
+2. **Use `cloudcannon.config.yml` as your checklist.** Note your collections, data files, and media folders. (Keep Bookshop components if you want—they're MIT-licensed—and strip CloudCannon-only Editable Regions later.)
+3. **Connect GitCMS via `npx create-gitcms@latest`.** Generate `.gitcms/` config on a branch and verify collections, site data, and Cloudflare/Vercel draft previews.
+4. **Invite clients and connect Search Console.** Add editors via Google sign-in and send the one-link "Ask client" GSC invite.
+
+Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or compare all six options in our [CloudCannon alternatives](/alternatives/cloudcannon/) guide.
 
 ## Where CloudCannon is genuinely better
 
-CloudCannon is the stronger choice when you want **a full CMS platform with hosting and on-page visual editing**.
-
-- **One platform.** Content editing, builds, hosting, and publishing from one vendor.
-- **On-page editing and page building.** Editors click the rendered page, edit in place, and assemble new pages from components. GitCMS edits content, not layout.
-- **GitLab and Bitbucket.** CloudCannon connects to all three major Git providers. GitCMS is GitHub-only.
-- **Scheduling and fine-grained permissions.** Content scheduling and custom permission groups that GitCMS does not offer.
-- **Track record.** More than a decade of production use with Hugo, Jekyll, and Eleventy sites.
-
-If your editors build pages, not just edit them, CloudCannon is a mature platform that does that well.
-
-## Where GitCMS is better
-
-GitCMS is better when **the site already exists and deploys, and what you need is a way for everyone else to run it**.
-
-Most custom-coded sites, especially ones built with Claude Code, Codex, or Cursor, already deploy through Vercel, Netlify, Cloudflare, or GitHub Actions. The build-and-host problem is solved. What's missing is a safe way for clients, marketers, and agents to change the site without a developer in the loop.
-
-- **Onboarding by your coding agent.** `create-gitcms` writes the config; there's no platform to migrate onto.
-- **Editors without GitHub accounts.** Invited editors sign in with Google and get access only to their site.
-- **Review as the default.** Content board, reviews in the editor, and preview deployments (beta) before anything goes live.
-- **Agents that propose, people who publish.** Bring ChatGPT, Claude, or any MCP client; no AI credits to buy.
-- **Client feedback on the live site.** Change Requests (alpha) turn a pinned comment into a GitHub issue a coding agent can pick up.
+- **On-page visual editing and component page building.** For layout-heavy marketing sites where non-technical editors assemble new landing pages visually, CloudCannon is one of the best Git-backed tools available.
+- **All-in-one builds and hosting.** If you don't want to manage Vercel, Netlify, or Cloudflare separately, CloudCannon bundles hosting, CDN, forms, and CMS under one bill.
+- **GitLab, Bitbucket, and self-hosted Git.** GitCMS is GitHub-only today; CloudCannon supports all major Git providers.
+- **Unlimited sites on a small team.** A 3-person team running 30+ simple sites without Team-tier branching gets strong per-site economics on Standard ($49–$55/mo).
 
 <Tradeoffs>
   <p>Choosing GitCMS over CloudCannon is a real tradeoff:</p>
   <ul>
-    <li>CloudCannon includes hosting and builds. With GitCMS, you need your own deployment (usually already in place).</li>
-    <li>CloudCannon's on-page visual editing and component page building are stronger for layout-heavy pages.</li>
-    <li>CloudCannon supports GitLab and Bitbucket. GitCMS works with GitHub only.</li>
-    <li>CloudCannon has content scheduling and custom permission groups that GitCMS does not offer.</li>
+    <li>CloudCannon includes hosting, builds, and click-to-edit visual page building; GitCMS uses your existing host and focuses on document/docs/site-data editing.</li>
+    <li>CloudCannon supports GitLab and Bitbucket; GitCMS is GitHub-only.</li>
+    <li>If you already deploy on Vercel, Netlify, or Cloudflare and need review before publish, scheduled publishing, Search Console data, and governed MCP without a $350/mo jump, GitCMS fits far more cleanly.</li>
   </ul>
-  <p>For teams that already deploy through Vercel, Netlify, or similar, and whose editors change content rather than layouts, these tradeoffs are usually worth it: a writing-focused editor, review for every change, and agents that draft instead of publish.</p>
 </Tradeoffs>
 
-## Decision by use case
+## FAQ
 
-**Full CMS platform with hosting, builds, and on-page visual editing:** CloudCannon is the better fit.
+### Does CloudCannon have a free plan?
 
-**Repositories on GitLab or Bitbucket:** CloudCannon is the better fit.
+No. CloudCannon offers a 21-day free trial, then Standard at $55/month ($49/month billed annually) for 3 users and unlimited sites, or Team at $350/month ($300/month annually) for 15 users. Partner agencies have access to a $10/month Lite plan for client sites.
 
-**Marketers assembling new pages from components:** CloudCannon is the better fit.
+### Does GitCMS support scheduled publishing like CloudCannon?
 
-**Agency handing a Claude Code or Astro site to a client:** GitCMS is the better fit.
+Yes. GitCMS includes timezone-aware scheduled publishing, a content calendar, and a Site Home showing upcoming and paused schedules—with approval enforced so neither editors nor AI agents can bypass review on sites using review before publish.
 
-**AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+### Can I use CloudCannon's visual editor with Vercel or Netlify?
 
-**Team that already deploys on Vercel or Netlify and needs the admin:** GitCMS is the better fit.
+Not without running a duplicate build on CloudCannon. CloudCannon's Visual Editor requires a successful build on CloudCannon's own build pipeline; Headless Mode disables builds and hosting but also disables visual editing. GitCMS connects directly to your existing Vercel or Cloudflare deployment and pulls draft previews automatically.
+
+### Which headless CMS offers the best Git-style branching for multi-team workflows?
+
+Both CloudCannon (on its $350/mo Team plan) and GitCMS (included across plans with review before publish) use real Git branches. GitCMS groups multi-file content and site data edits into a single reviewable content task with inline comments, build/SEO checks, and governed MCP drafting for AI agents.
+
+**Research basis:** CloudCannon Pricing, official AI info page, and product release notes; GitCMS documentation and v1.5–v1.9 changelogs. Checked December 10, 2026.
