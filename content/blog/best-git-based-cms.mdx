@@ -22,7 +22,7 @@ I build GitCMS, so this is a disclosed buyer's guide, not an independent test or
 
 | CMS | Best for | Editor and setup | Pricing model |
 | --- | --- | --- | --- |
-| GitCMS | Client sites and teams coordinating human and AI edits | Hosted admin for an existing GitHub repository | Paid site license; preview before buying |
+| GitCMS | Client sites and teams coordinating human and AI edits | Hosted admin for an existing GitHub repository | Monthly plan per site; a Preview plan to look around first |
 | CloudCannon | Agencies needing on-page editing | Visual editor with build and editable-region configuration | Commercial subscription |
 | TinaCMS | React sites needing contextual visual editing | Embedded admin, typed schema and content API | Open-source core; hosted or self-hosted backend |
 | Keystatic | Developer-led Astro and Next.js projects | TypeScript schema and integrated admin | Open-source core; optional Cloud |
@@ -58,11 +58,11 @@ The distinguishing workflow is a Content Task. Consider launching a new service:
 
 ![GitCMS review interface showing proposed edits, inline comments and approval controls](/images/docs/screenshots/review-inline-comments-approval.webp)
 
-On review-mode sites, tasks can be drafted and submitted for review. Configure required approval if you need it; it is not on by default, and owners or admins can override it. Solo builders can use direct publishing. MCP clients can work with configured content and submit tasks for review; publishing remains a human-controlled action through GitCMS.
+On review-mode sites, tasks can be drafted and submitted for review. Configure required approval if you need it; it is not on by default, and owners or admins can override it. Solo builders can use direct publishing. MCP clients can work with configured content and submit tasks for review; publishing remains a human-controlled action through GitCMS. The same workspace has a content calendar with scheduled publishing, and shows each page’s search data from Google Search Console and Bing beside its editor.
 
 **Strengths:** hosted editing, site-scoped access, optional review, multi-entry tasks and content-agent access without adding a content-delivery API to your website.
 
-**Tradeoffs:** paid site license, GitHub only, no website hosting or arbitrary on-page layout editing. Hardcoded content may need to be extracted into manageable files first.
+**Tradeoffs:** a paid monthly plan per site, GitHub only, no website hosting or arbitrary on-page layout editing. Hardcoded content may need to be extracted into manageable files first.
 
 [See setup requirements](/docs/getting-started/quick-start/) and [how the editorial workflow works](/docs/features/editorial-workflow/).
 
@@ -160,7 +160,7 @@ Read [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/) and [Decap CMS alterna
 | Typed schema and local editing | Keystatic, TinaCMS | Add a required field and check validation |
 | GitLab support | CloudCannon, Decap, Sveltia | Verify backend-specific features |
 | Direct content access from MCP | GitCMS, hosted Pages CMS | Check allowed operations, scope and publishing permissions |
-| Minimize software licensing costs | Pages CMS Free, Decap, Sveltia, Keystatic core | Include authentication, hosting, maintenance and editor setup |
+| Minimize software costs | Pages CMS Free, Decap, Sveltia, Keystatic core | Include authentication, hosting, maintenance and editor setup |
 
 The list is not exhaustive; not listing a feature for a product does not imply it lacks that feature. It highlights documented reasons to shortlist the options. A useful trial involves your repository, one real editor and one real change, rather than an empty starter project.
 
@@ -183,7 +183,7 @@ Before installing another dependency, run through this decision sequence:
 3. **Who approves changes?** Decide if direct publishing is acceptable or if every proposed change must be reviewed. Check whether the CMS actually enforces your desired policy.
 4. **Does the team need to edit design?** Changing a headline is not the same as rearranging a page. Test on-page editing if layout is a requirement.
 5. **How does it deploy?** Make sure a published commit reaches the branch your host builds, and preview failures are visible.
-6. **What will it cost to maintain?** Count CMS licenses, authentication, hosting, developer configuration, builds and the time spent helping editors.
+6. **What will it cost to maintain?** Count CMS subscriptions, authentication, hosting, developer configuration, builds and the time spent helping editors.
 
 Do not forget localization, image paths, custom MDX components and schema validation. A CMS can support Markdown without supporting every extension your project uses.
 
@@ -191,7 +191,7 @@ Do not forget localization, image paths, custom MDX components and schema valida
 
 Often, yes. A developer maintaining a personal blog can use an open-source admin or a free hosted tier and commit edits directly. It is a good way to avoid paying for workflows that are not needed.
 
-For client sites, compare operating cost rather than license cost alone. An editor who repeatedly needs help with authentication, previews or failed builds consumes developer time. Conversely, if you already have a reliable open-source setup, adding a commercial subscription may not improve anything.
+For client sites, compare operating cost rather than the subscription price alone. An editor who repeatedly needs help with authentication, previews or failed builds consumes developer time. Conversely, if you already have a reliable open-source setup, adding a commercial subscription may not improve anything.
 
 Use one real client handoff as your benchmark. Record how long setup takes, whether editors can make a change without assistance, and how a rejected draft is handled.
 
