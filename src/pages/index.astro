@@ -28,6 +28,7 @@ import Testimonials from '@/components/sections/Testimonials.astro'
 import CostComparator from '@/components/sections/CostComparator.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
+import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
@@ -39,13 +40,6 @@ const integrations = [
   { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
   { group: 'Hosting and data', items: [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg'], ['Search Console', '/logos/search-console.svg'], ['Bing Webmaster', '/logos/bing.svg'], ['AWS S3', '/logos/amazon-s3.svg']] },
   { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
-] as const
-
-// One audience per paid plan; the copy is the positioning review's.
-const audiences = [
-  { key: 'solo', label: 'Solo builders', plan: 'Solo', href: '/for-solo-builders/' },
-  { key: 'startup', label: 'Startups', plan: 'Team', href: '/for-startups/' },
-  { key: 'agency', label: 'Agencies', plan: 'Agency', href: '/for-agencies/' },
 ] as const
 
 // Hosts whose preview deployments GitCMS finds, circling it in the preview card.
@@ -271,7 +265,9 @@ const structuredData = {
 
   <!-- SEO + Search Console -->
   <Section id="seo">
-    <SectionHeading eyebrow="Search data" icon={Search} titleKey="seo.title" descriptionKey="seo.description" />
+    <SectionHeading eyebrow="Search data" icon={Search} titleKey="seo.title" descriptionKey="seo.description">
+      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
+    </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
       <EditorMock panel="seo" />
     </AppWindow>
@@ -362,17 +358,7 @@ const structuredData = {
   <!-- The three audiences, one per plan -->
   <Section id="who">
     <SectionHeading eyebrow="Who it’s for" icon={Inbox} titleKey="icp.title" descriptionKey="icp.description" />
-    <div class="mt-16 grid gap-5 text-left md:grid-cols-3">
-      {audiences.map((audience) => (
-        <a href={audience.href} class:list={['group flex flex-col p-7 transition-colors hover:border-neutral-300', card]}>
-          <span class="text-[12px] font-medium text-neutral-500">{audience.label} <span class="text-neutral-300">·</span> {audience.plan}</span>
-          <h3 class="mt-4 text-[20px] font-semibold leading-snug tracking-tight"><Copy k={`icp.${audience.key}.headline`} /></h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500"><Copy k={`icp.${audience.key}.body`} /></p>
-          {audience.key === 'agency' && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700"><Copy k="icp.agency.kicker" /></p>}
-          <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium">GitCMS for {audience.label.toLowerCase()} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
-        </a>
-      ))}
-    </div>
+    <div class="mt-16"><AudienceCards /></div>
   </Section>
 
   <!-- Cost comparator -->

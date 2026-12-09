@@ -8,11 +8,11 @@
  * anything unshipped with `soon`.
  */
 import type { LucideIcon } from 'lucide-react'
-import { MousePointerClick, SquareKanban, SquarePen } from 'lucide-react'
+import { MousePointerClick, SquareKanban, SquarePen, TrendingUp } from 'lucide-react'
 import type { DemoName } from '@/components/mock/DemoWindow.astro'
 import type { UseCaseSlug } from '@/lib/use-cases'
 
-export type FeatureSlug = 'visual-editor' | 'editorial-workflow' | 'change-requests'
+export type FeatureSlug = 'visual-editor' | 'editorial-workflow' | 'seo' | 'change-requests'
 
 type Point = { title: string; body: string }
 
@@ -186,6 +186,78 @@ export const features: ReadonlyArray<Feature> = [
     ],
     ctaTitle: 'Put a review step between drafts and your live site',
     ctaDescription: 'Turn on review before publish for any site and see every task on one board.',
+  },
+  {
+    slug: 'seo',
+    path: '/features/seo/',
+    name: 'SEO and AEO',
+    blurb: 'Search data that says what to publish next',
+    icon: TrendingUp,
+    seoTitle: 'SEO and AEO for Custom-Coded Sites: Search Data in Your CMS — GitCMS',
+    seoDescription: 'Connect Google Search Console and Bing Webmaster Tools to GitCMS. See each page’s searches beside its editor, turn opportunities into tasks, and check every draft.',
+    title: 'Your search data, next to the page it’s about',
+    description: 'GitCMS connects Google Search Console and Bing Webmaster Tools to your site’s content. Each page shows the searches it appears for beside its editor, the site’s SEO page lists what is worth acting on, and one click turns an opportunity into a task a writer or your agent can pick up.',
+    demo: 'search',
+    problemTitle: 'The data is in one tab. The page is in another. The work is in a third.',
+    problem: [
+      'Search Console already knows which of your pages sit on page two and which questions people ask before they find you. On a custom-coded site that knowledge rarely becomes a change, because acting on it means a spreadsheet, a ticket, and someone opening the repository.',
+      'SEO plugins closed that gap for WordPress by putting the checks in the editor. A coded site gave the plugin up along with the rest of WordPress, so titles get cut off in results, share images go missing, and nobody notices until the traffic graph does.',
+      'Agents make this worse before they make it better. Ask one for a post and it writes without knowing what you already rank for, which page it competes with, or which query it should answer.',
+    ],
+    stepsTitle: 'From a search to a published change',
+    steps: [
+      { title: 'Connect your search data', body: 'In Settings → SEO, connect Google Search Console, Bing Webmaster Tools, or both. GitCMS links each site to the property that covers its address. If the property is a client’s, send them a link: they sign in with their own account and need no seat.' },
+      { title: 'Pick what’s worth doing', body: 'The SEO page groups searches by page and marks six kinds of opportunity: near page one, few clicks, losing clicks, competing pages, no page yet, and questions. Select the ones you want and choose Add to Ideas.' },
+      { title: 'Draft, check, publish', body: 'A writer or a connected agent drafts the change in its task. The entry’s panel shows how it will look in a result and what to fix before it goes live. Publishing is the same commit as any other change.', inRepo: 'src/content/blog/metal-roof-cost.mdx' },
+    ],
+    showcase: {
+      demo: 'seo',
+      title: 'The page’s own numbers, while you edit it',
+      description: 'Open an entry and its panel shows the search result preview, the checks, the pages that link to it, and how it has done in search: clicks, impressions, position, and the searches it shows for.',
+    },
+    audiences: [
+      { useCase: 'solo-builders', body: 'A weekly loop instead of a tab you never open. See which posts are near page one, add them to Ideas, let your agent draft the fix, and read it before it ships.' },
+      { useCase: 'startups', body: 'Marketing sees which pages to work on without asking for a report, and plans them on the calendar. Engineering stays out of it unless the change is real code.' },
+      { useCase: 'agencies', body: 'Each client connects their own Search Console with a link, and you bring them the opportunities worth acting on. It is a reason to talk every month that isn’t a typo.' },
+      { useCase: 'freelancers', body: 'Hand over a site with its SEO checks built in. The client sees what to fix on their own pages, and the changes still come through review if you want them to.' },
+    ],
+    underTheHood: {
+      title: 'What search work leaves in your repository',
+      intro: 'Search data stays with Google and Bing; GitCMS reads it. Only the changes you make from it reach your repository.',
+      rows: [
+        { action: 'Connect Search Console or Bing', repo: 'Nothing. The connection belongs to your GitCMS workspace, not to the site’s files.' },
+        { action: 'Add to Ideas', repo: 'A content task: a GitHub issue labeled `gitcms:board`, with the search and its page in the notes.' },
+        { action: 'Fix a check with Edit field', repo: 'The entry’s own field, such as `description` or the image’s alt text, in the format the file already uses.' },
+        { action: 'Rename or move a page', repo: 'The file at its new path, the links to it in other entries rewritten, and a line in your redirects file if you ask for one.' },
+        { action: 'Publish', repo: 'A commit on your default branch, or a draft merged after review, depending on the site’s publishing mode.' },
+      ],
+    },
+    detailsTitle: 'What’s in it, and what isn’t',
+    details: [
+      { title: 'Google and Bing, kept apart', body: 'Switch between the two engines wherever search data shows. Their numbers are never added together, because they don’t measure the same thing.' },
+      { title: 'Checks on every draft', body: 'Title and description length, duplicates, a missing share image, images without alt text, heading order and broken internal links. They advise; they never block a publish.' },
+      { title: 'Search across a collection', body: 'Add Clicks, Trend and Issues columns to a collection’s list and sort by them, to find the entries that need work.' },
+      { title: 'Questions, for answer engines', body: 'Searches phrased as questions are marked, with a suggestion to answer them directly on the page. That is the signal Search Console gives for AI answers; GitCMS does not track which assistants cite you.' },
+      { title: 'Skills for your agent', body: 'Eleven starter workflows, such as search opportunities, a title rewrite, a blog refresher and questions to pages, that any connected agent follows. Agents can read the opportunity list themselves.' },
+      { title: 'Honest about the data', body: 'Search data runs about three days behind, as it does at the source. Bing reports by week, and says whether a page was crawled, not whether it is indexed.' },
+    ],
+    faqs: [
+      { question: 'Does GitCMS replace Google Search Console?', answer: 'No. It reads your Search Console and Bing Webmaster Tools data and puts it where the work happens: beside each entry, and as a list of opportunities for the site. For crawl reports, sitemaps and manual actions you still use the tools themselves.' },
+      { question: 'What does GitCMS do for AEO?', answer: 'It marks the searches phrased as questions and suggests answering them directly on the page, and its starter skills cover direct-answer intros and question pages. It does not track whether ChatGPT, Perplexity or AI Overviews cite your pages.' },
+      { question: 'Does a client need a GitCMS account to connect Search Console?', answer: 'No. Choose Ask client and they get a link, sign in with their own Google account, and approve access. They don’t need a seat in your workspace.' },
+      { question: 'Will the SEO checks stop me from publishing?', answer: 'No. Checks advise. On a task, a failed check asks before publishing, and you decide.' },
+      { question: 'Can my agent use the search data?', answer: 'Yes. Agents connected over MCP can ask for a site’s search opportunities and draft against them, in a content task, with the same review as everyone else.' },
+      { question: 'Does GitCMS promise better rankings?', answer: 'No. It shows you what your own search data says and makes acting on it a short job. What you publish still decides how it ranks.' },
+      { question: 'Which plans include it?', answer: 'The checks are on every plan, including Preview. Connecting Search Console and Bing Webmaster Tools needs a paid plan.' },
+    ],
+    related: [
+      { label: 'Sitemaps and internal links', href: '/docs/features/sitemaps-internal-links/' },
+      { label: 'Editorial workflow', href: '/features/editorial-workflow/' },
+      { label: 'AI agents', href: '/agents/' },
+      { label: 'SEO, AEO and GEO glossary', href: '/glossary/#seo' },
+    ],
+    ctaTitle: 'See what your search data says to publish next',
+    ctaDescription: 'Connect the repository behind your site, then Search Console. The opportunities are grouped by page before you’ve written anything.',
   },
   {
     slug: 'change-requests',

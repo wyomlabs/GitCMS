@@ -20,7 +20,7 @@ export const VARIANT_IDS = ['a', 'b', 'c'] as const
 export type VariantId = (typeof VARIANT_IDS)[number]
 
 /** What renders before the switcher has run, and the only version once review is off. */
-export const DEFAULT_VARIANT: VariantId = 'c'
+export const DEFAULT_VARIANT: VariantId = 'a'
 
 export interface VariantInfo {
   id: VariantId
