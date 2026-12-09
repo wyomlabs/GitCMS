@@ -14,13 +14,13 @@ But Payload is still a **database-backed application CMS**. It runs a server, ta
 
 For content-heavy sites where the content is fundamentally text — docs, blogs, changelogs, marketing pages — GitCMS asks: why run a content server when the content could just be Markdown files in the repo?
 
-## What changed in 2026
+## Embedded Next.js database CMS versus framework-agnostic Git files
 
-Payload's own story changed. Figma acquired Payload in June 2025, and the team says Payload remains open source and self-hostable. New Payload Cloud projects are paused, so new projects host Payload themselves, anywhere a Next.js app runs. In October 2026, Figma started bringing Payload into Figma Make, so prompt-built sites there can come with a CMS and admin panel that Figma hosts.
+Payload CMS took a distinct path after Figma acquired it in June 2025: Payload remains open source and self-hostable inside Next.js apps, new standalone Payload Cloud projects are paused, and Figma is integrating Payload as a hosted CMS for Figma Make sites. If you need a TypeScript application backend inside Next.js backed by Postgres or MongoDB, Payload is hard to beat.
 
-Meanwhile, more and more websites are built and maintained by coding agents working directly in a repository. Content in Payload is a second source of truth: it lives in a database, your Git history doesn't record it, and every page has to query it. Payload's MCP plugin lets agents reach it, but an agent building or changing a page still works across code and a database.
+If you are running an [Astro](/git-based-cms-for-astro/), Hugo, or Next.js content website maintained by coding agents, embedding a database CMS creates a second source of truth outside Git. GitCMS keeps content as plain Markdown, MDX, and [site data](/docs/features/site-data/) files in your repository, adding a hosted [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/) with no database to host.
 
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+![GitCMS visual Markdown editor showing frontmatter fields and rich formatting](/images/docs/screenshots/visual-editor-page-details-1280.webp)
 
 ## The short verdict
 
@@ -232,3 +232,21 @@ Editors still get a real admin: a visual document editor, site data as forms, re
 **CMS that also handles auth, uploads, and application features:** Payload is the better fit.
 
 **Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS require Next.js or a database like Payload CMS?
+
+No. Payload embeds inside Next.js and requires Postgres or MongoDB. GitCMS works with any GitHub-backed framework ([Astro](/git-based-cms-for-astro/), [Next.js](/git-based-cms-for-nextjs/), Hugo, Eleventy, Jekyll, Docusaurus) and stores content as plain files with zero database infrastructure.
+
+### When should I pick Payload CMS instead of GitCMS?
+
+Pick Payload when you are building a Next.js web application that needs relational database tables, user authentication, custom backend endpoints, or an embedded admin panel alongside app logic.
+
+### How does hosting cost compare between Payload and GitCMS?
+
+Self-hosting Payload requires running a Next.js server plus a managed Postgres or MongoDB database. With GitCMS, your content site compiles to static files that host for free on Cloudflare Pages, Netlify, or Vercel alongside a flat monthly [GitCMS plan](/pricing/).
+
+### Can AI coding agents work with both Payload and GitCMS?
+
+Coding agents can edit Payload's TypeScript config and Next.js code, while live content sits in Payload's database (accessible via Payload's MCP plugin). With GitCMS, both code and content live in the same Git repo, and content agents draft into reviewable tasks over MCP.

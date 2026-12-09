@@ -14,11 +14,9 @@ GitCMS is less ambitious about the data layer by design. It keeps content as pla
 
 The deeper difference is who each tool is for. Tina calls itself a visual editor for developers: you integrate it into your app and build the editing experience. GitCMS is for the people and agents who run the site after launch, connected to a repo that already exists.
 
-## What changed in 2026
+## GraphQL CMS layer versus zero-integration admin
 
-Git-based CMSs started as tools for developers who already preferred static sites and Markdown. That audience still exists. But a much larger group now arrives at the same architecture by a different road: they had Claude Code, Codex, or Cursor build the site, and the site naturally lives in Git.
-
-That group doesn't mainly need a nicer way for developers to edit Markdown. They need **Day Two**: a way for clients and marketers to run the site without Git, and a way to review what AI agents change before it goes live. TinaCMS is a powerful Git-backed CMS you integrate into your codebase, with a GraphQL layer and live preview. GitCMS is built around that Day Two workflow: a hosted admin you connect to an existing GitHub repo, review before publish, and bring-your-own agents through MCP.
+TinaCMS shines when developers intentionally build their site around Tina's TypeScript schema, GraphQL client, and contextual click-to-edit React wrappers. The catch is that custom-coded and AI-built websites (generated with Claude Code, Codex, or Cursor) already read plain Markdown and data files cleanly. Adding a GraphQL indexing layer just to let marketers edit a blog adds coupling you don't need. GitCMS connects directly to the repo with zero code integration, adding a [visual editor](/features/visual-editor/), [review before publish](/docs/features/editorial-workflow/), and [MCP access](/docs/ai-mcp/ai-overview/).
 
 ## The short verdict
 
@@ -72,7 +70,9 @@ Tina's editorial workflow (branch-based drafts and review) is on its paid Team p
 - **Editors without GitHub accounts.** Invited editors sign in with Google and see only their site.
 - **Preview deployments (beta)** and **Change Requests (alpha)**, where clients pin feedback on the live site and it becomes a GitHub issue your coding agent can pick up.
 
-On AI, Tina lists "AI features" as coming soon on its Team plan as of October 2026. GitCMS's MCP access is available now: ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes, and you bring the agent you already use.
+![GitCMS visual Markdown editor showing frontmatter fields and rich formatting](/images/docs/screenshots/visual-editor-page-details-1280.webp)
+
+On AI, Tina lists "AI features" as coming soon on its Team plan as of October 2026. GitCMS's MCP access is available now: ChatGPT, Claude, and other MCP clients read and edit entries and [site data](/docs/features/site-data/), draft inside content tasks, and submit for review. A person publishes, and you bring the agent you already use.
 
 ## Feature comparison
 
@@ -209,3 +209,21 @@ If you don't need Tina's depth, you're carrying complexity that doesn't serve yo
 **AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
 
 **Existing site where you'd rather not add a CMS integration to the code:** GitCMS is the better fit.
+
+## FAQ
+
+### Does GitCMS offer click-to-edit visual editing on the live page like TinaCMS?
+
+No. TinaCMS edits beside your rendered React page using its GraphQL layer and visual wrappers. GitCMS stays out of your rendering code and gives writers a document-style editor plus typed forms for frontmatter and site data, paired with preview deployments.
+
+### How does TinaCloud pricing compare to GitCMS across multiple client sites?
+
+TinaCloud's free tier covers 2 users without editorial workflow; its Team plan with editorial workflow starts at $29 per project per month ($290/year per project). GitCMS is also priced per site per month. It includes review before publish and MCP on every paid plan, with no limit on people from its Team plan up. See [GitCMS pricing](/pricing/) or compare more options in [TinaCMS alternatives](/alternatives/tinacms/).
+
+### Can I self-host GitCMS like TinaCMS?
+
+No. TinaCMS is Apache-2.0 open source and can be self-hosted (with your own API, auth, and database index adapter). GitCMS is a hosted service with zero backend infrastructure to maintain.
+
+### Does GitCMS work with Next.js and Astro without GraphQL?
+
+Yes. Your [Next.js](/git-based-cms-for-nextjs/) or [Astro](/git-based-cms-for-astro/) site keeps reading Markdown, MDX, and JSON files directly, with no Tina SDK or GraphQL queries added to your codebase.

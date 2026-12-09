@@ -1,9 +1,9 @@
 ---
-title: 'The Best Decap CMS (Netlify CMS) Alternatives for Client Sites'
+title: 'Best Decap CMS (Netlify CMS) Alternatives'
 description: 'Seven Decap CMS alternatives, ranked on client editing without Git accounts, review before publish, nothing to host, and AI agents. GitCMS is our pick.'
 competitor: 'Decap CMS'
 cta: 'Keep your Markdown where it is. Give editors a real editor, and put agent changes through review.'
-lastReviewed: '2026-11-14'
+lastReviewed: '2026-12-01'
 order: 2
 ---
 
@@ -44,13 +44,13 @@ A disclosure first: I build GitCMS, so treat the ranking as an informed opinion.
 3. **Nothing to host or maintain.** No OAuth proxy, auth server, or backend of your own.
 4. **It works with agents.** Content agents like ChatGPT and Claude can draft, and coding agents can change the site.
 
-Facts and prices were checked on November 14, 2026. Check each vendor's site before you commit.
+Facts and prices were checked on December 1, 2026. Check each vendor's site before you commit.
 
 | | Clients edit without Git accounts | Review before publish | Nothing to host | Agents |
 |---|---|---|---|---|
 | **1. GitCMS** | ✓ Google sign-in | ✓ Built in | ✓ Hosted app | ✓ MCP for content agents |
-| **2. Sveltia CMS** | ✗ Git accounts with write access | ✓ Editorial workflow | ✗ OAuth helper you deploy | Agent skill for setup; no MCP |
-| **3. Pages CMS** | ✓ Email invites | ✗ Not documented | ✓ Hosted app | ✗ None listed |
+| **2. Sveltia CMS** | Via self-hosted Additions service | ✓ Editorial workflow | ✗ OAuth helper + optional Additions | Docs MCP & setup skill (not content editing) |
+| **3. Pages CMS** | ✓ Email invites | Branch rules on Pro ($29/repo/mo) | ✓ Hosted app | Hosted REST/MCP (usage limits) |
 | **4. CloudCannon** | ✓ Invited editors | Team plan and up | ✓ Hosted, builds your site | Plain files for coding agents |
 | **5. TinaCMS** | ✓ Invited editors | Team plan and up | TinaCloud, plus Tina code in your app | AI features listed as coming soon |
 | **6. Keystatic** | With Keystatic Cloud | Branches in GitHub mode | Admin runs inside your app | ✗ None listed |
@@ -87,51 +87,51 @@ Compared with Decap, there's no `/admin` page in your site and no OAuth proxy to
 
 </AlternativePick>
 
-<AlternativePick rank={2} name="Sveltia CMS" bestFor="Existing Decap sites where developers like the config approach and editors want a faster UI" pricing="Free and open source (MIT), funded by donations" compareHref="/compare/gitcms-vs-sveltia-cms/">
+<AlternativePick rank={2} name="Sveltia CMS" bestFor="Existing Decap sites where developers like the config approach and editors want a faster UI" pricing="Free and open source (MIT); self-hosted Additions optional" compareHref="/compare/gitcms-vs-sveltia-cms/">
 
-Sveltia CMS is a rewrite of Decap that reads the same configuration. In most cases you swap one script tag and your `config.yml` keeps working. In September 2026 its maintainer announced that it covers every Decap feature they plan to support, including editorial workflow and nested collections.
+Sveltia CMS is a rewrite of Decap that reads the same configuration. In most cases you swap one script tag and your `config.yml` keeps working. It covers Decap's core feature set including editorial workflow and nested collections, and its optional self-hosted Additions service adds team accounts, roles, entry locks, and comments for GitHub setups.
 
 <Strengths>
 
 - The cheapest migration: same config, one script tag.
 - Fast, handles large collections well, and strong internationalization.
-- Supports GitHub, GitLab, and Gitea/Forgejo.
+- Supports GitHub, GitLab, and Gitea/Forgejo, plus optional self-hosted Additions for roles and comments.
 
 </Strengths>
 
 <Limits>
 
-- Still labeled beta at v0.253, with possible breaking changes before 1.0.
-- No Git Gateway or Netlify Identity: editors sign in with a Git account that has write access, through a token or an OAuth helper you deploy.
-- An agent skill for setup, but no MCP server yet.
+- Still pre-1.0, so test updates before pinning client sites.
+- No Git Gateway or Netlify Identity: you run an OAuth helper and self-host Additions if editors don't have Git accounts.
+- Its official MCP server searches Sveltia documentation; it does not draft or edit site content.
 
 </Limits>
 
-**Choose it if** your editors are developers and you want Decap without its slow spots.
+**Choose it if** your editors are developers (or you're happy self-hosting Additions) and you want Decap without its slow spots.
 
 </AlternativePick>
 
-<AlternativePick rank={3} name="Pages CMS" bestFor="Small sites and freelancers who want a free admin running in an evening" pricing="Free (MIT), hosted or self-hosted" compareHref="/compare/gitcms-vs-pages-cms/">
+<AlternativePick rank={3} name="Pages CMS" bestFor="Small sites and freelancers who want a lightweight hosted GitHub admin running in an evening" pricing="Hosted Free or Pro ($29/repo/mo or $288/yr); self-hostable MIT core" compareHref="/compare/gitcms-vs-pages-cms/">
 
-Pages CMS is an open source admin for GitHub repositories. You add a `.pages.yml` file, sign in at its hosted app, and edit. Collaborators can be invited by email and sign in with a one-time code.
+Pages CMS is an open-source admin for GitHub repositories. You add a `.pages.yml` file, sign in at its hosted app, and edit. Its Free plan covers basic file editing and email collaborators; Pro adds granular roles, branch restrictions, external media storage, and higher REST/MCP allowances.
 
 <Strengths>
 
-- Nothing to deploy, and it's free.
-- Editors join by email, without a GitHub account.
-- A rich-text editor and form fields.
+- Nothing to deploy, with a Free tier for straightforward GitHub sites.
+- Editors join by email without a GitHub account.
+- Clean rich-text editor, form fields, and hosted REST/MCP integrations.
 
 </Strengths>
 
 <Limits>
 
 - GitHub only.
-- Its docs don't describe a review step before changes publish; scheduling, granular permissions, and comments are listed as coming soon.
-- Self-hosting needs PostgreSQL and a GitHub App.
+- No multi-file editorial review board; granular roles and branch restrictions require Pro ($29/repo/mo).
+- Self-hosting requires operating your own app, PostgreSQL database, and GitHub App.
 
 </Limits>
 
-**Choose it if** the site is small, the budget is zero, and changes can go live directly.
+**Choose it if** the site is small, changes can publish directly to a branch, and the Free tier fits your permissions needs.
 
 </AlternativePick>
 

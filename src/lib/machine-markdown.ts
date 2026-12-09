@@ -12,9 +12,9 @@ function parseQuotedProp(source: string, name: string) {
 
 function parseObjectStringFields(source: string) {
   const fields: Record<string, string> = {}
-  const fieldPattern = /(category|gitcms|competitor|note|label|value|free|paid)\s*:\s*(['"])([\s\S]*?)\2\s*,?/g
+  const fieldPattern = /(['"]?)(category|gitcms|competitor|note|label|value|free|paid)\1\s*:\s*(['"])([\s\S]*?)\3\s*,?/g
   for (const match of source.matchAll(fieldPattern)) {
-    fields[match[1]] = match[3].replace(/\\'/g, "'").replace(/\\"/g, '"')
+    fields[match[2]] = match[4].replace(/\\'/g, "'").replace(/\\"/g, '"')
   }
   return fields
 }

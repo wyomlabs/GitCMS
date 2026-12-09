@@ -71,7 +71,9 @@ Most CloudCannon features answer "how does my team edit this site?" GitCMS answe
 - **Preview deployments (beta).** GitCMS finds Vercel- or Netlify-style preview builds, so reviewers see drafts on the real site before publishing.
 - **Change Requests (alpha).** Clients click an element on the live website and pin feedback. It reaches the developer as a GitHub issue, and "Copy prompt" hands it to Claude Code, Codex, or Cursor.
 
-CloudCannon has branching workflows on its Team plan. GitCMS makes review the default way a site is run.
+![GitCMS inline review comments and approval workflow on a draft entry](/images/docs/screenshots/review-inline-comments-approval-1280.webp)
+
+CloudCannon has branching workflows on its Team plan. GitCMS makes [review before publish](/docs/features/editorial-workflow/) the default way a site is run, paired with [site data forms](/docs/features/site-data/) and [MCP agent access](/docs/ai-mcp/ai-overview/).
 
 ## AI agents and MCP
 
@@ -230,3 +232,21 @@ Most custom-coded sites, especially ones built with Claude Code, Codex, or Curso
 **AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
 
 **Team that already deploys on Vercel or Netlify and needs the admin:** GitCMS is the better fit.
+
+## FAQ
+
+### Do I need to move my hosting off Vercel, Netlify, or Cloudflare to use GitCMS?
+
+No. Unlike CloudCannon, which is designed to build and host your site to power its in-page visual editor, GitCMS never replaces your host. Your site keeps deploying on Vercel, Netlify, Cloudflare Pages, or GitHub Pages.
+
+### How does CloudCannon pricing compare to GitCMS for agencies?
+
+CloudCannon Standard starts at $55/month ($49/month billed yearly) for 3 users without branching review workflows; branching workflows and custom permission groups require the Team plan ($350/month or $300/month yearly). GitCMS includes review before publish on every site without per-month hosting bundles. See [GitCMS pricing](/pricing/) and [CloudCannon alternatives](/alternatives/cloudcannon/).
+
+### Does GitCMS support GitLab or Bitbucket like CloudCannon?
+
+No. CloudCannon supports GitHub, GitLab, and Bitbucket, whereas GitCMS currently supports GitHub repositories only.
+
+### Does CloudCannon have an MCP server for content agents like ChatGPT or Claude?
+
+CloudCannon focuses its AI workflow on coding agents working with Git files and Astro migration skills. GitCMS supports coding agents in the repo too, plus an authenticated [MCP server](/docs/ai-mcp/ai-overview/) so ChatGPT and Claude can draft content tasks for human approval.
