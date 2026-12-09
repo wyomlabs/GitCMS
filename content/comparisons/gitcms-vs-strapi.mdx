@@ -1,26 +1,26 @@
 ---
-title: 'GitCMS vs Strapi'
-description: 'Strapi is the leading open-source headless CMS. GitCMS keeps website content as files in your repo, with no API server to host. Here''s when each fits.'
+title: 'GitCMS vs Strapi (2027): Pricing, Hosting & AI Workflows'
+description: 'Strapi is an open-source headless CMS with stacked CMS and Cloud fees. GitCMS runs website content in your repo with GSC, AI Skills, and zero servers.'
 competitor: 'Strapi'
 category: 'Headless CMS'
 cta: 'No server to run. No database to host. Content stays in your repo.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 8
 ---
 
+**The short verdict:** pick **Strapi** if you need an open-source, self-hosted REST/GraphQL content API powering multiple apps with a relational SQL database. Pick **GitCMS** if your content lives on a custom-coded or AI-built website and you want queryable collections, review before publish, Cloudflare/Vercel previews, and built-in GSC/Bing SEO workflows—without hosting a server or paying stacked CMS and Cloud fees.
+
 Strapi is the most popular open-source headless CMS for a reason. It gives you a self-hosted content API, a capable admin panel, and the comfort of owning your backend. The Community edition is MIT-licensed, so the platform itself can't lock you in.
 
-But "open-source" and "self-hosted" do not mean "simple." Running Strapi means running a server, a database, and an API layer — all for content that might just be Markdown files in a repo.
+But "open-source" and "self-hosted" do not mean "simple." Running Strapi means running a server, a database, and an API layer — all for content that might just be Markdown files in a repo. **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-GitCMS asks: if your content is text-heavy and your site is already in Git, why run a content server at all?
+## What changed heading into 2027
 
-## What changed in 2026
+Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. Today, more websites are built and maintained by coding agents working directly in a repository—and keeping those sites growing means refreshing content every week so search engines and AI answer engines keep sending traffic.
 
-Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. But in 2026, more and more websites are built and maintained by coding agents working directly in a repository.
+That changes the math on a self-hosted content server. Content in Strapi is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Strapi's MCP server lets agents reach that content, but an agent building or changing a page still works across two systems—and **Review Workflows sit on Strapi Enterprise**, not Community or Growth.
 
-That changes the math on a self-hosted content server. Content in Strapi is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Strapi's MCP server, generally available since September 2026, lets agents reach that content, but an agent building or changing a page still works across two systems.
-
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+For sites whose content is mostly pages, docs, and posts, keeping content as files in the repo is simpler. GitCMS turns your Astro Content Collections or Git folders into filterable, sortable, full-text-searchable tables with Reference fields—close to database-backed CMS ergonomics with zero database to run—while giving clients and marketers a visual editor, review before publish, and built-in search data.
 
 ## The short verdict
 
@@ -81,7 +81,13 @@ Coding agents — Claude Code, Codex, Cursor — work natively with files in a r
 
 Strapi has caught up on agent access. Its built-in MCP server exposes create, read, update, and publish tools per content type, authenticated with admin API tokens, and Strapi AI drafts content types, media metadata, and translations. If you already run Strapi, that is a good way to bring agents to your content.
 
-GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it. Agents read and edit entries and site data, draft inside a content task, and submit for review. People approve and publish. Bring your own agent; GitCMS sells no AI credits.
+GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it—plus reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, content refreshers, and internal linking). Agents read and edit entries and site data, draft inside a content task, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. Bring your own agent; GitCMS sells no AI credits.
+
+## Search, SEO, and answer-engine growth
+
+Publishing a site once isn't enough—keeping traffic coming from search engines and AI answer engines requires weekly upkeep. Strapi manages structured records, but search performance lives outside the admin.
+
+GitCMS brings **Google Search Console and Bing data** directly into the editor (with one-link **"Ask client"** GSC onboarding so clients connect without a seat), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. If you're serious about organic growth in an agent-first world, having that feedback loop inside the CMS turns maintenance into a repeatable weekly habit.
 
 ## Feature comparison
 
@@ -101,15 +107,20 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
       note: 'Git history vs time-limited version retention',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks with reviews in the editor',
-      competitor: 'Draft/publish; Review Workflows on Enterprise',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Draft/publish; Live Preview & Releases on Growth ($45/mo); Review Workflows on Enterprise',
     },
     {
-      category: 'Content modeling',
-      gitcms: 'Frontmatter + collections',
-      competitor: 'Admin panel content-type builder',
-      note: 'Strapi has a GUI content-type builder + code-level customization',
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Admin panel content-type builder + SQL database queries',
+      note: 'GitCMS gives database-like querying on top of Astro/Git collections without running a database',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Custom fields or plugins; no native GSC/Bing editor loop',
     },
     {
       category: 'Markdown / MDX support',
@@ -152,8 +163,8 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
     },
     {
       category: 'AI agents',
-      gitcms: 'Bring your own via MCP; agents draft for review',
-      competitor: 'Built-in MCP server + Strapi AI',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Built-in MCP server + Strapi AI (1,000 credits/mo on Growth; BYO model on Enterprise)',
     },
     {
       category: 'Vendor lock-in',
@@ -173,18 +184,18 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
 <PricingCompare
   competitorName="Strapi"
   gitcms={{
-    note: 'No API call metering. No server to host. Content lives in your repo.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No API metering, no server to host, no AI credit packs.',
   }}
   competitor={{
     free: 'Community (self-hosted): free, MIT-licensed',
-    paid: 'Self-hosted Growth: $45/mo for 3 seats. Strapi Cloud: $35, $90, or $450/mo',
-    note: 'As of October 2026. Self-hosting means paying for your own server and database. Cloud plans meter API requests, storage, and bandwidth.',
+    paid: 'CMS Growth: $45/mo (3 users, +$15/user); Cloud hosting (separate): Starter $35/mo, Pro $90/mo, Business $450/mo — checked December 2026',
+    note: 'Cloud plans cover hosting only, not CMS features—getting Live Preview on Strapi Cloud requires both Cloud Pro ($90/mo) and a Growth license ($45/mo). Review Workflows require Enterprise.',
   }}
 />
 
-Strapi's Community edition is genuinely free — but you pay for hosting, the database, and your team's time maintaining the infrastructure. Strapi Cloud starts at $35/mo for a project that sleeps when idle; $90/mo Pro keeps it always on with weekly backups, and $450/mo Business adds a 99.9% uptime SLA.
+Strapi's Community edition is genuinely free—but you pay for hosting, the database, and upkeep. If you use Strapi's managed stack, **CMS licenses and Cloud hosting stack separately**: Cloud Starter ($35/mo, sleeps when idle, no backups), Cloud Pro ($90/mo), and Cloud Business ($450/mo) run Community unless you also add a Growth CMS license ($45/mo for 3 users, +$15/user, 1,000 AI credits/mo with extra credits at $1.50 per 100) or Enterprise for Review Workflows and SSO.
 
-GitCMS does not require a server. Content lives in your repo and deploys with your site. You pay for the editing and review workflow; see [pricing](/pricing/) for current plans.
+GitCMS requires no server or database. Content lives in your repo and deploys with your site. You pay for the editing, review, and SEO workflow; see [GitCMS pricing](/pricing/) for current plans.
 
 ## Where Strapi is genuinely better
 
@@ -227,16 +238,27 @@ And one repository can hold several separately configured sites, so an agency or
   <p>For content-heavy sites that are fundamentally read-only for end users, these tradeoffs are usually worth it. You get simpler architecture, faster builds, zero server maintenance, full portability, and a workflow that works equally well for humans and AI agents.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Strapi to GitCMS
 
-**Self-hosted content API for multiple frontends:** Strapi is the better fit.
+1. **Export collections to Markdown/JSON (1–2 hours).** Query Strapi's REST or GraphQL API (or hand a coding agent a quick export script) to write one Markdown/MDX file per post or page, preserving slugs and metadata, and download uploaded media.
+2. **Swap API fetches for local content loaders (1–3 hours).** Update your Astro Content Collections or Next.js loaders to read local files instead of calling the Strapi API—cutting build-time network I/O immediately.
+3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and turn on review before publish.
+4. **Connect GSC and retire the Strapi server (15 minutes).** Link Google Search Console, verify your Cloudflare/Vercel previews and redirects, then shut down the Strapi server and database.
 
-**Docs, blog, changelog, and marketing pages in one repo:** GitCMS is the better fit.
+## FAQ
 
-**Team wants full backend control with custom plugins and middleware:** Strapi is the better fit.
+### Does Strapi Cloud include Live Preview and Review Workflows?
 
-**Team wants content as portable Markdown files without running a server:** GitCMS is the better fit.
+No. Strapi Cloud plans ($35, $90, or $450/mo) cover hosting infrastructure only. Live Preview, Releases, Content History, and Strapi AI require adding the Growth CMS license ($45/mo for 3 users), and Review Workflows require Enterprise. GitCMS includes review before publish, draft previews, Content Calendar, and scheduled publishing without stacked hosting and license fees.
 
-**Relational content with a database backend:** Strapi is the better fit.
+### Can GitCMS replace a database-backed CMS for structured collections?
 
-**Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+For website content—blogs, docs, case studies, authors, locations, changelogs—yes. GitCMS lets you filter, sort, group, inline-edit, and full-text search collections and connect entries with Reference fields on top of Astro Content Collections or Git folders, without operating a SQL database.
+
+### How does AI agent access differ between Strapi and GitCMS?
+
+Strapi provides a built-in MCP server authenticated via admin API tokens plus Strapi AI (1,000 credits/mo on Growth). GitCMS connects your own ChatGPT, Claude, or MCP clients across files in your repo with 11 starter SEO AI Skills, zero AI credit fees, and enforced human approval before anything schedules or publishes.
+
+---
+
+*Research basis: Strapi CMS and Cloud pricing, documentation, and MCP guides alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

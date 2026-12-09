@@ -1,20 +1,22 @@
 ---
-title: 'GitCMS vs Framer'
-description: 'Framer is a design-first website builder with hosting, a CMS, and AI. GitCMS is the CMS for custom-coded websites you own in Git. Here''s when each fits.'
+title: 'GitCMS vs Framer (2027): Pricing, Export & Code Ownership'
+description: 'Framer is a design-first builder with per-editor fees, AI credits, and no HTML self-hosting export. GitCMS runs your coded site in Git with GSC and AI Skills.'
 competitor: 'Framer'
 category: 'Website builders and traditional CMS'
 cta: 'Build it in code. Run it with GitCMS.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 2
 ---
 
-Framer is the fastest way for a designer to ship a beautiful marketing site without writing code. You design on a canvas that feels like a design tool, publish to Framer's hosting, and manage posts and pages in its built-in CMS. In 2026 it also leans hard into AI, with Agents that generate and edit pages inside Framer and an MCP server for outside tools.
+**The short verdict:** pick **Framer** if a designer wants a Figma-like canvas to ship and restyle a marketing site without owning a codebase. Pick **GitCMS** if you build sites in code (or with coding agents) and want real code ownership, zero per-editor or AI-credit fees, queryable Git collections, review before publish, and built-in GSC/Bing SEO workflows.
 
-GitCMS is built for the other way sites get made now: **in code**, by developers and coding agents like Claude Code, Codex, and Cursor. The site lives in your Git repository and deploys wherever you like. GitCMS gives everyone who runs it an admin: a visual editor for content, review before publish, and bring-your-own AI agents.
+Framer is the fastest way for a designer to ship a beautiful marketing site without writing code. You design on a canvas that feels like a design tool, publish to Framer's hosting, and manage posts and pages in its built-in CMS—with on-canvas AI Agents and an MCP server in preview.
+
+**GitCMS** is built for the other way sites get made now: it is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 The question is less "which CMS" and more "should your website be a Framer project or a codebase you own?"
 
-## What changed in 2026
+## What changed heading into 2027
 
 Framer won designers because the alternative, waiting on developers to build a custom site, was slow. That's no longer true. A designer can now describe a page to a coding agent and get real, shippable code in an afternoon, then keep iterating on it in plain language.
 
@@ -41,7 +43,7 @@ That custom-coded site is faster to change in the ways agents are good at: refac
 
 ### Framer: the site is a design file
 
-A Framer site is a design document that Framer renders and hosts. That makes visual iteration wonderful: drag, tweak, publish. It also means the site's structure, components, and CMS are Framer's, and changes happen in Framer's editor or through Framer's own AI.
+A Framer site is a design document that Framer renders and hosts. That makes visual iteration wonderful: drag, tweak, publish. It also means the site's structure, components, and CMS are Framer's, and official Framer help notes that **Framer does not support HTML export for self-hosting**—if you ever leave, you rebuild.
 
 ### GitCMS: the site is code
 
@@ -51,7 +53,13 @@ With GitCMS, the site is a normal framework project. Coding agents and developer
 
 Framer's AI runs inside Framer and is metered by the platform: Agents and other AI features draw on a shared pool of workspace credits, with more included on higher plans. Its MCP server, free while in preview, lets outside tools work on a Framer project, still in Framer's format.
 
-GitCMS takes the opposite bet: **bring your own agent**. Coding agents you already pay for build and improve the site in the repo. ChatGPT, Claude, and other MCP agents connect to GitCMS, draft inside content tasks, and submit for review. You don't buy AI credits from your CMS.
+GitCMS takes the opposite bet: **bring your own agent**. Coding agents you already pay for build and improve the site in the repo. ChatGPT, Claude, and other MCP clients connect to GitCMS, run reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking), draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. You don't buy AI credits from your CMS.
+
+## Search, SEO, and answer-engine growth
+
+Shipping a great-looking marketing site is only Day One. Keeping traffic coming from Google, Bing, and AI answer engines means updating pages every week based on real search performance.
+
+GitCMS brings **Google Search Console and Bing data** right into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with no collection or item caps), your site stays fast to edit and easy to grow.
 
 ## Feature comparison
 
@@ -80,9 +88,19 @@ GitCMS takes the opposite bet: **bring your own agent**. Coding agents you alrea
       competitor: 'native',
     },
     {
-      category: 'Review before publish',
-      gitcms: 'native',
-      competitor: 'Staging and branches with previews (Pro)',
+      category: 'Review, previews & scheduling',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      competitor: 'Staging and branches with previews on Pro ($30/mo)',
+    },
+    {
+      category: 'Collections & limits',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (no item caps)',
+      competitor: 'Plan-capped collections/items (up to 40k items / 40 collections with Pro add-ons)',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Meta fields, sitemaps, and Convert A/B add-on; no native GSC/Bing editor loop',
     },
     {
       category: 'Client editors',
@@ -96,13 +114,13 @@ GitCMS takes the opposite bet: **bring your own agent**. Coding agents you alrea
     },
     {
       category: 'AI',
-      gitcms: 'Bring your own agents; no AI credits',
-      competitor: 'Built-in Agents on platform credits; MCP server (preview)',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Built-in Agents on workspace credits; MCP server (preview)',
     },
     {
       category: 'Portability',
-      gitcms: 'High (plain code and files)',
-      competitor: 'Low (site lives in Framer)',
+      gitcms: 'High (plain code and files in your repo)',
+      competitor: 'Low (no HTML export for self-hosting)',
     },
   ]}
 />
@@ -112,12 +130,12 @@ GitCMS takes the opposite bet: **bring your own agent**. Coding agents you alrea
 <PricingCompare
   competitorName="Framer"
   gitcms={{
-    note: 'Unlimited content edits. No AI credits. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No per-editor seat multiplier, no bandwidth overages, no AI credits.',
   }}
   competitor={{
-    free: 'Free plan on a Framer subdomain',
-    paid: 'Site plans from $10/mo, plus $20/mo per extra editor or $10/mo per content editor (as of October 2026)',
-    note: 'AI usage draws on workspace credits (1,000/mo on Basic, 3,000/mo on Pro), so costs grow with how much the built-in AI does.',
+    free: 'Free plan on a Framer subdomain (500 trial AI credits, no custom domain)',
+    paid: 'Basic $10/mo, Pro $30/mo; extra editors $20/mo or $10/mo per content editor — checked December 2026',
+    note: 'AI Agents and Localization draw on monthly workspace credits; bandwidth overages are billed extra, and higher CMS/page limits require Pro add-ons.',
   }}
 />
 
@@ -151,12 +169,27 @@ If your team never wants to touch code or review a pull request, Framer is a gre
   <p>For teams already building with coding agents, these trades buy speed, ownership, and a site that keeps getting better.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Framer to GitCMS
 
-**Designer shipping a visually distinctive site without code:** Framer is the better fit.
+1. **Export CMS data and capture visual references (30 minutes).** Export Framer CMS collections as CSV/JSON via plugin and save desktop/mobile screenshots of each template.
+2. **Rebuild in code with a coding agent (2–5 hours).** Give Claude Code, Codex, or Cursor the screenshots and copy to build an Astro or Next.js site in Git—matching every URL and adding redirects where needed.
+3. **Move editable copy into content collections (30 minutes).** Convert exported CSV/JSON into Markdown/MDX files and use the [make a site client-editable prompt](/prompts/make-site-client-editable/) for site-wide data.
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
 
-**Agency building client sites with Claude Code and handing them off:** GitCMS is the better fit.
+## FAQ
 
-**Startup with a custom-coded site where marketing needs to edit and publish:** GitCMS is the better fit.
+### Can you export a Framer site to self-host it?
 
-**Team that wants its own AI agents working on the site, with review:** GitCMS is the better fit.
+Framer's official help states that it does not support HTML export for self-hosting—published sites rely on Framer's hosted runtime and CDN. Moving off Framer means rebuilding the frontend in code. With GitCMS, your site starts and stays in your own repository from day one.
+
+### How does GitCMS handle AI compared to Framer Agents?
+
+Framer Agents run inside Framer and draw on monthly workspace AI credits. GitCMS connects your own ChatGPT, Claude, or MCP clients across your repo with 11 starter SEO AI Skills, zero AI credit fees, and enforced human approval before anything schedules or publishes.
+
+### Does GitCMS charge per content editor like Framer?
+
+Framer bills $10/mo per extra content editor ($20/mo per full editor) on top of each site plan. GitCMS uses flat monthly per-site plans (Solo, Team, Agency) so adding teammates or clients to review and edit doesn't multiply per-seat fees—see [GitCMS pricing](/pricing/).
+
+---
+
+*Research basis: Framer pricing, help center portability docs, and MCP guides alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*
