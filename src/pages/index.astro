@@ -23,6 +23,7 @@ import HeroWidget from '@/components/mock/HeroWidget.astro'
 import HeroOverview from '@/components/mock/HeroOverview.astro'
 import { publishedTestimonials } from '@/lib/testimonials'
 import ChangeRequestMock from '@/components/mock/ChangeRequestMock.astro'
+import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
 import CostComparator from '@/components/sections/CostComparator.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
@@ -176,13 +177,13 @@ const structuredData = {
         <h3 class="mt-4 text-lg font-semibold tracking-tight">Invite people and agents</h3>
         <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Clients and teammates by email. Agents over MCP, with the same rules.</p>
         <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Editor']].map(([initial, color, email, role]) => (
+          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor · Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Publisher']].map(([initial, color, email, role]) => (
             <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
               <span class:list={['grid size-5 place-items-center rounded-full text-[9px] font-semibold text-white', color]}>{initial}</span>{email}<span class="ml-auto text-neutral-400">{role}</span>
             </div>
           ))}
           <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
-            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /><img src="/ai-logos/openai-bw.svg" alt="" class="size-4" />Agents connected<span class="ml-auto text-neutral-400">Draft only</span>
+            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /><img src="/ai-logos/openai-bw.svg" alt="" class="size-4" />Agents connected<span class="ml-auto text-neutral-400">Draft for review</span>
           </div>
         </div>
       </div>
@@ -263,7 +264,10 @@ const structuredData = {
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
     <SectionHeading eyebrow="Calendar" icon={CalendarDays} titleKey="calendar.title" descriptionKey="calendar.description" />
-    <div class="mt-16 grid gap-5 text-left md:grid-cols-3">
+    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
+      <CalendarMock />
+    </AppWindow>
+    <div class="mt-5 grid gap-5 text-left md:grid-cols-3">
       {[
         { title: 'A calendar for the work', body: 'Ideas, drafts and reviews carry a planned date. Drag a task from Unplanned onto a day, in a month or a week view.' },
         { title: 'Publish at a time you choose', body: 'A task in review goes live on the date, time and time zone you pick. On sites that require approval, it publishes only if it was approved first.' },
