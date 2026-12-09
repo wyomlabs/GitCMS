@@ -1,11 +1,10 @@
 // Copy for the homepage and its demo mockups. Editorial copy lives in
 // `src/data/homepage.json` and `src/data/positioning.json` (GitCMS Site Data);
-// interactive mockup fixtures and promo-computed copy stay in TypeScript.
+// interactive mockup fixtures stay in TypeScript.
 // B and C (pages/redesign/_b, _c) still read a few of these until deleted.
 import homepageData from '@/data/homepage.json'
 import { EYEBROW_CATEGORY } from '@/lib/positioning'
-import { UPCOMING_PLANS } from '@/lib/pricing-plans'
-import { BLACK_FRIDAY } from '@/lib/promo'
+import { PLANS } from '@/lib/pricing-plans'
 
 export const CATEGORY = EYEBROW_CATEGORY
 
@@ -111,26 +110,22 @@ export const FRAMEWORKS = [
 
 type PlanCell = string | boolean
 
-export const PRICING_PLANS = UPCOMING_PLANS
+export const PRICING_PLANS = PLANS
 
+/** What each plan has, as the product's plan catalog says: every paid plan has every feature; they differ in sites and in who edits. */
 export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = [
-  { label: 'Sites', cells: ['1 preview', 'Pay per site', 'Pay per site', '5 included'] },
-  { label: 'People', cells: ['Unlimited, to explore', '1', 'Unlimited', 'Unlimited'] },
-  { label: 'AI agents over MCP', cells: ['Explore', 'Unlimited', 'Unlimited', 'Unlimited'] },
+  { label: 'Sites', cells: ['Explore yours', '$15 each', '$29 each', '5 included, then $10 each'] },
+  { label: 'People who edit', cells: ['1', '1', 'Unlimited', 'Unlimited'] },
+  { label: 'Reviewers and viewers', cells: ['Free', 'Free', 'Free', 'Free'] },
   { label: 'Visual editor and media', cells: [true, true, true, true] },
   { label: 'Save and publish', cells: [false, true, true, true] },
-  { label: 'Content board and reviews', cells: ['Preview', 'Basic', true, true] },
-  { label: 'SEO checks before publish', cells: ['Preview', true, true, true] },
+  { label: 'Content board and reviews', cells: ['Explore', true, true, true] },
+  { label: 'AI agents over MCP', cells: ['Read-only', true, true, true] },
+  { label: 'SEO checks before publish', cells: [true, true, true, true] },
   { label: 'Search Console insights', cells: [false, true, true, true] },
-  { label: 'Roles and permissions', cells: ['Preview', false, true, true] },
-  { label: 'Client sites in one workspace', cells: [false, false, false, true] },
-  { label: 'Extra sites', cells: ['—', '+$15', '+$29', '+$10/site'] },
 ]
 
-export const FAQS: ReadonlyArray<{ question: string; answer: string }> = [
-  ...homepageData.faqs,
-  {
-    question: 'Is there a discount for agencies?',
-    answer: `Yes, until ${BLACK_FRIDAY.endsLabel}, ${BLACK_FRIDAY.endsDateLabel}. Buy ${BLACK_FRIDAY.agency.minSites} or more site licenses in one order and code ${BLACK_FRIDAY.agency.code} takes ${BLACK_FRIDAY.agency.percentOff}% off them, for the first ${BLACK_FRIDAY.agency.maxAgencies} agencies. Each site license is a single payment, like any founding license.`,
-  },
-]
+export const FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.faqs
+
+/** Questions the pricing page answers. */
+export const PRICING_FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.pricingFaqs

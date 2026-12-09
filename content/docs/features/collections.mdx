@@ -20,9 +20,60 @@ Open **Configure → Collections**. Select an existing collection or choose **Ad
 
 Choose a pattern matching your framework's existing filenames. For example, use `{title}` for ordinary pages or `{date.isoDate}-{slug}` for Jekyll posts.
 
+### Entries as folders
+
+Some sites keep each entry in a folder of its own, with an index file and the entry's images beside it. Set **Each entry is** to **A folder** for those collections:
+
+```text
+blog/
+  first-post/
+    index.md
+    cover.jpg
+```
+
+GitCMS then lists `first-post` as one entry, titled from its index file. New entries are created as `<name>/index.md`. Renaming an entry renames its folder, and deleting one deletes the folder with everything in it, each in a single commit. Links to the entry from other pages are updated when you rename it, and its own relative links, such as `./cover.jpg`, keep working.
+
+**Entry file** names the file in each folder that holds the entry: `index.md` for most sites, or `_index.md` for Hugo branch bundles. Hugo's taxonomy term pages are an example: gohugo.io keeps each author as a folder with an `_index.md`.
+
+```text
+content/authors/
+  _index.md        ← the collection's own page
+  ana/
+    _index.md      ← the entry "Ana"
+    avatar.png
+  sam/
+    _index.md
+```
+
+With **Entry file** set to `_index.md`, each author is one entry, and `authors/_index.md` opens as the collection's own page. Folder pages can't also be `_index` then; choose **None** or `index` for them.
+
+**Images** chooses where images uploaded in a folder entry go: the site's media library, or the entry's own folder. In the entry's folder they're inserted as relative paths (`./cover.jpg`), and the editor, the collection table and previews read them from there. A new entry can take uploads once it has been saved.
+
+### Folder pages
+
+Many frameworks give a folder its own page, which introduces the folder rather than being one of its entries. Set **Folder pages** to the file name your framework uses:
+
+- `_index`: Hugo and Zola section pages (`docs/guides/_index.md`).
+- `index`: Starlight, Docusaurus and VitePress folders (`docs/guides/index.md`). Not available when each entry is a folder, because there `index` is the entry itself.
+
+A folder page isn't one of the folder's entries. Inside the folder, it sits pinned as the first row of the list, outside sort, groups and filters. When a folder has no page yet, an **Add folder page** row lets you create one. You can also open a sub-folder's page from its **⋯** menu (**Edit folder page**).
+
+In collections whose entries live in sub-folders, the **New ▾** menu includes **New folder**, and each folder's **⋯** menu includes **New in this folder**. Creating a folder opens its folder page when folder pages are set, or a new entry inside it otherwise, because Git doesn't store empty folders.
+
+| Framework | Entry as a folder | Folder page | Images beside the entry |
+|---|---|---|---|
+| Hugo | Leaf bundle: `post/index.md`; taxonomy terms: `authors/ana/_index.md` | `_index.md` | Page resources in the bundle |
+| Zola | `post/index.md` | `_index.md` | Assets next to `index.md` |
+| Astro content collections | `blog/my-post/index.md` (id `my-post`) | Starlight: `index.md` | `./cover.jpg` with `image()` |
+| Docusaurus | Blog: `2024-01-01-slug/index.md` | `index.md` | Images next to the file |
+| Gatsby blog starter | `content/blog/slug/index.md` | None | Images next to it |
+| VitePress | `folder/index.md` | `index.md` | Relative paths |
+
+Setup recognises these layouts from your files: folders that each hold one `index.md` or one `_index.md`, `_index.md` folder pages, and images next to index files.
+
 ### Collection i18n paths
 
-For translated content, choose its language folders in [Languages](/docs/features/localization-i18n).
+For translated content, choose its language folders in [Languages](/docs/features/localization-i18n/).
 
 ## Field types
 
@@ -36,13 +87,22 @@ Choose a field type based on what the editor needs to change:
 | Publish date | Date/Time |
 | Category or tags | Select or Multi Select |
 | Cover image or download | Image or File |
+| Author or related posts | Reference |
 | SEO details or repeated FAQs | Group or List |
 
-See the [complete field reference](/docs/features/field-reference) for options, validation and examples.
+See the [complete field reference](/docs/features/field-reference/) for options, validation and examples.
 
 ## Schema inference
 
-GitCMS suggests fields from existing content during setup. Check the suggested fields against what your website expects, particularly fields that aren't present in every entry.
+GitCMS suggests each collection's fields from its existing entries during setup. It reads every entry, up to about 500 per collection and within a size budget, so a field only some entries use is found too. When a collection is too large, it reads an evenly spread subset that fits, the setup checklist says "fields from N of M entries", and no field is made required unless every entry was read.
+
+- A field is **required** only when every entry has a value for it.
+- Text with a few values that repeat across many entries, like a category, becomes a **Select** with those values as its options. Anything less certain stays **Text**.
+- Lists of words become a **Multi Select** offering the values entries share.
+- Paths to downloads (`.pdf`, `.gpx`, `.kml`, `.zip`, `.csv`, `.docx`, `.xlsx`, `.mp3`, `.mp4`) become a **File** field limited to the extensions found. Template names like `layout: post.html` stay text.
+- When entries disagree, the field takes the type every value fits: a date in some entries and plain text in others is **Text**.
+
+The suggested fields accept every existing entry. Check them against what your website expects. **Find fields** in **Configure → Collections** reads the entries the same way.
 
 ## Files that aren't content
 

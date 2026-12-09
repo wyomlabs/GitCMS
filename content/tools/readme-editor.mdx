@@ -8,14 +8,56 @@ order: 5
 ## How to edit a README
 
 1. Paste a public repository, such as `vercel/next.js`, or a link to its README.
-2. GitCMS opens the repository with the README in a visual editor.
-3. Edit the file, then copy the full Markdown or export a patch and apply it with `git apply`.
+2. GitCMS opens the repository with the root `README.md` in a visual editor. Other Markdown files in the repository are listed beside it.
+3. Edit the file, then open the **Copy** menu: **Copy File** copies the full Markdown, and **Copy Patch** copies a `git apply` command that carries your changes.
+
+A link to a README on another branch, such as `github.com/owner/repo/blob/next/README.md`, opens that branch.
+
+## When to use it
+
+- **Fixing someone else's README.** Spot a broken install step or a typo in a project you use, fix it in the editor, and turn the patch into a pull request without hand-editing Markdown in GitHub's text box.
+- **Rewriting your own README.** Restructure sections, tables, and code examples visually, then paste the result back into your repository.
+- **Reviewing how a README reads.** The editor shows headings, lists, tables, and images the way readers see them, so a wall of Markdown syntax doesn't hide a confusing structure.
+
+## Apply your changes with git
+
+**Copy → Copy Patch** puts a ready-to-run command on your clipboard. In a clone of the repository:
+
+1. Check out the branch you want to change.
+2. Paste the command into your terminal. It runs `git apply` with your edited README as a patch.
+3. Commit the change and push it, or open a pull request from your fork.
+
+If you'd rather not touch a terminal, **Copy → Copy File** copies the whole file. Paste it into GitHub's web editor for the README and commit from there.
+
+## What a good README covers
+
+Most readers decide in the first screen whether a project is for them. A README that answers these, in this order, usually works:
+
+1. **What it is**, in one sentence, and who it's for.
+2. **Install**, with the exact command.
+3. **Usage**, with the smallest example that does something real.
+4. **Configuration**, only the options people actually change.
+5. **Contributing and license**, short, or linked to `CONTRIBUTING.md` and `LICENSE`.
+
+Badges, screenshots, and a table of contents help once those are in place, not instead of them.
 
 ## Frequently asked questions
 
 ### Do I need to sign in?
 
 No. Public repositories open without an account. To save changes back to your own repository as commits, connect it to [GitCMS](/).
+
+### Does it change the repository on GitHub?
+
+No. Your edits stay in the browser tab until you copy them. Nothing is written to GitHub and nothing is saved on a server, so copy your changes before you close the tab.
+
+### Will it keep the HTML in my README?
+
+Yes. Standalone HTML, such as a centered logo or a `<details>` block, opens as an HTML block with **Preview** and **Code** views. Blocks you don't edit are saved exactly as they were written.
+
+### Can I edit other files in the repository?
+
+Yes, any Markdown or MDX file. To browse and edit a whole docs folder, use the [GitHub Markdown editor](/tools/github-markdown-editor/).
 
 ### Does it work with private repositories?
 

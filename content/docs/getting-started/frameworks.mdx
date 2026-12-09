@@ -8,18 +8,18 @@ GitCMS works with any website that reads Markdown or MDX content from files. You
 
 Start with a dedicated guide when your framework has specific content collections, frontmatter conventions, or docs components:
 
-- [Astro](/docs/getting-started/frameworks/astro) (see also [GitCMS for Astro](/git-based-cms-for-astro/))
-- [Next.js](/docs/getting-started/frameworks/nextjs) (see also [GitCMS for Next.js](/git-based-cms-for-nextjs/))
-- [Hugo](/docs/getting-started/frameworks/hugo) (see also [GitCMS for Hugo](/git-based-cms-for-hugo/))
-- [Docusaurus](/docs/getting-started/frameworks/docusaurus) (see also [GitCMS for Docusaurus](/git-based-cms-for-docusaurus/))
-- [Starlight](/docs/getting-started/frameworks/starlight)
-- [Fumadocs](/docs/getting-started/frameworks/fumadocs)
+- [Astro](/docs/getting-started/frameworks/astro/) (see also [GitCMS for Astro](/git-based-cms-for-astro/))
+- [Next.js](/docs/getting-started/frameworks/nextjs/) (see also [GitCMS for Next.js](/git-based-cms-for-nextjs/))
+- [Hugo](/docs/getting-started/frameworks/hugo/) (see also [GitCMS for Hugo](/git-based-cms-for-hugo/))
+- [Docusaurus](/docs/getting-started/frameworks/docusaurus/) (see also [GitCMS for Docusaurus](/git-based-cms-for-docusaurus/))
+- [Starlight](/docs/getting-started/frameworks/starlight/)
+- [Fumadocs](/docs/getting-started/frameworks/fumadocs/)
 
 ## AI-built websites
 
-Built your site with Lovable, Bolt, Emergent, or v0? Follow [AI Site Builders](/docs/getting-started/ai-site-builders) to move hardcoded copy into editable files while keeping two-way GitHub sync.
+Built your site with Lovable, Bolt, Emergent, or v0? Follow [AI Site Builders](/docs/getting-started/ai-site-builders/) to move hardcoded copy into editable files while keeping two-way GitHub sync.
 
-Using Claude Code, Codex, or Cursor? See [coding agents setup](/docs/ai-mcp/coding-agents-setup).
+Using Claude Code, Codex, or Cursor? See [coding agents setup](/docs/ai-mcp/coding-agents-setup/).
 
 ## Supported frameworks and defaults
 
@@ -27,12 +27,12 @@ GitCMS recognizes these frameworks automatically during setup and suggests start
 
 | Framework | Typical content path | Typical media folder | Extension |
 |---|---|---|---|
-| [Astro](/docs/getting-started/frameworks/astro) | `src/content/blog` | `public` | `.mdx` / `.md` |
-| [Next.js](/docs/getting-started/frameworks/nextjs) | `content/posts` | `public` | `.mdx` / `.md` |
-| [Hugo](/docs/getting-started/frameworks/hugo) | `content/posts` | `static` | `.md` |
-| [Docusaurus](/docs/getting-started/frameworks/docusaurus) | `docs`, `blog` | `static/img` | `.md` / `.mdx` |
-| [Starlight](/docs/getting-started/frameworks/starlight) | `src/content/docs` | `public` | `.mdx` / `.md` |
-| [Fumadocs](/docs/getting-started/frameworks/fumadocs) | `content/docs` | `public` | `.mdx` |
+| [Astro](/docs/getting-started/frameworks/astro/) | `src/content/blog` | `public` | `.mdx` / `.md` |
+| [Next.js](/docs/getting-started/frameworks/nextjs/) | `content/posts` | `public` | `.mdx` / `.md` |
+| [Hugo](/docs/getting-started/frameworks/hugo/) | `content/posts` | `static` | `.md` |
+| [Docusaurus](/docs/getting-started/frameworks/docusaurus/) | `docs`, `blog` | `static/img` | `.md` / `.mdx` |
+| [Starlight](/docs/getting-started/frameworks/starlight/) | `src/content/docs` | `public` | `.mdx` / `.md` |
+| [Fumadocs](/docs/getting-started/frameworks/fumadocs/) | `content/docs` | `public` | `.mdx` |
 | [TanStack Start](#tanstack-start) | `content/posts` | `public` | `.mdx` / `.md` |
 | [Jekyll](#jekyll) | `_posts` | `assets/images` | `.md` |
 | [Eleventy (11ty)](#eleventy) | `src/posts` | `public` | `.md` |
@@ -66,7 +66,7 @@ Point collections at the folders read by `gatsby-source-filesystem`. Keep frontm
 
 ### Nuxt
 
-With Nuxt Content, map each folder under `content/` to a collection and match frontmatter fields to what your queries read. Keep media in `public/`. Note that Nuxt MDC component syntax is supported in beta; check [editor compatibility](/docs/features/editor-compatibility). See [GitCMS for Nuxt.js](/git-based-cms-for-nuxtjs/).
+With Nuxt Content, map each folder under `content/` to a collection and match frontmatter fields to what your queries read. Keep media in `public/`. Note that Nuxt MDC component syntax is supported in beta; check [editor compatibility](/docs/features/editor-compatibility/). See [GitCMS for Nuxt.js](/git-based-cms-for-nuxtjs/).
 
 ### SvelteKit
 
@@ -82,6 +82,6 @@ Map your collection to `docs/` and keep `mkdocs.yml` in code. GitCMS needs no No
 
 ## Other frameworks
 
-If your framework reads Markdown or MDX (such as Zola, VitePress, Nextra, or a custom build), connect the repository, point each collection at the folder your build reads, match its frontmatter format (YAML, TOML, or JSON), and configure [media links](/docs/features/media-management#links) to match how your site resolves assets.
+If your framework reads Markdown or MDX (such as Zola, VitePress, Nextra, or a custom build), connect the repository, point each collection at the folder your build reads, match its frontmatter format (YAML, TOML, or JSON), and configure [media links](/docs/features/media-management/#links) to match how your site resolves assets.
 
-See [Quick Start](/docs/getting-started/quick-start) for the common setup flow.
+See [Quick Start](/docs/getting-started/quick-start/) for the common setup flow.
