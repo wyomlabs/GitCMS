@@ -63,7 +63,7 @@ The boundary is especially important for AI-built websites. Coding agents tend t
 
 Suppose an Astro homepage has a hardcoded hero:
 
-```astro
+```html
 <section>
   <h1>Websites for independent businesses</h1>
   <p>Fast, accessible sites built to last.</p>
@@ -83,7 +83,7 @@ Create a file at `src/data/homepage.json`:
 
 Then change `src/pages/index.astro` to read those values:
 
-```astro
+```jsx
 ---
 import homepage from '../data/homepage.json';
 ---
