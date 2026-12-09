@@ -2,13 +2,14 @@
 // Homepage — "Day Two". Live app UI in the hero, then agent setup, the Day
 // Two story, change requests, integrations, proof, and what running a site
 // really costs.
-import { ArrowRight, Check, GitBranch, Inbox, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { loginUrl } from '@/lib/start-login'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
+import Copy from '@/components/site/Copy.astro'
 import { card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
@@ -18,7 +19,6 @@ import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
 import ScaleFrame from '@/components/mock/ScaleFrame.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
-import FleetMock from '@/components/mock/FleetMock.astro'
 import HeroWidget from '@/components/mock/HeroWidget.astro'
 import HeroOverview from '@/components/mock/HeroOverview.astro'
 import { publishedTestimonials } from '@/lib/testimonials'
@@ -32,12 +32,19 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
-import { CATEGORY, DAY_TWO_REQUESTS, FAQS, HERO_COPY, SUBHEAD } from '@/lib/site-content'
+import { DAY_TWO_REQUESTS, FAQS, HERO_COPY } from '@/lib/site-content'
 
 const integrations = [
   { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
   { group: 'Hosting and data', items: [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg'], ['Search Console', '/logos/search-console.svg'], ['Bing Webmaster', '/logos/bing.svg'], ['AWS S3', '/logos/amazon-s3.svg']] },
   { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
+] as const
+
+// One audience per paid plan; the copy is the positioning review's.
+const audiences = [
+  { key: 'solo', label: 'Solo builders', plan: 'Solo', href: '/for-solo-builders/' },
+  { key: 'startup', label: 'Startups', plan: 'Team', href: '/for-startups/' },
+  { key: 'agency', label: 'Agencies', plan: 'Agency', href: '/for-agencies/' },
 ] as const
 
 const tones: Record<string, string> = {
@@ -84,14 +91,14 @@ const structuredData = {
           {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
         </a>
         <h1 class:list={['mt-5 text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]}>
-          {HERO_COPY.headline} <span class="text-neutral-400">{HERO_COPY.headlineMuted}</span>
+          <Copy k="hero.headline" /> <span class="text-neutral-400"><Copy k="hero.headlineMuted" /></span>
         </h1>
-        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{SUBHEAD}</p>
+        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]"><Copy k="hero.subhead" /></p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site, free <ArrowRight className="size-4" /></a>
+          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800"><Copy k="hero.cta" /> <ArrowRight className="size-4" /></a>
           <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
-        <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
+        <p class="mt-4 text-[14px] text-[#898989]"><Copy k="hero.subline" /></p>
       </div>
       <div class="min-w-0">
         <!-- Bleeds past the card's right edge, which crops it (cal.com).
@@ -198,7 +205,7 @@ const structuredData = {
 
   <!-- Day One → Day Two -->
   <Section>
-    <SectionHeading eyebrow={CATEGORY} icon={Terminal} title="AI made websites cheap to build. It didn’t make them easy to run." description="The site shipped in an afternoon. Then everyone needs a change, and none of them should need your codebase, or you." />
+    <SectionHeading eyebrow="After launch" icon={Terminal} titleKey="story.title" descriptionKey="story.description" />
     <!-- One left-to-right row at a fixed design size; ScaleFrame shrinks it
          whole on narrow screens, like the hero, instead of restacking it. -->
     <ScaleFrame width={960} height={224} class="mx-auto mt-16">
@@ -240,8 +247,36 @@ const structuredData = {
 
   <!-- Product tour -->
   <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={GitBranch} title="People and agents, same rules" description="Whoever starts the change, it ends the same way: a draft, a review, and a commit." />
+    <SectionHeading eyebrow="One workflow" icon={GitBranch} titleKey="loop.title" descriptionKey="loop.description" />
     <div class="mt-16 text-left"><ProductTour /></div>
+  </Section>
+
+  <!-- SEO + Search Console -->
+  <Section id="seo">
+    <SectionHeading eyebrow="Search data" icon={Search} titleKey="seo.title" descriptionKey="seo.description" />
+    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
+      <EditorMock panel="seo" />
+    </AppWindow>
+    <ScaleFrame width={1024} height={400} fill class="mt-3"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
+  </Section>
+
+  <!-- Calendar and scheduled publishing -->
+  <Section id="calendar">
+    <SectionHeading eyebrow="Calendar" icon={CalendarDays} titleKey="calendar.title" descriptionKey="calendar.description" />
+    <div class="mt-16 grid gap-5 text-left md:grid-cols-3">
+      {[
+        { title: 'A calendar for the work', body: 'Ideas, drafts and reviews carry a planned date. Drag a task from Unplanned onto a day, in a month or a week view.' },
+        { title: 'Publish at a time you choose', body: 'A task in review goes live on the date, time and time zone you pick. On sites that require approval, it publishes only if it was approved first.' },
+        { title: 'A Home that shows what’s due', body: 'Each site opens on the next seven days, and on what needs you: a paused schedule, a publish that didn’t go through, an approval still missing.' },
+      ].map((item, index) => (
+        <div class:list={['p-7', card]}>
+          <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">0{index + 1}</span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{item.body}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-center text-[13px] text-neutral-400">Scheduling works on sites that review before publishing. Agents can plan a date; a person schedules the publish.</p>
   </Section>
 
   <!-- Change requests -->
@@ -291,15 +326,6 @@ const structuredData = {
     </div>
   </Section>
 
-  <!-- SEO + Search Console -->
-  <Section id="seo">
-    <SectionHeading eyebrow="SEO" icon={Search} badge="New" title="The SEO plugin, without the plugin" description="Connect Google Search Console and Bing Webmaster Tools. Every page shows how it looks in search, the searches it shows for, and what to improve. The SEO page ranks the opportunities across your site and adds them to Ideas for a writer or your agent." />
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
-      <EditorMock panel="seo" />
-    </AppWindow>
-    <ScaleFrame width={1024} height={400} fill class="mt-3"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
-  </Section>
-
   <!-- Testimonials -->
   <!-- Full-bleed so the testimonial strip runs edge to edge. -->
   <Section class="!px-0">
@@ -312,12 +338,20 @@ const structuredData = {
     <FounderNote note="home" />
   </Section>
 
-  <!-- Agencies -->
-  <Section>
-    <SectionHeading eyebrow="For agencies" icon={Inbox} title="Every client site, one workspace" description="Build with Astro or Next.js and your favourite agent. Every client gets a safe place to edit, and you see every site, review and agent at a glance, with no WordPress to patch.">
-      <a href="/for-agencies/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">GitCMS for agencies <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <ScaleFrame width={768} height={300} class="mx-auto mt-16"><div class:list={['h-full overflow-hidden', card]}><FleetMock /></div></ScaleFrame>
+  <!-- The three audiences, one per plan -->
+  <Section id="who">
+    <SectionHeading eyebrow="Who it’s for" icon={Inbox} titleKey="icp.title" descriptionKey="icp.description" />
+    <div class="mt-16 grid gap-5 text-left md:grid-cols-3">
+      {audiences.map((audience) => (
+        <a href={audience.href} class:list={['group flex flex-col p-7 transition-colors hover:border-neutral-300', card]}>
+          <span class="text-[12px] font-medium text-neutral-500">{audience.label} <span class="text-neutral-300">·</span> {audience.plan}</span>
+          <h3 class="mt-4 text-[20px] font-semibold leading-snug tracking-tight"><Copy k={`icp.${audience.key}.headline`} /></h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500"><Copy k={`icp.${audience.key}.body`} /></p>
+          {audience.key === 'agency' && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700"><Copy k="icp.agency.kicker" /></p>}
+          <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium">GitCMS for {audience.label.toLowerCase()} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+        </a>
+      ))}
+    </div>
   </Section>
 
   <!-- Cost comparator -->
@@ -328,7 +362,7 @@ const structuredData = {
 
   <!-- Pricing -->
   <Section id="pricing">
-    <SectionHeading eyebrow="Pricing" icon={Rocket} title="Pay for sites, not seats" description="Reviewers and clients are always free. Bring your own AI; we don’t resell credits.">
+    <SectionHeading eyebrow="Pricing" icon={Rocket} titleKey="pricing.title" descriptionKey="pricing.description">
       <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>

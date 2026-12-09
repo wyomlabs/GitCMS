@@ -299,7 +299,7 @@ export function PricingCompare({
           GitCMS
         </p>
         <p className="mt-3 text-xl font-semibold tracking-[-0.02em] text-white">
-          Free until you save
+          Preview on your own site
         </p>
         <p className="mt-1.5 text-base text-neutral-400">
           {PRICE_SUMMARY}

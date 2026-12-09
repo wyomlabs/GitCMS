@@ -28,7 +28,7 @@ export const DEFAULT_SEO_DESCRIPTION: string = positioningData.seo.description
  * Pricing in one line, for comparison blocks and machine-readable copies.
  * Display-only: the plans themselves are in `pricing-plans.ts`.
  */
-export const PRICE_SUMMARY = 'Free to explore. From $15 per site a month; $79 a month covers 5 client sites'
+export const PRICE_SUMMARY = 'From $15 per site a month; $79 a month covers 5 client sites'
 
 /** How a paid plan is billed, said the same way wherever a price is shown. */
 export const BILLING_TERMS = 'Billed monthly. Cancel anytime.'

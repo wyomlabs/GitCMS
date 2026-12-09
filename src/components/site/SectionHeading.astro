@@ -3,18 +3,23 @@
 // `level={1}` for the page's own heading.
 import type { ComponentType } from 'react'
 import { badge as badgeClass, eyebrow as eyebrowClass, h1, h2, sub } from './styles'
+import Copy from './Copy.astro'
+import type { CopyKey } from '@/lib/positioning-variants'
 
 interface Props {
   eyebrow?: string
   icon?: ComponentType<{ className?: string }>
   badge?: string
-  title: string
+  title?: string
   description?: string
+  /** Positioning-review strings, used in place of `title` and `description`. */
+  titleKey?: CopyKey
+  descriptionKey?: CopyKey
   level?: 1 | 2
   align?: 'center' | 'left'
   class?: string
 }
-const { eyebrow, icon: Icon, badge, title, description, level = 2, align = 'center', class: className = '' } = Astro.props
+const { eyebrow, icon: Icon, badge, title, description, titleKey, descriptionKey, level = 2, align = 'center', class: className = '' } = Astro.props
 const Heading = level === 1 ? 'h1' : 'h2'
 const centered = align === 'center'
 ---
@@ -26,7 +31,7 @@ const centered = align === 'center'
       {eyebrow}
     </span>
   )}
-  <Heading class:list={[eyebrow && 'mt-5', level === 1 ? h1 : h2, 'max-w-3xl', centered && 'mx-auto']}>{title}</Heading>
-  {description && <p class:list={['mt-5 max-w-2xl', sub, centered && 'mx-auto']}>{description}</p>}
+  <Heading class:list={[eyebrow && 'mt-5', level === 1 ? h1 : h2, 'max-w-3xl', centered && 'mx-auto']}>{titleKey ? <Copy k={titleKey} /> : title}</Heading>
+  {(descriptionKey || description) && <p class:list={['mt-5 max-w-2xl', sub, centered && 'mx-auto']}>{descriptionKey ? <Copy k={descriptionKey} /> : description}</p>}
   <slot />
 </div>

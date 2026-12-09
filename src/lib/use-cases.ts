@@ -221,7 +221,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     painsTitle: 'When you’re the whole team, content is the first thing to slip',
     pains: [
       { title: 'The product always wins', body: 'You know posts and docs bring in signups. But when a release is due, the changelog entry and the how-to guide are what get skipped.' },
-      { title: 'You can’t see what’s working', body: 'Search Console is a tab you never open. You don’t know which pages sit on page two, or which ones ChatGPT and Perplexity quote.' },
+      { title: 'You can’t see what’s working', body: 'Search Console is a tab you never open. You don’t know which pages sit on page two, or which questions people are searching for.' },
       { title: 'Agents write fast, but blind', body: 'Ask your coding agent for a post and it writes straight into the repo: no target query, no meta description, no internal links, and nobody checking before deploy.' },
     ],
     workflowTitle: 'From search data to a published post',
@@ -248,7 +248,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     cost: { sites: 2, editors: 1 },
     plan: 'solo',
     faqs: [
-      { question: 'Does GitCMS help with SEO and AEO?', answer: 'It gives you the workflow around them: your agent drafting in a content task, structured fields for titles and descriptions, and prompts for direct-answer intros, meta descriptions and internal links. Search Console data next to each page and pre-publish SEO checks are coming soon. It doesn’t promise rankings; it makes publishing good pages a habit.' },
+      { question: 'Does GitCMS help with SEO and AEO?', answer: 'It gives you the workflow around them: your agent drafting in a content task, structured fields for titles and descriptions, and prompts for direct-answer intros, meta descriptions and internal links. Search data from Google and Bing sits next to each page, with checks on every draft before it publishes. It doesn’t promise rankings; it makes publishing good pages a habit.' },
       { question: 'Is GitCMS too much for a one-person project?', answer: 'No. It connects to the repository you already have and adds no database or infrastructure. If you only publish occasionally, use it just for the editor and ignore the rest.' },
       { question: 'Is this an AI writer?', answer: 'No. GitCMS is where people and agents edit, review and publish website changes. Your agent can draft inside it, but you decide the angle, the quality and what goes live.' },
       { question: 'Can I run blog, docs and changelog together?', answer: 'Yes. As long as each one is a collection of Markdown or MDX files in your repo, they all run from the same workspace.' },

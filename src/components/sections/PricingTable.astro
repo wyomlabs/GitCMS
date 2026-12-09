@@ -4,6 +4,7 @@ import { loginUrl } from '@/lib/start-login'
 import { PRICING_PLANS, PRICING_ROWS } from '@/lib/site-content'
 import { BILLING_TERMS } from '@/lib/positioning'
 import type { PlanKey } from '@/lib/pricing-plans'
+import Copy from '@/components/site/Copy.astro'
 
 interface Props {
   dark?: boolean
@@ -29,12 +30,12 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
               {plan.monthlyPrice === 0 ? '$0' : `$${plan.monthlyPrice}`}
               <span class:list={['text-sm font-normal', muted]}>{plan.key === 'agency' ? '/mo' : plan.monthlyPrice === 0 ? '' : '/site/mo'}</span>
             </div>
-            <p class:list={['mt-1 min-h-10 text-[13px] leading-snug', muted]}>{plan.tagline}</p>
+            <p class:list={['mt-1 min-h-[54px] text-[13px] leading-snug', muted]}>{plan.taglineKey ? <Copy k={plan.taglineKey} /> : plan.tagline}</p>
             {/* Every plan starts the same way: sign in, connect a site, and choose the plan when you save. */}
             <a
               href={loginUrl('/')}
               class:list={['mt-3', button, plan.key === highlight ? primary : secondary]}
-            >{plan.key === 'free' ? 'Explore free' : `Choose ${plan.name}`}</a>
+            >{plan.key === 'preview' ? 'Preview your site' : `Choose ${plan.name}`}</a>
           </th>
         ))}
       </tr>

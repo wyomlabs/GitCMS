@@ -82,7 +82,7 @@
     },
     {
       "question": "How much does GitCMS cost?",
-      "answer": "Exploring is free. Saving and publishing start at $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are always free, and you can cancel anytime."
+      "answer": "Saving and publishing start at $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are always free, and you can cancel anytime. The Preview plan lets you see your own site in GitCMS first."
     }
   ],
   "pricingFaqs": [
@@ -95,7 +95,7 @@
       "answer": "Owners, admins, publishers and editors: the people who can change content. Reviewers and viewers never count, so clients and approvers are free on every plan."
     },
     {
-      "question": "What can I do for free?",
+      "question": "What can I do on the Preview plan?",
       "answer": "Connect your repository, browse your content, try the editor and connect an AI agent to read your site. Saving and publishing need a paid plan."
     },
     {
