@@ -1,20 +1,22 @@
 ---
-title: 'GitCMS vs Feather'
-description: 'Feather turns Notion databases into blogs. GitCMS gives your team a visual editor for a site you own, with files in your repo. Here''s when each fits.'
+title: 'GitCMS vs Feather (2027): Pricing, Notion & Repo Ownership'
+description: 'Feather turns Notion databases into pageview-billed blogs. GitCMS runs your blog, docs, and marketing in Git with GSC, previews, and AI Skills.'
 competitor: 'Feather'
 category: 'Docs and publishing platforms'
 cta: 'A visual editor for the site you own. Deploy on Vercel, Netlify, or Cloudflare.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 20
 ---
 
-Feather has a clean pitch: write in Notion, publish a blog. Connect a Notion database, map your fields, pick a domain or a subfolder like `example.com/blog`, and you have an SEO-friendly blog with built-in analytics, email collection, and edge delivery. For teams that already live in Notion, it is one of the fastest paths from draft to published post.
+**The short verdict:** pick **Feather** if your team already lives in Notion and wants a standalone blog with built-in analytics and email capture live in minutes without touching code. Pick **GitCMS** if you want to own your blog, docs, changelog, and marketing pages in one Git repository—with predictable non-pageview pricing, Cloudflare/Vercel previews, review before publish, and built-in GSC/Bing SEO workflows.
 
-GitCMS shares some of the same goals (a good writing experience for blogs, changelogs, and content sites) but approaches them differently. Instead of publishing from Notion, GitCMS gives you a **document-style visual editor** that writes directly to Markdown files in your Git repository. You own the content, you own the design, and you deploy on platforms like Vercel, Netlify, or Cloudflare.
+Feather has a clean pitch: write in Notion, publish a blog. Connect a Notion database, map your fields, pick a domain or a subfolder like `example.com/blog`, and you have an SEO-friendly blog with built-in analytics, email collection, and edge delivery.
+
+**GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 Both tools are for teams that want to publish without heavy infrastructure. The question is whether your content should live in Notion or in your repo.
 
-## What changed in 2026
+## What changed heading into 2027
 
 Feather is a hosted platform for Notion-powered blogs. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
 
@@ -107,9 +109,13 @@ One script tag gives you analytics as good as anything a CMS can bundle. Feather
 
 Feather's AI story is Notion's. If you use Notion AI, you can draft and edit in Notion, and Feather publishes the result. The AI helps you write text, but it doesn't know your site, your collections, or your publishing process.
 
-GitCMS's AI story is **MCP**. ChatGPT, Claude, and other MCP clients connect to GitCMS, read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. Coding agents work in the repo directly. GitCMS sells no AI credits; you bring the agent you already use.
+GitCMS's AI story is **governed MCP plus reusable AI Skills**. ChatGPT, Claude, and other MCP clients connect to GitCMS, run your saved editorial workflows (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking), read and edit entries and site data, draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. Coding agents work in the repo directly, and GitCMS sells no AI credits.
 
-The difference: Notion AI helps you write a post. GitCMS lets an agent propose a change to your website, with review before it goes live.
+## Search, SEO, and answer-engine growth
+
+Feather generates clean blog meta tags, canonicals, and schema markup out of the box, which gets posts indexed quickly. Keeping traffic growing from search engines and AI answer engines over months, however, requires acting on real search data every week.
+
+GitCMS brings **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), your blog and marketing site stay easy to maintain as they grow.
 
 ## Feature comparison
 
@@ -147,9 +153,14 @@ The difference: Notion AI helps you write a post. GitCMS lets an agent propose a
       competitor: 'Notion page history',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks; reviews in the editor with approve or request changes',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
       competitor: 'Draft status in Notion',
+    },
+    {
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Notion database views',
     },
     {
       category: 'Email collection',
@@ -157,9 +168,9 @@ The difference: Notion AI helps you write a post. GitCMS lets an agent propose a
       competitor: 'native',
     },
     {
-      category: 'SEO',
-      gitcms: 'Via your site framework; internal link suggestions',
-      competitor: 'Built-in (meta tags, canonicals, schema markup)',
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Built-in meta tags, canonicals, schema markup (no GSC/Bing editor loop)',
     },
     {
       category: 'Analytics',
@@ -168,7 +179,7 @@ The difference: Notion AI helps you write a post. GitCMS lets an agent propose a
     },
     {
       category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; coding agents work in the repo',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
       competitor: 'Via Notion AI (writing only)',
     },
     {
@@ -184,12 +195,12 @@ The difference: Notion AI helps you write a post. GitCMS lets an agent propose a
 <PricingCompare
   competitorName="Feather"
   gitcms={{
-    note: 'Not priced by pageviews. Blog, changelog, docs, and marketing in one admin.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. Never priced by pageviews; covers blog, docs, changelog, and marketing.',
   }}
   competitor={{
     free: '7-day free trial',
-    paid: '$39/mo (10K pageviews), $79/mo (100K), $149/mo (200K), $299/mo (500K), as of October 2026',
-    note: 'Billed monthly, or two months free on yearly billing. 1M+ pageviews is custom.',
+    paid: '$39/mo (10K pageviews), $79/mo (100K), $149/mo (200K), $299/mo (500K) — checked December 2026',
+    note: 'Billed monthly, or two months free on yearly billing; unlimited blog sites, priced by total pageviews (1M+ custom).',
   }}
 />
 
@@ -221,7 +232,7 @@ Feather is a bridge between Notion and a blog. GitCMS is the admin for your whol
 - **Own your design.** Build the site with any framework and match your brand exactly.
 - **Own your hosting.** Deploy on Vercel, Netlify, Cloudflare, or anywhere.
 - **Broader scope.** Blog, changelog, docs, marketing pages, and site data in one admin.
-- **Review before publish.** Reviews in the editor, inline comments, and preview deployments (beta).
+- **Review before publish.** Content Calendar, scheduled publishing, inline review comments, and automatic Cloudflare/Vercel draft previews.
 - **Agents through MCP.** AI assistants draft changes; people approve them.
 
 <Tradeoffs>
@@ -235,16 +246,27 @@ Feather is a bridge between Notion and a blog. GitCMS is the admin for your whol
   <p>For teams that want content ownership, design control, and a system that grows beyond a blog, these tradeoffs are usually worth it.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Feather to GitCMS
 
-**Notion-first team that wants a blog live in minutes:** Feather is the faster path.
+1. **Export your Notion blog database (15 minutes).** Export the Notion database as Markdown & CSV so every post, slug, metadata field, and image is saved locally.
+2. **Add a blog collection to your site (1–2 hours).** Have a coding agent wire up an Astro or Next.js blog collection matching your main site's brand and preserving every `/blog/...` URL (plus redirects for any changed slugs).
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify your blog collection, reusable Snippets, and [site data](/docs/features/site-data/) navigation.
+4. **Connect GSC and invite writers (10 minutes).** Link Google Search Console, turn on review before publish, and invite writers via Google sign-in.
 
-**Team that wants to own the design, content, and hosting:** GitCMS is the better fit.
+## FAQ
 
-**Simple blog with built-in analytics and email collection:** Feather handles it out of the box.
+### Does Feather charge more as blog traffic grows?
 
-**Blog, changelog, docs, and marketing in one repo:** GitCMS is the better fit.
+Yes. Feather prices by monthly pageviews—starting at $39/mo for 10K pageviews and stepping up to $79/mo (100K), $149/mo (200K), and $299/mo (500K). GitCMS uses flat monthly per-site plans and your site deploys on your own static/edge host, so organic traffic spikes don't raise your CMS bill.
 
-**Traffic is growing and pageview-based pricing is a concern:** GitCMS with your own host is more predictable.
+### Can non-technical writers who love Notion use GitCMS comfortably?
 
-**Team wants AI agents drafting content with review before publish:** GitCMS is the better fit.
+Yes. GitCMS gives writers a clean document-style visual editor with slash commands, reusable Snippets, in-place tables, and Google sign-in (no GitHub account needed), while keeping every post as portable Markdown/MDX in your repository.
+
+### Can I manage docs and marketing pages alongside my blog in GitCMS?
+
+Yes. Unlike Feather's blog-only focus, GitCMS runs your blog, docs (including Fumadocs, Starlight, and Docusaurus components), changelog, marketing pages, and site-wide data in one repo-backed admin.
+
+---
+
+*Research basis: Feather product and pricing pages alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*
