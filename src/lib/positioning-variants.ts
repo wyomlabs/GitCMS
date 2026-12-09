@@ -39,7 +39,8 @@ export const VARIANTS: ReadonlyArray<VariantInfo> = [
     name: 'Run and grow',
     source: 'Claude',
     idea: 'Build, run, grow. The current hero stays; search data is the reason to keep paying; agencies run client sites as a monthly service.',
-    definition: 'GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site’s repository.',
+    // The founder's pick: A's copy with the agent-first definition first written for C.
+    definition: 'GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site’s repository.',
   },
   {
     id: 'b',
