@@ -1,26 +1,26 @@
 ---
-title: 'GitCMS vs Sanity'
-description: 'Sanity is a programmable content platform. GitCMS keeps content as files in your repo, editable by your team, clients, and agents. Here''s when each fits.'
+title: 'GitCMS vs Sanity (2027): Pricing, Speed & Repo Ownership'
+description: 'Sanity is a programmable Content Lake billed per seat plus overages. GitCMS runs queryable collections in your repo with GSC, previews, and AI Skills.'
 competitor: 'Sanity'
 category: 'Headless CMS'
 cta: 'One source of truth your coding agent can read. A visual admin for everyone else.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 6
 ---
 
+**The short verdict:** pick **Sanity** if you need a programmable Content Lake with GROQ, real-time co-editing, and one API feeding web, mobile, and multi-channel apps. Pick **GitCMS** if your content powers a custom-coded or AI-built website and you want queryable collections, Cloudflare/Vercel previews, built-in GSC/Bing SEO workflows, and governed MCP—without per-seat fees, Portable Text lock-in, or CDN overages.
+
 Sanity is one of the strongest products in modern content infrastructure. It is flexible, developer-friendly, and genuinely programmable. If your team needs a content platform with real depth, Sanity deserves to be on the shortlist.
 
-But flexibility has a cost. And for content-heavy sites — docs, blogs, changelogs, marketing pages — the question is whether that cost is worth paying when the content could just live in Markdown files inside your repo.
+But flexibility has a cost. And for content-heavy sites — docs, blogs, changelogs, marketing pages — the question is whether that cost is worth paying when the content could just live in Markdown files inside your repo. **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-GitCMS is built for teams who answer "no."
+## What changed heading into 2027
 
-## What changed in 2026
+Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. Today, more websites are built and maintained by coding agents working directly in a repository—and keeping those sites growing means refreshing content every week so search engines and AI answer engines keep sending traffic.
 
-Headless CMSs solved a real problem: structured content for developers through an API, and a dashboard for editors. But in 2026, more and more websites are built and maintained by coding agents working directly in a repository.
+That changes the math on a programmable content platform. Content in Sanity is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Sanity's hosted MCP server and Content Agent let agents reach that content, but an agent building or changing a page still works across two systems.
 
-That changes the math on a programmable content platform. Content in Sanity is a second source of truth: it isn't in the repo, your Git history doesn't record it, and every page has to fetch it. Sanity's hosted MCP server lets agents reach that content, but an agent building or changing a page still works across two systems.
-
-For sites whose content is mostly pages and posts, keeping content as files in the repo is simpler. The agent sees everything, every change is a commit, and GitCMS gives clients and marketers the editor and review workflow the headless dashboard used to provide. That's Day Two: running the site after it ships.
+For sites whose content is mostly pages, docs, and posts, keeping content as files in the repo is simpler. GitCMS turns your Astro Content Collections or Git folders into filterable, sortable, full-text-searchable tables with Reference fields—close to database-backed CMS ergonomics with zero Content Lake—while giving clients and marketers a visual editor, review before publish, and built-in search data.
 
 ## The short verdict
 
@@ -101,7 +101,13 @@ Coding agents — Claude Code, Codex, Cursor — work natively with files in a r
 
 Sanity has moved fast here. Its hosted MCP server lets agents query and patch documents, with edits saved to drafts or releases rather than published content, and Content Agent is included on every plan. If your content already lives in Sanity, that is a good way to put agents to work on it.
 
-GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it. Agents read and edit entries and site data, draft inside a content task, and submit for review. People approve and publish. Bring your own agent; GitCMS sells no AI credits.
+GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it—plus reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). Agents read and edit entries and site data, draft inside a content task, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. Bring your own agent; GitCMS sells no AI credits.
+
+## Search, SEO, and answer-engine growth
+
+Running a content site means keeping pages fresh every week so Google, Bing, and AI answer engines keep sending traffic. Sanity gives you flexible schemas for SEO fields, but search performance still lives in separate tools.
+
+GitCMS brings **Google Search Console and Bing data** directly into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. If you're serious about organic growth in an agent-first world, having search data and reusable SEO AI Skills built into the CMS keeps your site compounding without extra plumbing.
 
 ## Feature comparison
 
@@ -121,15 +127,20 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
       note: 'Git history vs Content Lake revisions',
     },
     {
-      category: 'Drafts and releases',
-      gitcms: 'Content tasks (Ideas → Draft → Review → Published)',
-      competitor: 'Drafts, releases, and datasets',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Drafts, releases, datasets; Comments, Tasks & Scheduled drafts on Growth ($15/seat/mo)',
     },
     {
-      category: 'Content modeling',
-      gitcms: 'Frontmatter + collections',
-      competitor: 'Schema-as-code (very flexible)',
-      note: 'Sanity has deeper content modeling with GROQ queries',
+      category: 'Collections & querying',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Schema-as-code + GROQ / GraphQL',
+      note: 'Sanity has deeper relational querying; GitCMS gives database-like collection search on top of Git',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Custom SEO fields; no native GSC/Bing editor loop',
     },
     {
       category: 'Markdown / MDX support',
@@ -177,8 +188,8 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
     },
     {
       category: 'AI agents',
-      gitcms: 'Bring your own via MCP; agents draft for review',
-      competitor: 'Hosted MCP server, Content Agent, AI credits',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Hosted MCP server, Content Agent, Sanity Context & AI Assist (Growth+)',
     },
     {
       category: 'Vendor lock-in',
@@ -203,18 +214,18 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
 <PricingCompare
   competitorName="Sanity"
   gitcms={{
-    note: 'No per-record limits. No API call metering. Content lives in your repo.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No per-record limits, no CDN metering, no AI credit packs.',
   }}
   competitor={{
-    free: 'Free: 20 seats, 10K documents, 1M API CDN requests/mo',
-    paid: 'Growth: $15/seat/mo + usage-based overages',
-    note: 'As of October 2026. Growth overages cover API and CDN requests, bandwidth, and assets. Free and Growth include 1,000 AI credits/mo.',
+    free: 'Free: up to 20 seats, 2 public datasets, 10k documents, 1M API CDN requests/mo, 100GB assets/bandwidth, Content Agent',
+    paid: 'Growth: $15/seat/mo (up to 50 seats, private datasets, Comments/Tasks, Scheduled drafts, AI Assist) + pay-as-you-go overages — checked December 2026',
+    note: 'Add-ons on Growth: Increased quota +$299/mo, Extra datasets +$999/dataset/mo, Sanity Context Knowledge Bases +$299/mo, Dedicated Support +$799/mo.',
   }}
 />
 
-Sanity's free tier is generous for getting started — 20 seats and 10K documents. Past the included quotas, Growth bills API requests, CDN requests, bandwidth, and assets as pay-as-you-go overages, so costs track traffic.
+Sanity's free tier is generous for getting started—20 seats and 10,000 documents. Costs climb once you need private datasets, Comments & Tasks, Scheduled drafts (Growth at $15/seat/mo), or exceed included quotas on API/CDN requests, bandwidth, or extra datasets (+$299/mo quota pack, +$999/mo per extra dataset).
 
-GitCMS does not meter your content. It lives in your repo. You pay for the editing and review workflow, not content delivery. See [pricing](/pricing/) for current plans.
+GitCMS does not meter your content or CDN requests. Everything lives in your repo and deploys on your existing host. See [GitCMS pricing](/pricing/) for current per-site plans.
 
 ## Where Sanity is genuinely better
 
@@ -260,16 +271,27 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit in a vi
   <p>For content-heavy sites that are fundamentally read-only for end users, these tradeoffs are usually worth it. You get simpler architecture, faster builds, no content metering, full portability, and a workflow that works equally well for humans and AI agents.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Sanity to GitCMS
 
-**Programmable content backend for multiple applications:** Sanity is the better fit.
+1. **Export documents and convert Portable Text (1–3 hours).** Run `sanity dataset export` (or query via GROQ) and have a coding agent convert Portable Text blocks into clean Markdown/MDX files with frontmatter, downloading assets into your repo or media storage.
+2. **Replace GROQ fetches with local loaders (1–3 hours).** Switch your Astro Content Collections or Next.js data layer to read local files directly, eliminating build-time network I/O and preview webhook plumbing.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and enable review before publish.
+4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
 
-**Docs, blog, changelog, and marketing pages in one repo:** GitCMS is the better fit.
+## FAQ
 
-**Team wants schema-as-code with GROQ and a customizable studio:** Sanity is the better fit.
+### Does Sanity charge for scheduled drafts and comments?
 
-**Team wants content as portable Markdown files with a visual editor and review before publish:** GitCMS is the better fit.
+Yes. Sanity's Free plan includes up to 20 seats and 2 public datasets, but Comments & Tasks, Scheduled drafts, private datasets, and AI Assist start on Growth ($15/seat/mo plus pay-as-you-go usage overages). GitCMS includes review comments, Content Calendar, scheduled publishing, and draft previews on flat monthly per-site plans.
 
-**Structured content operations at scale with real-time collaboration:** Sanity is the better fit.
+### Can GitCMS query and link collections without GROQ or a Content Lake?
 
-**Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+Yes. GitCMS lets you filter, sort, group, inline-edit, and full-text search entries across titles, paths, fields, and live URLs—and link entries across collections with Reference fields—directly on top of Astro Content Collections or Git folders, with zero database or Content Lake.
+
+### Why did teams like Cursor move off Sanity to Markdown in Git?
+
+To eliminate build-time network I/O, CDN overage spend, preview webhook plumbing, and a second system for coding agents to work across. GitCMS keeps those Git-native benefits while giving marketers and clients a visual editor with Google sign-in so they never need GitHub accounts.
+
+---
+
+*Research basis: Sanity pricing, documentation, and MCP guides alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*
