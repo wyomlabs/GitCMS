@@ -23,11 +23,12 @@ const { class: className = '' } = Astro.props
 type Stage = 'ideas' | 'draft' | 'review' | 'published'
 type Chip = { id: number; title: string; stage: Stage; overdue?: boolean }
 
+// The app's stage colours (packages/ui `base.css`), as on the board.
 const dot: Record<Stage, string> = {
-  ideas: 'bg-amber-400',
-  draft: 'bg-sky-500',
-  review: 'bg-violet-500',
-  published: 'bg-emerald-500',
+  ideas: 'bg-[oklch(0.74_0.175_84)]',
+  draft: 'bg-[oklch(0.65_0.175_234)]',
+  review: 'bg-[oklch(0.6_0.22_292)]',
+  published: 'bg-[oklch(0.66_0.175_160)]',
 }
 
 // December 2026 starts on a Tuesday; the grid shows whole weeks, Monday first.
