@@ -307,9 +307,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
           'As of November 2026, Google lists custom apps for personal Google accounts in the US, aged 18 or over, in English, with Gemini’s history turned on. Work and school accounts use a separate route their administrator manages. Check Google’s Gemini help for the current list.',
       },
       {
-        question: 'Can I use the Gemini CLI instead?',
+        question: 'Can I connect from the terminal or my editor instead?',
         answer:
-          'Yes. Add GitCMS to the mcpServers block of ~/.gemini/settings.json with "httpUrl": "https://mcp.gitcms.dev", then run /mcp auth gitcms in the CLI to sign in. /mcp lists the servers and their status.',
+          'Yes, with Antigravity, Google’s coding agent, which has a CLI and an IDE. It connects to the same GitCMS URL as an MCP server. See the Antigravity page for its setup.',
       },
       {
         question: 'Does the GitCMS editor open inside Gemini?',
@@ -513,6 +513,75 @@ export const agentList: ReadonlyArray<AgentInfo> = [
         question: 'Should I put the MCP config in the project or my user settings?',
         answer:
           'Use ~/.cursor/mcp.json to make GitCMS available in every project. Use .cursor/mcp.json in a repository to share the setup with your team; each person still signs in with their own GitCMS account.',
+      },
+      ...SHARED_AGENT_FAQS,
+    ],
+  },
+  {
+    slug: 'antigravity',
+    name: 'Antigravity',
+    logoPath: '/ai-logos/antigravity.svg',
+    accentColor: '#4285F4',
+    family: 'coding',
+    support: 'self-managed',
+    heroTitle: 'Build the site with Antigravity. Let your team run it with GitCMS.',
+    description:
+      'Use Antigravity to prepare your repository and set up GitCMS, then connect it over MCP so its content changes arrive as reviewable drafts.',
+    whatIs:
+      'Antigravity is Google’s coding agent, available as a desktop app, an IDE and a CLI. Its agents plan and change code across a repository, and it connects to outside tools through MCP servers.',
+    whyGitcms:
+      'Antigravity makes building and changing a site fast. GitCMS makes it runnable by everyone else. Antigravity sets up GitCMS on the repo, clients and marketers edit through the GitCMS editor, and when Antigravity drafts content through GitCMS, it goes through review instead of straight to production.',
+    setupSteps: [
+      {
+        title: 'Make the site client-editable',
+        body: 'Ask Antigravity to move hardcoded copy into content collections without changing the rendered site. See the “Make a site client-editable” prompt.',
+      },
+      {
+        title: 'Set up GitCMS on the repository',
+        body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Antigravity. It runs the setup CLI and pushes the .gitcms configuration.',
+        code: 'npx create-gitcms@latest --yes',
+      },
+      {
+        title: 'Add GitCMS as an MCP server',
+        body: 'Run this in your terminal. In the IDE you can paste the same server instead: open … at the top of the agent panel, then MCP Servers → Manage MCP Servers → View raw config.',
+        code: 'agy mcp add gitcms https://mcp.gitcms.dev',
+      },
+      {
+        title: 'Sign in to GitCMS',
+        body: 'In the CLI, run /mcp, select gitcms where it says Auth Needed, and choose Authenticate. In the app, open Customizations → Installed and click Authenticate beside GitCMS. Sign in to GitCMS in the browser, then paste the code Antigravity asks for.',
+      },
+      {
+        title: 'Check the connection',
+        body: 'Ask Antigravity to list your GitCMS sites.',
+      },
+    ],
+    prompts: [
+      {
+        title: 'Announce what you just built',
+        prompt:
+          'Read the changes on this branch. Using GitCMS, draft a changelog entry for [site] that explains them to customers, and submit it for review.',
+      },
+      {
+        title: 'Work from search data',
+        prompt:
+          'Using GitCMS, list the search opportunities for [site] that are near page one. Draft the change to the strongest page in one content task and submit it for review.',
+      },
+      {
+        title: 'Prepare a client handoff',
+        prompt:
+          'Move all client-editable copy into content collections, keep the design identical, then run the GitCMS setup and summarize what the client will be able to edit.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I add GitCMS in Antigravity’s config file instead?',
+        answer:
+          'Yes. Add "gitcms": { "serverUrl": "https://mcp.gitcms.dev" } under mcpServers in ~/.gemini/config/mcp_config.json, or in .agents/mcp_config.json to keep it with one project. The field is serverUrl; Antigravity doesn’t read httpUrl.',
+      },
+      {
+        question: 'Is this the same as connecting Gemini?',
+        answer:
+          'No. Gemini is Google’s chat assistant and connects as a custom app. Antigravity is its coding agent and connects as an MCP server in your coding environment. Both can use GitCMS; see the Gemini page for its setup.',
       },
       ...SHARED_AGENT_FAQS,
     ],
