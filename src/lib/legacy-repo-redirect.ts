@@ -27,6 +27,7 @@ const RESERVED_ROOT_SEGMENTS = new Set([
   'glossary',
   'login',
   'oauth',
+  'pricing',
   'invite',
   'prompts',
   'sites',

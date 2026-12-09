@@ -71,6 +71,18 @@ function withMachineReadableHeaders(requestUrl: URL, response: Response) {
   })
 }
 
+/**
+ * `auto-trailing-slash` sends `/docs` to `/docs/` with a 307. The slash URL is
+ * the permanent address, so make it a 308: search engines then credit it
+ * instead of keeping the slashless URL as a canonical candidate.
+ */
+function permanentTrailingSlashRedirect(url: URL, response: Response) {
+  if (response.status !== 307 || url.pathname.endsWith('/')) return response
+  const location = response.headers.get('Location')
+  if (!location || new URL(location, url).pathname !== `${url.pathname}/`) return response
+  return new Response(response.body, { status: 308, headers: response.headers })
+}
+
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
@@ -87,7 +99,10 @@ export default {
 
     const assetResponse = withPageHeaders(
       url,
-      withMachineReadableHeaders(url, await env.ASSETS.fetch(request)),
+      withMachineReadableHeaders(
+        url,
+        permanentTrailingSlashRedirect(url, await env.ASSETS.fetch(request)),
+      ),
     )
     if (
       assetResponse.status !== 404
