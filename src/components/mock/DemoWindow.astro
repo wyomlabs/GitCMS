@@ -3,13 +3,14 @@
 // fits the demo. Landing pages choose demos by name instead of wiring mocks.
 import AppWindow from './AppWindow.astro'
 import BoardMock from './BoardMock.astro'
+import CalendarMock from './CalendarMock.astro'
 import ChangeRequestMock from './ChangeRequestMock.astro'
 import EditorMock from './EditorMock.astro'
 import FleetMock from './FleetMock.astro'
 import ReviewMock from './ReviewMock.astro'
 import SearchMock from './SearchMock.astro'
 
-export type DemoName = 'fleet' | 'editor' | 'review' | 'board' | 'seo' | 'search' | 'change-requests'
+export type DemoName = 'fleet' | 'editor' | 'review' | 'board' | 'calendar' | 'seo' | 'search' | 'change-requests'
 
 interface Props {
   demo: DemoName
@@ -21,7 +22,8 @@ const urls: Record<DemoName, string> = {
   fleet: 'app.gitcms.dev/brightside-studio',
   editor: `${site}/services/emergency-roof-repair`,
   review: `${site}/reviews/57`,
-  board: `${site}/board`,
+  board: `${site}/tasks`,
+  calendar: `${site}/tasks?view=calendar`,
   seo: `${site}/services/emergency-roof-repair?panel=page`,
   search: `${site}/search`,
   'change-requests': `${site}/change-requests/61`,
@@ -32,6 +34,7 @@ const heights: Record<DemoName, number> = {
   editor: 440,
   review: 460,
   board: 440,
+  calendar: 520,
   seo: 440,
   search: 420,
   'change-requests': 440,
@@ -43,6 +46,7 @@ const heights: Record<DemoName, number> = {
     {demo === 'editor' && <EditorMock siteData />}
     {demo === 'review' && <ReviewMock />}
     {demo === 'board' && <BoardMock />}
+    {demo === 'calendar' && <CalendarMock />}
     {demo === 'seo' && <EditorMock panel="seo" />}
     {demo === 'search' && <SearchMock />}
     {demo === 'change-requests' && <ChangeRequestMock />}

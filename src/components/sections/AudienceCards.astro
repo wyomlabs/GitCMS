@@ -1,0 +1,135 @@
+---
+// The three audiences, one per paid plan: a small picture of what the product
+// is for them on top, then their headline and copy.
+// Solo builders see their search clicks climbing, startups a week of planned
+// work, agencies their client sites in one list. The figures match the SEO
+// and calendar demos elsewhere on the page.
+import { ArrowRight, Check, Clock, TrendingUp } from 'lucide-react'
+import { card } from '@/components/site/styles'
+import { PLANS, type PlanKey } from '@/lib/pricing-plans'
+
+type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanKey; href: string; backdrop: string; headline: string; body: string; aside?: string }
+
+const audiences: ReadonlyArray<Audience> = [
+  {
+    key: 'solo',
+    label: 'Solo builders',
+    plan: 'solo',
+    href: '/for-solo-builders/',
+    backdrop: 'from-[#f6fbe3] to-[#e9f5c4]',
+    headline: 'Get found while you build the product',
+    body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
+  },
+  {
+    key: 'startup',
+    label: 'Startups',
+    plan: 'team',
+    href: '/for-startups/',
+    backdrop: 'from-[#f1f5fd] to-[#dfe9fa]',
+    headline: 'Marketing ships without an engineering ticket',
+    body: 'Marketing plans the calendar, edits visually and reviews what agents draft. Engineering only sees real code changes.',
+  },
+  {
+    key: 'agency',
+    label: 'Agencies',
+    plan: 'agency',
+    href: '/for-agencies/',
+    backdrop: 'from-[#fbf6ea] to-[#f5e9cd]',
+    headline: 'Run every client site as a monthly service',
+    body: 'Clients edit and approve for free. You see every site, review and agent in one workspace, and bring each client the search opportunities worth acting on.',
+    aside: 'The WordPress admin your clients miss, on the Astro or Next.js site your agent built.',
+  },
+]
+
+const planOf = (key: PlanKey) => {
+  const plan = PLANS.find((candidate) => candidate.key === key)
+  if (!plan) throw new Error(`Unknown plan: ${key}`)
+  return plan
+}
+
+// A week of planned work, as the calendar shows it: stage colours are the app's.
+const week = [
+  { day: 'Mon', tasks: [] },
+  { day: 'Tue', tasks: [{ title: 'Pricing', dot: 'bg-[oklch(0.65_0.175_234)]' }] },
+  { day: 'Wed', tasks: [] },
+  { day: 'Thu', tasks: [{ title: 'Launch', dot: 'bg-[oklch(0.6_0.22_292)]', time: '9:00' }] },
+  { day: 'Fri', tasks: [{ title: 'Docs', dot: 'bg-[oklch(0.74_0.175_84)]' }] },
+] as const
+
+const clients = [
+  { site: 'acme-roofing.com', note: 'Client editing', tone: 'bg-emerald-500' },
+  { site: 'northstar.dental', note: '2 to review', tone: 'bg-[oklch(0.6_0.22_292)]' },
+  { site: 'harborcafe.co', note: '3 search ideas', tone: 'bg-[#9BC53D]' },
+] as const
+
+const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_10px_24px_-12px_rgb(0_0_0/0.18)]'
+---
+<div class="grid gap-5 text-left md:grid-cols-3">
+  {audiences.map((audience) => {
+    const plan = planOf(audience.plan)
+    return (
+      <a href={audience.href} class:list={['group flex flex-col overflow-hidden transition-colors hover:border-neutral-300', card]}>
+        <div class:list={['grid h-[196px] place-items-center border-b border-neutral-200/70 bg-gradient-to-b px-6', audience.backdrop]} aria-hidden="true">
+          {audience.key === 'solo' && (
+            <div class={panel}>
+              <div class="flex items-center justify-between text-[10.5px] text-neutral-500">
+                <span>Clicks · 28 days</span>
+                <span class="inline-flex items-center gap-0.5 font-medium text-emerald-700"><TrendingUp className="size-3" /> +38</span>
+              </div>
+              <p class="mt-0.5 text-[20px] font-semibold tabular-nums tracking-tight text-neutral-900">539</p>
+              <svg viewBox="0 0 220 56" class="mt-1 h-14 w-full" preserveAspectRatio="none">
+                <path d="M0 46 L22 43 L44 44 L66 38 L88 39 L110 31 L132 32 L154 22 L176 24 L198 12 L220 8 L220 56 L0 56 Z" fill="#DCF986" fill-opacity="0.55" />
+                <path d="M0 46 L22 43 L44 44 L66 38 L88 39 L110 31 L132 32 L154 22 L176 24 L198 12 L220 8" fill="none" stroke="#8DB833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              </svg>
+              <div class="mt-2 flex items-center gap-1.5 rounded-md bg-neutral-50 px-2 py-1 text-[10.5px] text-neutral-700">
+                <span class="rounded bg-amber-50 px-1 text-[9.5px] font-medium text-amber-700">Near page one</span>
+                <span class="truncate">metal roof cost texas</span>
+              </div>
+            </div>
+          )}
+          {audience.key === 'startup' && (
+            <div class={panel}>
+              <div class="flex items-center justify-between text-[10.5px] text-neutral-500"><span class="font-medium text-neutral-900">This week</span><span>3 planned</span></div>
+              <div class="mt-2 grid grid-cols-5 gap-1">
+                {week.map(({ day, tasks }) => (
+                  <div class="flex min-h-[86px] flex-col gap-1 rounded-md bg-neutral-50 p-1">
+                    <span class="text-[9.5px] text-neutral-400">{day}</span>
+                    {tasks.map((task) => (
+                      <span class="rounded bg-white px-1 py-0.5 text-[9px] leading-tight text-neutral-800 shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
+                        <span class:list={['mr-0.5 inline-block size-1 rounded-full align-middle', task.dot]}></span>{task.title}
+                        {'time' in task && <span class="mt-0.5 flex items-center gap-0.5 text-[8.5px] text-violet-700"><Clock className="size-2" />{task.time}</span>}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {audience.key === 'agency' && (
+            <div class:list={[panel, 'space-y-1.5']}>
+              <div class="flex items-center justify-between text-[10.5px] text-neutral-500"><span class="font-medium text-neutral-900">Client sites</span><span>12</span></div>
+              {clients.map((client) => (
+                <div class="flex items-center gap-2 rounded-md bg-neutral-50 px-2 py-1.5 text-[10.5px]">
+                  <span class:list={['size-1.5 shrink-0 rounded-full', client.tone]}></span>
+                  <span class="truncate font-medium text-neutral-800">{client.site}</span>
+                  <span class="ml-auto shrink-0 text-neutral-500">{client.note}</span>
+                </div>
+              ))}
+              <div class="flex items-center gap-1.5 px-2 pt-0.5 text-[10px] text-neutral-500"><Check className="size-3 text-emerald-600" /> Clients edit and approve for free</div>
+            </div>
+          )}
+        </div>
+        <div class="flex flex-1 flex-col p-7">
+          <span class="text-[12px] font-medium text-neutral-500">For {audience.label.toLowerCase()}</span>
+          <h3 class="mt-3 text-[20px] font-semibold leading-snug tracking-tight">{audience.headline}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{audience.body}</p>
+          {audience.aside && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700">{audience.aside}</p>}
+          <div class="mt-auto flex items-center justify-between gap-3 pt-6">
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium">See how <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+            <span class="text-[12px] text-neutral-400">{plan.name} · {plan.priceLabel}</span>
+          </div>
+        </div>
+      </a>
+    )
+  })}
+</div>

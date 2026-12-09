@@ -37,7 +37,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
   <Section first>
     <SectionHeading level={1} eyebrow={`For ${useCase.name.toLowerCase()}`} title={useCase.title} description={useCase.description}>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={loginUrl('/')} class={primaryButton}>Connect your site, free <ArrowRight className="size-4" /></a>
+        <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </SectionHeading>
@@ -105,7 +105,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
   </Section>
 
   <Section>
-    <SectionHeading eyebrow="The real cost" icon={Wallet} title="What it costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; you only pay for the dashboard." />
+    <SectionHeading eyebrow="The real cost" icon={Wallet} title="What it costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
     <div class="mt-16"><CostComparator sites={useCase.cost.sites} editors={useCase.cost.editors} /></div>
     <div class:list={['mt-5 p-5 sm:p-8', card]}><PricingTable highlight={useCase.plan} /></div>
   </Section>

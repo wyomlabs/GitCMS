@@ -1,0 +1,51 @@
+---
+// The /agents page's Connect section: the one connector URL across the top,
+// then a column for each family of agent with who is in it, how it connects
+// and how it signs in. Narrow sidebars use ConnectionMethods instead.
+import { ArrowRight, KeyRound, LogIn } from 'lucide-react'
+import CopyButton from '@/components/site/CopyButton.astro'
+import { card } from '@/components/site/styles'
+import { AGENT_CONNECTIONS, AGENT_FAMILY_LABELS, getAgentsByFamily } from '@/lib/agent-data'
+import { MCP_CONNECTOR_URL } from '@/lib/mcp'
+---
+<div class:list={['overflow-hidden', card]}>
+  <div class="flex flex-col items-center gap-4 bg-neutral-50 px-6 py-10 text-center">
+    <span class="text-[13px] font-medium text-[#898989]">One URL, whichever agent you use</span>
+    <div class="flex max-w-full flex-wrap items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white py-2 pl-4 pr-2 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+      <code class="font-mono text-[15px] text-neutral-900 sm:text-[17px]">{MCP_CONNECTOR_URL}</code>
+      <CopyButton size="sm" text={MCP_CONNECTOR_URL} label="Copy" />
+    </div>
+    <p class="max-w-md text-[13px] leading-relaxed text-[#898989]">On the Preview plan an agent can read your site. Drafting and changing content need a paid plan.</p>
+  </div>
+  <!-- One column per family; the rule above each joins it to the URL. -->
+  <div class="grid border-t border-neutral-200 md:grid-cols-3 md:divide-x md:divide-neutral-200">
+    {AGENT_CONNECTIONS.map((connection) => {
+      const agents = getAgentsByFamily(connection.family)
+      const SignIn = connection.signIn === 'Token' ? KeyRound : LogIn
+      return (
+        <div class="flex flex-col border-b border-neutral-200 p-7 last:border-b-0 md:border-b-0">
+          <h3 class="text-[16px] font-semibold tracking-tight">{AGENT_FAMILY_LABELS[connection.family]}s</h3>
+          <p class="mt-1 text-[13.5px] leading-relaxed text-[#898989]">{connection.bestFor}.</p>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            {agents.map((agent) => (
+              <a href={`/agents/${agent.slug}/`} class="group/agent inline-flex items-center gap-1.5 rounded-full border border-neutral-200 py-1 pl-2 pr-2.5 text-[12.5px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950">
+                <img src={agent.logoPath} alt="" class="size-3.5 object-contain" /> {agent.name}
+              </a>
+            ))}
+          </div>
+          <dl class="mt-auto space-y-2 pt-6 text-[13px]">
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="text-[#898989]">Connects as</dt>
+              <dd class="text-right text-neutral-800">{connection.method}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="text-[#898989]">Signs in with</dt>
+              <dd class="inline-flex items-center gap-1.5 text-right text-neutral-800"><SignIn className="size-3.5 text-neutral-500" /> {connection.signIn === 'Token' ? 'A personal access token' : 'Your GitCMS account'}</dd>
+            </div>
+          </dl>
+        </div>
+      )
+    })}
+  </div>
+  <a href="/docs/ai-mcp/ai-overview/" class="flex items-center justify-center gap-1.5 border-t border-neutral-200 px-6 py-3.5 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50">How agents work with GitCMS <ArrowRight className="size-3.5" /></a>
+</div>

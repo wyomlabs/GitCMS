@@ -30,9 +30,12 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
   <Section first>
     <SectionHeading level={1} eyebrow={feature.name} icon={feature.icon} badge={feature.alpha && 'Alpha'} title={feature.title} description={feature.description}>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href={loginUrl('/')} class={primaryButton}>Connect your site, free <ArrowRight className="size-4" /></a>
+        <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
+      {feature.seeAlso && (
+        <p class="mt-6 text-[13.5px] text-[#898989]">{feature.seeAlso.text} <a href={feature.seeAlso.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{feature.seeAlso.label}</a></p>
+      )}
     </SectionHeading>
     <DemoWindow demo={feature.demo} class="mx-auto mt-16 max-w-5xl" />
   </Section>
