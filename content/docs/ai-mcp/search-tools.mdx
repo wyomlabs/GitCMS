@@ -3,9 +3,9 @@ title: Search Tools for Agents
 description: The MCP tools that let ChatGPT, Claude, and coding agents read Google and Bing search data, find what to improve, and check whether a page is indexed.
 ---
 
-When a site is linked to [Google Search Console or Bing Webmaster Tools](/docs/features/search-connections), your AI client can read the same search data editors see, and use it to decide what to write or fix. The tools are read-only: they never change content or anything in a search account. Changes still go through the usual [task-first workflow](/docs/ai-mcp/task-first-workflows).
+When a site is linked to [Google Search Console or Bing Webmaster Tools](/docs/features/search-connections/), your AI client can read the same search data editors see, and use it to decide what to write or fix. The tools are read-only: they never change content or anything in a search account. Changes still go through the usual [task-first workflow](/docs/ai-mcp/task-first-workflows/).
 
-Results speak in **entries**, like `/blog/launch.md`, so an agent can open a result with `read` right away. For that to work, GitCMS has to know [where each collection's entries are published](/docs/features/search-data#where-entries-are-published). It works that out from your sitemap, or uses the Entry URL you set. The site guide tells the agent each collection's path, whether it was inferred, and which collections have none.
+Results speak in **entries**, like `/blog/launch.md`, so an agent can open a result with `read` right away. For that to work, GitCMS has to know [where each collection's entries are published](/docs/features/search-data/#where-entries-are-published). It works that out from your sitemap, or uses the Entry URL you set. The site guide tells the agent each collection's path, whether it was inferred, and which collections have none.
 
 You don't need to name tools in a prompt. "What should I write next for the blog?" or "Which posts are losing traffic?" is enough. The site guide (`get_site_context`) tells the agent whether search data is connected and which sources the site has.
 
@@ -79,6 +79,6 @@ they're cannibalizing each other and suggest which to keep.
 
 ## Access
 
-Reading search data uses the same site access as the rest of MCP: the site has to be licensed, and the agent only sees sites its user can access. Connecting search accounts is a workspace owner or admin job, done in the web app.
+Reading search data uses the same site access as the rest of MCP: the site has to be on a plan that includes it, and the agent only sees sites its user can access. Connecting search accounts is a workspace owner or admin job, done in the web app.
 
-See [Using AI with GitCMS](/docs/ai-mcp/ai-overview) for the core workflow tools.
+See [Using AI with GitCMS](/docs/ai-mcp/ai-overview/) for the core workflow tools.

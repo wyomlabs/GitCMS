@@ -1,0 +1,85 @@
+{
+  "label": "Testimonials",
+  "description": "Customer quotes shown on the homepage and use-case pages. Only items marked Approved are published.",
+  "file": "src/data/testimonials.json",
+  "key_path": "items",
+  "kind": "list",
+  "fields": [
+    {
+      "name": "name",
+      "type": "title",
+      "label": "Name",
+      "required": true
+    },
+    {
+      "name": "id",
+      "type": "text",
+      "label": "Id",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "text",
+      "label": "Role",
+      "required": true
+    },
+    {
+      "name": "site",
+      "type": "object",
+      "label": "Site",
+      "description": "",
+      "required": true,
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": false
+        },
+        {
+          "name": "href",
+          "type": "url",
+          "label": "Href",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "avatarSrc",
+      "type": "image",
+      "label": "Avatar Src",
+      "required": true
+    },
+    {
+      "name": "context",
+      "type": "text",
+      "label": "Context",
+      "required": true
+    },
+    {
+      "name": "persona",
+      "type": "text",
+      "label": "Persona",
+      "required": true
+    },
+    {
+      "name": "highlight",
+      "type": "text",
+      "label": "Highlight",
+      "required": true
+    },
+    {
+      "name": "quote",
+      "type": "richtext",
+      "label": "Quote",
+      "required": true
+    },
+    {
+      "name": "approved",
+      "type": "boolean",
+      "label": "Approved",
+      "required": false,
+      "default": true
+    }
+  ]
+}

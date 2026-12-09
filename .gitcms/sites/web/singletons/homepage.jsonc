@@ -1,0 +1,179 @@
+{
+  "label": "Homepage",
+  "description": "Hero copy, proof points, pillars, WordPress comparison rows, and the homepage and pricing FAQs.",
+  "file": "src/data/homepage.json",
+  "fields": [
+    {
+      "name": "hero",
+      "type": "object",
+      "label": "Hero",
+      "description": "Above-the-fold announcement link, headline, and supporting copy on the homepage.",
+      "fields": [
+        {
+          "name": "announcementBadge",
+          "type": "text",
+          "label": "Announcement badge",
+          "description": "Short pill tag shown before the announcement label (e.g. New).",
+          "maxLength": 20
+        },
+        {
+          "name": "announcementLabel",
+          "type": "text",
+          "label": "Announcement label",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "announcementHref",
+          "type": "text",
+          "label": "Announcement link",
+          "description": "Anchor or site-relative path (e.g. #change-requests or /changelog/).",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        },
+        {
+          "name": "headline",
+          "type": "text",
+          "label": "Headline (primary)",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "headlineMuted",
+          "type": "text",
+          "label": "Headline (muted second clause)",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "subhead",
+          "type": "text",
+          "label": "Subheading",
+          "required": true,
+          "maxLength": 280
+        },
+        {
+          "name": "subline",
+          "type": "text",
+          "label": "CTA subline",
+          "description": "Short reassurance line under the primary CTA buttons.",
+          "required": true,
+          "maxLength": 120
+        },
+        {
+          "name": "socialProofLabel",
+          "type": "text",
+          "label": "Social proof caption",
+          "required": true,
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "name": "proofPoints",
+      "type": "list",
+      "label": "Proof points",
+      "description": "Short trust statements reused across marketing layouts.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Proof point",
+          "required": true,
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "name": "pillars",
+      "type": "list",
+      "label": "Pillars",
+      "description": "The three core product pillars from the message house.",
+      "itemLabel": "{title}",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "label": "Title",
+          "required": true,
+          "maxLength": 60
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "label": "Description",
+          "required": true,
+          "maxLength": 260
+        }
+      ]
+    },
+    {
+      "name": "wordpressSwap",
+      "type": "list",
+      "label": "WordPress swap",
+      "description": "What teams keep versus what they leave behind when replacing WordPress.",
+      "fields": [
+        {
+          "name": "kept",
+          "type": "text",
+          "label": "What you keep",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "left",
+          "type": "text",
+          "label": "What you leave behind",
+          "required": true,
+          "maxLength": 100
+        }
+      ]
+    },
+    {
+      "name": "faqs",
+      "type": "list",
+      "label": "FAQs",
+      "description": "Homepage frequently asked questions (also rendered as FAQPage JSON-LD).",
+      "itemLabel": "{question}",
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": true,
+          "maxLength": 140
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "label": "Answer",
+          "required": true,
+          "maxLength": 600
+        }
+      ]
+    },
+    {
+      "name": "pricingFaqs",
+      "type": "list",
+      "label": "Pricing FAQs",
+      "description": "Questions answered on the pricing page (also rendered as FAQPage JSON-LD).",
+      "itemLabel": "{question}",
+      "fields": [
+        {
+          "name": "question",
+          "type": "text",
+          "label": "Question",
+          "required": true,
+          "maxLength": 140
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "label": "Answer",
+          "required": true,
+          "maxLength": 600
+        }
+      ]
+    }
+  ]
+}

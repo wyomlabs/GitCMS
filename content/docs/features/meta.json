@@ -1,4 +1,18 @@
 {
   "title": "Features",
-  "pages": ["markdown-editor", "chrome-extension", "collections", "site-data", "localization-i18n", "media-management", "sitemaps-internal-links", "search-connections", "search-data", "editorial-workflow", "access-control"]
+  "pages": [
+    "markdown-editor",
+    "editor-compatibility",
+    "collections",
+    "field-reference",
+    "site-data",
+    "media-management",
+    "editorial-workflow",
+    "access-control",
+    "localization-i18n",
+    "sitemaps-internal-links",
+    "search-connections",
+    "search-data",
+    "chrome-extension"
+  ]
 }

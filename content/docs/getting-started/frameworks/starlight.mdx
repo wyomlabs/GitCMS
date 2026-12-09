@@ -1,0 +1,49 @@
+---
+title: Connect GitCMS to Starlight
+description: Set up GitCMS for an Astro Starlight documentation site with visual asides, tabs, steps, and locale detection.
+---
+Use GitCMS to edit Astro Starlight documentation visually while keeping your sidebar config, theme, and Astro build untouched.
+
+## Before you start
+
+You need an existing Starlight website in GitHub with Markdown or MDX docs, permission to connect the repository, and a working Astro build. Exploring is free; saving changes needs a [paid plan](/docs/getting-started/licensing/).
+
+## Step 1: Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Astro Starlight from `astro.config.*` and marks **Starlight** as the detected component preset.
+
+![GitCMS setup checklist for a Starlight documentation repository showing detected docs collection, media folder, and Starlight components](/images/docs/screenshots/framework-docs-setup.webp)
+
+## Step 2: Check docs folder, locales, and components
+
+| Setting | What to check in Starlight |
+|---|---|
+| Content folder | `src/content/docs/` (or your configured docs loader path) |
+| File extension | Match `.mdx` or `.md` to your existing docs |
+| Fields | Keep Starlight frontmatter fields such as `title`, `description`, `sidebar`, and `tableOfContents` |
+| Media folder | `public/` for root-relative paths, or match your existing asset setup |
+| Components | Confirm **Starlight** is enabled in **Configure → Components** |
+
+Watch for these Starlight details:
+
+- **Visual docs components:** With the Starlight preset enabled, writers edit asides (`:::note`, `:::tip`, `:::caution`, `:::danger`), `<Tabs>`, `<Steps>`, `<Card>`, and `<FileTree>` visually, and GitCMS adds component imports automatically when inserting from `/`. See [editor compatibility](/docs/features/editor-compatibility/).
+- **Multilingual docs:** GitCMS reads Starlight's `locales` config from `astro.config.*` during onboarding and maps each locale folder automatically. See [Manage translations](/docs/features/localization-i18n/).
+- **Custom MDX components:** Any custom components your docs use can be made editable under **Configure → Components → Review**.
+
+## Step 3: Verify your first edit
+
+Open a doc page in GitCMS, edit a paragraph or aside, and save. Run `astro build` to verify frontmatter validation, sidebar navigation, and component imports.
+
+## Set up with a coding agent
+
+```text
+Set up GitCMS for this Astro Starlight docs site. Inspect astro.config.*
+and src/content.config.ts first. Preserve locales, sidebar config, and
+Starlight components. Run npx create-gitcms@latest --yes and verify the build.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
+
+## Next steps
+
+[Custom components and Markdown compatibility](/docs/features/editor-compatibility/), [review and publish](/docs/features/editorial-workflow/), or [connect AI](/docs/ai-mcp/ai-overview/).

@@ -3,11 +3,11 @@ title: Editorial Workflow
 description: A structured content path from idea to publish — content board, review, and roles — without managing Git concepts in the day-to-day UI.
 ---
 
-GitCMS is built so **writers, marketers, and reviewers** can work in a familiar editorial model: **Ideas → Draft → Review → Published**. You use the **content board** and **tasks**, not branches, issues, or pull requests. Developers still get a real Git repository underneath; everyone else gets vocabulary they already know from docs tools and editorial calendars.
+Keep website changes private while your team writes and reviews them. Use the **Content Board** to move work from **Ideas → Draft → Review → Published**.
 
 ## Enabling the editorial workflow
 
-Open your site’s **Settings** and set **Publishing mode** to **Review before publish** (`editorial_workflow` in config).
+Open your site’s **Configure** → **Publishing** and set **How changes go live** to **Review first**.
 
 Once enabled, the sidebar includes **Content Board** — a single place to see work moving across all collections.
 
@@ -23,21 +23,31 @@ You can add ideas from the board, then move a card into **Draft** when someone i
 
 While a task is in **Draft**, GitCMS keeps that work **separate from your live site**. You edit in the visual editor as usual; saves stay tied to that task until you choose to move forward.
 
-You do **not** name branches, open tickets, or sync Git state — the workflow keeps each task’s changes isolated for you.
+You can edit several pages in the same task without affecting the live website.
 
 ### 3. Review
 
-When the copy is ready for feedback, move the task to **Review**. On any page inside a task, the task's number in the header (for example **#113 ▾**) holds its actions: open the arrow for **Request review**, **Approve**, **Publish** and the rest, with your next step first. Click the number to open the task beside the page.
+When the copy is ready for feedback, choose **Submit for review**. On any page inside a task, the task's number in the header (for example **#113 ▾**) holds its actions: open the arrow for **Submit for review**, **Approve**, **Publish** and the rest, with your next step first. Click the number to open the task beside the page.
 
-**Reviewing in the editor** — While a task is in Review, reviewers see what changed: the published version with the draft's edits marked inline, and changed details (title, tags, dates) highlighted in place. Writers and editors keep the normal editor, with comments shown on it; to see the changes, open the side panel and choose **History → Changes in this draft**.
+In the task panel, the top row has the task's stage, one button for your next step, and **⋯**:
+
+- **The stage** (for example **Review · Approved**) is also how you move the task: open it for the moves allowed from there, such as **Submit for review** or **Send back to draft**.
+- **The button** is your next step: **Submit for review** in a draft, **Approve** if you review and haven't yet, otherwise **Publish**. Its arrow holds the other decisions, such as **Request changes**.
+- **⋯** holds **Expand** (the task as a full page), **Preview page**, and **Close task**.
+
+The title and notes save as you type; each says **Saving…** and then **Saved** right under it.
+
+**Publish** and **Submit for review** wait for your site before the task moves: the task stays where it is and reads **Publishing…** or **Opening review…** until it's done, on the board too. If it can't be published (for example, it still needs an approval), it stays in Review and GitCMS says why.
+
+**Reviewing in the editor** — While a task is in Review, reviewers see what changed: the published version with the draft's edits marked inline, and changed details (title, tags, dates) highlighted in place. Writers and editors keep the normal editor, with comments shown on it.
 
 - **Comment on any text.** Select a word, a sentence, or several lines and choose **Comment**, or use **Comment on entry** in the **Comments** panel for feedback on the whole entry. Commented text is highlighted, and a count in the margin opens its thread.
 - **Keep track.** The **Comments** panel shows how many threads are open and resolved, filters between them, and steps through them in order. You can edit or delete your own comments.
 - **Know what's left.** Each thread shows whether it's open, resolved, **Text changed** (the text was reworded since), or **Outdated** (the text is gone). Reply and resolve right there.
-- **See the whole task.** Open the task from the board: its entries list shows every changed entry with how many comments are still open. The **In this draft** tab in the editor shows the same, so you can move between entries without leaving the editor.
+- **See the whole task.** Open the task from the board, or from the **Part of “…”** line at the top of the editor's side panel: its entries list shows every changed entry with how many comments are still open, so you can move between entries without leaving the editor.
 - **Edit while reviewing.** People who can edit always get the editable view; updates stay attached to the same task.
 
-Owners, admins, editors, and reviewers can comment and resolve threads while a task is in Review. Comments are stored on the task's pull request in your repository host, so developers can follow the same discussion there.
+Owners, admins, editors, and reviewers can comment and resolve threads while a task is in Review. Developers can also follow the discussion on GitHub.
 
 **Approving** — Reviewers, admins, and owners decide on a task in Review:
 
@@ -49,13 +59,15 @@ Owners, admins, editors, and reviewers can comment and resolve threads while a t
 
 Every approval and request for changes shows in the task's **Activity**, including ones from people who can't review the site, marked **Doesn't count**.
 
-**Require approval before publishing** — Turn this on in the site's **Settings → General** to block publishing until someone approves the latest version. It's off by default. Owners and admins can still choose **Publish anyway**; the task's activity notes that it was published without approval. In configuration, this is `require_approval: true` in the site's `.gitcms` config.
+**Require approval before publishing** — Turn this on in the site's **Configure** → **Publishing** to block publishing until someone approves the latest version. It's off by default. Owners and admins can still choose **Publish without approval**; the task's activity notes that it was published without approval.
 
 ### 4. Published
 
-When review is complete and someone with **publish access** publishes, the content becomes part of your **live** site. The task moves to **Published** on the board.
+When someone with **publish access** publishes, GitCMS sends the approved changes to your site's publishing branch. Your hosting provider then deploys them. The task moves to **Published** on the board.
 
-GitCMS handles the transition; you don’t merge or reconcile Git state in the product UI.
+Check the live page after your hosting provider finishes deploying.
+
+![Review view showing inline edits, open comments, and the approval action](/images/docs/screenshots/review-inline-comments-approval.webp)
 
 ## The content board
 
@@ -87,7 +99,7 @@ Drag cards through the supported workflow steps when your permissions allow, or 
 
 Each site has its own board. When one repository holds several sites, a task belongs to the site it was created on, and the web app and AI agents only show, edit, and publish it from that site.
 
-Tasks created before tasks belonged to a site have no site yet. In a repository with one site they stay on that site's board, and GitCMS adds the site's label as they move through the workflow. In a repository with several sites they're hidden from editors, and **admins** see them in a notice above the board with **Move to this site**. Move each one to the site it belongs to.
+If a task appears in the unassigned tasks notice, an admin can select **Move to this site**.
 
 ## Team collaboration
 
@@ -107,7 +119,7 @@ Workspace roles map to that model:
 - **Publish access** — publish approved work to the live site.
 - **Admins** and **Owners** — manage members, sites, and workspace settings.
 
-One person can hold multiple capabilities. See [Roles & Site Access](/docs/features/access-control).
+One person can hold multiple capabilities. See [Roles & Site Access](/docs/features/access-control/).
 
 ### Staying in the loop
 
@@ -124,7 +136,7 @@ When tasks move to **Review** or **Published**, participants usually get updates
 
 **Use direct publish instead when:**
 
-- You’re the only editor and want every save to go live immediately (see [Configuration](/docs/getting-started/configuration#publishing-modes)).
+- You’re the only editor and want every save to go live immediately (see [Configuration](/docs/getting-started/configuration/#publishing-modes)).
 
 You can change publishing mode in Settings; existing files are not rewritten.
 
@@ -133,16 +145,10 @@ You can change publishing mode in Settings; existing files are not rewritten.
 - **One task, one thread of work.** Keeps review focused and publishing predictable.
 - **Review on a steady cadence.** Stale review columns lose context — agree on turnaround inside your team.
 - **Check the board daily.** Faster than hunting through folders for “where did that post go?”
-- **Use previews.** GitCMS detects deployment previews from recent GitHub reviews and deployment statuses. During site setup, it looks for available preview sources without blocking onboarding; if none exist yet, detection remains automatic. Owners and admins can change this later under **Site Settings → General → Preview deployments**, choose a specific deployment source, or disable previews. This preference does not modify the website's files. A preview must belong to the current revision and be verifiably associated with the site; in multi-site repositories, generic deployment hosts may not be safe to embed. Existing GitHub installations may need their owners to approve Deployments and Commit statuses read permissions. Protected preview deployments may require opening the host directly.
+- **Use previews.** Open a deployment preview when one is available to check how the change looks. Owners and admins can configure preview sources in **Configure → Publishing → Previews**. Protected previews may need to be opened on the hosting provider's site.
 
-**Change Requests is a public beta.** All authorized members can explore visual feedback without beta enrollment. Point to an element on your website, describe the change, and prepare a draft. Submitting, discussing, and resolving requests requires a licensed site and the appropriate workspace permissions. Previews are optional and may be unavailable on protected deployments.
+**Change Requests is in alpha.** All authorized members can explore visual feedback without enrollment. Point to an element on your website, describe the change, and prepare a draft. Submitting, discussing, and resolving requests requires the site to be on a paid plan and the appropriate workspace permissions. Previews are optional and may be unavailable on protected deployments.
 
-## If you inspect the repository
+## Where changes are saved
 
-You never choose **branch names** for editorial tasks in GitCMS — each task gets an **isolated line of work** in Git that the product manages for you. **Direct publish** mode is simpler: edits land on your **default branch** only.
-
-If you open the repository on GitHub:
-
-- **Tasks** are issues labeled `gitcms:board`, plus `gitcms:site:<site key>` for the site they belong to. The site key is the site's folder name under `.gitcms/sites/`, and the label's description names the site's address.
-- **Drafts** are branches named `gitcms-draft-<task number>`.
-- Each task drafts on **one branch**, whoever writes on it.
+Your content and review history stay in the repository. GitCMS handles the Git workflow for you; you don't need to manage it from the editor.

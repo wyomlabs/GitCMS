@@ -24,7 +24,7 @@ export type Feature = {
   blurb: string
   icon: LucideIcon
   /** Shipped, but still labeled Beta in the product. */
-  beta?: true
+  alpha?: true
   seoTitle: string
   seoDescription: string
   title: string
@@ -64,9 +64,9 @@ export const features: ReadonlyArray<Feature> = [
     demo: 'editor',
     problemTitle: 'Your site is files. Your editors don’t want to see them.',
     problem: [
-      'A code-first site keeps its content next to its code: posts and pages in Markdown or MDX, the menu in `navigation.json`, the footer in a YAML file, theme settings in `config.toml`. That’s the right call for the site. It’s a bad interface for the person who has to change the pricing line on a Friday afternoon.',
+      'A custom-coded site keeps its content next to its code: posts and pages in Markdown or MDX, the menu in `navigation.json`, the footer in a YAML file, theme settings in `config.toml`. That’s the right call for the site. It’s a bad interface for the person who has to change the pricing line on a Friday afternoon.',
       'So the edit goes back to the developer, or it gets made in GitHub’s web editor and a missing quote breaks the build. Hosted CMSs fix the interface by moving content into their database, and then you’re maintaining sync, webhooks and an export plan for the day you leave.',
-      'An editor for a code-first site should be a better view of the files you already have, not a new home for them.',
+      'An editor for a custom-coded site should be a better view of the files you already have, not a new home for them.',
     ],
     stepsTitle: 'From file to form, without a migration',
     steps: [
@@ -102,7 +102,7 @@ export const features: ReadonlyArray<Feature> = [
     ],
     faqs: [
       { question: 'Can GitCMS edit MDX files with components?', answer: 'Yes. MDX files open in the same visual editor, and JSX components used by Astro, Next.js, Docusaurus and others are kept instead of flattened to text. Editing component syntax is in beta.' },
-      { question: 'How do editors change menus or footers kept in JSON or YAML?', answer: 'Add the file as site data. GitCMS auto-detects its fields and shows it in the sidebar as a form, like Navigation or Footer. Saving changes only the values that were edited.' },
+      { question: 'How do editors change menus or footers kept in JSON or YAML?', answer: 'As site data. Setup adds the files in your data folders and detects their fields, and you can add other files later. Each shows in the sidebar as a form, like Navigation or Footer, and saving changes only the values that were edited.' },
       { question: 'Do I have to write a schema first?', answer: 'No. GitCMS infers field types from your existing entries and data files. Refine labels, types, options and validation later in Settings; the result is saved to the .gitcms folder in your repository.' },
       { question: 'Will my frontmatter format change?', answer: 'No. GitCMS keeps the format your site uses, whether that’s YAML, TOML or JSON, so you don’t have to migrate your content model to get a better editor.' },
       { question: 'Can AI agents use the same fields?', answer: 'Yes. Agents connected through GitCMS MCP read and change entries and site data against the same fields and rules, and follow the same publishing mode as everyone else.' },
@@ -123,14 +123,14 @@ export const features: ReadonlyArray<Feature> = [
     name: 'Editorial workflow',
     blurb: 'Ideas to published on one content board',
     icon: SquareKanban,
-    seoTitle: 'Editorial Workflow and Content Approval for Code-First Sites — GitCMS',
+    seoTitle: 'Editorial Workflow and Content Approval for Custom-Coded Sites — GitCMS',
     seoDescription: 'Move content from idea to draft, review and published on one board. Inline review, approvals and publish permissions, with every draft kept in Git.',
     title: 'Ideas to published, with review in between',
     description: 'GitCMS gives every site a content board with four stages: Ideas, Draft, Review and Published. Drafts stay off the live site until someone approves and publishes them, and the people writing never touch a branch or a pull request.',
     demo: 'board',
     problemTitle: 'Review shouldn’t be a Slack thread and a hope',
     problem: [
-      'On most code-first sites, review happens wherever it can. A draft gets pasted into a doc, comments land in Slack, and the final copy is typed into a Markdown file by whoever has repository access. Nobody can say what’s waiting, what’s approved, or why something went live.',
+      'On most custom-coded sites, review happens wherever it can. A draft gets pasted into a doc, comments land in Slack, and the final copy is typed into a Markdown file by whoever has repository access. Nobody can say what’s waiting, what’s approved, or why something went live.',
       'Developers already have the right model: branches keep work apart, pull requests collect review, merging ships. Writers and clients shouldn’t have to learn it to benefit from it. And now agents draft too, which means more changes and more need for one place where everything waits for a yes.',
     ],
     stepsTitle: 'Four stages, one board',
@@ -193,7 +193,7 @@ export const features: ReadonlyArray<Feature> = [
     name: 'Change requests',
     blurb: 'Feedback pinned to the live site and its previews',
     icon: MousePointerClick,
-    beta: true,
+    alpha: true,
     seoTitle: 'Website Feedback Pinned to the Page, Checked on Previews — GitCMS',
     seoDescription: 'Clients click the element they want changed. Your coding agent gets the feedback as one prompt, and GitCMS checks every pin on the preview deployment.',
     title: 'Feedback on the page, checked on the preview',
@@ -242,7 +242,7 @@ export const features: ReadonlyArray<Feature> = [
       { question: 'Which hosts work with previews?', answer: 'Hosts that report a deployment or commit status to GitHub for each pull request, such as Vercel and Netlify. Owners can pick the deployment source or turn previews off in Site Settings → Preview deployments.' },
       { question: 'Which coding agents work with Copy prompt?', answer: 'Any agent that can work in your repository and open a pull request, including Claude Code, Codex and Cursor. The prompt is plain text.' },
       { question: 'What do the labels on a preview mean?', answer: 'Changed on preview means the element differs from when the feedback was left, so check it before resolving. Still matches means it hasn’t changed. Target not found means the element is no longer on that page.' },
-      { question: 'Is it on every plan?', answer: 'It’s a public beta. Everyone who can edit a site can explore it; submitting and discussing requests needs a licensed site. See pricing for what a license includes.' },
+      { question: 'Is it on every plan?', answer: 'It’s in alpha. Everyone who can edit a site can explore it; submitting and discussing requests needs a licensed site. See pricing for what a license includes.' },
     ],
     related: [
       { label: 'Previews and change requests docs', href: '/docs/features/editorial-workflow/' },

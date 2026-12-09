@@ -1,0 +1,56 @@
+---
+title: Connect GitCMS to Astro
+description: Set up GitCMS for an existing Astro website, match content collection schemas, and verify your first edit.
+---
+Use GitCMS to edit [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) visually without changing your build, components, or hosting. See also [GitCMS for Astro](/git-based-cms-for-astro/).
+
+## Before you start
+
+You need an existing Astro website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Exploring is free; saving changes needs a [paid plan](/docs/getting-started/licensing/).
+
+If copy is hardcoded inside `.astro` components, ask your coding agent to move editable copy into a content collection before handoff. See [Make a site client-editable](/prompts/make-site-client-editable/).
+
+## Step 1: Connect your website
+
+Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Astro from `astro.config.*` and scans your content folders and `public/` media root.
+
+![GitCMS setup checklist for an Astro website showing detected collections, site data, media folder, and publishing options](/images/docs/screenshots/framework-astro-setup.webp)
+
+## Step 2: Match your Astro content collections
+
+Review the suggested collections before saving:
+
+| Setting | What to check in Astro |
+|---|---|
+| Content folder | Usually `src/content/<name>/` or `content/<name>/` (whatever your `src/content.config.ts` loader globs) |
+| File extension | Match `.md` or `.mdx` to the files your collection actually holds |
+| Fields | Match your Zod schema field names and types exactly |
+| Media folder | `public/` for root-relative paths like `/images/hero.webp` |
+
+Watch for these Astro-specific details:
+
+- **Exact field names:** If your schema expects `pubDate` or `updatedDate`, keep those exact names in GitCMS instead of renaming them to `date`.
+- **Image fields:** If your Zod schema uses Astro's `image()` helper expecting relative imports from `src/assets/`, either switch editable frontmatter images to string URLs served from `public/` or keep `public/` as your repository media library with **Website path** links.
+- **Starlight sites:** If you use Astro Starlight for docs, follow the [Starlight guide](/docs/getting-started/frameworks/starlight/) for visual callouts, tabs, and locale setup.
+
+## Step 3: Verify your first edit
+
+Open an existing entry in GitCMS, edit a sentence, and save. With **Review first**, request review and publish; with **Right away**, saving commits directly to your default branch.
+
+Run `astro build` (or check your hosting preview) to verify your Zod schema validates the edited frontmatter and that any uploaded images render on the live page.
+
+## Set up with a coding agent
+
+From your repository root, run `npx create-gitcms@latest` or ask your coding agent:
+
+```text
+Set up GitCMS for this Astro website. Inspect src/content.config.ts and
+astro.config.* first. Preserve URLs, Zod schema field names, and build
+behavior. Run npx create-gitcms@latest --yes and verify the setup.
+```
+
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
+
+## Next steps
+
+[Hand off a website to a client](/docs/getting-started/client-handoff/), [configure site data](/docs/features/site-data/), or [connect AI](/docs/ai-mcp/ai-overview/).

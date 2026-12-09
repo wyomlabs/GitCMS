@@ -1,0 +1,223 @@
+---
+title: "How to Add a CMS to a Custom-Coded Website"
+description: "Add a CMS to your existing custom-coded website without rebuilding its design. Move editable content into files, connect Git, and let your team publish updates."
+date: "2026-11-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - cms
+  - custom-coded-websites
+  - git-based-cms
+  - client-handoff
+---
+
+You built a website with Astro, Next.js, or plain HTML. Maybe Claude Code wrote most of it. It looks great, deploys from GitHub, and costs little to host. Then someone asks to change the pricing page, publish a blog post, or replace a team photo. Suddenly, every content update needs a developer.
+
+You can add a CMS to a custom-coded website without rebuilding it on WordPress or another website builder. Keep your existing framework, design, domain, and hosting. Move the content people need to edit into structured files or another content source, make your existing components read that content, and connect an editing interface to it.
+
+For a GitHub-backed website with file-based content, a [Git-based CMS](/glossary/git-based-cms/) is one way to do this without adding a content database.
+
+## Which kind of CMS should you add to an existing website?
+
+Start with where your content should live, not which editor looks best.
+
+| Approach | Where content lives | Good fit |
+| --- | --- | --- |
+| Git-based CMS | Markdown, MDX, JSON or other supported files in your repository | Marketing sites, blogs, docs and agency client sites |
+| API-based headless CMS | A separate content service, queried by your website | Complex content models, multi-channel publishing or frequent runtime content updates |
+| Inline HTML editor | Editable regions of the rendered website or its backing files | Simple HTML sites where clicking directly on the page matters |
+| Website builder or traditional CMS | The platform's own content and rendering system | Teams that need to design layouts, run a store or manage platform-specific features |
+
+There is no universal winner. An API-based CMS can make more sense if your application needs to query a large content catalog dynamically. If clients need to rearrange layouts themselves, a page builder may be better than a file editor. If you already deploy a site from Git and your main problem is handing over the content, start with the Git-based approach.
+
+We compare the architectures in more detail in [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/).
+
+## Before you start
+
+For the Git-based approach below, you need:
+
+- An existing website and access to its source code.
+- A GitHub repository that you have permission to connect to GitCMS.
+- A working local build and deployment process.
+- A clear idea of what the website owner should be able to edit.
+
+If you only have a hosted HTML page and cannot access the source repository, this workflow is not a drop-in solution. You'll first need access to the code and a way to rebuild or publish it. You do not need to change your hosting provider simply to add a CMS.
+
+## Step 1: Decide what should be editable
+
+Don't turn the entire codebase into a form. A client needs to change the hero headline, not the component that renders it.
+
+A useful first pass for a small marketing site:
+
+| Editable content | Keep in code |
+| --- | --- |
+| Headlines, descriptions, button labels | Layout and CSS |
+| Service descriptions and FAQs | Components and interactions |
+| Blog posts, case studies, changelogs | Routing and templates |
+| Contact information and navigation | Authentication, secrets and business logic |
+
+The boundary is especially important for AI-built websites. Coding agents tend to put content wherever it is convenient at build time. That could mean several different JSX files containing the same contact information. Giving an editor access to the original components does not solve the underlying content-model problem.
+
+## Step 2: Separate content from the components
+
+Suppose an Astro homepage has a hardcoded hero:
+
+```html
+<section>
+  <h1>Websites for independent businesses</h1>
+  <p>Fast, accessible sites built to last.</p>
+</section>
+```
+
+Create a file at `src/data/homepage.json`:
+
+```json
+{
+  "hero": {
+    "heading": "Websites for independent businesses",
+    "description": "Fast, accessible sites built to last."
+  }
+}
+```
+
+Then change `src/pages/index.astro` to read those values:
+
+```jsx
+---
+import homepage from '../data/homepage.json';
+---
+
+<section>
+  <h1>{homepage.hero.heading}</h1>
+  <p>{homepage.hero.description}</p>
+</section>
+```
+
+These snippets illustrate the content change, not a replacement for the rest of your page. Keep your existing classes, markup, imports and layout.
+
+The same idea works in React or Next.js: import structured data and pass it to your existing components. For HTML without a build step, you may need to add a small static-generation workflow so that the published HTML reflects the source data. A file-based CMS cannot automatically turn arbitrary hardcoded HTML into a managed collection.
+
+For repeatable content like blog posts, use one Markdown or MDX file per entry:
+
+```md
+---
+title: "Our first case study"
+description: "How we redesigned a local business website."
+date: "2026-11-30"
+---
+
+Write the case study here.
+```
+
+If you're using Astro, its [content collections](https://docs.astro.build/en/guides/content-collections/) provide a way to load and validate those entries. Follow the collection configuration for your framework rather than inventing a new structure if one already exists.
+
+Run your existing build before moving on. The page should still render the same content at the same URL.
+
+## Step 3: Connect the repository to a CMS
+
+GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+
+To set it up:
+
+1. Sign in with GitHub and connect your website's repository.
+2. Review the detected collections, site data and media folders. Remove anything editors should not access.
+3. Configure fields for the content that should be editable. For the example above, expose the homepage JSON data; editors can then change the heading and description in a form.
+4. Choose a publishing mode. Use review before publishing for client and team workflows, or direct publishing if you manage the site alone and prefer immediate commits.
+5. Open the site in preview mode and inspect the editing experience. A site license is required to save and publish changes.
+
+If you prefer a coding agent, run the setup flow with its onboarding prompt, or use the CLI from your repository root:
+
+```bash
+npx create-gitcms@latest
+```
+
+Review the generated configuration before committing and pushing it. The CLI detects existing content and suggests configuration; it does not magically extract every string from your components.
+
+See the [quick start](/docs/getting-started/quick-start/), [CLI onboarding](/docs/getting-started/cli-onboarding/) and [site data guide](/docs/features/site-data/) for the actual setup options.
+
+## Step 4: Verify the editing and publishing workflow
+
+Make one harmless change to the homepage headline in the CMS. If you have review before publishing enabled, inspect the draft before approving and publishing it. If direct publishing is enabled, saving commits the change to the configured publishing branch.
+
+Your existing deployment pipeline should rebuild the site from the changed source files. Check the deployed page, not just the saved draft.
+
+The workflow is:
+
+```text
+Editor changes a field
+        |
+Review and approve (if enabled)
+        |
+Change committed to Git
+        |
+Existing build and deployment pipeline
+        |
+Updated website
+```
+
+If the CMS shows the new value but the live website does not, check whether the component actually reads the editable file, whether the commit reached the deployment branch, and whether the hosting provider completed the build.
+
+## Step 5: Invite clients and teammates
+
+Once the test works, invite the people who will run the website. Give them access to their site and the roles they need. They should not have to learn Git or open your code editor to change a paragraph.
+
+Walk through one real edit together. For an agency, this is a much better handoff test than sending a login and hoping the client understands it.
+
+With GitCMS, you can also connect supported AI agents over MCP to work with the site's configured content. For team workflows, enable review before publishing so proposed changes can be inspected before going live.
+
+See the [client handoff guide](/docs/getting-started/client-handoff/) and [AI agent setup](/docs/ai-mcp/ai-overview/).
+
+## Can an AI coding agent make my website CMS-ready?
+
+Yes. Give Claude Code, Codex or Cursor the existing repository and a specific task: separate the content from the layout without redesigning anything.
+
+Here's a starting prompt:
+
+```text
+Inspect my existing website. Identify copy, images, links,
+navigation and repeated content that clients or marketers
+need to edit.
+
+Move that content into structured JSON data or Markdown/MDX
+collections appropriate for the existing framework.
+Update components to consume the files.
+
+Preserve the existing design, styles, routes, canonical URLs,
+metadata, accessibility and deployment configuration.
+Do not move secrets, authentication or business logic into
+editable files.
+
+Run the existing build and report which files changed.
+Do not deploy or merge the changes without my review.
+```
+
+Review the diff carefully. A successful refactor changes where content lives, not how the site looks. Our [client-editable website prompt](/prompts/make-site-client-editable/) gives you a starting point for the broader setup.
+
+## Frequently asked questions
+
+### Can I add a CMS to an existing website without rebuilding it?
+
+Yes, if you can adapt the existing site to read managed content. A file-based CMS usually requires extracting hardcoded content into files; an API-based CMS requires connecting the website to its content API. Neither necessarily requires changing the design, framework or hosting.
+
+### What about a website built with Lovable, Bolt or Claude Code?
+
+If you own the source code in a supported GitHub repository, the same approach applies. Many generated websites need their hardcoded copy separated first. Start with the [AI site builder guide](/docs/getting-started/ai-site-builders/) and check the framework-specific setup.
+
+### Will adding a CMS affect my SEO?
+
+It doesn't have to. Preserve public URLs, metadata, internal links, canonical tags and the rendered page content during the refactor. Validate the site before and after publishing. Moving content into files is an implementation change, not a reason to redirect existing pages.
+
+### Can clients change page layouts?
+
+Not automatically. A content CMS manages the fields and entries you expose. Changing layout and application behavior still belongs in the code unless your website has an explicitly configured editing mechanism for those elements. If visual layout design is the client's main requirement, consider a page builder instead.
+
+### Do I need a database?
+
+Not for repository-backed content. Markdown and structured data files can be the source of truth for the website. An application with accounts, transactions or frequently changing operational data may still need its existing database; the content CMS is not a substitute for that application infrastructure.
+
+## Keep the website you already built
+
+The expensive part of a custom-coded website should not be changing a headline after launch. The design and framework can stay yours while the content becomes something a client, teammate or agent can work with.
+
+If your site is already in GitHub, [connect it to GitCMS](/docs/getting-started/quick-start/) and see which content is ready to edit. If everything is still hardcoded, start by extracting one page. You don't need to migrate the entire website in one afternoon.

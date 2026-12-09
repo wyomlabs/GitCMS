@@ -268,7 +268,7 @@ export function cliFrameworkId(framework: FrameworkInfo) {
 }
 
 export function getFrameworkLandingDescription(framework: FrameworkInfo) {
-  return `GitCMS is the CMS for code-first ${framework.name} sites: your team, clients, and AI agents edit, review, and publish changes while content stays in your repo.`
+  return `GitCMS is the CMS for custom-coded ${framework.name} sites: your team, clients, and AI agents edit, review, and publish changes while content stays in your repo.`
 }
 
 export function getFrameworkLandingTitle(framework: FrameworkInfo) {

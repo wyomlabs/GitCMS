@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "announcementBadge": "New",
+    "announcementLabel": "Change requests on preview deployments",
+    "announcementHref": "#change-requests",
+    "headline": "Your agent built the site.",
+    "headlineMuted": "Now your team can run it.",
+    "subhead": "Shipping a website with code is cheap now. Handing it over isn’t. GitCMS gives clients, teammates and AI agents one dashboard to edit, review and publish, while every change lands in your repository.",
+    "subline": "Free to explore · No migration · Works with your framework and host",
+    "socialProofLabel": "Loved by developers, agencies and writers"
+  },
+  "proofPoints": [
+    {
+      "label": "No migration"
+    },
+    {
+      "label": "No content database"
+    },
+    {
+      "label": "Works with your framework and host"
+    },
+    {
+      "label": "Content stays yours if you leave"
+    }
+  ],
+  "pillars": [
+    {
+      "title": "People edit",
+      "body": "Clients and marketers change pages, posts and images in a visual editor. No Git, no IDE, no “can you change this sentence?” tickets."
+    },
+    {
+      "title": "Agents propose",
+      "body": "Claude, ChatGPT and Codex work through GitCMS over MCP, with the same collections, fields and rules your team uses."
+    },
+    {
+      "title": "Nothing ships unreviewed",
+      "body": "Changes wait as drafts until someone approves them. Every publish is a real commit, so history and rollback come free."
+    }
+  ],
+  "wordpressSwap": [
+    {
+      "kept": "An admin your client can use",
+      "left": "A PHP runtime and a database to babysit"
+    },
+    {
+      "kept": "Drafts, reviews and roles",
+      "left": "Plugin updates and security patches"
+    },
+    {
+      "kept": "Media library and SEO checks",
+      "left": "Themes that fight your design system"
+    },
+    {
+      "kept": "One place to publish",
+      "left": "Content locked in somebody else’s tables"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I have to migrate my content?",
+      "answer": "No. GitCMS reads the Markdown, MDX, JSON and YAML already in your repository. Connect the repo, pick the folders, and your existing pages show up as collections."
+    },
+    {
+      "question": "Does my client need a GitHub account?",
+      "answer": "No. Invite them by email. They see pages, drafts and a Publish button, never branches or commits."
+    },
+    {
+      "question": "Which frameworks and hosts does it work with?",
+      "answer": "Anything that builds from files in Git: Astro, Next.js, Nuxt, SvelteKit, Hugo, Eleventy and more, hosted on Vercel, Netlify, Cloudflare or your own server. GitCMS never sits between your visitors and your site."
+    },
+    {
+      "question": "What can AI agents do through GitCMS?",
+      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, nothing goes live until a person approves it."
+    },
+    {
+      "question": "How is this different from WordPress?",
+      "answer": "WordPress is your admin, your runtime and your database. GitCMS is only the admin: your site stays plain code and files you own, built and hosted however you like."
+    },
+    {
+      "question": "What happens if I stop using GitCMS?",
+      "answer": "Your site keeps working. Content was always files in your repository, and every change is already in its Git history."
+    },
+    {
+      "question": "How much does GitCMS cost?",
+      "answer": "Exploring is free. Saving and publishing start at $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are always free, and you can cancel anytime."
+    }
+  ],
+  "pricingFaqs": [
+    {
+      "question": "What counts as a site?",
+      "answer": "One website in your repository that GitCMS edits. A repository with a marketing site and a docs site has two. You choose which sites are on your plan and can swap one for another at no cost."
+    },
+    {
+      "question": "Who counts as someone who edits?",
+      "answer": "Owners, admins, publishers and editors: the people who can change content. Reviewers and viewers never count, so clients and approvers are free on every plan."
+    },
+    {
+      "question": "What can I do for free?",
+      "answer": "Connect your repository, browse your content, try the editor and connect an AI agent to read your site. Saving and publishing need a paid plan."
+    },
+    {
+      "question": "How does billing work?",
+      "answer": "Plans are billed monthly in advance and renew until you cancel. Adding a site mid-month charges only the days left until your renewal. Prices are in USD and tax is added at checkout where it applies."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Anytime, from Billing. Your plan stays active until the end of the month you paid for. After that your sites become read-only in GitCMS; your website and its content are untouched, because they were always files in your repository."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "Yes. The first payment of a new subscription is refunded in full if you ask within 7 days. Renewals and sites added later are not refunded."
+    },
+    {
+      "question": "I bought a site license before plans. What changes?",
+      "answer": "Nothing you have to act on. Your licensed sites keep working with no subscription, and they now include everything in Team with unlimited people who edit. More sites beyond your licenses go on a monthly plan."
+    },
+    {
+      "question": "Do you charge for AI?",
+      "answer": "No. You connect the agent you already use, such as ChatGPT or Claude, and pay its provider. GitCMS doesn’t sell AI credits."
+    }
+  ]
+}

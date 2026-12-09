@@ -3,13 +3,13 @@ title: Search Data in the Editor
 description: See how each entry does in Google and Bing, whether its page is indexed, and what to improve next, from the Page tab, collection lists, and the SEO page.
 ---
 
-Once a site is linked to [Google Search Console or Bing Webmaster Tools](/docs/features/search-connections), GitCMS shows how its pages do in search in the places where you already work. A site without search data just doesn't show any of this: no errors, no empty tabs.
+Once a site is linked to [Google Search Console or Bing Webmaster Tools](/docs/features/search-connections/), GitCMS shows how its pages do in search in the places where you already work. A site without search data just doesn't show any of this: no errors, no empty tabs.
 
 All of it depends on GitCMS knowing which live page an entry belongs to. Usually it works that out on its own.
 
 ## Where entries are published
 
-GitCMS compares each collection's entries with your live [sitemap](/docs/features/sitemaps-internal-links) and finds the path they're published at, like `/blog/{slug}`. Nothing to set up: once your site has its Website URL and a sitemap, entries get their live links and search data.
+GitCMS compares each collection's entries with your live [sitemap](/docs/features/sitemaps-internal-links/) and finds the path they're published at, like `/blog/{slug}`. Nothing to set up: once your site has its Website URL and a sitemap, entries get their live links and search data.
 
 It only uses a path when the evidence is clear: most of the collection's entries are found in the sitemap, each on its own page, and no other collection's pages share those URLs. When it can't tell, the entry says so instead of guessing.
 
@@ -70,7 +70,7 @@ The columns only appear when the site has search data and the collection has an 
 | **Missing topics** | Searches that show your site but that nothing ranks well for. Ideas for new entries. |
 | **Questions** | Questions people search for. A direct answer helps in results and in AI answers. |
 
-On sites with **Review before publish**, editors can select **Add to Ideas** on an item. It goes onto the [content board](/docs/features/editorial-workflow) as an idea with the evidence in its notes, ready for someone to pick up.
+On sites with **Review before publish**, editors can select **Add to Ideas** on an item. It goes onto the [content board](/docs/features/editorial-workflow/) as an idea with the evidence in its notes, ready for someone to pick up.
 
 ## How fresh is the data?
 
@@ -82,10 +82,10 @@ On sites with **Review before publish**, editors can select **Add to Ideas** on 
 
 ## Troubleshooting
 
-**The Page tab has no "In search" section.** The site isn't linked to a property yet. A workspace owner or admin can link it under **Workspace settings → SEO**.
+**The Page tab has no "In search" section.** The site isn't linked to a property yet. A workspace owner or admin can link it under **Settings → SEO**.
 
 **The Clicks and Trend columns don't appear.** The site has no search data, or GitCMS couldn't work out where the collection's entries are published. Check the collection's **Entry URL** in Settings: it says why nothing was found. Set the path yourself if your sitemap doesn't list these pages.
 
 **An entry has no numbers.** It may be unpublished, new, or not getting searches in the period. Check its index status on the Page tab first: a page that isn't indexed needs its indexing fixed, not its wording.
 
-**A message asks to reconnect.** The provider stopped accepting GitCMS's access. A workspace owner or admin can reconnect it under **Workspace settings → SEO**.
+**A message asks to reconnect.** The provider stopped accepting GitCMS's access. A workspace owner or admin can reconnect it under **Settings → SEO**.

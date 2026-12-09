@@ -1,81 +1,49 @@
 ---
-title: Localization (i18n)
-description: Configure multilingual content in GitCMS with locale-aware collection paths, default locale behavior, and per-locale overrides.
+title: Manage translations
+description: Configure website languages (i18n) and edit translated content in GitCMS without changing the wrong language.
 ---
-
-GitCMS supports locale-aware content workflows for multilingual sites.
-
-You can:
-
-- define site locales (for example `en`, `fr`, `de`)
-- choose a default locale
-- control whether the default locale is prefixed in paths
-- configure per-collection locale path overrides
-
-## Site-level i18n settings
-
-In **Settings → General**, enable i18n and configure:
-
-| Setting | Purpose |
-|---------|---------|
-| **Locales** | Allowed locale codes for the site |
-| **Default locale** | Fallback locale when none is selected |
-| **Default locale path** | Whether default locale should be prefixed in paths |
-
-![Global i18n settings](/images/docs/screenshots/i18n-settings.webp)
-
-## Default locale path behavior
-
-Assume collection path is `/posts/`, default locale is `en`, and secondary locale is `fr`.
-
-| Option | `en` path | `fr` path |
-|--------|-----------|-----------|
-| Default locale path **off** | `/posts/hello-world` | `/posts/fr/hello-world` |
-| Default locale path **on** | `/posts/en/hello-world` | `/posts/fr/hello-world` |
-
-## Collection-level i18n
-
-In each collection, enable i18n when that collection should be localized.
-
-- Strategy is path-based (`path`).
-- You can add `locale_paths` overrides for framework-specific folder structures.
-
-Example:
-
-```yaml
-i18n:
-  enabled: true
-  locales:
-    - en
-    - fr
-  default_locale: en
-  prefix_default_locale: false
-collections:
-  - name: docs
-    git_path: /content/docs/
-    i18n:
-      enabled: true
-      strategy: path
-      locale_paths:
-        fr: /content/fr/docs/
-```
+If your website has multiple languages, GitCMS lets you switch between translations while editing content.
 
 ## Editor behavior
 
-- Web app locale switcher keeps you in the same context (entry, history panel, or collection) while switching locale.
-- New-entry drafts are locale-scoped, so drafts for `en` and `fr` do not collide.
-- Production link and collection listing respect the selected locale context.
+Open an entry and choose its language in the editor's language switcher. Check the selected language before editing or creating a page. Each language keeps its own draft, and switching languages keeps your current context.
 
 ![Locale switcher in the editor](/images/docs/screenshots/locale-switcher.webp)
 
-## MCP and AI behavior
+## Languages in Configure
 
-GitCMS MCP tools are locale-aware.
+Owners and admins can open **Configure → Languages** to add languages and choose the default. Under **Translated collections**, select which collections have translations and confirm where their files live.
 
-For multilingual workflows, explicitly mention target locale in your prompt (for example: "use locale `fr`"). This helps AI read and write the intended locale path.
+GitCMS suggests language folders during setup. Review the suggestions against your website's actual content structure.
+
+## Default language in addresses
+
+Choose whether the default language has a code in its website URLs. For example, English might use `/blog/hello` or `/en/blog/hello`, while French uses `/fr/blog/hello`. Match your website's existing routes; changing settings does not change your framework's routing.
+
+## Translations by file name
+
+GitCMS groups translations stored in separate language folders, such as `content/fr/`. Files named by language, such as `post.fr.md`, are listed as separate entries rather than grouped translations.
 
 ## Detection during onboarding
 
-Onboarding can detect locale-folder patterns and suggest i18n setup.
+Setup, in the web app and the CLI, detects your languages automatically.
 
-If default locale cannot be safely inferred, GitCMS keeps i18n conservative and asks you to confirm defaults in Settings.
+**Your framework's language config comes first.** When a site declares its languages, GitCMS reads them and treats only matching folders as translations:
+
+- Hugo `languages` in `hugo` or `config` files, including `config/_default/languages.*`
+- Astro `i18n`, or Starlight `locales`
+- Next.js `i18n` in `next.config` or `next-i18next.config`
+- Nuxt `i18n`
+
+For Hugo, the default language has no URL prefix unless `defaultContentLanguageInSubdir` is enabled, even when its pages live inside a folder like `content/en/`. Confirm **Default locale path** in **Configure → Languages** if your site uses a custom setup.
+
+**Otherwise, GitCMS reads language folders.** Only valid language codes (such as `fr` or `pt-br`) count:
+
+- When a collection holds two or more language folders and nothing else (`content/en/`, `content/fr/`), each is treated as a language.
+- When a language-code folder sits beside untranslated pages, it counts only if its pages mirror them (so an `it/` folder of IT service pages stays an ordinary folder).
+
+If the suggested default or translated folder is wrong, adjust it in **Configure → Languages** before editing. See [framework setup](/docs/getting-started/frameworks/).
+
+## MCP and AI behavior
+
+Ask AI to update a particular language, for example: "Update the French pricing page to reflect the English version. Leave English unchanged."

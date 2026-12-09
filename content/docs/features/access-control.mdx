@@ -3,9 +3,7 @@ title: Roles & Site Access
 description: Understand roles, site-scoped access, publishing rights, and how GitCMS fits solo builders, startup teams, and agencies.
 ---
 
-GitCMS keeps team access simple on purpose. Instead of a heavy enterprise RBAC system, it uses a small set of static roles, site-scoped access, and one workflow capability for publishing.
-
-That gives you enough control for real-world content workflows without turning setup into an admin project.
+Invite teammates and clients, choose which websites they can access, and decide who can edit, review or publish.
 
 ## The model
 
@@ -31,9 +29,7 @@ GitCMS currently ships with five built-in roles:
 
 ## Site access
 
-Access is site-first.
-
-Each member is assigned one of these scope modes:
+Choose which websites each member can access:
 
 - **All sites** — access to every site in the workspace
 - **Selected sites** — access only to the sites chosen by an owner or admin
@@ -49,7 +45,7 @@ GitCMS does not currently assign a different role per site. A member has one wor
 
 ## Publish access
 
-Publishing is modeled as a separate capability.
+You can grant publishing permission separately from a role.
 
 Owners and admins can publish by default. Editors and reviewers can also be granted publish access when your workflow needs it.
 
@@ -61,7 +57,7 @@ This is useful when:
 
 ## Common setups
 
-### Solo founder or indie builder
+### Solo builder
 
 For a solo workspace, GitCMS stays out of the way:
 
@@ -105,17 +101,9 @@ That means one workspace can support multiple client sites while keeping access 
 
 ## Invites and member management
 
-Invites in GitCMS carry the same access model as members:
+Open **Settings → Members**, invite a teammate, choose their role and websites, and grant publishing access only if needed. Invited editors can sign in with Google or GitHub. People connecting repositories need GitHub access.
 
-- role
-- site access
-- publish access
-
-When the invite is accepted, those settings become the member's assigned access.
-
-This keeps onboarding simple for teams and external collaborators.
-
-Invited collaborators can sign in with Google or GitHub. Google is usually the easier path for editors, marketers, clients, and reviewers who do not need to install the GitCMS GitHub App. GitHub is still the right choice for owners and admins who manage repository connections.
+![Invite member dialog showing role, website access and publishing options](/images/docs/screenshots/invite-member-role-site-access.webp)
 
 ## Editorial workflow and permissions
 
@@ -125,21 +113,8 @@ The editorial workflow works well with this model:
 - **Reviewers** review and approve
 - members with **publish access** can publish approved work live
 
-You can read more in the [Editorial Workflow guide](/docs/features/editorial-workflow).
+You can read more in the [Editorial Workflow guide](/docs/features/editorial-workflow/).
 
 ## Current scope of the system
 
-GitCMS keeps the current permissions system intentionally minimal:
-
-- one role per member
-- one publish flag per member
-- site-scoped access at the member level
-
-This covers most real-world use cases for:
-
-- solo builders
-- startup content teams
-- developers managing content for clients
-- agencies managing multiple sites
-
-More advanced patterns can be added later, but the current model is designed to be simple in the product and extensible in the codebase.
+A member has one role and publishing permission across the websites they can access. GitCMS does not assign different roles per website within a workspace.

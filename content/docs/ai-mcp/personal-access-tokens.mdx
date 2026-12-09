@@ -21,21 +21,20 @@ Use OAuth when your client supports it well. Use a personal access token when th
 Before creating a token:
 
 - sign in to GitCMS
-- make sure you have access to a paid licensed workspace
-- make sure the site you want to use with MCP is licensed
+- make sure you have access to the workspace
+- make sure the site you want an agent to change is on a paid plan
 
-MCP is not available for preview-only sites.
+On the Free plan agents can read a site but not change it.
 
 ## Create a token
 
 1. Open GitCMS.
-2. Open your account menu.
-3. Go to **Account Settings -> MCP Tokens**.
-4. Enter a label, such as `OpenClaw's token` or `Hermes's token`.
-5. Choose an access level.
-6. Choose an expiration.
-7. Click **Create token**.
-8. Copy the token immediately.
+2. Open **Settings → Sessions & agents**.
+3. Enter a label, such as `OpenClaw's token` or `Hermes's token`.
+4. Choose an access level.
+5. Choose an expiration.
+6. Click **Create token**.
+7. Copy the token immediately.
 
 GitCMS shows the raw token only once. If you close the dialog before copying it, revoke that token and create a new one.
 
@@ -57,7 +56,7 @@ The exact field name varies by client. Look for settings named **Bearer token**,
 
 ## Access levels
 
-GitCMS personal access tokens use the same content scopes as MCP OAuth clients:
+Choose the access level the agent needs:
 
 - **Read** grants `content:read`
 - **Read and write** grants `content:read` and `content:write`
@@ -77,7 +76,7 @@ No-expiration tokens stay active until you revoke them.
 
 To revoke a token:
 
-1. Open **Account Settings -> MCP Tokens**.
+1. Open **Settings → Sessions & agents**.
 2. Find the token by label or token prefix.
 3. Click **Revoke**.
 
@@ -87,7 +86,6 @@ If a client loses access after revocation or expiration, create a new token and 
 
 Treat MCP personal access tokens like passwords.
 
-- GitCMS stores token hashes, not raw tokens.
 - Raw tokens are shown only once at creation time.
 - Prefer short expirations for testing and shared machines.
 - Revoke tokens you no longer use.
@@ -111,7 +109,7 @@ The token does not have the access level needed for the action. Create a new tok
 
 ### "MCP is not available"
 
-Make sure the site is licensed. Preview-only sites cannot use MCP.
+Make sure the site is on a paid plan. On the Free plan agents can read a site but not change it.
 
 ### The token disappeared after creation
 

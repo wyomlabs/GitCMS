@@ -33,9 +33,12 @@ The CLI inspects your repository and infers:
 
 - Site roots (single-site or monorepo)
 - Each site's website address, from the site's own config (Astro `site`, Hugo `baseURL`, Jekyll `url`, Docusaurus `url`, Gatsby `siteUrl`, `next-sitemap` `siteUrl`, or `package.json` `homepage`)
-- Framework defaults (repository media root, frontmatter format)
-- Collections and content paths
-- i18n hints from locale-folder patterns
+- The framework, from its [configuration files](/docs/getting-started/frameworks/#how-gitcms-detects-your-framework), and its defaults (repository media root, frontmatter format)
+- Collections, content paths, and each collection's [fields](/docs/features/collections/#schema-inference), from every entry on disk (up to about 500 per collection)
+- Languages, from the framework's language config or [language folders](/docs/features/localization-i18n/#detection-during-onboarding)
+- [Site data](/docs/features/site-data/#added-during-setup) from data files with named keys in `data/`, `_data/`, `src/data/`, and `src/_data/`
+
+The web app's setup uses the same detection.
 
 ## Mode selection
 
@@ -89,6 +92,8 @@ Run the CLI again after adding a site to the repository. Sites already listed in
 
 The CLI ends with the next steps: commit and push the `.gitcms` folder, then open the link it prints. GitCMS reads `.gitcms` from the repository and opens every site listed there; nothing needs to be set up again in the web app.
 
+New to GitCMS? Open the same link. After you sign in, GitCMS asks for your website and who it's for, then returns you to **Add site** for that repository. See [Quick Start](/docs/getting-started/quick-start/).
+
 ## Agentic onboarding
 
 Use this prompt with a coding agent:
@@ -132,21 +137,17 @@ npx create-gitcms@latest --mode monorepo --dry-run
 
 ## i18n notes
 
-The CLI can detect locale-folder patterns and suggest i18n setup.
+The CLI sets up i18n from the framework's language config, or from language folders, as described in [Localization](/docs/features/localization-i18n/#detection-during-onboarding).
 
-If it cannot safely infer a default locale for unprefixed layouts, it warns and leaves site-level i18n default for manual confirmation in Settings.
+If it can't tell which language is the default, it uses the first one it found and warns you to check `i18n.default_locale`.
+
+It also warns about what the configuration can't express: [pages that aren't in any collection](/docs/features/collections/#how-folders-become-collections), [translations by file name](/docs/features/localization-i18n/#translations-by-file-name), and the `.md` or `.mdx` files left out of a collection that mixes both.
 
 ## Checking and upgrading configuration
 
-- `npx create-gitcms check` reads each site's configuration the way GitCMS does and names any broken file. Run it after editing `.gitcms` by hand or with an agent; it exits with an error when something needs fixing.
+- `npx create-gitcms check` reads each site's configuration the way GitCMS does and names any broken file. Run it after generating or upgrading `.gitcms`; it exits with an error when something needs fixing.
 - `npx create-gitcms migrate` previews upgrading older configuration; add `--write` to apply it.
 
 ## Output locations
 
-- Repository manifest: `.gitcms/sites.jsonc`
-- Per-site settings: `.gitcms/sites/<site_key>/config.jsonc`
-- Collections and site data: `.gitcms/sites/<site_key>/collections/<name>.jsonc` and `singletons/<name>.jsonc`
-- Guides: `.gitcms/README.md`, and `.gitcms/AGENTS.md` for coding agents
-- Site instructions: `<site-root>/CONTENT.md`
-
-After onboarding, push `.gitcms` and open the link the CLI prints. Review framework, collection, and i18n details later in each site's settings.
+The CLI creates or updates the repository's `.gitcms/` folder and site writing instructions. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration.

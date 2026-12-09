@@ -1,0 +1,55 @@
+{
+  "label": "Featured teams",
+  "description": "Companies whose public sites ship from Git, shown in the homepage logo strip and manifesto references.",
+  "file": "src/data/teams.json",
+  "fields": [
+    {
+      "name": "marquee",
+      "type": "list",
+      "label": "Homepage marquee",
+      "description": "Logos shown in the homepage strip beneath the hero.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Company",
+          "required": true,
+          "maxLength": 60
+        },
+        {
+          "name": "logo",
+          "type": "image",
+          "label": "Logo",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "featured",
+      "type": "list",
+      "label": "Public repo examples",
+      "description": "Teams with public source links shown in the CodeFirstTeamsList component.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Team",
+          "required": true,
+          "maxLength": 60
+        },
+        {
+          "name": "logoPath",
+          "type": "image",
+          "label": "Logo",
+          "required": true
+        },
+        {
+          "name": "sourceUrl",
+          "type": "url",
+          "label": "Public source URL",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

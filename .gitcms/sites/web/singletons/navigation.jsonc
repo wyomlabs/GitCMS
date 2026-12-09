@@ -1,0 +1,210 @@
+{
+  "label": "Header navigation",
+  "description": "Dropdown links in the top site header and shared resource lists.",
+  "file": "src/data/navigation.json",
+  "key_path": "header",
+  "fields": [
+    {
+      "name": "extraFeatureLinks",
+      "type": "list",
+      "label": "Extra feature links",
+      "description": "Feature links shown alongside generated feature pages.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Path",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        },
+        {
+          "name": "blurb",
+          "type": "text",
+          "label": "Blurb",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "icon",
+          "type": "select",
+          "label": "Icon",
+          "required": true,
+          "options": [
+            "book-a",
+            "bot",
+            "git-compare-arrows",
+            "history",
+            "newspaper",
+            "puzzle",
+            "search-check",
+            "signpost",
+            "square-terminal",
+            "wrench"
+          ],
+          "allowCustom": false
+        },
+        {
+          "name": "badge",
+          "type": "select",
+          "label": "Badge",
+          "options": [
+            "Alpha",
+            "Soon"
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "name": "platformLinks",
+      "type": "list",
+      "label": "Works with",
+      "description": "Links under Product → Works with.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Path",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        },
+        {
+          "name": "blurb",
+          "type": "text",
+          "label": "Blurb",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "icon",
+          "type": "select",
+          "label": "Icon",
+          "required": true,
+          "options": [
+            "book-a",
+            "bot",
+            "git-compare-arrows",
+            "history",
+            "newspaper",
+            "puzzle",
+            "search-check",
+            "signpost",
+            "square-terminal",
+            "wrench"
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "name": "learnLinks",
+      "type": "list",
+      "label": "Learn",
+      "description": "Links under Resources → Learn.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Path",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        },
+        {
+          "name": "blurb",
+          "type": "text",
+          "label": "Blurb",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "icon",
+          "type": "select",
+          "label": "Icon",
+          "required": true,
+          "options": [
+            "book-a",
+            "bot",
+            "git-compare-arrows",
+            "history",
+            "newspaper",
+            "puzzle",
+            "search-check",
+            "signpost",
+            "square-terminal",
+            "wrench"
+          ],
+          "allowCustom": false
+        }
+      ]
+    },
+    {
+      "name": "updateLinks",
+      "type": "list",
+      "label": "Updates",
+      "description": "Links under Resources → Updates.",
+      "fields": [
+        {
+          "name": "label",
+          "type": "text",
+          "label": "Label",
+          "required": true,
+          "maxLength": 40
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "label": "Path",
+          "required": true,
+          "pattern": "^(/|#|https?://)"
+        },
+        {
+          "name": "blurb",
+          "type": "text",
+          "label": "Blurb",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "icon",
+          "type": "select",
+          "label": "Icon",
+          "required": true,
+          "options": [
+            "book-a",
+            "bot",
+            "git-compare-arrows",
+            "history",
+            "newspaper",
+            "puzzle",
+            "search-check",
+            "signpost",
+            "square-terminal",
+            "wrench"
+          ],
+          "allowCustom": false
+        }
+      ]
+    }
+  ]
+}

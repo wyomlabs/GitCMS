@@ -10,17 +10,18 @@ Two things to know up front:
 - **Access is read-only.** GitCMS can look at your search data. It can't change anything in Search Console or Bing Webmaster Tools.
 - **Nothing is copied into a database.** GitCMS reads search data when someone asks for it and caches it briefly. Your content stays in your repository.
 
-Once a site is linked, search data shows up in the [editor and on the SEO page](/docs/features/search-data), and your AI client can read it through [MCP search tools](/docs/ai-mcp/search-tools).
+Once a site is linked, search data shows up in the [editor and on the SEO page](/docs/features/search-data/), and your AI client can read it through [MCP search tools](/docs/ai-mcp/search-tools/).
 
 ## Before you start
 
-- You're an **owner or admin** of the workspace. Connecting and linking happens in workspace settings.
-- The site has its **Website URL** set in **Settings**. GitCMS uses it to find the matching property in your account. GitCMS also uses your sitemap to work out where each collection's entries are published; set a collection's [Entry URL](/docs/features/collections#collection-settings) if your sitemap doesn't list them.
+- You're an **owner or admin** of the workspace. Connecting and linking happens in **Settings**.
+- The workspace is on a paid plan. Connecting search data isn't part of the Free plan; the page checks on an entry are.
+- The site has its **Website URL** set in **Settings**. GitCMS uses it to find the matching property in your account. GitCMS also uses your sitemap to work out where each collection's entries are published; set a collection's [Entry URL](/docs/features/collections/#collection-settings) if your sitemap doesn't list them.
 - The Google or Microsoft account you connect has the site added and verified in Search Console or Bing Webmaster Tools. If it doesn't, use [Ask client](#ask-a-client-to-share-their-account).
 
 ## Connect an account
 
-1. Open **Workspace settings** → **SEO**.
+1. Open **Settings** → **SEO**.
 2. On the **Google Search Console** or **Bing Webmaster Tools** row, select **Connect**.
 3. Sign in and allow GitCMS to view your search data. That's the only permission it asks for.
 
@@ -114,4 +115,4 @@ A GitCMS deployment needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on both 
 
 **A client's link says it no longer works.** Links work once and for 7 days. Select **Ask client** for a new one.
 
-**Search data looks a few days old.** It is. See [data freshness](/docs/features/search-data#how-fresh-is-the-data).
+**Search data looks a few days old.** It is. See [data freshness](/docs/features/search-data/#how-fresh-is-the-data).
