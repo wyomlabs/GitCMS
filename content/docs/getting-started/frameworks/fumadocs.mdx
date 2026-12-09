@@ -6,7 +6,7 @@ Use GitCMS to edit Fumadocs Markdown and MDX documentation visually without chan
 
 ## Before you start
 
-You need an existing Fumadocs website in GitHub, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+You need an existing Fumadocs website in GitHub, permission to connect the repository, and a working local or hosted build. Exploring is free; saving changes needs a [paid plan](/docs/getting-started/licensing/).
 
 ## Step 1: Connect your website
 
@@ -26,8 +26,8 @@ Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your re
 
 Watch for these Fumadocs details:
 
-- **Visual docs components:** With the Fumadocs preset enabled, `<Callout>`, `<Tabs>`, `<Steps>`, `<Cards>`, `<Accordions>`, and `<FileTree>` open as visual blocks, and untouched blocks save byte-identical. See [editor compatibility](/docs/features/editor-compatibility).
-- **`meta.json` navigation:** Fumadocs uses `meta.json` files to order pages in the sidebar. Adding a brand-new doc page in GitCMS creates the `.mdx` file; if your `meta.json` lists pages explicitly without `"..."`, remember to add new slugs to `meta.json` (or expose `meta.json` via [Site data](/docs/features/site-data)).
+- **Visual docs components:** With the Fumadocs preset enabled, `<Callout>`, `<Tabs>`, `<Steps>`, `<Cards>`, `<Accordions>`, and `<FileTree>` open as visual blocks, and untouched blocks save byte-identical. See [editor compatibility](/docs/features/editor-compatibility/).
+- **`meta.json` navigation:** Fumadocs uses `meta.json` files to order pages in the sidebar. Adding a brand-new doc page in GitCMS creates the `.mdx` file; if your `meta.json` lists pages explicitly without `"..."`, remember to add new slugs to `meta.json` (or expose `meta.json` via [Site data](/docs/features/site-data/)).
 - **MDX validation:** GitCMS validates MDX syntax before saving so an unclosed tag can't break your docs build.
 
 ## Step 3: Verify your first edit
@@ -42,8 +42,8 @@ content/docs/ first. Preserve frontmatter schema, meta.json navigation,
 and MDX components. Run npx create-gitcms@latest --yes and verify the build.
 ```
 
-See [CLI onboarding](/docs/getting-started/cli-onboarding).
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
 
 ## Next steps
 
-[Custom components and Markdown compatibility](/docs/features/editor-compatibility), [review and publish](/docs/features/editorial-workflow), or [connect AI](/docs/ai-mcp/ai-overview).
+[Custom components and Markdown compatibility](/docs/features/editor-compatibility/), [review and publish](/docs/features/editorial-workflow/), or [connect AI](/docs/ai-mcp/ai-overview/).

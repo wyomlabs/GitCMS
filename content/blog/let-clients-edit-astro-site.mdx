@@ -13,7 +13,7 @@ tags:
   - agencies
 ---
 
-To let clients edit an Astro site without Git, keep the copy they'll change in Astro content collections, connect the repository to a Git-based CMS, and invite them to a visual editor. GitCMS is the CMS for code-first and AI-built websites: clients edit in the browser, and every change is committed to the Astro project's repository.
+To let clients edit an Astro site without Git, keep the copy they'll change in Astro content collections, connect the repository to a Git-based CMS, and invite them to a visual editor. GitCMS is the CMS for custom-coded and AI-built websites: clients edit in the browser, and every change is committed to the Astro project's repository.
 
 Astro has become the default for fast client sites, especially now that agencies build them with Claude Code, Codex, or Cursor. It's also a framework with no admin panel. The moment a client wants to change a sentence, someone has to open the code.
 
@@ -33,7 +33,7 @@ Astro already reads Markdown and MDX from content collections at build time. Git
 
 - An Astro project in a **GitHub repository**.
 - The site deploys from that repository.
-- A **GitCMS site license** for the site. Without one, the site opens in preview mode: you can browse it, but saving and publishing are locked.
+- The site on a **paid GitCMS plan**. On the Free plan you can browse the site and try the editor, but saving and publishing are locked.
 - Copy you want the client to edit (if it's hardcoded in `.astro` components, Step 1 fixes that).
 
 ## Step 1: Put client-editable copy in content collections
@@ -169,8 +169,8 @@ Yes. Uploads go into the media folder you chose (for example `public/images`) an
 
 ### What about Astro sites built with Claude Code?
 
-The same steps apply. Most agent-built Astro sites have copy hardcoded in components, so Step 1 matters most. See [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client).
+The same steps apply. Most agent-built Astro sites have copy hardcoded in components, so Step 1 matters most. See [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/).
 
 ## Next step
 
-Start with the homepage. Move its copy into `src/content/pages/home.md`, [connect the repo to GitCMS](/docs/getting-started/quick-start), and make one edit as the client would. More on Astro setup is in the [framework docs](/docs/getting-started/frameworks).
+Start with the homepage. Move its copy into `src/content/pages/home.md`, [connect the repo to GitCMS](/docs/getting-started/quick-start/), and make one edit as the client would. More on Astro setup is in the [framework docs](/docs/getting-started/frameworks/).

@@ -69,6 +69,11 @@ export function DocsShell({
           },
         ]}
         githubUrl={SITE_REPOSITORY_URL}
+        // A collapsed folder renders no children, so its pages would be
+        // missing from every other docs page's HTML. Open all folders (two
+        // levels: sections and the framework/media subfolders) so each docs
+        // page links to every other one for crawlers.
+        sidebar={{ defaultOpenLevel: 2 }}
       >
         <DocsPage {...page}>{children}</DocsPage>
       </DocsLayout>

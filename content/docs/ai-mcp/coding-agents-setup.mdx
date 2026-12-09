@@ -10,12 +10,12 @@ Coding agents like Claude Code, Codex, and Cursor work with GitCMS in two ways:
 
 Code changes still go through your normal pull requests. GitCMS covers content.
 
-Agent guides: [Claude Code](/agents/claude-code), [Codex](/agents/codex), [Cursor](/agents/cursor).
+Agent guides: [Claude Code](/agents/claude-code/), [Codex](/agents/codex/), [Cursor](/agents/cursor/).
 
 ## Prerequisites
 
 - A GitCMS account with access to the repository.
-- A **licensed** GitCMS site for MCP. MCP is not available in preview mode.
+- A GitCMS site on a **paid plan**, for an agent to draft and save. On the Free plan agents can only read.
 
 ## Set up GitCMS with your coding agent
 
@@ -27,9 +27,9 @@ The agent runs the onboarding CLI:
 npx create-gitcms@latest --yes
 ```
 
-See [CLI Onboarding](/docs/getting-started/cli-onboarding) for flags, and the [prompt library](/prompts/set-up-gitcms) for the full prompt.
+See [CLI Onboarding](/docs/getting-started/cli-onboarding/) for flags, and the [prompt library](/prompts/set-up-gitcms/) for the full prompt.
 
-If copy is hardcoded in components, ask the agent to move it into content collections first. See [Make a site client-editable](/prompts/make-site-client-editable).
+If copy is hardcoded in components, ask the agent to move it into content collections first. See [Make a site client-editable](/prompts/make-site-client-editable/).
 
 ## Connect over MCP
 
@@ -94,7 +94,7 @@ Restart the agent after adding the server, and confirm the server is listed and 
 
 ### "MCP is not available"
 
-Make sure the site is licensed. Preview-only sites cannot use MCP.
+Make sure the site is on a paid plan. On the Free plan agents can read a site but not change it.
 
 ### The agent edits files directly instead of using GitCMS
 

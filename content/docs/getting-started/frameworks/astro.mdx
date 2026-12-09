@@ -6,7 +6,7 @@ Use GitCMS to edit [Astro Content Collections](https://docs.astro.build/en/guide
 
 ## Before you start
 
-You need an existing Astro website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Saving changes requires a [site license](/docs/getting-started/licensing).
+You need an existing Astro website in GitHub with Markdown or MDX content, permission to connect the repository, and a working local or hosted build. Exploring is free; saving changes needs a [paid plan](/docs/getting-started/licensing/).
 
 If copy is hardcoded inside `.astro` components, ask your coding agent to move editable copy into a content collection before handoff. See [Make a site client-editable](/prompts/make-site-client-editable/).
 
@@ -31,7 +31,7 @@ Watch for these Astro-specific details:
 
 - **Exact field names:** If your schema expects `pubDate` or `updatedDate`, keep those exact names in GitCMS instead of renaming them to `date`.
 - **Image fields:** If your Zod schema uses Astro's `image()` helper expecting relative imports from `src/assets/`, either switch editable frontmatter images to string URLs served from `public/` or keep `public/` as your repository media library with **Website path** links.
-- **Starlight sites:** If you use Astro Starlight for docs, follow the [Starlight guide](/docs/getting-started/frameworks/starlight) for visual callouts, tabs, and locale setup.
+- **Starlight sites:** If you use Astro Starlight for docs, follow the [Starlight guide](/docs/getting-started/frameworks/starlight/) for visual callouts, tabs, and locale setup.
 
 ## Step 3: Verify your first edit
 
@@ -49,8 +49,8 @@ astro.config.* first. Preserve URLs, Zod schema field names, and build
 behavior. Run npx create-gitcms@latest --yes and verify the setup.
 ```
 
-See [CLI onboarding](/docs/getting-started/cli-onboarding).
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
 
 ## Next steps
 
-[Hand off a website to a client](/docs/getting-started/client-handoff), [configure site data](/docs/features/site-data), or [connect AI](/docs/ai-mcp/ai-overview).
+[Hand off a website to a client](/docs/getting-started/client-handoff/), [configure site data](/docs/features/site-data/), or [connect AI](/docs/ai-mcp/ai-overview/).
