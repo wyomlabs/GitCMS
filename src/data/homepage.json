@@ -81,8 +81,42 @@
       "answer": "Your site keeps working. Content was always files in your repository, and every change is already in its Git history."
     },
     {
-      "question": "Is GitCMS a one-time purchase?",
-      "answer": "Yes, for now. A site license is a single payment per site, includes every future update, and never has to move to a monthly plan."
+      "question": "How much does GitCMS cost?",
+      "answer": "Exploring is free. Saving and publishing start at $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are always free, and you can cancel anytime."
+    }
+  ],
+  "pricingFaqs": [
+    {
+      "question": "What counts as a site?",
+      "answer": "One website in your repository that GitCMS edits. A repository with a marketing site and a docs site has two. You choose which sites are on your plan and can swap one for another at no cost."
+    },
+    {
+      "question": "Who counts as someone who edits?",
+      "answer": "Owners, admins, publishers and editors: the people who can change content. Reviewers and viewers never count, so clients and approvers are free on every plan."
+    },
+    {
+      "question": "What can I do for free?",
+      "answer": "Connect your repository, browse your content, try the editor and connect an AI agent to read your site. Saving and publishing need a paid plan."
+    },
+    {
+      "question": "How does billing work?",
+      "answer": "Plans are billed monthly in advance and renew until you cancel. Adding a site mid-month charges only the days left until your renewal. Prices are in USD and tax is added at checkout where it applies."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Anytime, from Billing. Your plan stays active until the end of the month you paid for. After that your sites become read-only in GitCMS; your website and its content are untouched, because they were always files in your repository."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "Yes. The first payment of a new subscription is refunded in full if you ask within 7 days. Renewals and sites added later are not refunded."
+    },
+    {
+      "question": "I bought a site license before plans. What changes?",
+      "answer": "Nothing you have to act on. Your licensed sites keep working with no subscription, and they now include everything in Team with unlimited people who edit. More sites beyond your licenses go on a monthly plan."
+    },
+    {
+      "question": "Do you charge for AI?",
+      "answer": "No. You connect the agent you already use, such as ChatGPT or Claude, and pay its provider. GitCMS doesn’t sell AI credits."
     }
   ]
 }

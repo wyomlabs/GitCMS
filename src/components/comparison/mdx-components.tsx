@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Check, Minus, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LICENSE_PRICE_SUMMARY } from '@/lib/positioning'
+import { PRICE_SUMMARY } from '@/lib/positioning'
 
 /**
  * The feature table runs to the article card's edges, cancelling its
@@ -299,10 +299,10 @@ export function PricingCompare({
           GitCMS
         </p>
         <p className="mt-3 text-xl font-semibold tracking-[-0.02em] text-white">
-          Preview before purchase
+          Free until you save
         </p>
         <p className="mt-1.5 text-base text-neutral-400">
-          {LICENSE_PRICE_SUMMARY}
+          {PRICE_SUMMARY}
         </p>
         {gitcms.note && (
           <p className="mt-3 text-sm text-neutral-500">{gitcms.note}</p>

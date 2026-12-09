@@ -9,9 +9,34 @@ order: 6
 
 1. Paste a public GitHub URL, such as a repository, folder, or file link, or type `owner/repo`.
 2. GitCMS opens the repository and lists its Markdown and MDX files.
-3. Edit a file in the visual editor, then copy the full file or export a patch to apply locally.
+3. Edit a file in the visual editor, then use the **Copy** menu: **Copy File** for the full file, or **Copy Patch** for a `git apply` command you run in a local clone.
 
 GitHub links work too: replace `github.com` with `app.gitcms.dev` in any repository URL to open it directly.
+
+## Open exactly what you need
+
+The editor follows GitHub's own URL structure, so the link you paste decides what opens:
+
+| You paste | What opens |
+| --- | --- |
+| `owner/repo` | Every Markdown and MDX file on the default branch |
+| `github.com/owner/repo/tree/main/docs` | Only the files in `docs/` |
+| `github.com/owner/repo/blob/main/blog/launch.md` | That file, with the rest of the repository beside it |
+| A link on another branch | The same view on that branch |
+
+Scoping to a folder is the quickest way to work through a docs site or a blog that lives inside a larger codebase.
+
+## What you can do with it
+
+- **Edit docs in place.** Open a docs folder, fix several pages, and export each change as a patch for one pull request.
+- **Read a content repository like a website.** Frontmatter appears as fields and the body renders as formatted text, which makes it easier to judge structure than scrolling raw Markdown on GitHub.
+- **Check how a framework's content is written.** See how an Astro, Hugo, or Docusaurus project structures its posts and pages before you copy the pattern.
+
+## Framework syntax stays intact
+
+Content files often carry syntax that isn't plain Markdown. GitCMS recognizes MDX components, Hugo shortcodes, and Nuxt Content blocks in the files it opens and keeps them as written, so editing the text around a component doesn't flatten it. Blocks you don't edit are saved exactly as they were.
+
+How each framework's components are handled is covered in [custom components and Markdown compatibility](/docs/features/editor-compatibility/).
 
 ## Frequently asked questions
 
@@ -19,6 +44,18 @@ GitHub links work too: replace `github.com` with `app.gitcms.dev` in any reposit
 
 Markdown (`.md`) and MDX (`.mdx`) files, including frontmatter.
 
+### Does it change the repository on GitHub?
+
+No. Edits stay in your browser tab until you copy the file or the `git apply` command. Nothing is written to GitHub or saved on a server.
+
 ### Can I save changes back to GitHub?
 
 Connect the repository to [GitCMS](/) to save edits as commits, either directly to your default branch or through review before publish.
+
+### Is there a faster way to edit just a README?
+
+Yes. The [README editor](/tools/readme-editor/) opens a repository straight to its README.
+
+### Does it work with private repositories?
+
+Private repositories need a GitCMS workspace with the GitHub App installed on the repository. Public repositories open without an account.

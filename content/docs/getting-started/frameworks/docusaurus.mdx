@@ -6,7 +6,7 @@ Use GitCMS to edit Docusaurus documentation and blog posts visually while keepin
 
 ## Before you start
 
-You need an existing Docusaurus website in GitHub, permission to connect the repository, and a working Docusaurus build. Saving changes requires a [site license](/docs/getting-started/licensing).
+You need an existing Docusaurus website in GitHub, permission to connect the repository, and a working Docusaurus build. Exploring is free; saving changes needs a [paid plan](/docs/getting-started/licensing/).
 
 ## Step 1: Connect your website
 
@@ -26,8 +26,8 @@ Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your re
 Watch for these Docusaurus details:
 
 - **`.md` files compiled as MDX:** Docusaurus compiles `.md` files as MDX by default, so GitCMS does too. If your `docusaurus.config.*` sets `markdown: { format: 'detect' }` or `'md'`, GitCMS reads it automatically. Per-page `format:` frontmatter (`mdx`, `md`, or `detect`) takes precedence.
-- **Visual blocks built in:** `:::note` / `:::tip` / `:::warning` admonitions, `<Tabs>` / `<TabItem>`, heading anchors (`{#id}`), and HTML comments open as visual blocks in the editor. Renaming a tab preserves its `value` so `defaultValue` and `groupId` don't break. See [editor compatibility](/docs/features/editor-compatibility).
-- **Sidebars and `_category_.json`:** Keep `sidebars.*` and category metadata in code, or expose JSON files selectively through [Site data](/docs/features/site-data).
+- **Visual blocks built in:** `:::note` / `:::tip` / `:::warning` admonitions, `<Tabs>` / `<TabItem>`, heading anchors (`{#id}`), and HTML comments open as visual blocks in the editor. Renaming a tab preserves its `value` so `defaultValue` and `groupId` don't break. See [editor compatibility](/docs/features/editor-compatibility/).
+- **Sidebars and `_category_.json`:** Keep `sidebars.*` and category metadata in code, or expose JSON files selectively through [Site data](/docs/features/site-data/).
 
 ## Step 3: Verify your first edit
 
@@ -41,8 +41,8 @@ and sidebars.* first. Preserve doc IDs, slugs, and Markdown/MDX format
 settings. Run npx create-gitcms@latest --yes and verify the Docusaurus build.
 ```
 
-See [CLI onboarding](/docs/getting-started/cli-onboarding).
+See [CLI onboarding](/docs/getting-started/cli-onboarding/).
 
 ## Next steps
 
-[Custom components and Markdown compatibility](/docs/features/editor-compatibility), [review and publish](/docs/features/editorial-workflow), or [connect AI](/docs/ai-mcp/ai-overview).
+[Custom components and Markdown compatibility](/docs/features/editor-compatibility/), [review and publish](/docs/features/editorial-workflow/), or [connect AI](/docs/ai-mcp/ai-overview/).
