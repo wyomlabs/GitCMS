@@ -1,91 +1,77 @@
 ---
-title: 'GitCMS vs GitBook'
-description: 'GitBook is a polished docs platform. GitCMS runs your own custom-coded site, docs included, with content in your repo and your design. Here''s when each fits.'
+title: 'GitCMS vs GitBook (2027): Pricing, Docs & Repo Ownership'
+description: 'GitBook is a hosted docs platform with per-site and per-user pricing. GitCMS runs docs, blog, changelog, and marketing in your own repo with GSC and AI Skills.
+
+  '
 competitor: 'GitBook'
 category: 'Docs and publishing platforms'
 cta: 'Your repo. Your design. Docs, blog, and changelog in one admin.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 19
 ---
 
-GitBook is a polished documentation and knowledge platform. It has a clean block editor, two-way Git Sync with GitHub and GitLab, an AI assistant for readers, GitBook Agent for writers, an MCP server on every published site, and a design that looks professional out of the box. For teams that want a dedicated docs portal, internal or external, GitBook is a well-built option.
+**The short verdict:** pick **GitBook** if you want a managed documentation and internal knowledge platform with an embedded AI Q&A assistant for readers and zero frontend work. Pick **GitCMS** if you want docs (Fumadocs, Starlight, Docusaurus, or custom MDX), blog, changelog, and marketing pages in one repository you own—without per-user fees or AI credit overages.
 
-But there is a fundamental architectural question: **where does the site actually live?**
+GitBook is a polished documentation platform with a clean block editor, two-way Git Sync with GitHub and GitLab, an embedded AI Assistant for readers, GitBook Agent for writers, and two MCP servers. For standalone docs portals or internal knowledge bases, it is a strong managed product.
 
-GitBook content lives in GitBook spaces. Git Sync mirrors it both ways with a repository, which is genuinely useful, but authoring, rendering, and hosting all happen on GitBook's platform. Your docs are a GitBook site, on GitBook's design system, separate from the rest of your website.
+The architectural divide is simple: **where does your site actually live?** GitBook content lives in GitBook spaces, rendered and hosted on GitBook's design system while Git Sync mirrors Markdown back and forth. **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-GitCMS inverts this. Your site is your own code in your own repository, and the content is Markdown files inside it. GitCMS is the editing and review layer on top. If you leave GitCMS, the site and its content are still right there in the repo, untouched.
+## Why teams compare GitBook and GitCMS in 2027
 
-## What changed in 2026
+GitBook solved a real bottleneck when building and maintaining a custom docs frontend took weeks of engineering. Today, coding agents like Claude Code, Codex, and Cursor scaffold a custom Fumadocs, Astro Starlight, or Docusaurus site—on your own brand system, alongside your marketing pages and blog—in an afternoon.
 
-GitBook is a hosted platform for documentation and knowledge bases. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
-
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
-
-## The short verdict
+What that site needs on Day Two is **the admin and the growth loop**: a visual editor that understands your docs components, review before publish, safe renames that don't break internal links, and search data right beside every page so your docs and marketing content keep earning traffic from search engines and AI answer engines.
 
 <Verdict>
   <VerdictCompetitor title="GitBook">
-    - You want a dedicated docs and knowledge platform with a polished block editor
-    - Docs-specific features matter: AI answers for readers, analytics, feedback, API blocks
-    - You want a managed platform that handles hosting, design, and collaboration
-    - Docs are a standalone product surface, separate from the rest of your site
+    - You want a managed docs and internal knowledge platform with zero frontend setup
+    - Docs-specific features matter most: embedded AI Q&A for readers, feedback widgets, and built-in API blocks
+    - You want GitBook Agent monitoring Slack, GitHub, and Linear for docs gaps inside a hosted portal
+    - Docs are a standalone product surface separate from your marketing site and blog
   </VerdictCompetitor>
   <VerdictGitCMS>
-    - You want docs, blog, changelog, and marketing pages on one site you own
-    - Your site is built in code, often with a coding agent
-    - Writers and reviewers need an editor and review before publish
-    - Your repo should be the home of the site, not a sync target
+    - You want docs, blog, changelog, marketing pages, and site data in one repo-backed admin
+    - You use Fumadocs, Astro Starlight, Docusaurus, or a custom MDX frontend and want to own the design
+    - You want Google Search Console and Bing data, broken-link checks, and reusable AI Skills built into your editorial workflow
+    - You want predictable per-site pricing with review before publish—no per-user fees or AI credit packs
   </VerdictGitCMS>
 </Verdict>
 
-## Platform-first vs repo-first
+## Platform-first sync vs repo-first ownership
 
-This is the core architectural difference, and it matters more than features.
+### GitBook: hosted docs with two-way Git Sync
 
-### GitBook: platform-first with Git Sync
+GitBook's block editor is fast and familiar, and two-way Git Sync lets developers edit Markdown in GitHub or GitLab while writers stay in GitBook. Even with Git Sync turned on, the repo is a mirror rather than the site:
 
-GitBook's block editor is genuinely good: clean, fast, and familiar to anyone who has used a modern doc tool. Git Sync keeps a GitHub or GitLab repository in step with a GitBook space, so developers can edit Markdown in the repo while writers use the editor.
+- **GitBook builds and hosts the site** on its own design system (with colors, logos, fonts, and custom subdirectories on higher plans).
+- **Workflow stays on GitBook.** Change requests, approvals, and merge rules live inside GitBook rather than your site's own content workflow.
+- **Scope stops at docs.** Your blog, changelog, landing pages, pricing tables, and site navigation live in separate tools.
 
-But the repository is one side of a sync, not the site:
+### GitCMS: one repo for docs and the rest of your website
 
-- **GitBook renders and hosts the docs.** Your repo holds Markdown; the website is built and served by GitBook.
-- **The design is GitBook's.** You brand it with colors, logos, and fonts, inside GitBook's layout.
-- **Workflow lives in GitBook.** Change requests, reviews, and merge rules happen on the platform.
+GitCMS sits directly on top of your repository—just a `.gitcms/` config folder, with no SDK or database. Every save is a Git commit, and your site builds on Vercel, Cloudflare Pages, Netlify, or any host you choose.
 
-### GitCMS: repo-first, always
+- **Native docs-framework editing.** GitCMS supports visual editing for **Fumadocs, Astro Starlight, and Docusaurus** components (callouts, tabs, steps, cards, and accordions with automatic imports) plus reusable **Snippets** via the `/` menu and in-place table editing.
+- **Queryable collections without a database.** Collections work like filterable, sortable, groupable, inline-editable tables with full-text search across titles, paths, fields, and live URLs—plus **Reference fields** linking entries across collections—giving Astro Content Collections and Git folders near database-CMS ergonomics with zero database to run.
+- **One admin for the whole site.** Docs, blog posts, changelogs, landing pages, and [site data](/docs/features/site-data/) (navigation, footers, pricing) move through the same content board, Content Calendar, and scheduled publishing flow.
 
-GitCMS starts and ends with the repository. The content is Markdown files in your own site's codebase. The visual editor writes directly to those files, and every save is a Git commit. With review before publish, drafts stay isolated until someone approves them. If GitCMS disappeared tomorrow, your site would still build and deploy exactly as before.
+## Search, SEO, and answer-engine growth
 
-The Git integration is not a sync feature. It is the architecture.
+Publishing docs once isn't enough. Keeping traffic coming from Google, Bing, and AI answer engines means spotting pages that are slipping, fixing broken links, tightening titles, and refreshing stale guides every week.
 
-## The "docs-only" problem
+GitBook focuses on in-docs analytics and its embedded reader Assistant, but it doesn't bring your search performance data into the editor.
 
-GitBook handles docs and knowledge bases. It is not where you'd run:
+GitCMS builds the search-to-edit loop directly into the CMS:
 
-- Blog posts
-- Marketing pages
-- Landing pages and pricing
-- Legal content
-- Site-wide menus and footers
+- **Google Search Console and Bing inside the editor.** See clicks, trends, and opportunities (*near page one*, *losing clicks*) beside every doc and marketing page, and send them straight to **Ideas** on your content board. Agencies can connect a client's GSC with a one-link **"Ask client"** invite—no GitCMS seat required.
+- **SEO checks, backlinks, and safe renames.** Every task runs checks for title/description length, duplicates, missing alt text, heading order, and broken internal links alongside Cloudflare Pages and Vercel draft previews. Renaming or moving a doc automatically rewrites internal links and creates redirects so you don't drop search equity.
+- **Built for an agent-first workflow.** GitCMS ships with **AI Skills** (define a workflow once, plus **11 starter SEO workflows** like title rewrites, content refreshers, and internal linking) that run in ChatGPT, Claude, or any MCP client. Agents draft inside content tasks, and **with review before publish, approval is always enforced**—an agent can never bypass review, schedule, or publish on its own.
 
-For teams with broader content needs, that means GitBook for docs and separate tools for everything else: different editors, different review processes, different publishing pipelines.
+## AI and MCP compared
 
-GitCMS manages all of a site's content in one admin. A docs update and a blog post go through the same content board and review. Menus, footers, and team lists are edited as [site data](/docs/features/site-data/) forms. An AI agent can work on all of it through the same MCP connection.
+GitBook ships two distinct MCP surfaces: a read-only **Published Docs MCP** (`/~gitbook/mcp` plus WebMCP) so readers' AI tools can query your published docs, and a team **GitBook MCP** (`https://mcp.gitbook.com/mcp`) for Claude, ChatGPT, and VS Code to open change requests, draft, and restructure docs (and publish if the user asks and has permission). GitBook also offers **GitBook Assistant** (embedded reader Q&A) and **GitBook Agent** (drafting from Slack, GitHub, and Linear). AI usage draws from monthly plan credits (2,000 on Essential, 10,000 on Ultimate), with extra credits billed at $0.01 each (for example, 20 credits / $0.20 per Assistant answer or 30 credits per 1,000-word translation).
 
-## Own your design
-
-GitBook docs look professional. But they look like GitBook docs. Customization (colors, logos, fonts, and on higher plans site sections and a custom subdirectory) lets you brand within GitBook's design system, but the structure is GitBook's.
-
-With GitCMS, your docs are part of your site. Build it with Astro, Starlight, Next.js, Fumadocs, Docusaurus, or any framework. Use your own design system and components. Coding agents like Claude Code, Codex, and Cursor make a custom docs site an afternoon project, so "building our own takes too long" is a much weaker argument than it was.
-
-## AI agents and content workflows
-
-GitBook has invested heavily in AI. Readers get an AI assistant that answers questions from your docs. Writers get GitBook Agent, which drafts and edits content and can open change requests on its own. Every published site exposes a read-only MCP server so AI tools can search it, and a separate GitBook MCP server lets coding assistants edit docs through GitBook's API. AI usage draws on credits included with each paid plan.
-
-GitCMS takes a different bet: **bring your own agent**. ChatGPT, Claude, and other MCP clients connect to GitCMS, read and edit entries and site data across every collection (docs, blog, changelog, pages), draft inside content tasks, and submit for review. A person publishes. Coding agents work in the repo directly. GitCMS sells no AI credits.
-
-GitBook's AI is deeper inside docs. GitCMS's agent workflow spans the whole website, using the agents you already pay for.
+GitCMS takes a **bring-your-own-agent** approach across your entire website. Connect ChatGPT, Claude, or any MCP client to read and edit docs, blog posts, changelogs, and site data, run your saved AI Skills, and submit tasks for human review. GitCMS sells no AI credits, and direct publish stays optional—on review sites, a human always approves and publishes or schedules.
 
 ## Feature comparison
 
@@ -99,34 +85,38 @@ GitBook's AI is deeper inside docs. GitCMS's agent workflow spans the whole webs
     },
     {
       category: 'Content scope',
-      gitcms: 'Docs, blog, changelog, marketing, site data',
-      competitor: 'Docs and knowledge bases',
+      gitcms: 'Docs, blog, changelog, marketing pages, site data',
+      competitor: 'Docs and internal/external knowledge bases',
     },
     {
-      category: 'Design and branding',
-      gitcms: 'Your own site and design system',
-      competitor: 'GitBook themes (customizable)',
+      category: 'Docs framework components',
+      gitcms: 'Visual editing for Fumadocs, Starlight, Docusaurus + Snippets',
+      competitor: 'GitBook native blocks',
     },
     {
-      category: 'Hosting',
-      gitcms: 'Your existing host (Vercel, Netlify, Cloudflare, …)',
-      competitor: 'GitBook-hosted',
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields',
+      competitor: 'Space tree navigation and docs search',
     },
     {
-      category: 'Editor experience',
-      gitcms: 'Document-style visual editor',
-      competitor: 'Block editor (polished)',
-      note: 'GitBook has been refining its editor for docs for years',
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Basic page metadata and in-docs analytics',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks; reviews in the editor; preview deployments (beta)',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
       competitor: 'Change requests with reviews and merge rules',
+    },
+    {
+      category: 'AI & MCP',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Published Docs MCP, team GitBook MCP, Assistant & Agent; AI credits per plan',
     },
     {
       category: 'AI answers for readers',
       gitcms: 'not-core',
-      competitor: 'AI assistant (Essential and above)',
+      competitor: 'GitBook Assistant (Essential and above)',
     },
     {
       category: 'API reference blocks',
@@ -134,19 +124,14 @@ GitBook's AI is deeper inside docs. GitCMS's agent workflow spans the whole webs
       competitor: 'native',
     },
     {
-      category: 'Analytics and feedback',
-      gitcms: 'not-core',
-      competitor: 'Page view analytics; feedback on Essential and above',
-    },
-    {
-      category: 'AI agents',
-      gitcms: 'Bring your own (ChatGPT, Claude, MCP clients); no AI credits',
-      competitor: 'GitBook Agent and MCP servers; AI credits per plan',
+      category: 'Hosting & design',
+      gitcms: 'Your host and design system',
+      competitor: 'GitBook-hosted themes',
     },
     {
       category: 'Portability',
-      gitcms: 'High (your site and files stay in your repo)',
-      competitor: 'Medium (Markdown via Git Sync; site and design stay on GitBook)',
+      gitcms: 'High (your site and Markdown/MDX stay in your repo)',
+      competitor: 'Medium (Markdown syncs to Git; site and design stay on GitBook)',
     },
   ]}
 />
@@ -156,67 +141,72 @@ GitBook's AI is deeper inside docs. GitCMS's agent workflow spans the whole webs
 <PricingCompare
   competitorName="GitBook"
   gitcms={{
-    note: 'One admin for docs, blog, changelog, and more. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. One admin for docs, blog, changelog, and marketing; no AI credit packs.',
   }}
   competitor={{
     free: 'Free: 1 user, no custom domain',
-    paid: 'Essential $65/site/mo, Ultimate $249/site/mo, plus $12/user/mo, billed yearly (as of October 2026)',
-    note: 'Paid plans include AI credits (2,000 on Essential, 10,000 on Ultimate); more are sold in packs.',
+    paid: 'Essential $65/site/mo ($79 monthly) or Ultimate $249/site/mo ($299 monthly), plus $12/user/mo billed yearly ($15 monthly) — checked December 2026',
+    note: 'Includes 2,000 AI credits/mo on Essential and 10,000 on Ultimate; extra credits $0.01 each (packs from $47.50 for 5k to $300 for 40k).',
   }}
 />
 
-GitBook's pricing combines a per-site fee with a per-user fee. A 5-person team on Essential is $65 + (5 × $12) = $125/mo. On Ultimate, for features like AI chat, site sections, and a custom subdirectory, it's $249 + (5 × $12) = $309/mo. That's for docs only; the rest of your site needs its own tools. See [GitCMS pricing](/pricing/) for the current plans.
+GitBook stacks a per-site fee, a per-user fee, and AI credit usage. On annual billing, a 5-person team on **Essential** pays $65 + (5 × $12) = **$125/mo**. On **Ultimate** (needed for site sections, custom subdirectories, and higher AI credit allowances), that same 5-person team pays $249 + (5 × $12) = **$309/mo**—still for docs alone, before paying for whatever runs your blog and marketing site. See [GitCMS pricing](/pricing/) for current per-site plans.
 
 ## Where GitBook is genuinely better
 
-GitBook is the stronger choice when **docs are a standalone product and you want a managed platform**.
+GitBook is the right pick when **docs are a standalone managed product**:
 
-If your team:
-
-- Wants a dedicated docs and knowledge platform with a polished out-of-the-box experience
-- Needs docs-specific features: AI answers for readers, API blocks, analytics, feedback
-- Wants an AI agent that watches for docs gaps and drafts fixes inside the docs platform
-- Values a managed platform that handles hosting, design, and scaling
-- Wants internal knowledge bases alongside public docs
-
-Then GitBook does this job very well. Its editor is genuinely good, and the managed experience removes a lot of operational work.
+- **Zero frontend engineering.** You want a polished docs portal live in minutes without choosing or deploying a framework like Fumadocs or Starlight.
+- **Built-in reader AI Q&A and feedback.** GitBook Assistant answers reader questions directly inside the docs, paired with thumbs-up/down feedback and page analytics.
+- **Internal knowledge bases.** You want private team wikis and public docs managed in the same hosted workspace.
+- **Docs-native signals.** You want GitBook Agent watching Slack, GitHub, and Linear to flag missing documentation automatically.
 
 ## Where GitCMS is better
 
-GitCMS is better when **the repo should be the home of the site and you want to own the full experience**.
+GitCMS is the stronger pick when **your docs belong inside the website you own**:
 
-The fundamental question: should your docs be a platform you sync to, or part of the website you own?
-
-If you want them in your own site, GitCMS gives you:
-
-- **Repo-first architecture.** Your codebase is the site, not a mirror of it.
-- **Your own design.** Docs, blog, and product pages share one design system.
-- **One workflow** for docs, blog, changelog, marketing, and site data.
-- **Editors without GitHub accounts.** Invited editors sign in with Google.
-- **Bring-your-own agents** through MCP, with review before publish.
-- **No platform dependency.** Your content survives any tool change.
+- **One repo, one design system.** Docs, blog, changelog, and marketing pages share your components and deploy on Vercel, Cloudflare, or Netlify.
+- **Native Fumadocs, Starlight, and Docusaurus editing.** Non-technical teammates edit callouts, tabs, steps, cards, and tables visually and sign in with Google—no GitHub account required.
+- **Built-in SEO and AEO maintenance.** GSC/Bing data, opportunity detection, broken-link checks, safe link-rewriting renames, and 11 starter SEO AI Skills keep pages fresh week after week.
+- **Predictable per-site billing.** No per-seat multiplier for every writer or reviewer, and no AI credit meters.
 
 <Tradeoffs>
-  <p>Choosing GitCMS over GitBook is a real tradeoff:</p>
+  <p>Choosing GitCMS over GitBook involves real tradeoffs:</p>
   <ul>
-    <li>GitBook gives you polished docs fast. With GitCMS, you build or choose your own docs site first.</li>
-    <li>GitBook has docs-specific features (AI answers for readers, API blocks, analytics, feedback) that GitCMS does not include.</li>
-    <li>GitBook's editor has been refined over years specifically for docs.</li>
-    <li>GitBook handles hosting and scaling. With GitCMS, you deploy on your own host.</li>
+    <li>GitBook gives you a finished docs frontend immediately; with GitCMS you scaffold or bring your own docs site (Fumadocs, Starlight, Docusaurus, or custom MDX).</li>
+    <li>GitBook includes an embedded reader AI assistant, native OpenAPI blocks, and docs feedback widgets that GitCMS does not ship.</li>
+    <li>GitBook manages hosting and scaling for you; with GitCMS your site deploys on your existing host.</li>
   </ul>
-  <p>For teams that want their docs inside their own site, on their own design, with one workflow across all content, these tradeoffs are usually worth it.</p>
+  <p>If you already build your website in code—or with a coding agent—owning one repo and one editorial workflow for docs and marketing usually outweighs maintaining a second platform.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from GitBook to GitCMS
 
-**Standalone docs portal with AI answers and managed hosting:** GitBook is the better fit.
+Because GitBook supports Git Sync, moving off it is straightforward:
 
-**Docs, blog, changelog, and marketing in one repo with your own design:** GitCMS is the better fit.
+1. **Export or sync your Markdown (15–30 minutes).** Enable GitBook Git Sync to a GitHub repo (or export your space as Markdown) so every page and asset is in plain files.
+2. **Scaffold your docs frontend (1–3 hours).** Use a coding agent with Fumadocs, Astro Starlight, or Docusaurus to match your main site's design system and preserve every doc URL (or add redirects for moved paths).
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify your docs collection, MDX components, and [site data](/docs/features/site-data/) navigation.
+4. **Connect GSC and invite your team (10 minutes).** Link Google Search Console, turn on review before publish, and invite writers via Google sign-in.
 
-**Internal knowledge base alongside public docs:** GitBook is the better fit.
+## FAQ
 
-**Team that wants the repo to be the site, not a sync target:** GitCMS is the better fit.
+### Can GitCMS edit Fumadocs, Starlight, or Docusaurus docs visually?
 
-**Docs-specific analytics, feedback, and API reference are important:** GitBook is the better fit.
+Yes. GitCMS includes visual editing for Fumadocs, Astro Starlight, and Docusaurus components—including callouts, tabs, steps, cards, and accordions with automatic imports—alongside reusable Snippets and in-place table editing.
 
-**Team that wants to own the design, branding, and hosting of their docs:** GitCMS is the better fit.
+### Does GitBook's Git Sync mean I own my docs site?
+
+You own the Markdown files mirrored to Git, but GitBook still owns the rendering, layout, hosting, and change-request workflow. If you cancel GitBook, you still need to build and host a frontend to serve those files. With GitCMS, the site itself lives in your repository from day one.
+
+### How does AI agent editing differ between GitBook and GitCMS?
+
+GitBook provides a Published Docs MCP for readers and a team GitBook MCP plus GitBook Agent, metered by monthly AI credits ($0.01/credit overage). GitCMS connects your own AI clients (ChatGPT, Claude, or any MCP client) across docs, blog, changelog, and marketing pages with reusable AI Skills, no AI credit fees, and enforced human approval on review sites.
+
+### Can I manage docs and my marketing blog in one CMS instead of using GitBook plus another tool?
+
+Yes. That is the main reason teams choose GitCMS over a docs-only platform: docs, blog posts, changelogs, landing pages, and site-wide data all share one content board, Content Calendar, scheduled publishing flow, and GSC/Bing search feedback loop.
+
+---
+
+*Research basis: GitBook pricing, MCP documentation, and product announcements alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*
