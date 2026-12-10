@@ -24,9 +24,9 @@ const events = [
       return (
         <li class="flex items-center gap-3" data-at={index}>
           {event.avatar === 'agent'
-            ? <span class:list={['grid size-[31px] shrink-0 place-items-center rounded-full border', dark ? 'border-white/10 bg-neutral-900' : 'border-neutral-200 bg-white']}><img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /></span>
+            ? <span class:list={['grid size-[31px] shrink-0 place-items-center rounded-full border', dark ? 'border-white/10 bg-neutral-900' : 'border-black/[0.07] bg-white']}><img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /></span>
             : <span class:list={['grid size-[31px] shrink-0 place-items-center rounded-full text-[11px] font-semibold text-white', event.color]}>{event.avatar === 'git' ? <Check className="size-4" /> : event.avatar}</span>}
-          <div class:list={['flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-[12.5px]', dark ? 'border-white/10 bg-white/[0.04] text-neutral-200' : 'border-neutral-200 bg-white text-neutral-700']}>
+          <div class:list={['flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-[12.5px]', dark ? 'border-white/10 bg-white/[0.04] text-neutral-200' : 'border-black/[0.07] bg-white text-neutral-700']}>
             <Icon className={`size-3.5 shrink-0 ${dark ? 'text-neutral-400' : 'text-neutral-400'}`} />
             <span class:list={['font-medium', dark ? 'text-white' : 'text-neutral-900']}>{event.who}</span>
             <span class="truncate">{event.text}</span>

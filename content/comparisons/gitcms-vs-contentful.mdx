@@ -1,22 +1,22 @@
 ---
-title: 'GitCMS vs Contentful'
-description: 'Contentful stores content in a managed API. GitCMS keeps it as files in your repo, editable by your team, clients, and AI agents. Here''s when each fits.'
+title: 'GitCMS vs Contentful (2027): Pricing, Speed & Ownership'
+description: 'Contentful Lite starts at $300/mo with record, locale, and bandwidth limits. GitCMS runs queryable collections in your repo with GSC and AI Skills.'
 competitor: 'Contentful'
 category: 'Headless CMS'
 cta: 'Content in your repo, not behind an API. One source of truth for people and agents.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 5
 ---
+
+**The short verdict:** pick **Contentful** if you need an enterprise omnichannel content backend feeding multiple apps, personalization, or Salesforce Customer 360 and Agentforce. Pick **GitCMS** if your content powers a custom-coded or AI-built website and you want queryable Git collections, Cloudflare/Vercel draft previews, built-in GSC/Bing SEO workflows, and governed MCP—without $300/mo Lite jumps, 10k-record caps, or bandwidth overages.
 
 Most content-heavy websites — docs, blogs, changelogs, marketing pages — are **read-heavy and write-rare**. Your users never write to your blog. They read it.
 
 So the architectural question is: does your content need to live behind an API and a managed database? Or does it belong in the same repo where your site already lives?
 
-Contentful answers "yes, put it in our platform." GitCMS answers "keep it in your repository, and give everyone who runs the site a safe way to change it."
+Contentful answers "yes, put it in our platform." **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-Both are valid. But the tradeoffs are real, and for content-heavy sites, they are often larger than teams expect.
-
-## What changed in 2026
+## What changed heading into 2027
 
 Two things changed this year, and they pull in opposite directions.
 
@@ -88,9 +88,13 @@ Coding agents — Claude Code, Codex, Cursor — work natively with files in a r
 
 Contentful has invested heavily on the platform side. Its remote MCP server, generally available since July 2026, lets AI assistants read and write entries, manage content models, and invoke AI Actions, with admins controlling which tools agents get. If your content lives in Contentful, that is the right way to bring agents to it.
 
-GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it. Agents read and edit entries and site data, draft inside a content task, and submit for review. People approve and publish. Bring your own agent; GitCMS sells no AI credits.
+GitCMS takes the other route: content stays in files, and the **MCP app** gives ChatGPT, Claude, and other MCP clients structured access to it—plus reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). Agents read and edit entries and site data, draft inside a content task, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. Bring your own agent; GitCMS sells no AI credits.
 
-The result: a marketer can ask an AI assistant to "update the changelog for v2.3," and the change lands in the right file, in the right format, waiting for review.
+## Search, SEO, and answer-engine growth
+
+Running a marketing site or docs hub means keeping pages fresh every week so Google, Bing, and AI answer engines keep sending traffic. Contentful gives you structured fields for SEO metadata, but search performance sits outside the CMS.
+
+GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database or 10k-record cap), it turns organic maintenance into a fast weekly routine.
 
 ## Feature comparison
 
@@ -110,9 +114,19 @@ The result: a marketer can ask an AI assistant to "update the changelog for v2.3
       note: 'Git history vs CMS-managed versions',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks with reviews in the editor',
-      competitor: 'Draft states, environments, and workflows',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Drafts; Comments, task management & scheduled publishing start on Lite ($300/mo)',
+    },
+    {
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (no record caps)',
+      competitor: 'Full schema builder (10,000-record cap on Free and Lite)',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Custom SEO fields; no native GSC/Bing editor loop',
     },
     {
       category: 'Markdown / MDX support',
@@ -160,8 +174,8 @@ The result: a marketer can ask an AI assistant to "update the changelog for v2.3
     },
     {
       category: 'AI agents',
-      gitcms: 'Bring your own via MCP; agents draft for review',
-      competitor: 'Remote MCP server and AI Actions',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Remote MCP server and AI Actions (Enterprise for Personalization & full AI suite)',
     },
     {
       category: 'Vendor lock-in',
@@ -181,16 +195,16 @@ The result: a marketer can ask an AI assistant to "update the changelog for v2.3
 <PricingCompare
   competitorName="Contentful"
   gitcms={{
-    note: 'No per-record limits. No API call metering. Content lives in your repo.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No record limits, no API/bandwidth overages, no AI credit packs.',
   }}
   competitor={{
-    free: 'Free: 10 users, 100K API calls/mo',
-    paid: 'Lite: $300/mo',
-    note: 'As of October 2026. Lite raises users and API limits, with paid overages. Enterprise pricing is custom.',
+    free: 'Free: limited trial tier (10,000 records)',
+    paid: 'Lite: $300/mo (20 users, 3 roles, 3 locales, 10k records, 1M API calls, 100GB CDN); Enterprise: custom — checked December 2026',
+    note: 'Overages add $0.15/GB asset bandwidth and $5 per 1M API calls; SSO, extra spaces, Personalization, and advanced workflows require Enterprise.',
   }}
 />
 
-For content-heavy sites, the pricing model difference matters. Contentful prices by users, API calls, bandwidth, and spaces. As your team and traffic grow, costs grow with them. GitCMS does not meter your content — it lives in your repo. You pay for the editing and review workflow, not content storage. See [pricing](/#pricing) for current plans.
+For content-heavy sites, the pricing model difference matters. Contentful prices by users, API calls, bandwidth, and spaces. As your team and traffic grow, costs grow with them. GitCMS does not meter your content — it lives in your repo. You pay for the editing and review workflow, not content storage. See [pricing](/pricing/) for current plans.
 
 ## Where Contentful is genuinely better
 
@@ -233,16 +247,27 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit visuall
   <p>For content-heavy sites that are fundamentally read-only for end users, these tradeoffs are usually worth it. You get simpler architecture, faster builds, no content metering, full portability, and a workflow that works equally well for humans and AI agents.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Contentful to GitCMS
 
-**Omnichannel structured content for multiple apps and surfaces:** Contentful is the better fit.
+1. **Export your Contentful space (30–60 minutes).** Use `contentful space export` (or the Delivery API) to dump entries and assets, then have a coding agent convert Rich Text JSON into clean Markdown/MDX files with frontmatter.
+2. **Swap Contentful SDK calls for local loaders (1–3 hours).** Replace API fetches with Astro Content Collections or Next.js file loaders—removing network I/O from builds and deleting Contentful SDK dependencies.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and turn on review before publish.
+4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
 
-**Docs, blog, changelog, and marketing pages in one repo:** GitCMS is the better fit.
+## FAQ
 
-**Company standardized on Salesforce that wants content in the same stack:** Contentful is the better fit.
+### How much does Contentful cost past the Free tier?
 
-**Team wants content as portable Markdown files with a visual editor and review before publish:** GitCMS is the better fit.
+Contentful Lite starts at $300/month (20 users, 3 roles, 3 locales, 10,000 records, 1M API calls, and 100GB CDN bandwidth, with overages at $0.15/GB bandwidth and $5 per 1M API calls). Exceeding record, locale, environment, or governance limits requires a custom Enterprise contract.
 
-**Content operations at enterprise scale with roles, automation, and approval chains:** Contentful is the better fit.
+### Can GitCMS handle scheduled publishing and review comments like Contentful Lite?
 
-**Startup or small team that wants AI agents and humans collaborating in Git:** GitCMS is the better fit.
+Yes. GitCMS includes inline review comments, review before publish (with approval enforced), a Content Calendar, timezone-aware scheduled publishing, and Cloudflare/Vercel draft previews on flat monthly per-site plans.
+
+### When is Contentful still the better choice over GitCMS?
+
+When one content backend must serve multiple apps (web, iOS, Android, kiosks), when you need enterprise personalization and A/B testing, or when your organization is standardized on Salesforce Customer 360 and Agentforce.
+
+---
+
+*Research basis: Contentful pricing, documentation, and MCP guides alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

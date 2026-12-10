@@ -1,7 +1,7 @@
 ---
-title: "Git-Based CMS vs API-Based Headless CMS: How They Compare in 2026"
+title: "Git-Based CMS vs Headless CMS: Which to Choose in 2027?"
 description: |
-  A practical comparison of git-based CMSs and API-based headless CMSs — covering workflow, cost, developer experience, AI compatibility, and when to pick which.
+  Compare Git-based and API-based headless CMSs by content storage, Git workflows, Astro support, AI agents, review, and cost. Find the right fit for your site.
 date: "2026-04-21"
 category: guides
 authors:
@@ -14,19 +14,20 @@ tags:
 ---
 
 
-Choosing between a git-based CMS and an API-based headless CMS is less about ideology and more about workflow: where content lives, how people edit it, and how changes reach production.
+A Git-based CMS stores editable content as files in a Git repository. An API-based headless CMS stores content in a separate content system and delivers it to your frontend through an API. Both can be headless: the difference is where the source of truth lives and how changes reach production. This guide for 2027 reflects capabilities documented as of December 2026.
 
 > A quick naming note: “headless CMS” technically means the CMS does not own the frontend. In that broad sense, a git-based CMS can also be headless. In this guide, I’m using “headless CMS” the way the market usually uses it: an API-first, usually database-backed CMS where your frontend fetches content through REST or GraphQL.
 
 If you want the short answer:
-- choose an **API-based headless CMS** when you need a dashboard-first editor, real-time collaboration, deeply relational content, or multi-channel delivery
-- choose a **git-based CMS** when your team already works in Git, your content is mostly pages and posts, and you want content and code to ship together and let AI manage your content
+- Choose an **API-based headless CMS** when you need complex relationships, real-time collaboration or content delivery to multiple independent applications.
+- Choose a **Git-based CMS** when your custom-coded website already deploys from Git, and you want editors and AI agents to manage pages, posts and docs with content stored alongside code.
+- Choose a **hybrid approach** when some content needs an API while marketing pages or documentation can remain repository-backed.
 
 This guide explains the tradeoffs.
 
 ## What Is a Headless CMS?
 
-A **headless CMS** stores content in a centralized database and exposes it through APIs, typically REST or GraphQL. "Headless" means the CMS has no built-in frontend. You fetch content at build time or runtime and render it however you want.
+A **headless CMS** separates content management from presentation. An API-based headless CMS typically stores content in a database or managed content service and exposes it through APIs such as REST, GraphQL or GROQ. Your frontend fetches content at build time or runtime and renders it independently.
 
 Examples: Contentful, Sanity, Strapi, Payload, Hygraph, Storyblok, DatoCMS, WordPress (headless mode).
 
@@ -36,21 +37,21 @@ Examples: Contentful, Sanity, Strapi, Payload, Hygraph, Storyblok, DatoCMS, Word
 3. Your frontend fetches content via API calls
 4. Changes go live when the API response updates, or after a rebuild trigger
 
-The CMS vendor manages the database, editor UI, access control, and content delivery. Your codebase consumes the content as data from an external service.
+With a hosted CMS, the vendor manages the content infrastructure. With a self-hosted CMS, your team operates that infrastructure. Either way, your frontend consumes content from a separate system.
 
 ## What Is a Git-Based CMS?
 
-A **git-based CMS** stores content as files — Markdown, MDX, YAML, JSON — directly inside your Git repository. The repo is the single source of truth. Every edit produces a real Git commit, and content ships to production through the same deploy pipeline as your code.
+A **git-based CMS** stores content as files — Markdown, MDX, YAML, JSON — directly inside your Git repository. The repo is the single source of truth. Published edits produce Git commits, and content can ship through the same deployment pipeline as code. Draft storage and review workflows vary by CMS.
 
-Examples: GitCMS, Tina, Decap CMS (formerly Netlify CMS), Cloudcannon, Prose.
+Examples: GitCMS, TinaCMS, Decap CMS (formerly Netlify CMS), CloudCannon, Keystatic, Sveltia CMS and Pages CMS.
 
 **How it works:**
 1. Editors write in a visual editor, or directly in Markdown
-2. Every save creates a Git commit in your repository
+2. The CMS saves changes as drafts or commits, depending on its publishing workflow
 3. Content files live alongside your code in the same repo
 4. Deploys happen through your existing CI/CD pipeline, usually push to main and site rebuilds
 
-There is no external database. Your Git history is your version control, audit log, and backup.
+Your published content does not require a separate content database. Git history records committed changes; you still need appropriate backups, access controls and deployment safeguards.
 
 ## Architecture Comparison
 
@@ -62,11 +63,11 @@ At the infrastructure level, the difference is straightforward:
 | --------------------- | ------------------------------------------------- | ------------------------------------------------------- |
 | **Content storage**   | Managed database, vendor-hosted or self-hosted    | Files in your Git repository                            |
 | **Content format**    | Structured JSON via proprietary schema            | Markdown, MDX, YAML, JSON, open formats                 |
-| **API layer**         | REST or GraphQL APIs queried at build or runtime  | No API, content is read directly from the filesystem    |
+| **API layer**         | Content APIs queried at build or runtime         | Usually filesystem reads; optional CMS or Git APIs     |
 | **Version control**   | Proprietary revision history inside the CMS       | Native Git history (`git log`, `git diff`, `git blame`) |
 | **Deploy pipeline**   | Webhooks or runtime API calls                     | Standard Git push, CI/CD, deploy                        |
 | **Editor experience** | Hosted dashboard with rich UI                     | Visual editor that commits to your repo                 |
-| **Vendor dependency** | Content is locked in the vendor's database format | Content is portable Markdown/MDX files                  |
+| **Vendor dependency** | Export and migration depend on schema and service | Content files remain in your repository                |
 
 ## Content Workflow
 
@@ -86,19 +87,19 @@ Content and code live in separate systems. Editors work in the CMS dashboard. De
 
 ### Git-based CMS workflow
 
-Content and code live in the same repository. Editors can use a visual editor or write Markdown directly. Every change flows through Git.
+Content and code live in the same repository. Editors can use a visual editor or write Markdown directly. Published content changes flow through Git.
 
 **Creating a blog post:**
 1. Editor opens the visual editor, or creates a `.mdx` file
-2. Writes the post with a Notion-like editing experience
-3. Saves and a Git commit is created automatically
-4. The commit is pushed and standard CI/CD deploys the site
+2. Writes the post using structured fields and a visual or Markdown editor
+3. Saves a draft or commits directly, according to the publishing configuration
+4. Published changes reach the deployment branch and trigger the existing pipeline
 
-**Reviewing changes:** Content changes show up as pull requests. Code reviews and content reviews happen in the same place, which makes it easier to ship a feature and its documentation together.
+**Reviewing changes:** Some Git-based CMSs support branches or pull requests; others expose their own review interface or commit directly. GitCMS supports review before publishing through Content Tasks, or direct publishing. Choose the workflow that matches your team.
 
 ### The key difference
 
-With a headless CMS, content and code have separate lifecycles. With a git-based CMS, content and code share the same lifecycle: same repository, same branches, same PRs, same deploy.
+With an API-based CMS, content and code can have separate lifecycles. With repository-backed content, teams can coordinate content and code in the same Git and deployment workflow, although the exact review mechanism depends on the CMS.
 
 ## Developer Experience
 
@@ -106,19 +107,19 @@ With a headless CMS, content and code have separate lifecycles. With a git-based
 
 **Headless CMS:** Requires creating an account, defining a content schema in the CMS dashboard, generating API keys, installing an SDK or writing API queries, and handling authentication. Your build process gains a network dependency.
 
-**Git-based CMS:** Content files are already in your repo. Configuration defines which folders contain which content types. No API keys, no SDK, no network dependency during builds. If you use a static site generator like Astro, Next.js, or Hugo, you likely already have Markdown content support built in.
+**Git-based CMS:** Content files are already in your repo. Configuration defines which folders contain which content types. A filesystem-based build does not need to fetch content from an external CMS API, although editor authentication, Git operations and other build dependencies may still require network access. If you use a static site generator like Astro, Next.js, or Hugo, you likely already have Markdown content support built in.
 
 ### Local development
 
 **Headless CMS:** Local dev either hits the live API, which needs network, or requires mocked API responses. Some tools offer a local emulator, but that is still an extra setup step.
 
-**Git-based CMS:** Content is local files. `git pull` and everything is on your machine. No network needed. Full offline development works out of the box.
+**Git-based CMS:** Content is local files. `git pull` and everything is on your machine. No network needed. Local content editing can work offline once the repository and build dependencies are available.
 
 ### Type safety
 
 **Headless CMS:** Schema is defined in the CMS. You generate types from the API schema, but types can drift if someone changes the schema in the CMS without updating the codebase.
 
-**Git-based CMS:** Schema is defined in your codebase, usually with Zod schemas or frontmatter validation. Types are colocated with the code that uses them, and schema changes go through the same review process as everything else.
+**Git-based CMS:** Schema can be defined in your codebase, CMS configuration, or both, often using Zod or frontmatter validation. Types are colocated with the code that uses them, and schema changes go through the same review process as everything else.
 
 ## AI Agent Compatibility
 
@@ -132,27 +133,22 @@ Content as files is the natural substrate for AI agents:
 - An agent can read, write, and modify Markdown files directly
 - Bulk operations like "update every post that mentions the old product name" are a file search and replace
 - An agent can create a new blog post by writing a `.mdx` file
-- Content reviews happen as PR diffs, so agents can review content the same way they review code
-- No SDK, no API keys, no vendor-specific knowledge required
+- Committed changes can be inspected as Git diffs; tools with draft review or pull requests can support review before deployment
+- Direct file edits need no separate content API, although agents still need appropriate repository permissions and knowledge of the site's schema
 
 AI agents are generally better at working with files and code than with custom dashboards. When your content is already in files, the path from intent to change is short.
 
 ### Headless CMS with AI agents
 
-Content behind an API creates a barrier:
-- Agents need API keys, SDK knowledge, and provider-specific query syntax
-- Bulk content operations require orchestrating multiple API calls
-- The agent cannot see your content by reading your codebase, because it lives in a separate system
-- Real-time editing requires the agent to authenticate with the CMS and use its proprietary API
-- Each CMS vendor has a different API, so agent tooling is not portable
+An API-based CMS requires an agent to connect to the content service with appropriate authentication and permissions. Content is not necessarily visible in a local checkout, but APIs and MCP servers can give agents structured access. Sanity and Contentful, for example, document MCP integrations. This can be useful for complex content models and workflows that already depend on their services.
 
-Some headless CMSs are adding AI features to their dashboards. But that is AI inside the CMS, not AI that works with your content as part of your broader development workflow.
+The distinction is not whether AI can edit content. It is whether the content source of truth is the repository or a separate service, and which permissions and review steps apply.
 
-### Why this matters in 2026
+### Why this matters for AI-built websites in 2027
 
-The trend is clear: developers are using AI agents for more of their workflow every month. The CMS that works best is the one where AI can reach the content without friction. In 2026, that usually means files in a repo.
+If a coding agent is already working in the repository, local files remove a content-fetching step. If an editor or agent needs controlled access without access to the whole repository, a CMS can expose only the configured content. GitCMS combines repository-backed content with a visual editor, permissions and MCP access. Review mode is optional, so choose it when human approval matters.
 
-​[Cursor moved their entire site away from a headless CMS](https://leerob.com/agents) specifically because their AI coding agents could not interact with content trapped behind API calls. The migration deleted 322,000 lines of code and eliminated a $56,848 CMS CDN bill.
+In December 2025, [Lee Robinson described Cursor's migration from a headless CMS to code and Markdown](https://leerob.com/agents). The team wanted fewer abstractions between coding agents and website content, easier previews, and lower asset-delivery costs. That is one team's experience, not proof that API-based CMSs are incompatible with agents.
 
 ## Cost Comparison
 
@@ -176,16 +172,16 @@ Self-hosted options like Strapi and Payload avoid vendor fees but add server hos
 - **Content delivery** — usually cheap, because the site is served like any other static project
 - **CMS tooling** — varies; GitCMS charges per site, while some git-based CMSs have free tiers or are open source
 
-The fundamental cost advantage is structural: there is no separate database to host, no API to serve, and no content layer to pay for separately.
+The potential cost advantage is structural: a file-backed website does not require a separate content database or content-delivery API. CMS licenses, Git hosting, build usage, media hosting and operational time can still cost money. Compare the full cost of your actual workflow rather than assuming either architecture is always cheaper.
 
 ### Real-world example
 
-Cursor's CMS CDN bill was $56,848 over a few months. After moving to Git-based content, that cost dropped sharply because the content became static files deployed with the site.
+Cursor reported $56,848 in CDN usage from its CMS-backed site's September launch through its December 2025 migration report. The team moved assets to object storage to reduce delivery costs. The savings came from architecture and asset-delivery decisions together, not from Git alone.
 
 ## When to Pick a Headless CMS
 
 A headless CMS is usually the better choice when:
-- **Your content team is non-technical** and needs a polished, standalone editing interface that does not involve Git concepts at all
+- **Your content team needs advanced editorial capabilities** such as complex scheduling, relational fields or real-time collaboration; non-technical editing alone is not a reason to reject a Git-based CMS
 - **You need real-time collaborative editing** — multiple people editing the same content simultaneously, Google Docs-style
 - **Your content model is deeply relational** — products reference categories reference tags reference localization bundles, all with enforced referential integrity
 - **You serve dynamic, personalized content** — A/B testing, audience segmentation, and runtime content selection based on user data
@@ -199,7 +195,7 @@ A git-based CMS is usually the better choice when:
 - **You want content and code to ship together** — one PR, one review, one deploy
 - **AI agents are part of your workflow** — content as files means agents can read, write, and review content directly
 - **You value portability** — your content is Markdown files that work with any framework, not data locked in a vendor database
-- **You want predictable costs** — no API metering, no bandwidth charges, no seat-based pricing that scales with your team
+- **You want to avoid a separate content delivery API** — compare CMS licensing, build costs and hosting instead of assuming all Git-based tools have the same pricing
 - **You are building with a static site generator** — Astro, Next.js, Hugo, Nuxt, SvelteKit, Eleventy, Docusaurus, or any framework that reads content from the filesystem
 - **You are an indie builder or small team** — minimal infrastructure, no separate service to maintain, content lives right next to code
 
@@ -224,18 +220,41 @@ The biggest risk is flattening a deeply relational content model into files. Sta
 
 This direction is often easier because Markdown is well understood and most headless CMSs have import tooling.
 
+## Which headless CMS works with Git-based workflows?
+
+If Git must be the source of truth for your actual content, shortlist GitCMS, TinaCMS, CloudCannon, Keystatic, Decap CMS, Sveltia CMS and Pages CMS. If you only need Git for application code and schemas, an API-based CMS such as Sanity, Contentful or Payload may still fit. Versioning a schema in Git does not mean the content records are in Git.
+
+| Requirement | Shortlist or approach |
+| --- | --- |
+| Content stored as Markdown or JSON in Git | GitCMS, Pages CMS, Decap CMS, Sveltia CMS |
+| Integrated visual editing and framework configuration | TinaCMS, Keystatic, CloudCannon |
+| Hosted editor for clients and AI agents with review mode | GitCMS |
+| Complex content relationships and API delivery | Sanity, Contentful, Payload, Strapi |
+
+Check the actual branch, preview, publishing and authentication options for your chosen tool before adopting it. For a side-by-side breakdown of all seven tools, read our [7 best Git-based CMS platforms for 2027](/blog/best-git-based-cms/) guide, or see our [CMS comparison directory](/compare/) for individual tradeoffs.
+
+## What is the best Git-based CMS for Astro?
+
+[Astro's CMS guide](https://docs.astro.build/en/guides/cms/) covers both repository-backed and API-driven CMS options. For an Astro site with Markdown or MDX content collections, a Git-based CMS can edit the files your existing components already read. GitCMS fits when clients and marketers need a separate hosted editor, optional review and AI access. TinaCMS and Keystatic are worth evaluating if you want to integrate the CMS with your application, while Pages CMS and Decap CMS are options for simple repository-backed editing. An API-based CMS may fit better for complex relational content or multiple frontend applications.
+
+For an existing client site, follow the [Astro setup guide](/docs/getting-started/frameworks/astro/) and [client editing tutorial](/blog/let-clients-edit-astro-site/). If the site still contains hardcoded copy, move the editable values into content files or site data first.
+
+## Can a headless CMS support Git-style review, branches and preview environments?
+
+Yes. API-based CMSs may provide drafts, releases, environments and content version history without storing content in Git. A Git-based CMS can provide native commit history and diffs for published files, but not every tool supports pull requests or per-draft previews. Decide whether you need actual repository commits, a human approval process, isolated preview environments, or all three. In GitCMS, Content Tasks group proposed edits for review before publishing on sites configured for that workflow. Direct publishing is also available.
+
 ## The Bottom Line
 
-Both architectures solve real problems. The right choice depends on your team, your content model, and how you want to work.
+Both architectures solve real problems. The right choice depends on your team, your content model, and how you want to work. Disclosure: I build GitCMS, so weigh my recommendations accordingly.
 
-If your content is primarily pages, posts, and docs, and your team uses Git, a git-based CMS gives you a simpler architecture, lower costs, native AI compatibility, and content that you fully own as portable files.
+If your content is primarily pages, posts, and docs, and your team uses Git, a git-based CMS gives you a potentially simpler architecture, fewer content delivery dependencies, straightforward file-based AI access, and portable content files.
 
-If your content is deeply relational, consumed by multiple frontends, or managed by a non-technical team that needs a standalone editing app, a headless CMS gives you the structure and tooling designed for that use case.
+If your content is deeply relational, consumed by multiple frontends, or managed by a team that needs advanced relational editing and editorial tools, a headless CMS gives you the structure and tooling designed for that use case.
 
-The trend in 2026 is moving toward git-based workflows. AI agents work with files. Static site generators are more powerful than ever. And developers increasingly want their content in the same repository as their code.
+For teams evaluating a CMS in 2027, AI compatibility is one more dimension of the decision, alongside editorial needs, content architecture, and maintenance costs. Both approaches can work with AI agents.
 
 Whatever you choose, choose deliberately. The CMS is the foundation your content workflow is built on, and switching later is possible but not free.
 
 ---
 
-*Building with a static site generator and want to try the git-based approach?* [*GitCMS*](https://gitcms.dev) *gives you a visual Notion-like editor that commits directly to your repo. Works with Astro, Next.js, Hugo, and every major framework.*
+*Already built a custom-coded website?* [GitCMS](/) gives your team, clients and AI agents one place to edit, review and publish repository-backed content. [Connect an existing site](/docs/getting-started/quick-start/) and check the framework and content types you use.

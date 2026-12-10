@@ -1,11 +1,11 @@
 {
   "product": {
-    "category": "The CMS for custom-coded and AI-built websites",
+    "category": "The agent-first CMS for custom-coded and AI-built websites",
     "eyebrowCategory": "The control plane for custom-coded websites",
-    "definition": "GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site’s repository."
+    "definition": "GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site’s repository."
   },
   "seo": {
     "title": "GitCMS — The CMS for Custom-Coded and AI-Built Websites",
-    "description": "Your AI built the website. GitCMS gives your team, clients, and AI agents one safe place to edit, review, and publish changes while it stays in your repo."
+    "description": "Your agent built the website. GitCMS gives your team, clients and AI agents one place to plan, edit, review and publish changes, guided by your search data."
   }
 }

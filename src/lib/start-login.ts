@@ -1,5 +1,7 @@
 const APP_URL = import.meta.env.PUBLIC_APP_URL ?? 'https://app.gitcms.dev'
 
+export const APP_ORIGIN = new URL(APP_URL).origin
+
 export function appUrl(path = '/') {
   return new URL(path, APP_URL).toString()
 }

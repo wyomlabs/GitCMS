@@ -27,19 +27,19 @@ Press `/` to search settings, collections, fields, or languages. Review your cha
 
 ## Collections
 
-Choose which folders editors can access and which fields they can edit. See [collections and fields](/docs/features/collections) and the [field reference](/docs/features/field-reference).
+Choose which folders editors can access and which fields they can edit. See [collections and fields](/docs/features/collections/) and the [field reference](/docs/features/field-reference/).
 
 ## Site data
 
-Make navigation, footers, and other shared settings editable without exposing unrelated build configuration. See [site data](/docs/features/site-data).
+Make navigation, footers, and other shared settings editable without exposing unrelated build configuration. See [site data](/docs/features/site-data/).
 
 ## Media configuration
 
-Choose where uploads are stored and which links GitCMS inserts into your content. See [media library](/docs/features/media-management).
+Choose where uploads are stored and which links GitCMS inserts into your content. See [media library](/docs/features/media-management/).
 
 ## Sitemap configuration
 
-Set the website address and sitemap so editors can search internal pages and open matching live URLs. See [internal links](/docs/features/sitemaps-internal-links).
+Set the website address and sitemap so editors can search internal pages and open matching live URLs. See [internal links](/docs/features/sitemaps-internal-links/).
 
 ## Publishing modes
 
@@ -50,12 +50,12 @@ In **Configure → Publishing**, choose **How changes go live**:
 | **Review first** | Review before publishing | Changes stay in a draft until approved and published. Work moves through the Content Board. |
 | **Right away** | Publish right away | Saves go straight to the publishing branch and may trigger deployment immediately. |
 
-Enable **Require approval before publishing** to block publishing until the latest draft is approved (owners and admins can still override it). See [review and publish](/docs/features/editorial-workflow).
+Enable **Require approval before publishing** to block publishing until the latest draft is approved (owners and admins can still override it). See [review and publish](/docs/features/editorial-workflow/).
 
 ![Publishing settings showing Review first, Right away, and Require approval before publishing](/images/docs/screenshots/publishing-settings.webp)
 
 ## Configuration and upgrades
 
-GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [onboarding CLI](/docs/getting-started/cli-onboarding) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, though they may change collection addresses in GitCMS.
+GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [onboarding CLI](/docs/getting-started/cli-onboarding/) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, though they may change collection addresses in GitCMS.
 
 If configuration is invalid, run `npx create-gitcms check` from the repository root to identify the affected file and field. For monorepos, each website has its own settings.

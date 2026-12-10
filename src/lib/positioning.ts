@@ -25,14 +25,14 @@ export const DEFAULT_SEO_TITLE: string = positioningData.seo.title
 export const DEFAULT_SEO_DESCRIPTION: string = positioningData.seo.description
 
 /**
- * Founding site license, sold for the last time until the Black Friday sale
- * ends (`BLACK_FRIDAY` in promo.ts). Display-only:
- * checkout amounts live in the billing provider, and the product's billing
- * panel keeps its own copy. Change all three together.
+ * Pricing in one line, for comparison blocks and machine-readable copies.
+ * Display-only: the plans themselves are in `pricing-plans.ts`.
  */
-export const LICENSE_PRICING = {
-  sitePrice: 89,
-  seatPrice: 9,
-} as const
+export const PRICE_SUMMARY = 'From $15 per site a month; $79 a month covers 5 client sites'
 
-export const LICENSE_PRICE_SUMMARY = `$${LICENSE_PRICING.sitePrice} one-time per site + $${LICENSE_PRICING.seatPrice} per extra seat`
+/** The pricing sections' heading and the line under it, on the homepage and /pricing/. */
+export const PRICING_HEADING = 'One price per site. Reviewers and clients are free.'
+export const PRICING_DESCRIPTION = 'Every paid plan has every feature. Bring your own AI; we don’t resell credits. If you cancel, your site and its content don’t change: they were always files in your repository.'
+
+/** How a paid plan is billed, said the same way wherever a price is shown. */
+export const BILLING_TERMS = 'Billed monthly. Cancel anytime.'

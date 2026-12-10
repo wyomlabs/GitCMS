@@ -1,0 +1,48 @@
+{
+  "dialect": "mdx-jsx",
+  "children": {
+    "kind": "none"
+  },
+  "props": [
+    {
+      "name": "competitorName",
+      "label": "Competitor Name",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "name": "gitcms",
+      "label": "Gitcms",
+      "type": "object",
+      "fields": [
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "competitor",
+      "label": "Competitor",
+      "type": "object",
+      "fields": [
+        {
+          "name": "free",
+          "label": "Free",
+          "type": "text"
+        },
+        {
+          "name": "paid",
+          "label": "Paid",
+          "type": "text"
+        },
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

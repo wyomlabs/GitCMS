@@ -1,7 +1,7 @@
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { codeFirstTeams } from '@/lib/code-first-teams'
 import { COMPETITOR_COSTS, COMPETITOR_COSTS_AS_OF, competitorMonthly, gitcmsMonthly } from '@/lib/competitor-costs'
-import { LICENSE_PRICE_SUMMARY, SITE_URL } from '@/lib/positioning'
+import { PRICE_SUMMARY, SITE_URL } from '@/lib/positioning'
 import { pageUrlPath } from '@/lib/public-resources'
 
 
@@ -53,7 +53,7 @@ function convertPricing(input: string) {
 
     return [
       '',
-      `- **GitCMS:** ${LICENSE_PRICE_SUMMARY}${gitcms.note ? ` — ${gitcms.note}` : ''}`,
+      `- **GitCMS:** ${PRICE_SUMMARY}${gitcms.note ? ` — ${gitcms.note}` : ''}`,
       `- **${competitorName}:** ${[competitor.free, competitor.paid].filter(Boolean).join('; ')}${competitor.note ? ` — ${competitor.note}` : ''}`,
       '',
     ].join('\n')

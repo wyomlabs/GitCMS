@@ -1,0 +1,64 @@
+{
+  "dialect": "mdx-jsx",
+  "childrenRegion": {
+    "region": "body"
+  },
+  "children": {
+    "kind": "markdown"
+  },
+  "props": [
+    {
+      "name": "title",
+      "label": "Title",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "name": "logo",
+      "label": "Logo",
+      "type": "object",
+      "fields": [
+        {
+          "name": "src",
+          "label": "Src",
+          "type": "image"
+        },
+        {
+          "name": "alt",
+          "label": "Alt",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "required": true,
+      "type": "text"
+    },
+    {
+      "name": "sourceUrl",
+      "label": "Source URL",
+      "required": true,
+      "type": "url"
+    },
+    {
+      "name": "stats",
+      "label": "Stats",
+      "type": "list",
+      "fields": [
+        {
+          "name": "label",
+          "label": "Label",
+          "type": "text"
+        },
+        {
+          "name": "value",
+          "label": "Value",
+          "type": "text"
+        }
+      ],
+      "itemLabel": "{label}"
+    }
+  ]
+}

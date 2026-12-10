@@ -1,92 +1,73 @@
 ---
-title: 'GitCMS vs Mintlify'
-description: 'Mintlify is a polished docs platform. GitCMS runs your whole custom-coded website, docs included, on your own design and repo. Here''s when each fits.'
+title: 'GitCMS vs Mintlify (2027): Pricing, Docs & Full-Site CMS'
+description: 'Mintlify builds hosted developer docs with a jump to $450/mo Pro. GitCMS runs docs, blog, changelog, and marketing in your own repo with GSC and AI Skills.'
 competitor: 'Mintlify'
 category: 'Docs and publishing platforms'
 cta: 'Your site, your design, your repo. Docs, blog, and changelog in one admin.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 18
 ---
 
-Mintlify is a beautiful docs platform. You point it at MDX files in a repo, and it gives you polished documentation with an AI assistant, a writing agent, an MCP server for every docs site, analytics, and a design that looks great out of the box. For teams that want developer docs live fast, Mintlify delivers.
+**The short verdict:** pick **Mintlify** if you want a managed developer-docs portal with an interactive OpenAPI playground, embedded AI Q&A, and Autopilot PRs—and the $450/mo Pro tier fits your budget. Pick **GitCMS** if you want docs (Fumadocs, Starlight, Docusaurus, or custom MDX), blog, changelog, and marketing pages in one repository you own, with built-in GSC/Bing data and flat monthly per-site pricing.
 
-But Mintlify is a **docs platform**. On its standard plans it builds and hosts your docs on Mintlify's infrastructure, renders them with Mintlify's themes, and focuses on documentation: guides, API reference, and changelogs. Your blog, marketing pages, and pricing page live somewhere else.
+Mintlify is a polished developer documentation platform. Point it at MDX files in a repo and you get hosted docs, an interactive API playground, an AI Assistant, Autopilot updates, and WebMCP. For teams that treat developer docs as a standalone hosted product, Mintlify gets you live quickly.
 
-GitCMS takes a different approach. It doesn't host your site or give you a theme. It gives your team a visual editor for the content files, review before publish, and a structured way for AI agents to draft through MCP. You bring your own site (Astro, Next.js, whatever) with your own design and your own deployment, and manage docs, blog, changelog, and marketing pages in one admin.
+The catch is scope and cost: Mintlify is **docs-only** (guides, API reference, and changelogs) hosted on Mintlify's themes—custom frontends and self-hosting are Enterprise-only—and moving off its Free tier jumps straight to **$450/mo billed annually ($540/mo monthly)**. **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-## What changed in 2026
+## Why teams compare Mintlify and GitCMS in 2027
 
-Mintlify is a hosted platform for developer documentation. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+Mintlify was built for a world where engineering a great docs frontend took weeks. Today, coding agents like Claude Code, Codex, and Cursor scaffold a custom Fumadocs, Astro Starlight, or Docusaurus site—matching your exact brand and living inside your main repo—in hours.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
-
-## The short verdict
+Once the site is built, the real ongoing work is **running and growing it**: giving writers and marketers a clean visual editor, previewing drafts before launch, catching broken internal links, and using search data to refresh pages so search engines and AI answer engines keep sending qualified traffic. GitCMS gives you that workflow across your entire website instead of isolating docs on a separate $450+/mo platform.
 
 <Verdict>
   <VerdictCompetitor title="Mintlify">
-    - You want beautiful developer docs with minimal setup
-    - Docs-specific features matter: AI assistant, API reference from OpenAPI, analytics, feedback
-    - You are happy with Mintlify's themes and hosting
-    - Docs are a standalone product surface, separate from the rest of your site
+    - You want polished developer docs live fast with zero frontend engineering
+    - Interactive OpenAPI reference playgrounds, embedded reader AI Q&A, and docs feedback widgets are core needs
+    - You want Autopilot opening docs PRs automatically when product code changes
+    - You are comfortable with Mintlify's hosted themes and the $450/mo Pro (or Enterprise) budget
   </VerdictCompetitor>
   <VerdictGitCMS>
-    - You want docs, blog, changelog, and marketing pages on one site you own
-    - Your site is built in code, often with a coding agent
-    - Writers and reviewers need an editor and review before publish
-    - You want your own AI agents drafting through MCP, not platform AI credits
+    - You want docs, blog, changelog, marketing pages, and site data in one repo-backed admin
+    - You want to own your design and hosting (Fumadocs, Starlight, Docusaurus, Astro, Next.js on Cloudflare or Vercel)
+    - You want Google Search Console and Bing data, SEO/broken-link checks, and reusable AI Skills built into your editorial workflow
+    - You want automatic draft previews, review before publish, and scheduled publishing without a $450/mo Pro jump
   </VerdictGitCMS>
 </Verdict>
 
-## Platform vs content layer
+## Docs platform vs full-site content layer
 
-This is the fundamental difference.
+### Mintlify: a managed docs platform
 
-### Mintlify: a docs platform you plug into
+Mintlify owns the build, hosting, and theme layer for your documentation. You can serve docs at `/docs` via a reverse proxy, but they remain a separate build from your marketing site and blog. Custom frontends and self-hosting require an Enterprise contract.
 
-Mintlify gives you a complete package: themes, hosting, builds, AI assistant, analytics. You write MDX, push to your repo or edit in Mintlify's web editor, and Mintlify handles everything else. The result is polished docs with minimal engineering effort.
+And while Mintlify's Free tier ($0/mo, 5 editors, custom domain, web editor, API playground, Git sync, MCP server) is genuinely generous for early projects, **preview deployments, AI Assistant, Writing Agent, Autopilot, and WebMCP are all excluded from Free**. Getting them means jumping directly to Pro at $450/mo billed yearly ($540/mo monthly).
 
-The tradeoff: you are on Mintlify's platform. Your docs look like Mintlify docs (customizable, but recognizable) and are served by Mintlify. You can put them at `/docs` on your domain with a reverse proxy, but the docs are still a separate build from the rest of your site. Mintlify now offers custom frontends and self-hosting, but only on Enterprise.
+### GitCMS: one repo for docs, blog, changelog, and marketing
 
-### GitCMS: a content layer you own
+GitCMS adds only a `.gitcms/` config folder to your repository—no SDK, no database, and no vendor in your build path. Your site deploys on Vercel, Cloudflare Pages, Netlify, or wherever you already host.
 
-GitCMS doesn't give you a docs site. It gives you the admin for the content that powers your docs, and your blog, changelog, and marketing pages. You build the site yourself (or with a coding agent) using whatever framework and design you want.
+- **Visual editing for modern docs frameworks.** GitCMS natively renders and edits **Fumadocs, Astro Starlight, and Docusaurus** components (callouts, tabs, steps, cards, and accordions with automatic imports), plus reusable **Snippets** via the `/` menu and in-place table editing.
+- **Queryable collections without a database.** Browse and edit collections as filterable, sortable, groupable, inline-editable tables with full-text search across titles, paths, fields, and live URLs—plus **Reference fields** connecting entries across collections. On top of Astro Content Collections or Git folders, it feels close to a database-backed CMS with zero database to operate.
+- **Everything in one editorial flow.** Docs updates, product launches, blog posts, changelogs, and [site data](/docs/features/site-data/) (navigation, pricing tables, footers) share one content board, Content Calendar, scheduled publishing, and automatic **Cloudflare Pages and Vercel draft previews**.
 
-That's more work upfront. You need to build or choose a docs template, set up deployment, and own the design. But you own everything:
+## Keeping docs and marketing visible to search and answer engines
 
-- **Your design and branding.** Your visual identity, not a theme.
-- **Your infrastructure.** Deploy wherever you already deploy.
-- **Your content workflow.** Docs, blog, changelog, and site data in one admin.
-- **Your content.** Plain Markdown files, with no platform in the build path.
+Great docs don't just help existing users—they drive organic acquisition from Google, Bing, and AI answer engines. Keeping that traffic growing requires steady weekly maintenance: refreshing pages that lose clicks, fixing broken links after restructures, and shipping timely updates.
 
-## The "docs-only" problem
+Mintlify invests in GEO/SEO/agent optimizations for hosted docs, but it does not bring Google Search Console or Bing performance data into your editorial workflow.
 
-Most product teams don't just have docs. They have:
+GitCMS connects search data directly to every edit:
 
-- Documentation and API reference
-- A blog or engineering blog
-- A changelog
-- Marketing pages, pricing, and landing pages
-- Menus, footers, and other site-wide settings
+- **Google Search Console and Bing beside every page.** Spot pages that are *near page one* or *losing clicks*, turn them into **Ideas** on your content board in one click, and track clicks and trends right inside your collections. Agencies can onboard a client's GSC with a one-link **"Ask client"** flow—no client GitCMS seat required.
+- **Automated SEO checks, backlinks, and safe renames.** Every content task runs SEO and broken-link checks (title/description length, duplicates, alt text, heading hierarchy, internal links) alongside your live preview deployment. Moving or renaming a page automatically rewrites internal links across the repo and creates redirects.
+- **Reusable AI Skills with review before publish.** Define your team's editorial rules once—or start from **11 starter SEO workflows** (title rewrites, blog refreshers, internal linking)—and run them from ChatGPT, Claude, or any MCP client. On review sites, **approval is enforced**: agents draft inside tasks, and a human always approves, schedules, or publishes.
 
-Mintlify covers the first and third. For everything else, you need separate tools: multiple workflows, multiple vendors, and no shared review process.
+## AI and MCP compared
 
-GitCMS manages all of it in one repo, one editor, one workflow. A blog post and a docs page go through the same content board and review. Menus and footers are edited as [site data](/docs/features/site-data/) forms. An AI agent can work on all of it through the same MCP connection.
+Mintlify has strong docs-focused AI on Pro and Enterprise: **WebMCP** and a hosted MCP server for docs, **Mintlify Assistant** for reader Q&A (25 credits/answer), **Writing Agent**, **Agent Skills**, and **Autopilot** (250 credits/update, opening PRs automatically when code changes). Pro includes 10,000 AI credits/month, with overages at $0.01/credit. Mintlify's content-editing MCP keeps changes on a branch/PR.
 
-For teams where docs are the *only* content, this doesn't matter. For teams with broader content needs, the fragmentation adds up.
-
-## Own your design
-
-Mintlify docs look good. But they look like Mintlify docs. Themes are customizable (colors, logos, layout options) but the underlying design system is Mintlify's, shared with every other Mintlify site.
-
-With GitCMS, your docs site is yours. Build it with Astro, Starlight, Next.js, Fumadocs, or any framework. Use your own design system and components. Coding agents like Claude Code, Codex, and Cursor make a custom docs site an afternoon project, so "it's too much work to build our own" is a weaker argument every month.
-
-## AI agents and content workflows
-
-Mintlify has some of the deepest AI in any docs tool. Readers get an AI assistant that answers questions from your docs. Writers get a writing agent that drafts and updates pages, and automations that keep docs in sync with code changes. Every docs site gets an MCP server so AI tools can search it. On Pro, AI usage draws on a monthly pool of credits.
-
-GitCMS takes the opposite bet: **bring your own agent**. ChatGPT, Claude, and other MCP clients connect to GitCMS, read and edit entries and site data across every collection (docs, blog, changelog, pages), draft inside content tasks, and submit for review. A person publishes. Coding agents work in the repo directly. GitCMS sells no AI credits.
-
-Mintlify's AI is deeper within docs. GitCMS's agent workflow is broader, covering the whole website with the agents you already use.
+GitCMS takes a **bring-your-own-agent** approach across your whole website. Connect ChatGPT, Claude, or any MCP client you already pay for—no AI credit meters or overage bills—to draft and update docs, blog posts, changelogs, landing pages, and site data inside structured content tasks, with human review before publish enforced.
 
 ## Feature comparison
 
@@ -96,64 +77,59 @@ Mintlify's AI is deeper within docs. GitCMS's agent workflow is broader, coverin
     {
       category: 'Content storage',
       gitcms: 'Markdown, MDX, and data files in Git',
-      competitor: 'MDX files in Git (built by Mintlify)',
-      note: 'Both use files in a repo. Mintlify owns the build and hosting.',
+      competitor: 'MDX files in Git (built and hosted by Mintlify)',
+      note: 'Both keep files in Git; Mintlify owns the build and hosting on Free and Pro.',
     },
     {
       category: 'Content scope',
-      gitcms: 'Docs, blog, changelog, marketing, site data',
+      gitcms: 'Docs, blog, changelog, marketing pages, site data',
       competitor: 'Docs, API reference, changelogs',
     },
     {
-      category: 'Design and branding',
-      gitcms: 'Your own site and design system',
-      competitor: 'Mintlify themes (customizable); custom frontends on Enterprise',
+      category: 'Docs framework components',
+      gitcms: 'Visual editing for Fumadocs, Starlight, Docusaurus + Snippets',
+      competitor: 'Mintlify MDX components',
     },
     {
-      category: 'Hosting',
-      gitcms: 'Your existing host (Vercel, Netlify, Cloudflare, …)',
-      competitor: 'Mintlify-hosted; self-hosting on Enterprise',
+      category: 'Design & hosting',
+      gitcms: 'Your own site, design system, and host',
+      competitor: 'Mintlify themes & hosting (custom frontends/self-hosting Enterprise-only)',
     },
     {
-      category: 'Editor experience',
-      gitcms: 'Document-style visual editor',
-      competitor: 'Web editor + MDX files',
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields',
+      competitor: 'Docs navigation tree and search',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks; reviews in the editor; preview deployments (beta)',
-      competitor: 'Preview deployments (Pro and above)',
+      category: 'Draft previews & scheduling',
+      gitcms: 'Cloudflare/Vercel draft previews, Content Calendar, scheduled publishing',
+      competitor: 'Preview deployments on Pro ($450/mo) and above',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'GEO/SEO optimizations and docs analytics',
+    },
+    {
+      category: 'AI & MCP',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'MCP server (Free+); Assistant, Writing Agent, Autopilot, WebMCP on Pro (10k credits/mo)',
+    },
+    {
+      category: 'Interactive API playground',
+      gitcms: 'not-core',
+      competitor: 'native',
+      note: 'Generates interactive API reference directly from OpenAPI specs',
     },
     {
       category: 'AI assistant for readers',
       gitcms: 'not-core',
-      competitor: 'native',
-    },
-    {
-      category: 'API reference generation',
-      gitcms: 'not-core',
-      competitor: 'native',
-      note: 'Mintlify generates interactive API reference from OpenAPI specs',
-    },
-    {
-      category: 'Analytics and feedback',
-      gitcms: 'not-core',
-      competitor: 'native',
-    },
-    {
-      category: 'AI agents',
-      gitcms: 'Bring your own (ChatGPT, Claude, MCP clients); no AI credits',
-      competitor: 'Writing agent, assistant, and MCP server; AI credits on Pro',
-    },
-    {
-      category: 'Version history',
-      gitcms: 'native',
-      competitor: 'native',
+      competitor: 'Pro and above (25 credits/answer)',
     },
     {
       category: 'Portability',
-      gitcms: 'High (files and site are yours)',
-      competitor: 'Medium (files portable; hosting and design are Mintlify)',
+      gitcms: 'High (site, design, and files stay in your repo)',
+      competitor: 'Medium (MDX files portable; design and hosting stay on Mintlify)',
     },
   ]}
 />
@@ -163,67 +139,72 @@ Mintlify's AI is deeper within docs. GitCMS's agent workflow is broader, coverin
 <PricingCompare
   competitorName="Mintlify"
   gitcms={{
-    note: 'One admin for docs, blog, changelog, and more. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. Covers docs, blog, changelog, and marketing with no AI credit overages.',
   }}
   competitor={{
-    free: 'Starter: free (5 editor seats)',
-    paid: 'Pro: $450/mo billed yearly or $540/mo monthly; Enterprise: custom (as of October 2026)',
-    note: 'Pro adds unlimited editors, preview deployments, the writing agent, and 10,000 AI credits a month. Extra credits are $0.01 each.',
+    free: 'Free: $0/mo (5 editors, custom domain, web editor, API playground, Git sync, MCP server; no preview deployments or AI credits)',
+    paid: 'Pro: $450/mo billed yearly ($540/mo monthly); Enterprise: custom — checked December 2026',
+    note: 'Pro adds unlimited editors, preview deployments, WebMCP, Writing Agent, Autopilot, and 10,000 AI credits/mo ($0.01/credit overage; Assistant = 25 credits, Autopilot = 250 credits).',
   }}
 />
 
-Mintlify's free Starter plan is genuine value for a small team documenting a project. The jump to Pro is $450/mo billed yearly. That's a big step for a docs-only tool, especially when the rest of your content (blog, marketing pages, site settings) still needs separate tooling. See [GitCMS pricing](/#pricing) for the current plans.
+Mintlify's Free tier is great for getting an early docs site online. The pain point is the cliff: as soon as you need preview deployments, more than 5 editors, or Mintlify's AI features, the price jumps from $0 to **$450/mo ($5,400/year)**—for docs only, while your blog and marketing site still need separate tools. See [GitCMS pricing](/pricing/) for current per-site plans.
 
 ## Where Mintlify is genuinely better
 
-Mintlify is the stronger choice when **docs are a standalone product and you want them polished fast**.
+Mintlify is the stronger choice when **standalone developer documentation is a dedicated product surface**:
 
-If your team:
-
-- Wants beautiful developer docs with minimal engineering effort
-- Needs docs-specific features: an AI assistant for readers, API reference generation, analytics, feedback
-- Wants an AI writing agent that keeps docs updated as code changes
-- Is happy with Mintlify's themes and hosting
-- Needs a self-hosted docs platform inside its own cloud (on Enterprise)
-
-Then Mintlify is purpose-built for this. The docs will look great, the AI will work, and you'll be live fast.
+- **Interactive API reference from OpenAPI.** If your docs revolve around live API playgrounds generated automatically from OpenAPI specs, Mintlify handles that out of the box.
+- **Fast time to polished docs.** You want a great-looking docs portal without picking a framework, styling components, or maintaining a docs build.
+- **Code-triggered Autopilot PRs.** You want a hosted writing agent watching product repos and opening docs update PRs automatically.
+- **Embedded reader Q&A and docs feedback.** Mintlify Assistant and built-in feedback analytics are native on Pro and Enterprise.
 
 ## Where GitCMS is better
 
-GitCMS is better when **docs are part of a broader site and you want to own the design**.
+GitCMS is the stronger choice when **docs are part of your website and you want one repo, one design, and one growth workflow**:
 
-Most product teams publish docs alongside a blog, a changelog, and marketing pages. Running docs on Mintlify and everything else on separate tools means multiple workflows, multiple vendors, and inconsistent review.
-
-GitCMS gives you:
-
-- **One workflow** for docs, blog, changelog, marketing pages, and site data
-- **Your own design**, with your own components
-- **Your own hosting**, wherever you already deploy
-- **Editors without GitHub accounts**, who sign in with Google
-- **Reviews in the editor**, with inline comments and approve or request changes
-- **Bring-your-own agents** through MCP, with review before publish
+- **Avoid the $450/mo docs-only jump.** Get automatic Cloudflare/Vercel draft previews, review before publish, scheduled publishing, and full-site editing on predictable monthly per-site plans.
+- **Full-site coverage.** Manage docs, blog posts, changelogs, landing pages, and [site data](/docs/features/site-data/) in one admin.
+- **Native Fumadocs, Starlight, and Docusaurus editing.** Non-technical teammates sign in with Google and edit rich docs components without touching raw MDX.
+- **Search-guided SEO and AEO maintenance.** GSC/Bing data beside every page, automated SEO and broken-link checks, safe link-rewriting renames, and 11 starter SEO AI Skills.
 
 <Tradeoffs>
-  <p>Choosing GitCMS over Mintlify for docs is a real tradeoff:</p>
+  <p>Choosing GitCMS over Mintlify involves real tradeoffs:</p>
   <ul>
-    <li>Mintlify gives you beautiful docs in minutes. With GitCMS, you build or choose your own docs site first.</li>
-    <li>Mintlify has docs-specific features (AI assistant, API reference, analytics, feedback) that GitCMS does not include.</li>
-    <li>Mintlify handles hosting and optimization. With GitCMS, you deploy on your own host.</li>
-    <li>For teams that only need docs, Mintlify's focus means less configuration and faster time to value.</li>
+    <li>Mintlify gives you a finished developer-docs frontend in minutes; with GitCMS you build or scaffold your own (Fumadocs, Starlight, Docusaurus, or custom MDX).</li>
+    <li>Mintlify ships native OpenAPI playgrounds, an embedded reader AI assistant, and Autopilot PR automations that GitCMS does not include.</li>
+    <li>Mintlify manages hosting and edge caching for docs; with GitCMS your site deploys on your existing host.</li>
   </ul>
-  <p>For teams that want to own their docs design and manage all content in one workflow, these tradeoffs are usually worth it.</p>
+  <p>For teams that already build in code—or with coding agents—owning the frontend and running docs plus marketing in one workflow usually beats paying $450+/mo for a separate docs silo.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Mintlify to GitCMS
 
-**Developer docs as a standalone product with AI assistant and API reference:** Mintlify is the better fit.
+Because Mintlify already stores your docs as MDX in Git, migration is mainly swapping the frontend layer:
 
-**Docs, blog, changelog, and marketing in one repo with your own design:** GitCMS is the better fit.
+1. **Audit Mintlify-specific MDX components (30 minutes).** Note custom tags (`<Note>`, `<Card>`, `<Steps>`, `<Tabs>`, `<Accordion>`) and your `docs.json` navigation structure.
+2. **Scaffold your docs frontend (2–4 hours).** Use a coding agent to set up Fumadocs, Astro Starlight, or Docusaurus matching your main site's brand, map Mintlify components to your framework equivalents, and preserve every `/docs/...` URL.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify your collections, component editing, and [site data](/docs/features/site-data/) navigation.
+4. **Connect GSC and turn on review before publish (10 minutes).** Link Google Search Console, enable automatic Cloudflare/Vercel previews, and invite editors via Google sign-in.
 
-**Team wants polished docs fast with minimal engineering:** Mintlify is the better fit.
+## FAQ
 
-**Team wants to own the branding, design, and hosting of their docs:** GitCMS is the better fit.
+### Why is Mintlify Pro $450/month?
 
-**Docs-specific analytics and feedback widgets are important:** Mintlify is the better fit.
+Mintlify Pro bundles hosted infrastructure, unlimited editors, preview deployments, WebMCP, Writing Agent, Autopilot, and 10,000 monthly AI credits into one developer-docs platform tier ($450/mo annual, $540/mo monthly). If you only need a clean editor, previews, and governed AI workflows on your own repo without hosted themes or AI credit bundles, GitCMS is significantly less expensive.
 
-**AI agents helping across all content types, not just docs:** GitCMS is the better fit.
+### Can GitCMS edit Fumadocs, Starlight, or Docusaurus docs?
+
+Yes. GitCMS includes native visual editing for Fumadocs, Astro Starlight, and Docusaurus components (callouts, tabs, steps, cards, and accordions with auto-imports), plus reusable Snippets and in-place table editing.
+
+### Does GitCMS support preview deployments before publishing?
+
+Yes. GitCMS integrates directly with Cloudflare Pages / Workers Builds and Vercel to surface draft preview links alongside build and SEO checks inside every content task before anyone approves or publishes.
+
+### Can I manage my docs, blog, and marketing pages in one CMS instead of Mintlify plus another tool?
+
+Yes. GitCMS manages docs, blog posts, changelogs, landing pages, and site-wide data in one repository, one content board, and one Content Calendar—guided by Google Search Console and Bing data across the whole site.
+
+---
+
+*Research basis: Mintlify pricing, documentation, and MCP guides alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

@@ -2,7 +2,7 @@
 // Homepage — "Day Two". Live app UI in the hero, then agent setup, the Day
 // Two story, change requests, integrations, proof, and what running a site
 // really costs.
-import { ArrowRight, Check, GitBranch, Inbox, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { loginUrl } from '@/lib/start-login'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
@@ -11,36 +11,38 @@ import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import { card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
-import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
-import { FOUNDING_LICENSE } from '@/lib/pricing-plans'
-import { BLACK_FRIDAY } from '@/lib/promo'
+import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
+import { PLANS } from '@/lib/pricing-plans'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
 import ScaleFrame from '@/components/mock/ScaleFrame.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
-import FleetMock from '@/components/mock/FleetMock.astro'
 import HeroWidget from '@/components/mock/HeroWidget.astro'
 import HeroOverview from '@/components/mock/HeroOverview.astro'
 import { publishedTestimonials } from '@/lib/testimonials'
 import ChangeRequestMock from '@/components/mock/ChangeRequestMock.astro'
+import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
 import CostComparator from '@/components/sections/CostComparator.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
-import FoundingLicenseOffer from '@/components/sections/FoundingLicenseOffer.astro'
+import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
-import { CATEGORY, DAY_TWO_REQUESTS, FAQS, HERO_COPY, SUBHEAD } from '@/lib/site-content'
+import { DAY_TWO_REQUESTS, FAQS, HERO_COPY } from '@/lib/site-content'
 
 const integrations = [
   { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
   { group: 'Hosting and data', items: [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg'], ['Search Console', '/logos/search-console.svg'], ['Bing Webmaster', '/logos/bing.svg'], ['AWS S3', '/logos/amazon-s3.svg']] },
   { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
 ] as const
+
+// Hosts whose preview deployments GitCMS finds, circling it in the preview card.
+const previewHosts = [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']] as const
 
 const tones: Record<string, string> = {
   amber: 'bg-amber-500',
@@ -49,9 +51,8 @@ const tones: Record<string, string> = {
   orange: 'bg-white border border-neutral-200',
 }
 
-// The FAQ markup matches the questions on the page. The only offer is the
-// founding license, sold until the Black Friday sale ends: the monthly plans
-// in the table can't be bought yet.
+// The FAQ markup matches the questions on the page. The offers are the plans
+// in the pricing table.
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -64,14 +65,14 @@ const structuredData = {
       operatingSystem: 'Web',
       description: DEFAULT_SEO_DESCRIPTION,
       publisher: { '@id': `${SITE_URL}/#organization` },
-      offers: {
+      offers: PLANS.map((plan) => ({
         '@type': 'Offer',
-        name: 'Founding site license',
-        price: FOUNDING_LICENSE.sitePrice,
+        name: plan.name,
+        description: plan.tagline,
+        price: plan.monthlyPrice,
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        priceValidUntil: BLACK_FRIDAY.lastDay,
-      },
+      })),
     },
     { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS).mainEntity },
   ],
@@ -89,10 +90,10 @@ const structuredData = {
         <h1 class:list={['mt-5 text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]}>
           {HERO_COPY.headline} <span class="text-neutral-400">{HERO_COPY.headlineMuted}</span>
         </h1>
-        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{SUBHEAD}</p>
+        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site, free <ArrowRight className="size-4" /></a>
-          <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
+          <a href={loginUrl('/')} data-hero-cta data-analytics-placement="hero" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
+          <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
         <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
       </div>
@@ -104,7 +105,7 @@ const structuredData = {
         <!-- Hero visual A/B: the workflow overview is the default;
              `?hero=task` shows the original task widget. -->
         <div data-hero-variant="task" hidden><ScaleFrame width={760} height={408} until="lg"><HeroWidget /></ScaleFrame></div>
-        <div data-hero-variant="overview" class="lg:pr-12"><ScaleFrame width={548} height={408} fill><HeroOverview /></ScaleFrame></div>
+        <div data-hero-variant="overview" class="lg:pr-12"><ScaleFrame width={548} height={540} fill><HeroOverview /></ScaleFrame></div>
         <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-[13px] text-neutral-500">
           <span class="flex items-center gap-2.5">
             <span class="flex shrink-0 -space-x-2">
@@ -119,13 +120,13 @@ const structuredData = {
 
   <script>
     // Hero visual A/B: pick the variant from `?hero=` (default: overview)
-    // and tag the CTA click with it, so Umami can compare them.
+    // and tag the CTA click with it, so analytics can compare them.
     const requested = new URLSearchParams(window.location.search).get('hero')
     const variant = requested === 'task' ? requested : 'overview'
     for (const element of document.querySelectorAll<HTMLElement>('[data-hero-variant]')) {
       element.hidden = element.dataset.heroVariant !== variant
     }
-    document.querySelector('[data-hero-cta]')?.setAttribute('data-umami-event-variant', variant)
+    document.querySelector('[data-hero-cta]')?.setAttribute('data-analytics-variant', variant)
   </script>
 
   <!-- Companies -->
@@ -172,13 +173,13 @@ const structuredData = {
         <h3 class="mt-4 text-lg font-semibold tracking-tight">Invite people and agents</h3>
         <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Clients and teammates by email. Agents over MCP, with the same rules.</p>
         <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Editor']].map(([initial, color, email, role]) => (
+          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor · Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Publisher']].map(([initial, color, email, role]) => (
             <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
               <span class:list={['grid size-5 place-items-center rounded-full text-[9px] font-semibold text-white', color]}>{initial}</span>{email}<span class="ml-auto text-neutral-400">{role}</span>
             </div>
           ))}
           <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
-            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /><img src="/ai-logos/openai-bw.svg" alt="" class="size-4" />Agents connected<span class="ml-auto text-neutral-400">Draft only</span>
+            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /><img src="/ai-logos/openai-bw.svg" alt="" class="size-4" />Agents connected<span class="ml-auto text-neutral-400">Draft for review</span>
           </div>
         </div>
       </div>
@@ -186,14 +187,28 @@ const structuredData = {
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">03</span>
         <h3 class="mt-4 text-lg font-semibold tracking-tight">Review on a real preview</h3>
         <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Every draft gets the preview deployment your host already builds. GitCMS finds it for you.</p>
-        <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          <div class="flex items-center gap-2 whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-2"><span class="size-1.5 shrink-0 rounded-full bg-emerald-500"></span> Preview ready <span class="ml-auto min-w-0 truncate text-neutral-400">draft-57.pages.dev</span></div>
-          <div class="grid grid-cols-3 gap-1.5">
-            {[['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']].map(([name, logo]) => (
-              <span class="flex flex-col items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-1 py-2.5 text-neutral-600"><img src={logo} alt="" class="size-4" />{name}</span>
-            ))}
+        <!-- The hosts circle GitCMS, the way the social cards draw it: whichever one builds the site, its preview is the one GitCMS opens. -->
+        <div class="@container mt-8">
+        <!-- Side by side when the card has room; in a narrow card the orbit sits above the rows. -->
+        <div class="grid items-center gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px] @sm:grid-cols-[minmax(0,1fr)_auto]">
+          <div class="min-w-0 space-y-2.5">
+            <div class="flex items-center gap-2 whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-2"><span class="size-1.5 shrink-0 rounded-full bg-emerald-500"></span> Preview ready</div>
+            <div class="truncate rounded-md border border-neutral-200 bg-white px-2.5 py-2 text-neutral-400">draft-57.pages.dev</div>
+            <div class="flex items-center gap-2 rounded-md bg-neutral-900 px-2.5 py-2 text-white">Open preview <ArrowRight className="ml-auto size-3.5" /></div>
           </div>
-          <div class="flex items-center gap-2 rounded-md bg-neutral-900 px-2.5 py-2 text-white">Open preview <ArrowRight className="ml-auto size-3.5" /></div>
+          <div class="orbit relative order-first mx-auto size-[150px] shrink-0 @sm:order-none" role="img" aria-label="Cloudflare, Vercel and Netlify around GitCMS">
+            <span class="absolute inset-[16px] rounded-full border border-dashed border-neutral-300"></span>
+            <span class="absolute inset-[44px] rounded-full border border-[#B5D74E]/60 bg-[#DCF986]/45"></span>
+            <span class="absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border-2 border-[#B5D74E] bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.25)]"><GitCMSLogo className="size-6" /></span>
+            <div class="orbit-ring absolute inset-0">
+              {previewHosts.map(([name, logo], index) => (
+                <span class="orbit-arm absolute left-1/2 top-1/2 size-0" style={`--angle: ${index * (360 / previewHosts.length)}deg`}>
+                  <span class="orbit-tile grid size-8 place-items-center rounded-[10px] border border-neutral-200 bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.18)]"><img src={logo} alt={name} class="size-4" /></span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -201,7 +216,7 @@ const structuredData = {
 
   <!-- Day One → Day Two -->
   <Section>
-    <SectionHeading eyebrow={CATEGORY} icon={Terminal} title="AI made websites cheap to build. It didn’t make them easy to run." description="The site shipped in an afternoon. Then everyone needs a change, and none of them should need your codebase, or you." />
+    <SectionHeading eyebrow="After launch" icon={Terminal} title="Agents build the site. Someone still has to run it, and grow it." description="Launch takes an afternoon. Then come the edits, the reviews, and the pages search is asking for. None of them should need your codebase, or you." />
     <!-- One left-to-right row at a fixed design size; ScaleFrame shrinks it
          whole on narrow screens, like the hero, instead of restacking it. -->
     <ScaleFrame width={960} height={224} class="mx-auto mt-16">
@@ -243,8 +258,43 @@ const structuredData = {
 
   <!-- Product tour -->
   <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={GitBranch} title="People and agents, same rules" description="Whoever starts the change, it ends the same way: a draft, a review, and a commit." />
+    <SectionHeading eyebrow="One workflow" icon={GitBranch} title="One loop, every week" description="Search data shows what to write. People and agents draft it. Someone reviews it. It publishes on the day you planned." />
     <div class="mt-16 text-left"><ProductTour /></div>
+  </Section>
+
+  <!-- SEO + Search Console -->
+  <Section id="seo">
+    <SectionHeading eyebrow="Search data" icon={Search} title="Know what to publish next" description="Connect Google Search Console and Bing Webmaster Tools. GitCMS marks the pages near page one, the ones losing clicks and the questions people search, and turns the ones you pick into ideas on your board.">
+      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
+      <EditorMock panel="seo" />
+    </AppWindow>
+    <ScaleFrame width={1024} height={400} fill class="mt-3"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
+  </Section>
+
+  <!-- Calendar and scheduled publishing -->
+  <Section id="calendar">
+    <SectionHeading eyebrow="Calendar" icon={CalendarDays} title="Plan the month, schedule the publish" description="Give ideas and drafts a date on the calendar. Schedule a reviewed change to go live at a time you choose, and see what’s due on each site’s Home.">
+      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
+      <CalendarMock />
+    </AppWindow>
+    <div class="mt-5 grid gap-5 text-left md:grid-cols-3">
+      {[
+        { title: 'A calendar for the work', body: 'Ideas, drafts and reviews carry a planned date. Drag a task from Unplanned onto a day, in a month or a week view.' },
+        { title: 'Publish at a time you choose', body: 'A task in review goes live on the date, time and time zone you pick. On sites that require approval, it publishes only if it was approved first.' },
+        { title: 'A Home that shows what’s due', body: 'Each site opens on the next seven days, and on what needs you: a paused schedule, a publish that didn’t go through, an approval still missing.' },
+      ].map((item, index) => (
+        <div class:list={['p-7', card]}>
+          <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">0{index + 1}</span>
+          <h3 class="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{item.body}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 text-center text-[13px] text-neutral-400">Scheduling works on sites that review before publishing. Agents can plan a date; a person schedules the publish.</p>
   </Section>
 
   <!-- Change requests -->
@@ -294,19 +344,10 @@ const structuredData = {
     </div>
   </Section>
 
-  <!-- SEO + Search Console -->
-  <Section id="seo">
-    <SectionHeading eyebrow="SEO" icon={Search} badge="New" title="The SEO plugin, without the plugin" description="Connect Google Search Console and Bing Webmaster Tools. Every page shows how it looks in search, the searches it shows for, and what to improve. The SEO page ranks the opportunities across your site and adds them to Ideas for a writer or your agent." />
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
-      <EditorMock panel="seo" />
-    </AppWindow>
-    <ScaleFrame width={1024} height={400} fill class="mt-3"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
-  </Section>
-
   <!-- Testimonials -->
   <!-- Full-bleed so the testimonial strip runs edge to edge. -->
   <Section class="!px-0">
-    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Agencies, writers and startups who moved their sites to code, and handed them over with GitCMS." />
+    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Agencies, writers and startups who moved their sites to code, and run them with GitCMS." />
     <div class="mt-16"><Testimonials /></div>
   </Section>
 
@@ -315,26 +356,24 @@ const structuredData = {
     <FounderNote note="home" />
   </Section>
 
-  <!-- Agencies -->
-  <Section>
-    <SectionHeading eyebrow="For agencies" icon={Inbox} title="Every client site, one workspace" description="Build with Astro or Next.js and your favourite agent. Every client gets a safe place to edit, and you see every site, review and agent at a glance, with no WordPress to patch.">
-      <a href="/for-agencies/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">GitCMS for agencies <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <ScaleFrame width={768} height={300} class="mx-auto mt-16"><div class:list={['h-full overflow-hidden', card]}><FleetMock /></div></ScaleFrame>
+  <!-- The three audiences, one per plan -->
+  <Section id="who">
+    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for one person, one team, or every client you run." />
+    <div class="mt-16"><AudienceCards /></div>
   </Section>
 
   <!-- Cost comparator -->
   <Section>
-    <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; you only pay for the dashboard." />
+    <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
     <div class="mt-16"><CostComparator /></div>
   </Section>
 
   <!-- Pricing -->
   <Section id="pricing">
-    <SectionHeading eyebrow="Pricing" icon={Rocket} title="Pay for sites, not seats" description="Unlimited people and agents on paid plans. Bring your own AI; we don’t resell credits." />
-    <div class="mt-16"><FoundingLicenseOffer /></div>
-    <p class="mt-12 flex items-center justify-center gap-2 text-[13px] font-medium text-neutral-500"><span class="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5">Monthly plans · for new sites after {BLACK_FRIDAY.endsDateLabel}</span></p>
-    <div class:list={['mt-4 p-5 sm:p-8', card]}><PricingTable /></div>
+    <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
+      <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
 
   <!-- FAQ -->
@@ -390,4 +429,25 @@ const structuredData = {
   .marquee { animation: a-marquee 36s linear infinite; }
   @keyframes a-marquee { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+  /* Orbit: the ring turns once in 28s. Each arm points out at its angle and
+     carries its tile to the dashed ring (59px from the centre); the tile
+     turns back by the same amount, so the logos stay upright. */
+  .orbit-ring { animation: orbit-turn 28s linear infinite; }
+  .orbit-arm { transform: rotate(var(--angle)) translateY(-59px); }
+  .orbit-tile {
+    translate: -50% -50%;
+    animation: orbit-upright 28s linear infinite;
+  }
+  .orbit:hover .orbit-ring,
+  .orbit:hover .orbit-tile { animation-play-state: paused; }
+  @keyframes orbit-turn { to { transform: rotate(360deg); } }
+  @keyframes orbit-upright {
+    from { rotate: calc(var(--angle) * -1); }
+    to { rotate: calc(var(--angle) * -1 - 360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-ring { animation: none; }
+    .orbit-tile { animation: none; rotate: calc(var(--angle) * -1); }
+  }
 </style>

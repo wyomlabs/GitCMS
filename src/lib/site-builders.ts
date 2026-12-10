@@ -144,7 +144,7 @@ export function getSiteBuilderSyncLine(builder: SiteBuilder) {
  * plus the coding agents whose /agents pages cover the same handoff.
  */
 export function getBuilderDirectoryLinks(): Array<{ label: string; href: string; logo: string }> {
-  const agents = ['claude-code', 'codex', 'cursor'].flatMap((slug) => {
+  const agents = ['claude-code', 'codex', 'cursor', 'antigravity'].flatMap((slug) => {
     const agent = getAgent(slug)
     return agent ? [{ label: agent.name, href: `/agents/${agent.slug}/`, logo: agent.logoPath }] : []
   })

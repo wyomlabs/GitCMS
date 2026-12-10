@@ -1,7 +1,10 @@
+import { ANALYTICS_RELAY_PATH, relayAnalytics } from './analytics-relay'
+import type { RateLimit } from './analytics-relay'
 import { legacyRepoViewerTarget } from './lib/legacy-repo-redirect'
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
+  ANALYTICS_RELAY_RATE_LIMIT?: RateLimit
 }
 
 const APP_ORIGIN = 'https://app.gitcms.dev'
@@ -71,9 +74,24 @@ function withMachineReadableHeaders(requestUrl: URL, response: Response) {
   })
 }
 
+/**
+ * `auto-trailing-slash` sends `/docs` to `/docs/` with a 307. The slash URL is
+ * the permanent address, so make it a 308: search engines then credit it
+ * instead of keeping the slashless URL as a canonical candidate.
+ */
+function permanentTrailingSlashRedirect(url: URL, response: Response) {
+  if (response.status !== 307 || url.pathname.endsWith('/')) return response
+  const location = response.headers.get('Location')
+  if (!location || new URL(location, url).pathname !== `${url.pathname}/`) return response
+  return new Response(response.body, { status: 308, headers: response.headers })
+}
+
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
+    if (url.pathname.startsWith(`${ANALYTICS_RELAY_PATH}/`)) {
+      return relayAnalytics(request, url, env.ANALYTICS_RELAY_RATE_LIMIT)
+    }
     if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.endsWith('.mdx')) {
       const target = new URL(url)
       target.pathname = `${url.pathname.slice(0, -'.mdx'.length)}.md`
@@ -87,7 +105,10 @@ export default {
 
     const assetResponse = withPageHeaders(
       url,
-      withMachineReadableHeaders(url, await env.ASSETS.fetch(request)),
+      withMachineReadableHeaders(
+        url,
+        permanentTrailingSlashRedirect(url, await env.ASSETS.fetch(request)),
+      ),
     )
     if (
       assetResponse.status !== 404

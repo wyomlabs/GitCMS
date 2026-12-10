@@ -23,5 +23,5 @@ const paragraphs = FOUNDER_NOTES[note].map((paragraph) => paragraph.split('**'))
       <p>{segments.map((segment, index) => (index % 2 === 1 ? <strong class="font-semibold text-neutral-900">{segment}</strong> : segment))}</p>
     ))}
   </div>
-  <a href={loginUrl('/')} class="mt-10 inline-flex h-11 items-center gap-2 rounded-xl border border-[#B5D74E] bg-[#DCF986] px-6 text-[14px] font-semibold text-neutral-950 hover:bg-[#d4f47a]">Try it for free <ArrowRight className="size-4" /></a>
+  <a href={loginUrl('/')} class="mt-10 inline-flex h-11 items-center gap-2 rounded-xl border border-[#B5D74E] bg-[#DCF986] px-6 text-[14px] font-semibold text-neutral-950 hover:bg-[#d4f47a]">Try it on your own site <ArrowRight className="size-4" /></a>
 </article>

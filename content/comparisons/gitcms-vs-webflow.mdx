@@ -1,20 +1,22 @@
 ---
-title: 'GitCMS vs Webflow'
-description: 'Webflow is a visual website platform with hosting, a CMS, and AI. GitCMS is the CMS for custom-coded websites you own in Git. Here''s when each fits.'
+title: 'GitCMS vs Webflow (2027): Pricing, Code Ownership & AI'
+description: 'Webflow combines visual design with per-site/seat pricing and $2,500/mo publishing governance. GitCMS runs your coded site in Git with GSC and AI Skills.'
 competitor: 'Webflow'
 category: 'Website builders and traditional CMS'
 cta: 'Keep the code. Give your team the admin Webflow gave you.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 1
 ---
 
-Webflow is the best visual website builder on the market. Designers build responsive sites on a canvas, marketing teams publish through a built-in CMS, and Webflow hosts everything. In 2026 it also calls itself an AI-native website platform, with agents and an MCP integration that lets tools like Claude and Cursor work on Webflow sites.
+**The short verdict:** pick **Webflow** if designers need a visual canvas to build and restyle layouts without touching code and want hosting, forms, and CMS in one platform. Pick **GitCMS** if you build sites in code (or with coding agents) and want full repo ownership, queryable Git collections with zero item caps, built-in GSC/Bing SEO workflows, and review before publish without paying $2,500/mo for Webflow's Team plan.
 
-GitCMS starts from a different place. It assumes the website is **code** — built by a developer or a coding agent, living in a Git repository, and deployed wherever you like — and gives everyone who runs that site an admin: a visual editor, review before publish, and AI agents that draft through the same workflow.
+Webflow is the best visual website builder on the market. Designers build responsive sites on a canvas, marketing teams publish through a built-in CMS, and Webflow hosts everything. Following its 2026 plan consolidation (which finished rolling out to Freelancer and Agency Workspaces in November 2026), Webflow also bundles AI credits, AI SEO/AEO audits, and an MCP integration.
+
+**GitCMS** starts from a different place: it is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 So the real question isn't "which CMS is better." It's whether your website should be a Webflow project or a codebase you own.
 
-## What changed in 2026
+## What changed heading into 2027
 
 For years, choosing Webflow over a custom site was an easy call: building in code was slow and expensive, and Webflow gave designers and marketers a site they could run without developers.
 
@@ -55,9 +57,13 @@ Both products now talk about AI agents, from opposite directions.
 
 Webflow brings agents **into its platform**: AI features in the designer and an MCP integration so external agents can work on Webflow sites under Webflow's model.
 
-GitCMS assumes agents already **build the site in code** and keep working on it. Coding agents edit components in the repo, where developers review pull requests. Content agents like ChatGPT and Claude connect to GitCMS through MCP, draft inside content tasks, and submit for review, and a person publishes. Neither kind of agent needs a proprietary site format to work with.
+GitCMS assumes agents already **build the site in code** and keep working on it. Coding agents edit components in the repo, where developers review pull requests. ChatGPT, Claude, and other MCP clients connect to GitCMS, run reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking), draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own—and GitCMS sells no AI credits.
 
-If your team wants agents to do serious work on the website, a codebase is the format they're best at.
+## Search, SEO, and answer-engine growth
+
+Webflow added AI-driven SEO and AEO site audits powered by workspace AI credits, which is a welcome step for teams staying on Webflow.
+
+GitCMS pairs your actual **Google Search Console and Bing performance data** directly with every page in the editor (with one-link **"Ask client"** GSC onboarding so clients connect without a seat), highlights pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and performs **safe page renames** that automatically rewrite internal links and create redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with zero CMS item caps), it gives custom-coded sites a repeatable weekly growth engine.
 
 ## Feature comparison
 
@@ -87,9 +93,19 @@ If your team wants agents to do serious work on the website, a codebase is the f
       competitor: 'native',
     },
     {
-      category: 'Review before publish',
-      gitcms: 'native',
-      competitor: 'Publishing workflows on Team and Enterprise plans',
+      category: 'Review, previews & scheduling',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      competitor: 'Scheduled CMS publishing on Premium ($25/mo); publishing governance on Team ($2,500/mo)',
+    },
+    {
+      category: 'Collections & limits',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (no item caps)',
+      competitor: 'Up to 40 collections / 20,000 CMS items on Premium ($25/mo); bandwidth caps',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'SEO settings + AI SEO/AEO audits (metered by workspace AI credits)',
     },
     {
       category: 'Client editors',
@@ -103,8 +119,8 @@ If your team wants agents to do serious work on the website, a codebase is the f
     },
     {
       category: 'AI agents',
-      gitcms: 'Bring your own (ChatGPT, Claude, MCP clients); coding agents work in the repo',
-      competitor: 'Built-in AI features and an MCP integration',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Built-in AI features (on workspace AI credits) and an MCP integration',
     },
     {
       category: 'Version history',
@@ -124,18 +140,18 @@ If your team wants agents to do serious work on the website, a codebase is the f
 <PricingCompare
   competitorName="Webflow"
   gitcms={{
-    note: 'Unlimited content edits. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No CMS item caps, no bandwidth overages, no AI credit packs.',
   }}
   competitor={{
-    free: 'Free starter site on a webflow.io domain',
-    paid: 'Site plans from $15/mo billed yearly, plus seats: $39/mo full, $15/mo limited (as of October 2026)',
-    note: 'Reviewers and commenters get free seats. Publishing workflows start on the Team plan at $2,500/mo.',
+    free: 'Free Starter site on a webflow.io domain (50 CMS items, 1 GB bandwidth)',
+    paid: 'Basic $15/mo (no CMS), Premium $25/mo (unified CMS + Business, 20k items), Team $2,500/mo; workspace seats $39/mo full, $15/mo limited — checked December 2026',
+    note: 'Reviewers and commenters are free. Two consecutive months over bandwidth trigger an automatic upgrade; AI features draw on workspace AI credits.',
   }}
 />
 
-Webflow prices a site plan for hosting and CMS, and workspace seats for the people who build and edit. That makes sense for a platform that hosts your site. With GitCMS, hosting stays with your existing provider, and you pay for the admin, not for hosting. See [GitCMS pricing](/#pricing) for the current plans.
+Webflow prices a site plan for hosting and CMS, and workspace seats for the people who build and edit. That makes sense for a platform that hosts your site. With GitCMS, hosting stays with your existing provider, and you pay for the admin, not for hosting. See [GitCMS pricing](/pricing/) for the current plans.
 
-Here's what that adds up to over a year. The chart counts only the Premium site plan, not Webflow's workspace seats, so the Webflow figure is the lowest it can be. Drag the sliders to match your sites and the people who edit them.
+Here's what that adds up to over a year. The chart counts the Premium site plan and a $15 limited seat for each person who edits beyond the first, the cheapest seat that can change content. Full seats cost more. Drag the sliders to match your sites and the people who edit them.
 
 <CostComparator compare="webflow" sites={5} editors={3} />
 
@@ -167,14 +183,27 @@ GitCMS is better when the site is **already code**, or when you'd rather it be.
   <p>For teams that build with coding agents, these are usually the right trades: faster iteration, full ownership, and an admin for the people who run the site.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Webflow to GitCMS
 
-**Designers building and restyling pages visually:** Webflow is the better fit.
+1. **Export code and CMS collections (30 minutes).** Export your static HTML/CSS from Webflow as a visual reference and export every CMS collection as CSV.
+2. **Rebuild in code with a coding agent (3–6 hours).** Give Claude Code, Codex, or Cursor the exported reference and live screenshots to build an Astro or Next.js project—preserving every URL and adding redirects for moved paths.
+3. **Convert CSVs to Markdown collections (30 minutes).** Turn each CMS collection into Markdown/MDX files with frontmatter and move editable page copy out of components with the [make a site client-editable prompt](/prompts/make-site-client-editable/).
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
 
-**Agency building client sites with Claude Code and handing them off:** GitCMS is the better fit.
+## FAQ
 
-**Marketing team that needs new layouts every week without engineering:** Webflow is the better fit.
+### Why does Webflow review-before-publish governance cost $2,500/month?
 
-**Startup whose site is a Next.js or Astro codebase and marketing needs to edit it:** GitCMS is the better fit.
+Webflow's publishing approval workflows and foundational governance sit on its Team plan ($2,500/mo) and Enterprise tiers. Below that, an editor's publish goes live immediately. GitCMS includes review before publish—with approval enforced for teammates, clients, and AI agents—on standard monthly per-site plans.
 
-**AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+### Can GitCMS match Webflow's CMS Collections without a database?
+
+Yes. GitCMS displays your Astro Content Collections or Git folders as filterable, sortable, groupable, inline-editable tables with full-text search and Reference fields across collections—with no 20,000-item ceiling or bandwidth surge upgrades.
+
+### Can I keep using Webflow's editor if I export my Webflow site?
+
+No. Exporting code from Webflow leaves the CMS and visual editor behind. Adding GitCMS on top of your exported and rebuilt repo gives clients a clean visual editor and site-data forms while keeping full ownership of the code.
+
+---
+
+*Research basis: Webflow pricing, May/November 2026 plan consolidation notices, and MCP documentation alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

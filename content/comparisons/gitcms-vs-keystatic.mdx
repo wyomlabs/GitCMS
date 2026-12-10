@@ -1,140 +1,115 @@
 ---
-title: 'GitCMS vs Keystatic'
-description: 'Keystatic is a free, file-based CMS with a TypeScript schema API. GitCMS is a hosted admin with review before publish and AI agents. Here''s when each fits.'
+title: 'GitCMS vs Keystatic (2027): Pricing, Review & MCP'
+description: 'Compare Keystatic (and Keystatic Cloud pricing) with GitCMS on TypeScript schemas, search data, scheduled publishing, review workflows, and governed MCP.'
 competitor: 'Keystatic'
 category: 'Git-based CMS'
-cta: 'Same files-in-Git foundation. A hosted admin for your team, clients, and agents.'
-lastReviewed: '2026-10-28'
+cta: 'Same files in GitHub. Add search data, scheduled publishing, review before publish, and governed MCP.'
+lastReviewed: '2026-12-10'
 order: 15
 ---
 
-Keystatic is one of the best-designed tools in the Git-based CMS space. Built by Thinkmill (the team behind KeystoneJS) and MIT-licensed, it makes Markdown, JSON, and YAML content in your codebase editable through an admin UI, with a TypeScript schema API and a Reader API. It edits your local filesystem during development and GitHub in production. No database, no content API.
+**The short answer:** pick **Keystatic** if developers own the content model and want a free, MIT-licensed TypeScript schema API with local filesystem editing inside Next.js, Astro, or Remix. Pick **GitCMS** if clients, marketers, or AI agents run the site after launch and need Google Search Console and Bing data, scheduled publishing, grouped review before publish, and governed MCP without adding a CMS package to your app.
 
-GitCMS is the CMS for custom-coded and AI-built websites. It shares Keystatic's foundation (content as files in a repo, Git as the backend) but it is built for different people. Keystatic is developer-first: you define the schema in TypeScript and add the admin to your app. GitCMS is a hosted admin you connect to an existing repository, for the clients, marketers, and AI agents who run the site after launch.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-Both are honest tools. The question is whether you want a CMS library inside your codebase, or an admin your team, clients, and agents use without touching it.
+Both tools keep content as plain files in Git with no content database. The split is between a **developer-embedded schema library** and a **Day Two content operations and growth workspace**.
 
-## What changed in 2026
+## What is Keystatic?
 
-Git-based CMSs started as tools for developers who already preferred static sites and Markdown. That audience still exists. But a much larger group now arrives at the same architecture by a different road: they had Claude Code, Codex, or Cursor build the site, and the site naturally lives in Git.
+Keystatic is an open-source (MIT) Git-based CMS created by Thinkmill. Developers define collections and singletons in TypeScript inside their repository, query content with a typed Reader API, and embed the Keystatic admin UI into a Next.js, Astro, or Remix app.
 
-That group doesn't mainly need a nicer way for developers to edit Markdown. They need **Day Two**: a way for clients and marketers to run the site without Git, and a way to review what AI agents change before it goes live. Keystatic is an excellent developer-configured CMS you add to your app. GitCMS is built around that Day Two workflow: a hosted admin you connect to an existing GitHub repo, review before publish, and bring-your-own agents through MCP.
+During development, Keystatic's **local mode** writes directly to your filesystem with no network dependency. In production, **GitHub mode** commits to branches—requiring every editor to have a GitHub account with repo write access unless you connect **Keystatic Cloud**, which handles authentication for non-GitHub editors.
 
 ## The short verdict
 
 <Verdict>
   <VerdictCompetitor title="Keystatic">
-    - You want a developer-configurable CMS with a TypeScript schema API
-    - You want to edit content on your local filesystem during development
-    - Your site is Next.js, Astro, or Remix and you're happy to add the admin to it
-    - You want a free, open-source CMS with an inexpensive optional cloud
+    - Developers want a TypeScript schema API and typed Reader API in code
+    - You want local filesystem editing during development with zero remote service
+    - Your site runs on Next.js, Astro, or Remix and you're fine embedding the admin
+    - You want free open-source tooling (or Keystatic Cloud free for up to 3 users per team)
   </VerdictCompetitor>
   <VerdictGitCMS>
-    - You want to connect an existing site's repo without adding a CMS package to the codebase
-    - Clients or marketers need to edit, and changes should be reviewed before they publish
-    - You want ChatGPT, Claude, or other MCP agents drafting changes people approve
-    - You hand sites off to clients and need per-site access
+    - You want zero CMS packages added to your site's codebase, across any framework
+    - You want Google Search Console and Bing data, a content calendar, and scheduled publishing
+    - Clients and marketers need grouped review before publish, Cloudflare/Vercel draft previews, and safe page renames
+    - You want ChatGPT, Claude, or other MCP agents running reusable AI Skills inside reviewable tasks
   </VerdictGitCMS>
 </Verdict>
 
-## Same foundation, different audience
+## Where the approaches diverge
 
-Both Keystatic and GitCMS store content as files in a Git repo. Both avoid databases and content APIs. The content is portable in both cases: plain files you can move anywhere.
+### Keystatic: developer-configured CMS inside your app
 
-Where they diverge is who they are built for.
+Keystatic shines when engineers want the CMS schema to live alongside application code. You get strong TypeScript validation, clean Markdown/Markdoc/MDX/YAML/JSON output, and fast local editing.
 
-### Keystatic: built for developers
+Where Keystatic stops is Day Two operations:
+- **No editorial review queue.** GitHub mode gives editors a branch picker; reviewing and merging still happens in GitHub pull requests.
+- **No search data, calendar, or scheduling.** Keystatic does not connect to Google Search Console or Bing, does not schedule publishes, and does not track broken internal links or backlinks.
+- **No MCP server or AI workflow.** Coding agents can edit files in your repo, but Keystatic provides no hosted MCP access or governance layer for non-coding AI clients like ChatGPT or Claude.
+- **Framework-bound admin.** Embedding the admin requires a supported framework (Next.js, Astro, Remix) and a Node-capable host for GitHub mode.
 
-Keystatic gives developers a TypeScript API to define content schemas (collections and singletons), a Reader API to query content at build time, and an admin panel that renders from those definitions. The developer assembles the editing experience in code.
+### GitCMS: Day Two publishing and growth without touching your codebase
 
-This is a good model when developers own the content architecture. Keystatic's local mode is excellent: during development, edits land straight on your filesystem. In GitHub mode, editors work on branches through a branch picker and need GitHub accounts with write access, unless you use Keystatic Cloud, which lets team members edit without one.
+GitCMS connects to your existing GitHub repository without installing a CMS package into your app. Run `npx create-gitcms@latest` (or let Claude Code, Codex, or Cursor run it) to generate `.gitcms/` config—even for repositories holding multiple websites.
 
-### GitCMS: built for the people who run the site
+On top of the files, GitCMS runs the full Day Two loop:
 
-GitCMS needs nothing added to the site's code. A coding agent like Claude Code, Codex, or Cursor runs `create-gitcms`, detects your collections, and writes the `.gitcms/` configuration. One repository can hold several websites, each configured separately.
-
-Editors get a **document-style visual editor**: slash commands, drag-and-drop blocks, tables, callouts, and frontmatter as typed form fields. Site data such as menus, footers, and team lists is edited as forms, and only changed values are written back. Invited editors sign in with Google, without a GitHub account, and see only the sites they have access to.
-
-## Review and agents: the Day Two gap
-
-Keystatic gives you branches. GitCMS gives you a review workflow around them:
-
-- **Content board.** Content tasks move through Ideas, Draft, Review, and Published. With review before publish, drafts stay off the live site until approved.
-- **Reviews in the editor.** Inline comments beside the text, changes marked inline, approve or request changes, optional required approval.
-- **Preview deployments (beta).** Reviewers see drafts on Vercel- or Netlify-style preview builds.
-- **Change Requests (alpha).** Clients pin feedback on the live website. It arrives as a GitHub issue, and "Copy prompt" hands it to your coding agent.
-
-Coding agents can edit Keystatic's files directly, and that works with GitCMS too. GitCMS adds a structured path for **content agents**: ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. Keystatic has no MCP server or AI integration layer.
-
-## Content as code
-
-Both tools deliver the core content-as-code benefits:
-
-- **`grep` works.** Search your entire content library with standard dev tools.
-- **`git log` works.** Every content change has a commit, an author, a timestamp, and a diff.
-- **`git blame` works.** Trace any sentence to the person or agent that wrote it.
-- **Deploys are atomic.** Content and code ship together.
-
-This is shared ground, and why both are easier to live with than a database-backed CMS.
+- **Search data beside every page.** Connect Google Search Console (including one-link "Ask client" onboarding that needs no GitCMS seat) and Bing to see queries, striking-distance pages, and indexing status right next to your entries—and turn opportunities straight into planned Ideas.
+- **Calendar, scheduled publishing, and Site Home.** Plan work on a calendar, schedule timezone-aware publishes (with approval enforced so agents can never bypass review), and track what's coming up or overdue from Home.
+- **Grouped review and real previews.** Bundle multi-file content and [site data](/docs/features/site-data/) edits into one [content task](/docs/features/editorial-workflow/) with inline comments, Cloudflare Pages/Workers or Vercel draft previews, and automated build/SEO checks before publishing. Solo builders can switch a site to direct publish at any time.
+- **Content ops at scale.** Filter, sort, group, and inline-edit collection tables; run site-wide Find & Replace; rename pages safely with automatic internal-link rewriting and redirects; and edit Fumadocs, Starlight, or Docusaurus components visually.
+- **Governed MCP + portable AI Skills.** Define team workflows once (or use the 11 built-in SEO Skills) so ChatGPT, Claude, and other MCP clients inspect search data, draft inside reviewable tasks, and wait for a human to approve and publish.
 
 ## Feature comparison
+
+Facts and documentation checked December 10, 2026.
 
 <FeatureTable
   competitor="Keystatic"
   rows={[
     {
       category: 'Content storage',
-      gitcms: 'Markdown, MDX, and data files in Git',
-      competitor: 'Markdown, JSON, and YAML files in Git',
-      note: 'Same model: both store content as files in a repo',
-    },
-    {
-      category: 'Version control',
-      gitcms: 'native',
-      competitor: 'native',
-    },
-    {
-      category: 'Drafts and review',
-      gitcms: 'Content board, reviews in the editor',
-      competitor: 'Branches in GitHub mode',
-      note: 'Keystatic lets editors work on branches; review happens in GitHub',
-    },
-    {
-      category: 'Editor experience',
-      gitcms: 'Document-style visual editor',
-      competitor: 'Admin panel with developer-configured fields',
-    },
-    {
-      category: 'Markdown / MDX support',
-      gitcms: 'native',
-      competitor: 'Markdoc + MDX',
-    },
-    {
-      category: 'Schema definition',
-      gitcms: 'Written by create-gitcms, then the Settings UI',
-      competitor: 'TypeScript schema API (collections + singletons)',
-      note: 'Keystatic has a richer programmatic schema API',
+      gitcms: 'Markdown, MDX, and data files in GitHub',
+      competitor: 'Markdown, Markdoc, MDX, JSON, YAML in Git',
+      note: 'Same foundation: plain files in your repo',
     },
     {
       category: 'Code changes to your site',
-      gitcms: 'None',
-      competitor: 'Keystatic admin and config added to your app',
+      gitcms: 'None (hosted app + .gitcms/ config)',
+      competitor: 'Admin UI and TypeScript config added to your app',
     },
     {
-      category: 'Local development',
-      gitcms: 'not-core',
-      competitor: 'Local mode (edits the filesystem)',
-      note: 'GitCMS works against your GitHub repository',
+      category: 'Search data & SEO checks',
+      gitcms: 'GSC & Bing beside entries, broken-link checks, safe renames',
+      competitor: 'not-core',
+    },
+    {
+      category: 'Drafts, calendar & scheduling',
+      gitcms: 'Grouped tasks, inline reviews, calendar, scheduled publishing',
+      competitor: 'Git branch picker; review happens in GitHub PRs',
+    },
+    {
+      category: 'AI agents & MCP',
+      gitcms: 'Hosted MCP + reusable AI Skills drafting into reviewable tasks',
+      competitor: 'not-core',
+      note: 'Keystatic has no official MCP server',
     },
     {
       category: 'Editors without GitHub accounts',
-      gitcms: 'Google sign-in for invited editors',
-      competitor: 'With Keystatic Cloud',
+      gitcms: 'Google sign-in, site-scoped roles',
+      competitor: 'Via Keystatic Cloud (team-level access)',
     },
     {
-      category: 'AI agent workflow',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; drafts go to review',
-      competitor: 'not-core',
+      category: 'Local filesystem editing',
+      gitcms: 'not-core',
+      competitor: 'Built-in local mode',
+      note: 'Keystatic edits local files directly during dev',
+    },
+    {
+      category: 'Framework support',
+      gitcms: 'Any framework reading Git files (Astro, Next.js, Hugo, 11ty, etc.)',
+      competitor: 'Next.js, Astro, Remix',
     },
     {
       category: 'Open source',
@@ -142,76 +117,79 @@ This is shared ground, and why both are easier to live with than a database-back
       competitor: 'yes',
       note: 'Keystatic is MIT-licensed',
     },
-    {
-      category: 'Vendor lock-in',
-      gitcms: 'Low (Markdown files are portable)',
-      competitor: 'Low (files are portable)',
-    },
   ]}
 />
 
-## Pricing
+## Keystatic Cloud pricing vs. GitCMS
 
 <PricingCompare
   competitorName="Keystatic"
   gitcms={{
-    note: 'Hosted admin with the visual editor, review workflow, and MCP access.',
+    note: 'Hosted monthly per-site plans (Solo, Team, Agency) covering the visual editor, search data, calendar, scheduled publishing, review workflow, and MCP. Try Preview on your own site first.',
   }}
   competitor={{
-    free: 'Free and open source (MIT); Keystatic Cloud free for up to 3 users per team',
-    paid: 'Keystatic Cloud Pro from $10/mo, plus $5/mo per user beyond 3',
-    note: 'As of October 2026. Cloud handles GitHub auth for editors; Pro adds Cloud Images and experimental multiplayer editing.',
+    free: 'Open-source core $0 (MIT); Keystatic Cloud Free: $0 for up to 3 users per team (unlimited teams/projects)',
+    paid: 'Keystatic Cloud Pro: from $10/mo per team (includes 3 users, then $5/user/mo), adding Cloud Images and experimental multiplayer editing',
+    note: 'Checked December 10, 2026 on Keystatic Cloud documentation.',
   }}
 />
 
-Keystatic's core is free, and Keystatic Cloud is free for small teams. For developer-led teams comfortable configuring the CMS in TypeScript, the cost is close to zero.
+How Keystatic Cloud pricing scales by team size:
 
-GitCMS is a paid hosted product. You're paying for the client-facing editor, review workflow, and MCP access; see pricing above.
+| Team setup | Keystatic Open Source | Keystatic Cloud Free | Keystatic Cloud Pro | GitCMS |
+| --- | --- | --- | --- | --- |
+| **1–3 editors (1 team)** | $0 (GitHub accounts required) | $0 (non-GitHub login) | $10/mo (adds Cloud Images) | Solo or Team plan (see [pricing](/pricing/)) |
+| **5 editors (1 team)** | $0 (GitHub accounts required) | Upgrade required | $20/mo ($10 + 2 × $5) | Team plan (per site, not per-seat friction) |
+| **10 editors (1 team)** | $0 (GitHub accounts required) | Upgrade required | $45/mo ($10 + 7 × $5) | Team or Agency plan (see [pricing](/pricing/)) |
+| **5 separate client teams** | $0 (GitHub accounts required) | $0 if ≤3 users/team, no Pro features | $50+/mo (Pro applies per team) | Per-site Agency pricing built for client handoffs |
+
+*Keystatic Cloud pricing checked December 10, 2026. Note that in Keystatic Cloud, every user in a team accesses all projects in that team, so agencies isolate clients into separate teams. Cancelling GitCMS leaves your repository and content untouched.*
+
+## How to switch from Keystatic to GitCMS
+
+Because both tools store plain files in GitHub, switching takes **30 to 60 minutes** without moving your content files:
+
+1. **Map your `keystatic.config.ts` collections (10 min).** Note your collection folders, singletons, media paths, and any Markdoc-specific syntax (standard Markdown/MDX transfers directly).
+2. **Connect the repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and check the detected fields and site data against your Keystatic schema.
+3. **Test one complex entry and preview (10 min).** Edit an entry with nested frontmatter and images in a draft task, verify the Cloudflare/Vercel preview, and check the Git diff.
+4. **Invite editors and connect search data (10 min).** Add clients/marketers via Google sign-in and connect Google Search Console (or send the "Ask client" link).
+5. **Remove Keystatic routes and packages last (15 min).** Once your team publishes cleanly in GitCMS, remove `/keystatic` admin routes and `@keystatic/*` dependencies from your app (replacing any Reader API calls with native framework content loaders if needed).
+
+Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or compare more options in our [Keystatic alternatives](/alternatives/keystatic/) guide.
 
 ## Where Keystatic is genuinely better
 
-Keystatic is the stronger choice when **developers want full control over the CMS**.
-
-- **TypeScript schema API.** Define content models in code with a rich, typed API.
-- **Local mode.** Content edits land on your filesystem during development, no network needed.
-- **Reader API.** Typed, programmatic content access at build time.
-- **Free and open source**, with an inexpensive optional cloud.
-- **Thinkmill pedigree.** A well-built tool from a team that has shipped CMSs for years.
-
-A note on pace: Keystatic's releases have slowed. The last `@keystatic/core` release was 0.6.9 in August 2026, and the repository's last commit was in early October. It works well today; check the repo before betting a large project on new features.
-
-## Where GitCMS is better
-
-GitCMS is better when **the people running the site aren't the developers who built it**.
-
-Keystatic is built for developers to configure. GitCMS is built for clients, marketers, and agents to use:
-
-- **Nothing to add to your app.** A coding agent runs `create-gitcms`, including for repos with several sites.
-- **Review as the product.** Content board, reviews in the editor, preview deployments (beta).
-- **Client access.** Google sign-in, per-site access, and Change Requests (alpha) on the live site.
-- **MCP agents** that draft for review instead of committing directly.
+- **TypeScript schema-as-code and Reader API.** If engineers want typed content schemas and build-time queries defined in TypeScript inside the repo, Keystatic is hard to beat.
+- **Local filesystem mode.** Editing local files with zero internet connection or remote account is great for developer-only workflows.
+- **Zero-cost open source + generous free Cloud.** Up to 3 non-GitHub users per team at $0 on Keystatic Cloud is one of the lowest-cost handoffs available when you don't need review, scheduling, or search data.
+- **MIT license.** Full open-source control over the admin code.
 
 <Tradeoffs>
   <p>Choosing GitCMS over Keystatic is a real tradeoff:</p>
   <ul>
-    <li>Keystatic's TypeScript schema API gives developers deeper control over the CMS configuration.</li>
-    <li>Keystatic's local mode is excellent. GitCMS works against GitHub, not your filesystem.</li>
-    <li>Keystatic is free and open source with an optional cloud. GitCMS is a paid hosted product.</li>
-    <li>If your team is all developers comfortable with an admin panel, Keystatic may be all you need.</li>
+    <li>Keystatic's TypeScript schema API and local filesystem mode give developers deeper code-level control.</li>
+    <li>Keystatic is MIT-licensed and free for small teams (up to 3 users on Keystatic Cloud); GitCMS is a paid hosted product after Preview.</li>
+    <li>If your team is developer-led and happy reviewing content through GitHub pull requests, Keystatic stays lighter and cheaper.</li>
   </ul>
-  <p>For agencies and teams handing a site to non-technical editors, and letting AI agents propose changes, these tradeoffs are usually worth it.</p>
+  <p>Once clients, marketers, or AI agents are running the site every week, GitCMS pays back with zero codebase lock-in, search-guided planning, scheduled publishing, inline review, and governed MCP.</p>
 </Tradeoffs>
 
-## Decision by use case
+## FAQ
 
-**Developer-configured CMS with a TypeScript schema API:** Keystatic is the better fit.
+### Does Keystatic have an MCP server?
 
-**Local-first development with programmatic content access:** Keystatic is the better fit.
+No. Keystatic does not ship an official MCP server for editing content from ChatGPT or Claude. Coding agents can still edit Keystatic's repository files directly on disk, whereas GitCMS provides a hosted MCP server plus portable AI Skills that draft inside reviewable content tasks.
 
-**Developer-only team, free tooling preferred:** Keystatic works great.
+### How much does Keystatic Cloud cost?
 
-**Non-technical editors running a custom-coded website:** GitCMS is the better fit.
+Keystatic's open-source core is free (MIT). Keystatic Cloud is free for up to 3 users per team across unlimited teams and projects. Keystatic Cloud Pro starts at $10/month per team (covering 3 users, plus $5/user/month beyond 3) and adds Cloud Images and experimental multiplayer editing.
 
-**Agency handing a Claude Code or Astro site to a client:** GitCMS is the better fit.
+### Keystatic vs TinaCMS vs GitCMS: how do they differ?
 
-**AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+All three store content in Git. **Keystatic** embeds a TypeScript-configured admin and local mode into Next.js, Astro, or Remix with no GraphQL layer. **TinaCMS** adds a GraphQL data layer and click-to-edit live visual preview beside your rendered page (read [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/)). **GitCMS** stays completely outside your codebase and focuses on Day Two operations: Search Console/Bing data, calendar, scheduled publishing, grouped review, and governed MCP.
+
+### Does switching off Keystatic require migrating my Markdown files?
+
+No. Your Markdown, MDX, YAML, and JSON files stay in your GitHub repository. Only the CMS configuration changes (and if your app used Keystatic's Reader API, you swap those reads to your framework's built-in file or content collection loader).
+
+**Research basis:** Keystatic documentation, Keystatic Cloud pricing docs, and GitHub repository history; GitCMS documentation and v1.5–v1.9 changelogs. Checked December 10, 2026.

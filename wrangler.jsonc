@@ -11,8 +11,18 @@
   ],
   "compatibility_date": "2026-11-30",
   // Workers Builds runs `wrangler preview` for non-main branches, which requires this
-  // block. The site has no bindings beyond assets, so previews need no overrides.
+  // block. Previews send no analytics (see src/lib/analytics.ts), so they need no overrides.
   "previews": {},
+  // Caps the analytics relay (/relay/*) per IP; over the limit it answers 429
+  // without calling PostHog. A browser sends a batch about every 5 seconds.
+  // Its own namespace, apart from the app's relay (734).
+  "ratelimits": [
+    {
+      "name": "ANALYTICS_RELAY_RATE_LIMIT",
+      "namespace_id": "735",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
   "main": "src/worker.ts",
   "assets": {
     "directory": "dist",

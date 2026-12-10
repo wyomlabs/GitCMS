@@ -1,26 +1,28 @@
 ---
-title: 'GitCMS vs WordPress'
-description: 'WordPress runs about 40% of the web. GitCMS gives custom-coded websites the admin WordPress users expect, without a PHP/MySQL stack. Here''s when each fits.'
+title: 'GitCMS vs WordPress (2027): Speed, Security & Client CMS'
+description: 'WordPress runs on PHP, MySQL, and plugins. GitCMS gives custom-coded websites a client editor, review before publish, GSC/Bing data, and AI Skills in Git.'
 competitor: 'WordPress'
 category: 'Website builders and traditional CMS'
 cta: 'The admin WordPress gave you, for a website that stays code.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 4
 ---
 
-WordPress is the most successful CMS ever built. [W3Techs](https://w3techs.com/technologies/details/cm-wordpress) counts it on 39.5% of all websites as of October 2026, with over 77,000 free plugins in its directory and a hosting and agency market around it. If you are reading this, you already know what WordPress is.
+**The short verdict:** stay on **WordPress** if your site relies on WooCommerce, paid memberships, or a heavy plugin stack, or if non-developers build new page layouts visually. Pick **GitCMS** on a custom-coded or AI-built site if you want client-friendly editing, review before publish, queryable Git collections, and built-in GSC/Bing SEO workflows—without patching PHP, MySQL, or plugins.
 
-So the question is not whether WordPress is proven. It is whether you still need it in 2026, when an agent can build the site in code and the only thing missing is an admin.
+WordPress is the most successful CMS ever built. [W3Techs](https://w3techs.com/technologies/details/cm-wordpress) counts it on 39.5% of all websites as of late 2026, with over 77,000 free plugins in its directory and a massive hosting and agency ecosystem. If you are reading this, you already know what WordPress is.
+
+So the question is not whether WordPress is proven. It is whether you still need it heading into 2027, when a coding agent can build the site in code and the only thing missing is an admin and an ongoing SEO workflow.
 
 For many content-heavy sites (marketing pages, blogs, docs, changelogs) WordPress means running a PHP application, a MySQL database, a plugin stack, and a security surface that needs ongoing maintenance. All to serve content that could live as Markdown files in a Git repository.
 
-## What changed in 2026
+## What changed heading into 2027
 
 For two decades, choosing WordPress made sense for one reason: building a custom website in code was slow and expensive, and WordPress gave non-developers a way to run the site.
 
 That trade has flipped. Coding agents like Claude Code, Codex, and Cursor now build custom sites in hours, and designers, growth teams, and agencies iterate on pages directly in code. The result is faster, fully owned, and keeps improving because an agent can keep working on it. WordPress's share of the web is shrinking too: [W3Techs](https://w3techs.com/technologies/history_overview/content_management/all/y) measured it at 43.0% of all websites on 1 January 2026 and 39.5% on 28 October 2026.
 
-What a custom-coded site doesn't come with is **the admin**: a safe place for clients and marketers to change copy, publish posts, update the menu, and review what agents changed. That's Day Two, and for most agencies it's the main thing they still need WordPress for. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+What a custom-coded site doesn't come with is **the admin**: a safe place for clients and marketers to change copy, publish posts, update the menu, and review what agents changed. That's Day Two, and for most agencies it's the main thing they still need WordPress for. GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 ## The short verdict
 
@@ -71,9 +73,20 @@ WordPress is moving here too. WordPress 7.0 added an AI Client and Connectors fo
 The difference is what the agent touches. On WordPress, an agent works through abilities that each plugin chooses to expose, against a live database. On a custom-coded site:
 
 - **Coding agents** (Claude Code, Codex, Cursor) read and edit the actual components and content files, with no API in between.
-- **Content agents** (ChatGPT, Claude, and other MCP clients) connect to GitCMS, read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. GitCMS sells no AI credits; you bring the agent you already use.
+- **Content workflows via MCP** (ChatGPT, Claude, and other MCP clients) connect to GitCMS, run reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking), draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. GitCMS sells no AI credits; you bring the agent you already use.
 
 Every agent edit lands as a Git commit, so you can see exactly what changed and undo it.
+
+## Search, SEO, and answer-engine growth
+
+On WordPress, keeping a site visible to Google, Bing, and AI answer engines usually means bolting on Yoast or Rank Math, a redirect plugin, a broken-link checker, and separate Search Console tabs—adding more plugins to patch and slow down the site.
+
+GitCMS builds that growth loop into the CMS itself:
+
+- **Google Search Console and Bing inside the editor**, with a one-link **"Ask client"** GSC invite so clients connect their property without needing a seat.
+- **Opportunity detection** (*near page one*, *losing clicks*) that turns search signals into **Ideas** on your content board.
+- **Automated SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, plus **safe page renames** that automatically rewrite internal links and create redirects.
+- **Queryable collections without MySQL:** filter, sort, group, inline-edit, and full-text search across titles, paths, fields, and live URLs—and link entries with Reference fields—right on top of Astro Content Collections or Git folders.
 
 ## The plugin and theme ecosystem matters less than it used to
 
@@ -108,9 +121,19 @@ Moving an existing site? Start with the [WordPress to Astro migration prompt](/p
       competitor: 'Post revisions',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks with review before publish',
-      competitor: 'Draft and pending statuses; more via plugins',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Draft, pending, and scheduled statuses; staging/previews via host or plugins',
+    },
+    {
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Posts, pages, and Custom Post Types in MySQL',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Via plugins (Yoast, Rank Math, Redirection, etc.)',
     },
     {
       category: 'Visual editing',
@@ -156,7 +179,7 @@ Moving an existing site? Start with the [WordPress to Astro migration prompt](/p
     },
     {
       category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; coding agents work in the repo',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
       competitor: 'AI Client in core; MCP via the official MCP Adapter plugin',
     },
     {
@@ -172,18 +195,18 @@ Moving an existing site? Start with the [WordPress to Astro migration prompt](/p
 <PricingCompare
   competitorName="WordPress"
   gitcms={{
-    note: 'No CMS server or database to run. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No CMS server, MySQL database, or SEO plugin stack to maintain.',
   }}
   competitor={{
     free: 'Software is free (self-hosted)',
-    paid: 'WordPress.com plans from $4/mo to $45/mo billed yearly (as of October 2026)',
-    note: 'Self-hosted costs depend on hosting, premium plugins, and maintenance time.',
+    paid: 'WordPress.com plans from $4/mo to $45/mo billed yearly — checked December 2026',
+    note: 'Self-hosted costs depend on managed PHP/MySQL hosting, premium plugins, and ongoing maintenance time.',
   }}
 />
 
 WordPress the software is free. Running it is not. Managed hosting, premium plugins, security monitoring, and the hours someone spends on updates all add up, and for agencies they usually turn into a maintenance retainer.
 
-With GitCMS, the site deploys to the host you already use, and there's no CMS server to keep alive. See [pricing](/#pricing) for the current plans.
+With GitCMS, the site deploys to the host you already use, and there's no CMS server to keep alive. See [pricing](/pricing/) for the current plans.
 
 Here's a rough yearly total. The WordPress figures are estimates for a managed host, a few premium plugins, and someone's time on updates. Drag the sliders to match your sites and the people who edit them.
 
@@ -209,9 +232,8 @@ If the real job is publishing pages, posts, docs, and changelogs, and the site i
 
 - Content as files in your repository, with every save a Git commit
 - A visual editor and site data forms clients can use without training
-- Review before publish, with reviews in the editor and preview deployments (beta)
-- [Change Requests](/features/change-requests/) (alpha): clients pin feedback on the live site, and you hand it to Claude Code, Codex, or Cursor
-- AI agents that draft through the same review workflow as people
+- Review before publish, Content Calendar, scheduled publishing, and automatic Cloudflare/Vercel draft previews
+- Built-in GSC/Bing data, SEO and broken-link checks, safe link-rewriting renames with redirects, and 11 starter SEO AI Skills via MCP
 
 No PHP. No MySQL. No plugin updates.
 
@@ -226,14 +248,27 @@ No PHP. No MySQL. No plugin updates.
   <p>For content sites built and maintained with coding agents, these are usually the right trades: a smaller attack surface, a faster site, and an admin for the people who run it.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from WordPress to GitCMS
 
-**Online store, membership site, or a site built on plugins:** WordPress is the better fit.
+1. **Export WordPress content (15 minutes).** Go to Tools → Export in wp-admin to download your WXR XML file, and grab your media library.
+2. **Convert posts and rebuild in code (2–6 hours).** Use the [convert WordPress posts to Markdown prompt](/prompts/convert-wordpress-posts-to-markdown/) and [migrate WordPress to Astro prompt](/prompts/migrate-wordpress-to-astro/) with Claude Code, Codex, or Cursor—preserving every URL and generating redirects for changed paths.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify collections and [site data](/docs/features/site-data/) forms.
+4. **Connect GSC and invite your client (10 minutes).** Send the one-link "Ask client" GSC invite, enable review before publish, and invite the client via Google sign-in.
 
-**Agency rebuilding client sites in Astro or Next.js with Claude Code:** GitCMS is the better fit.
+## FAQ
 
-**Non-technical team that builds new page layouts itself every week:** WordPress is the better fit.
+### Does GitCMS replace Yoast or Rank Math on a custom-coded site?
 
-**Marketing site, blog, and docs where clients edit copy, menus, and posts:** GitCMS is the better fit.
+For day-to-day SEO maintenance, yes. GitCMS surfaces Google Search Console and Bing data beside every entry, runs automated title/description/alt-text/heading/broken-link checks on every draft, rewrites internal links and adds redirects on page renames, and ships 11 starter SEO AI Skills.
 
-**Team that wants AI agents drafting changes with review before publish:** GitCMS is the better fit.
+### Can clients schedule posts and preview drafts without WordPress?
+
+Yes. GitCMS includes a Content Calendar, timezone-aware scheduled publishing (with approval enforced on review sites), and automatic Cloudflare Pages and Vercel draft previews inside every content task.
+
+### When should I stay on WordPress instead of moving to code + GitCMS?
+
+Stay on WordPress if your site runs WooCommerce, paid memberships, or complex dynamic plugins, or if non-technical editors need to design new page layouts visually without a developer or coding agent.
+
+---
+
+*Research basis: W3Techs usage data, WordPress 7.0 & MCP Adapter documentation, PHP security advisories, and GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

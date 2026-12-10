@@ -1,0 +1,28 @@
+---
+import { Quote, Rocket } from 'lucide-react'
+import MarketingLayout from '@/layouts/MarketingLayout.astro'
+import Section from '@/components/site/Section.astro'
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import CtaBand from '@/components/site/CtaBand.astro'
+import FaqList from '@/components/site/FaqList.astro'
+import PricingTable from '@/components/sections/PricingTable.astro'
+import { card } from '@/components/site/styles'
+import { PRICING_FAQS } from '@/lib/site-content'
+import { PRICING_DESCRIPTION, PRICING_HEADING } from '@/lib/positioning'
+import { faqStructuredData } from '@/lib/structured-data'
+---
+<MarketingLayout
+  title="GitCMS Pricing: Flat Per-Site Plans"
+  description="Preview GitCMS on your own site. Save and publish from $15 per site a month; $79 a month covers five client sites. Reviewers and viewers never add to the bill."
+  structuredData={faqStructuredData(PRICING_FAQS)}
+>
+  <Section first>
+    <SectionHeading level={1} eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION} />
+    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
+  </Section>
+  <Section>
+    <SectionHeading eyebrow="FAQ" icon={Quote} title="Pricing questions, answered" />
+    <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={PRICING_FAQS} /></div>
+  </Section>
+  <CtaBand title="Try it on your own site first." description="Connect your repository and look around before you choose a plan. Nothing is migrated, and nothing changes in your repository until you save." />
+</MarketingLayout>
