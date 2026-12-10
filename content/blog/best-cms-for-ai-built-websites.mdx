@@ -1,7 +1,7 @@
 ---
-title: "Best CMS for AI-Built Websites in 2026"
+title: "Best CMS for AI-Built Websites in 2027: The Complete Guide"
 description: |
-  Built your site with Claude Code, Codex, or Cursor? An honest comparison of CMS options for AI-built sites, by who edits, reviews, and where content lives.
+  Built your site with Claude Code, Codex, or Cursor? A complete 2027 guide to choosing a CMS for AI-built websites—covering editing, AI agents, AEO, and growth.
 date: "2026-10-10"
 category: guides
 authors:
@@ -11,131 +11,253 @@ tags:
   - ai-agents
   - claude-code
   - comparison
+  - aeo
+  - mcp
 ---
 
-The best CMS for an AI-built website is one that edits the site you already have instead of making you rebuild it. For most sites built with Claude Code, Codex, or Cursor, that means a Git-based CMS that works on the repository directly. GitCMS is the agent-first CMS for custom-coded and AI-built websites; CloudCannon, TinaCMS, Decap, Keystatic, and Pages CMS are the main alternatives.
+The best CMS for an AI-built website is one that adopts the repository you already have and gives your team, clients, and AI agents one workflow to run and grow it after launch—without rebuilding the site or moving content into a separate database. For most sites built with Claude Code, Codex, or Cursor, that means a Git-based CMS that works directly on your repository. GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository. CloudCannon, TinaCMS, Pages CMS, Keystatic, and Sveltia CMS are the main alternatives.
 
-A disclosure before the list: I build GitCMS. I've tried to say where each tool is stronger, including where it beats GitCMS. Weigh this accordingly, and check pricing on each vendor's site, because it changes often.
+This 2027 guide reflects product capabilities documented as of December 2026.
 
-## Why AI-built websites need a different kind of CMS
+A disclosure before we go deeper: I build GitCMS. I have tried to be blunt about where every tool on this list wins, including where another tool is a better choice than GitCMS. Weigh this accordingly, and verify pricing on each vendor's site, since it changes often.
 
-Coding agents changed what a website is made of. A site generated with Claude Code is not a WordPress theme or a Webflow project. It's a repository: Astro or Next.js components, a few Markdown files, and a deploy on Vercel or Cloudflare.
+## Day One is solved. Day Two is where AI-built websites stall.
 
-That changes the CMS question in three ways:
+In 2024, building a fast custom website meant a week of front-end work or settling for a bloated WordPress theme. By late 2026, a single afternoon with Claude Code, Codex, or Cursor gets you a clean Astro or Next.js repository deployed on Vercel or Cloudflare, with Lighthouse scores near 100 and hosting bills near zero.
 
-1. **The site already exists.** You need a CMS that adopts the repository, not one that asks you to rebuild the site on its platform.
-2. **Content lives in files.** A CMS that moves content into its own database creates a second source of truth your coding agent can't see.
-3. **Agents keep editing.** The same agents that built the site will keep changing it. Someone needs to review those changes, and that someone is often not a developer.
+Then week two arrives, and the same three failure modes show up across almost every AI-built site:
 
-## How to choose
+- **The agency handoff trap.** You ship a sharp Astro site for a client. Three days later they want to change a headline, swap a team photo, or post a case study. They don't know Git, they aren't opening Cursor, and suddenly you're back to doing 15-minute copy-paste tickets—or tempted to go back to WordPress just for the admin screen.
+- **The solo builder stall.** You built your product site in a weekend, launched it, and went back to shipping features. Because publishing a blog post or changelog means opening an IDE, checking frontmatter, optimizing images, and pushing a commit, publishing slips for months.
+- **The unreviewed agent diff.** At startups whose website is code, marketers file engineering tickets for every landing page tweak—or teams point an AI agent straight at the repo and end up with unreviewed copy, broken internal links, or off-brand claims going live on `main`.
 
-Ask these questions before comparing features:
+AI made websites cheap to build. It didn't make them easy to run, or to grow.
+
+A website is never finished. What a team actually needs after launch isn't just a text box that commits Markdown—it's a weekly operating loop that connects what search engines are telling you, what needs to be written or refreshed, who (human or agent) drafts it, and how it gets reviewed and published cleanly.
+
+## Four reasons AI-built sites need a different kind of CMS
+
+A site generated by a coding agent isn't a WordPress database or a Webflow project. It's a code repository: components, Markdown or MDX collections, JSON/YAML/TOML site data, and a Git-triggered deploy. That changes what you should expect from a CMS in four ways:
+
+1. **The site already exists.** You need a CMS that attaches to your existing repository from outside—not one that asks you to rebuild your design inside its proprietary editor or wire a heavy SDK into every route.
+2. **Content lives in files.** Moving content into a vendor's cloud database creates a second source of truth. Your coding agent can no longer read your real copy, refactor a component alongside its content, or keep code and content in the same Git history.
+3. **Humans and AI agents edit the same site.** Clients and marketers want a calm visual editor with zero Git jargon. Meanwhile, your team increasingly uses Claude, ChatGPT, or Codex to draft posts, refresh docs, and update changelogs. Both humans and agents need to follow the same rules: draft, review, publish.
+4. **Launching isn't growing.** Without search performance data, SEO hygiene checks, and a content calendar tied to the files you edit, a custom-coded site quietly goes stale while competitors keep shipping.
+
+## The closed-loop workflow: build, run, grow
+
+Most teams running a custom-coded site today tape together five disconnected tools: Google Search Console in one tab, a spreadsheet or Notion board for the content calendar, ChatGPT or Claude for drafting, a code editor or basic Git CMS for pasting Markdown, and GitHub pull requests for review.
+
+Because nothing talks to anything else, the loop breaks every week. Search insights sit in Search Console unread. Agents draft without knowing your site's voice, schema, or internal links. Non-technical reviewers can't read a Git diff to approve a post.
+
+A modern CMS for AI-built sites closes that loop in five steps:
+
+1. **Search data decides what's next.** Google Search Console and Bing Webmaster Tools sit beside every page, highlighting striking-distance queries, declining traffic, and unanswered questions.
+2. **Work gets a day on the calendar.** Promising updates turn into planned content tasks on a shared board and calendar instead of getting lost in Slack.
+3. **A person or an agent drafts it.** Marketers and clients write visually; connected MCP agents draft inside the same task using your site's schema, editorial rules, and reusable workflows.
+4. **Automated checks and previews catch mistakes.** Before anyone hits publish, the task checks title/meta length, heading order, missing alt text, broken internal links, and links straight to your Vercel or Cloudflare preview deployment.
+5. **A person approves, schedules, and publishes.** One click commits cleanly to Git and deploys through the host you already use.
+
+## What actually makes a CMS ready for AEO and AI search?
+
+One of the fastest-growing questions in search right now is *"what is the best CMS with AEO features?"* and *"which CMS future-proofs websites for AI search engines?"*
+
+Most CMS marketing around "AI" and "AEO" is thin: a vendor drops a "generate with AI" button into a rich-text toolbar and calls it an AI CMS. Flooding a site with generic, ungrounded paragraphs does the opposite of helping you rank in Google or get cited by ChatGPT, Perplexity, or Google AI Overviews.
+
+At the CMS layer, five concrete things actually improve SEO and Answer Engine Optimization (AEO):
+
+### 1. Clean, repo-native HTML and Markdown
+
+Static and hybrid sites built with Astro, Next.js, Hugo, or Eleventy compile plain Markdown and MDX into fast, semantic HTML. There is no database latency, no client-side hydration hiding body copy from crawlers, and no bloated page-builder DOM. Keeping your CMS repo-native preserves that advantage.
+
+### 2. Real search questions surfaced beside the entry
+
+A growing share of Google Search Console impressions now comes from full-sentence, conversational queries—often fanned out by AI assistants looking for a direct, grounded answer. When your CMS pulls Google Search Console and Bing data right next to each entry, editors and agents can see the exact questions a page is already appearing for and answer them directly, instead of guessing keywords in a vacuum.
+
+### 3. On-page and link hygiene baked into editing
+
+AI answer engines and search crawlers both punish sloppy site structure: duplicate titles, skipped heading levels, missing alt text, broken internal links, and 404s left behind when someone renames a slug. A CMS that runs non-blocking SEO checks beside the editor, tracks internal backlinks, and rewrites internal links (and adds redirects) when you rename a page eliminates the quiet technical debt that drags sites down over time.
+
+### 4. Structured entity consistency
+
+Answer engines quote whichever canonical product definition, pricing summary, or spec table they find across your site. Storing shared site data (navigation, positioning, FAQs, team bios, comparison facts) in structured JSON, YAML, or TOML files that non-developers can edit visually keeps your site consistent without hardcoding strings across 30 components.
+
+### 5. Repeatable agent workflows (not one-off prompts)
+
+If three teammates prompt three different chatbots to "refresh this blog post," you get three different structures, invented claims, and AI filler words that readers and answer engines skip. Defining reusable **AI Skills** inside your CMS—for refreshing slipping posts, running on-page checks, turning search questions into sections, and cleaning up filler—ensures every connected agent produces structured, source-grounded copy.
+
+**The honest boundary:** a CMS helps you plan, write, structure, and maintain search-ready pages. It does *not* guarantee rankings or tell you which AI assistants are citing your brand. If you need third-party AI citation monitoring, pair your CMS with a dedicated tracking tool rather than expecting a CMS to fake it.
+
+## How AI agents should (and shouldn't) edit your website
+
+Not every "AI CMS" treats agents the same way. In 2027, there are three distinct models:
+
+| Model | How it works | The catch |
+|---|---|---|
+| **Platform AI buttons** | Built-in text generation inside the CMS editor, usually billed via vendor AI credits. | Locked to one model, disconnected from your real search data, and produces generic copy. |
+| **Direct-commit agents** | A coding agent or raw MCP server commits edits straight to a branch or `main`. | Fast for solo devs, risky for teams—no visual diff for non-engineers, no approval gate, easy to ship broken links or off-brand claims. |
+| **Governed MCP + Skills** | Bring your own agent (Claude, ChatGPT, Codex) over MCP. Agents read search data, follow site skills, and draft inside content tasks. | Requires a review step (when review before publish is enabled), which adds a deliberate human checkpoint before anything goes live. |
+
+For most teams and agencies, the third model is the only one that scales. You keep the agents you already pay for instead of buying marked-up CMS AI credits, agents get full context (collections, schemas, editorial rules, search opportunities), and a human still owns the final approve, schedule, and publish step.
+
+## How to choose a CMS for an AI-built site
+
+Before comparing specific products, answer these seven questions:
 
 | Question | Why it matters |
 |---|---|
-| **Who edits after launch?** | Developers can live in an admin panel or the repo. Clients and marketers need a visual editor with no Git. |
-| **Does the CMS need code in your app?** | Some CMSs add packages, schemas, or routes to your codebase. Others connect to the repository from outside. |
-| **Where does content live?** | In your repository as files, or in the vendor's database behind an API. |
-| **How do AI agents participate?** | Platform AI features, bring-your-own agents over MCP, or not at all. |
-| **Is there review before publish?** | Matters most when clients or agents make changes. |
-| **Who hosts the site?** | Some CMSs include hosting; others work with the host you already use. |
+| **Who edits after launch?** | Developers can work in Git or an embedded schema UI. Clients and marketers need a visual editor with no Git concepts. |
+| **Does it touch your codebase?** | Adding CMS packages, GraphQL layers, or `/admin` bundles creates ongoing maintenance inside an AI-generated repo. |
+| **Where does content live?** | Plain Markdown/MDX/JSON files in your repo, or a vendor's cloud database behind an API. |
+| **How do AI agents participate?** | Platform AI credits, direct-commit MCP, governed MCP with reusable Skills, or none. |
+| **Does it help you grow the site?** | Search Console and Bing data beside entries, SEO/link checks, safe renames, and a content calendar. |
+| **Is there review and scheduling?** | Essential when clients or AI agents draft changes you want previewed and approved before going live. |
+| **Who hosts the site?** | Some CMSs bundle builds and hosting; others work cleanly with Vercel, Cloudflare, or Netlify. |
 
-## The options
+## The options (reviewed for 2027)
 
 ### GitCMS
 
-**Best for:** agencies handing AI-built sites to clients, and companies whose marketing team needs to edit a custom-coded site without engineering.
+**Best for:** agencies handing AI-built sites to clients, solo builders who want a weekly publishing rhythm that sticks, and teams whose marketers and AI agents run and grow a custom-coded site together.
 
-GitCMS connects to an existing GitHub repository and gives your team, clients, and AI agents one place to edit, review, and publish. Content stays as Markdown and MDX files; every save is a commit. Clients and marketers use a visual editor and can sign in with Google. Review before publish is the default, with approvals, inline comments, and a content board. ChatGPT, Claude, and other MCP agents draft through the same workflow, and only people publish.
+GitCMS connects directly to an existing GitHub repository without installing packages, schemas, or `/admin` routes into your app. Content stays as Markdown, MDX, and JSON/YAML/TOML site data; every publish is a real Git commit.
 
-**Where it's weaker:** it edits content, not layout. There's no visual page builder or on-page editing. It doesn't host your site. It connects to GitHub repositories only, and saving and publishing need a paid monthly plan; the Preview plan only lets you look around.
+What sets GitCMS apart in 2027 is bringing the entire **build, run, grow** loop into one workspace:
+
+- **Search data beside every entry:** connect Google Search Console (including a one-link "Ask client" flow so clients connect their own property without needing a GitCMS seat) and Bing Webmaster Tools. See clicks, impressions, indexing status, and striking-distance or declining opportunities right next to each page—and turn opportunities straight into planned tasks.
+- **Visual editing for content, docs, and site data:** clients and marketers sign in with Google, edit Markdown, docs components (Fumadocs, Starlight, Docusaurus), and JSON/YAML/TOML lists visually, and use bulk find-and-replace, saved collection views, SEO checks, internal backlink lists, and safe page renames that rewrite internal links and add redirects.
+- **Bring-your-own AI agents + AI Skills:** connect Claude, ChatGPT, Codex, or other MCP clients with no extra AI credit markups. Site-level editorial rules and reusable **AI Skills** (including built-in SEO workflows like blog refreshes, on-page checks, and internal linking) keep every connected agent aligned.
+- **Review before publish, previews, and scheduling:** drafts live inside grouped content tasks with inline comments, visual diffs against live pages, Cloudflare and Vercel preview deployment links, a content calendar, and scheduled publishing. Agents draft and plan; people approve, schedule, and publish.
+
+**Where it's weaker:** GitCMS edits content and structured data, not page layouts—there is no click-to-edit visual page builder. It does not host your site or track which AI assistants cite your pages. It supports GitHub repositories only (not GitLab or Bitbucket), and saving or publishing requires a paid monthly per-site plan (Solo, Team, or Agency); the Preview plan lets you explore your own site before subscribing.
 
 ### CloudCannon
 
-**Best for:** teams that want one platform for visual editing, builds, and hosting.
+**Best for:** teams that want one vendor for on-page visual editing, builds, and hosting—or whose repositories live on GitLab or Bitbucket.
 
-CloudCannon is the most established commercial Git-based CMS. It supports many static site generators, offers visual editing on the rendered page, and can build and host your site. It now markets itself as visual editing on the stack AI already knows, and its Git workflow suits AI-written code.
+CloudCannon is the most mature commercial Git-based CMS. It supports Astro, Next.js, Hugo, Eleventy, Jekyll, Nuxt, and SvelteKit, pairs Git commits with click-to-edit visual editing on the rendered page via its Bookshop component system, and handles builds and hosting.
 
-**Where it's weaker for this use case:** it's a platform you build around, and it's at its best when it also handles builds and hosting. If your site already deploys on Vercel or Cloudflare and you mainly need client editing and agent review, you'll use a fraction of it.
+**Where it's weaker for this use case:** it's built to be your hosting and build platform. If your AI-built site already deploys on Vercel or Cloudflare and you want Search Console/Bing data, scheduled publishing, and governed MCP agent workflows without paying for a second build pipeline—or stepping up to higher tiers for team review—you'll use only part of what you pay for. See the full [GitCMS vs CloudCannon comparison](/compare/gitcms-vs-cloudcannon/).
 
 ### TinaCMS
 
-**Best for:** developers who want visual editing with live preview and are happy to integrate a CMS into the codebase.
+**Best for:** developers who want live, click-to-edit visual preview beside a React, Next.js, or Astro page and want a GraphQL content layer in code.
 
-TinaCMS is open source and Git-backed, with strong visual editing and a GraphQL data layer. You define a schema in your project and add Tina to the site; Tina Cloud handles authentication and hosted features.
+TinaCMS is open source (Apache 2.0) and Git-backed, with a TypeScript schema and GraphQL API embedded in your project. TinaCloud provides hosted auth and indexing, or you can self-host the backend.
 
-**Where it's weaker for this use case:** it's an integration, not an add-on. Retrofitting it into an existing agent-built site is real work, and you maintain that integration as the site evolves.
-
-### Decap CMS and Sveltia CMS
-
-**Best for:** zero-budget projects with a developer who's comfortable with configuration files.
-
-Decap (formerly Netlify CMS) is free and open source, and proved that Git-based content editing works. You add an admin page and describe collections in a YAML config. Sveltia CMS is a modern, faster drop-in replacement with a much better interface.
-
-**Where they're weaker for this use case:** form-based editing is functional but feels dated to clients. Authentication and setup take some work, and there's no built-in path for AI agents.
-
-### Keystatic
-
-**Best for:** developer-only teams on Astro or Next.js who want schema-as-code.
-
-Keystatic, from Thinkmill, stores content as Markdown, JSON, or YAML in your repository, with a TypeScript schema and an admin UI you mount in your app. It's free and open source, with an optional Keystatic Cloud.
-
-**Where it's weaker for this use case:** it's built for developers to configure. Client-friendly review workflows and agent access aren't its focus.
+**Where it's weaker for this use case:** it's a codebase integration rather than an external add-on. Retrofitting Tina's schema and GraphQL layer into an existing AI-generated repository takes engineering effort and ongoing maintenance, and it doesn't include built-in Search Console/Bing data, a content calendar, or live governed MCP workflows. See [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
 
 ### Pages CMS
 
-**Best for:** small sites that need simple GitHub-based editing for free.
+**Best for:** small GitHub-backed sites that want a free hosted or MIT self-hosted editor with direct commits.
 
-Pages CMS is a free, open-source, lightweight editor for content in GitHub repositories, configured with a single file. It's quick to set up.
+Pages CMS is a lightweight, open-source GitHub editor configured with a `.pages.yml` file. Its December 2026 v3 release added a hosted Pro plan, custom collaborator roles, external S3/R2 storage, AI-assisted `.pages.yml` setup, and a hosted REST API and MCP server for direct commits.
 
-**Where it's weaker for this use case:** it's intentionally minimal. Expect less around review workflows, roles, and AI agents.
+**Where it's weaker for this use case:** it stays focused on editing files rather than running a full Day Two growth loop. Built-in Search Console/Bing data, grouped review tasks, live previews, and scheduled publishing aren't part of the platform yet. See [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+### Decap CMS and Sveltia CMS
+
+**Best for:** zero-budget projects with a developer willing to maintain a `/admin` route and YAML config, or teams hosting repos on GitLab or Forgejo.
+
+Decap (formerly Netlify CMS) pioneered Git-based editing. **Sveltia CMS** is a fast, modern, MIT-licensed drop-in replacement with strong multi-language (i18n) support. With optional **Sveltia CMS Additions**, teams can also self-host a serverless companion service for non-Git user accounts, entry locking, and comments.
+
+**Where they're weaker for this use case:** you own hosting and maintaining the `/admin` bundle, auth flow, and any companion service. Form-based editing feels utilitarian to non-technical clients, and there's no built-in MCP agent workflow or search-data integration. See [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/).
+
+### Keystatic
+
+**Best for:** developer-led Next.js, Astro, or Remix teams that want schema-as-code and zero-network local filesystem editing.
+
+Keystatic (MIT, from Thinkmill) stores content as Markdown, JSON, or YAML in your repo with a TypeScript schema, a typed Reader API, and an embedded admin UI. Keystatic Cloud adds hosted authentication for non-GitHub editors.
+
+**Where it's weaker for this use case:** it embeds into your app and is designed around developer-defined schemas rather than client review workflows, search performance data, scheduled publishing, or AI agent access. See [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/).
 
 ### Newer tools built for AI-built sites
 
-A wave of 2026 products targets the same problem. Some, like OpalSite, focus on clicking to edit elements on the rendered site and committing changes to Git. Others, like VibeMS, attach a self-hosted editor to the generated site and give agents scoped access over MCP. They're young and moving fast. If on-page editing matters more to you than review workflows, they're worth a look.
+A newer crop of products targets AI-generated repos specifically. Tools like OpalSite focus on clicking elements directly on the rendered site and committing text changes back to Git; others like VibeMS attach a self-hosted editor to the repo with scoped MCP access. They're early and evolving quickly. If click-to-edit copy on rendered pages matters more to you than review tasks, search data, and scheduling, they're worth keeping an eye on.
 
-### Or: move the site back to a platform
+## All-in-one AI website builders vs. a repo-native CMS
 
-**Webflow, Framer, and WordPress** remain good answers when the client wants to change layouts and design themselves, or needs plugins for e-commerce and memberships. The cost is giving up the custom web stack: performance, ownership, and the ability to keep improving the site with coding agents.
+A common question from teams starting fresh is: *"Should I just use an all-in-one platform that combines AI website building, CMS, and hosting?"*
+
+Platforms like Webflow, Framer, Wix, or hosted AI app builders (such as Lovable, Bolt, or Replit paired with a hosted database) bundle generation, visual layout editing, and hosting into one product.
+
+That choice makes sense when:
+
+- A client expects to redesign page layouts and drag sections around themselves after launch.
+- The site depends on a heavy plugin ecosystem (like WordPress for complex e-commerce or memberships).
+- Nobody on the team wants to touch a Git repository ever again.
+
+The tradeoff is portability and velocity with coding agents. Once your site lives inside a proprietary builder, you give up clean Git ownership, framework-level performance, and the ability to hand the codebase to Claude Code, Codex, or Cursor for custom features.
+
+If your site was already built in code—or you're migrating an AI-built prototype into a real production site—attaching a repo-native CMS gives you the best of both worlds: developers and coding agents keep the repository, while clients and marketers get a visual CMS.
+
+### Preparing an AI-built repo for a CMS (4 quick steps)
+
+Before connecting *any* Git-based CMS, spend 20 minutes making your repository CMS-ready (your coding agent can do most of this in one prompt):
+
+1. **Move editable copy out of components.** Pull blog posts, docs, case studies, and landing page copy into Markdown/MDX collections or structured JSON/YAML files.
+2. **Standardize frontmatter.** Keep consistent fields across each collection (`title`, `description`, `date`, `authors`, `tags`, cover image).
+3. **Keep media in one predictable folder.** Put images in a single directory (such as `public/images/`) or configure an external S3/R2 media library so editors can browse and reuse assets.
+4. **Separate layout from content.** Let code own the design system and components; let content files own the words, links, and metadata.
+
+For a full walkthrough, see [how to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/).
 
 ## Quick comparison
 
-| | Content stays in your repo | Edits existing repo without code changes | Visual editing for clients | Review before publish | Bring-your-own AI agents | Hosting included |
-|---|---|---|---|---|---|---|
-| **GitCMS** | Yes | Yes | Yes | Yes (default) | Yes (MCP) | No |
-| **CloudCannon** | Yes | Mostly | Yes (on-page) | Yes | Via the Git workflow | Optional |
-| **TinaCMS** | Yes | No (integration) | Yes (live preview) | Paid plans | Limited | No |
-| **Decap / Sveltia** | Yes | Admin page + config | Forms | Decap: yes | Not built in | No |
-| **Keystatic** | Yes | No (integration) | Admin UI | Limited | Not built in | No |
-| **Pages CMS** | Yes | Config file | Forms | Limited | Not built in | No |
-| **Webflow / WordPress** | No | No (rebuild) | Yes | Plan-dependent | Platform AI | Yes |
+| | Content stays in repo | Zero-code setup | Visual editing | Search data & SEO checks | Review & scheduling | Bring-your-own AI agents | Hosting included |
+|---|---|---|---|---|---|---|---|
+| **GitCMS** | Yes | Yes | Yes (content & docs) | Yes (GSC & Bing) | Yes (review + calendar) | Yes (MCP + AI Skills) | No |
+| **CloudCannon** | Yes | Mostly | Yes (on-page) | Basic | Higher plans | Via Git workflow | Optional |
+| **TinaCMS** | Yes | No (integration) | Yes (live preview) | Basic | Paid plans | Roadmap | No |
+| **Pages CMS** | Yes | Config file | Forms / rich text | No | Limited | Yes (Pro MCP, direct commit) | No |
+| **Decap / Sveltia** | Yes | `/admin` + config | Forms | No | Branch workflow | Not built in | No |
+| **Keystatic** | Yes | No (integration) | Admin UI | No | Limited | Not built in | No |
+| **Webflow / WordPress** | No | No (rebuild) | Yes (full layout) | Plugins / add-ons | Plan-dependent | Platform AI | Yes |
 
-"Mostly" and "Limited" are judgment calls based on each product's own documentation and positioning at the time of writing.
+"Mostly," "Basic," and "Limited" are judgment calls based on each product's public documentation as of December 2026.
 
-## My recommendation
+## Which one should you pick?
 
-- **You hand client sites off:** pick a CMS that connects to the repo without code changes and lets you invite clients per site. That's the GitCMS sweet spot. See [how to hand off a Claude Code website](/blog/hand-off-claude-code-website-to-client/).
-- **You want visual on-page editing and hosting in one place:** CloudCannon.
-- **You're a developer who wants deep integration and live preview:** TinaCMS or Keystatic.
-- **You have no budget and a developer on hand:** Sveltia CMS or Pages CMS.
-- **The client wants to redesign pages:** a platform like Webflow, and accept the trade.
-
-Whichever you choose, do the same first step: move the copy clients will edit out of components and into content files. Every Git-based CMS on this list depends on it.
+| Your situation | Best pick | Why |
+|---|---|---|
+| **Agency handing off AI-built client sites** | **GitCMS** | Connects without code changes, Google login for clients, one-link client Search Console setup, review before publish. See [how to hand off a Claude Code website](/blog/hand-off-claude-code-website-to-client/). |
+| **Solo builder whose publishing keeps slipping** | **GitCMS** | Search opportunities surface what to write next, AI Skills draft inside tasks, calendar and scheduled publishing keep cadence going. |
+| **Startup with marketers + AI agents editing code sites** | **GitCMS** | Marketers edit visually, Claude/ChatGPT draft over MCP under shared rules, Cloudflare/Vercel previews + approvals prevent unreviewed publishes. See the [AI and MCP overview](/docs/ai-mcp/ai-overview/). |
+| **Want on-page visual layout editing + hosting in one vendor** | **CloudCannon** | Strongest combination of rendered-page visual editing, Bookshop components, and managed builds. |
+| **Developer-led team wanting TypeScript schemas or GraphQL preview** | **Keystatic** or **TinaCMS** | Schema lives directly in your Next.js or Astro codebase with typed APIs and live local workflows. |
+| **Zero budget with a developer on hand** | **Sveltia CMS** or **Pages CMS** | Free, MIT-licensed, and fast to wire up if you don't need search data, scheduling, or grouped review tasks. |
+| **Client wants to redesign pages themselves** | **Webflow**, **Framer**, or **WordPress** | Better fit when layout freedom matters more than keeping a custom-coded repository. |
 
 ## FAQ
 
-### What is the best CMS for a website built with Claude Code?
+### What is the best CMS with AEO features?
 
-One that works with the repository Claude Code created. If non-developers will edit the site and you want their changes and your agents' changes reviewed before publishing, GitCMS is built for that. If you also want on-page editing and hosting, look at CloudCannon.
+Be skeptical of any CMS claiming automated AEO rankings. At the CMS layer, AEO comes down to clean static HTML/Markdown output, real search-question data from Google Search Console and Bing beside each entry, built-in SEO and internal-link checks, and repeatable agent workflows that enforce direct answers. GitCMS combines those in one workspace and exposes them to connected AI agents via AI Skills; pair it with a dedicated citation tracker if you also want to monitor which AI assistants mention your brand.
 
-### Do I need a headless CMS for an AI-built website?
+### What is the best CMS for a website built with Claude Code or Cursor?
 
-Usually not. A headless CMS moves content into a database behind an API, which adds a second source of truth. For most marketing sites, a Git-based CMS that edits the files your site already builds from is simpler.
+One that works directly on the Git repository Claude Code or Cursor generated—without adding a separate database or rewriting your app. If clients, marketers, or AI agents need to keep updating and growing the site with review before publish, GitCMS is built for that workflow. If you also want hosted builds and click-to-edit page layouts, look at CloudCannon.
 
-### Can AI agents use a CMS directly?
+### Which CMS works best for AI agents like Claude and ChatGPT?
 
-Some CMSs expose content to agents over MCP. In GitCMS, agents like ChatGPT and Claude draft changes inside content tasks and submit them for review, and people publish. More in [how to review AI agent changes before they go live](/blog/review-ai-agent-website-changes/).
+Look for a structured MCP server with review guardrails rather than an unrestricted write API. GitCMS lets you connect Claude, ChatGPT, Codex, or other MCP agents to read search opportunities, follow your site's AI Skills, and draft changes inside content tasks—while only people approve, schedule, and publish. Pages CMS Pro also offers a hosted MCP server for direct commits on simpler sites. More in [how to review AI agent changes before they go live](/blog/review-ai-agent-website-changes/).
 
-### Is WordPress still a good option?
+### Markdown files in the repo vs. a headless CMS for an AI-managed site?
 
-Yes, when the client needs plugins, themes, or full design control. It's a worse fit when the site was built as code and you want to keep improving it with coding agents.
+For most marketing, agency, and documentation sites built with AI, Markdown and MDX files in the repo are simpler and more durable. Coding agents read and edit local files natively, every change stays in Git history, and you avoid syncing a second content database. An API-based headless CMS makes more sense when you're syndicating structured records across mobile apps, storefronts, and multiple frontends. See [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/).
+
+### What is the best CMS for a Next.js or Astro site built with AI?
+
+If your Next.js or Astro site already uses Markdown/MDX files or Content Collections, a Git-based CMS lets you keep that architecture intact. GitCMS connects from outside the repo with zero packages to install; Keystatic and TinaCMS are strong alternatives when developers want schemas defined in TypeScript inside the codebase.
+
+### Which CMS lets editors see search performance data alongside the content?
+
+Most headless and Git-based CMSs leave search analytics in external dashboards. GitCMS integrates Google Search Console and Bing Webmaster Tools directly beside each entry and in collection tables, flagging striking-distance or declining pages so editors and agents can turn them straight into planned tasks.
+
+### How do I migrate an AI-built website to a CMS without rebuilding it?
+
+You don't need to migrate platforms—you just need to separate content from layout inside your existing repo. Have your coding agent move editable text into Markdown/MDX files or JSON/YAML site data, keep images in a shared folder, and connect a Git-based CMS to the repository. Your design, framework, and hosting stay untouched.
+
+### Is WordPress still a good option for an AI-built site?
+
+Yes, when the client needs WordPress plugins, themes, or full visual design control. It's a poor fit when the site was already built in code with Astro or Next.js and you want to keep improving it with coding agents.
