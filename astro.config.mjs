@@ -6,6 +6,22 @@ import tailwindcss from '@tailwindcss/vite'
 import { rehypeCode } from 'fumadocs-core/mdx-plugins'
 import { rehypeTrailingSlash } from './src/lib/rehype-trailing-slash'
 
+/** Sitemap chunk name → path prefix. Each becomes `sitemap-<name>-0.xml`. */
+const SITEMAP_CHUNKS = {
+  blog: '/blog/',
+  changelog: '/changelog/',
+  docs: '/docs/',
+  compare: '/compare/',
+  alternatives: '/alternatives/',
+  glossary: '/glossary/',
+  prompts: '/prompts/',
+  tools: '/tools/',
+  agents: '/agents/',
+  features: '/features/',
+  frameworks: '/git-based-cms-for-',
+  builders: '/cms-for-',
+}
+
 export default defineConfig({
   site: 'https://gitcms.dev',
   output: 'static',
@@ -22,6 +38,15 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // One sitemap per page type: Search Console's Page indexing report
+      // filters by sitemap, so each type gets its own indexed ratio instead
+      // of one blended number. Pages that match no chunk go to `pages`.
+      chunks: Object.fromEntries(
+        Object.entries(SITEMAP_CHUNKS).map(([name, prefix]) => [
+          name,
+          (item) => (new URL(item.url).pathname.startsWith(prefix) ? item : undefined),
+        ]),
+      ),
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/$/, '')
         return !pathname.startsWith('/redesign')

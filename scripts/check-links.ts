@@ -206,7 +206,7 @@ function checkBuild() {
     for (const { index, target } of findLinks(masked)) checkLink(`${rel(file)}:${lineOf(text, index)}`, target)
   }
 
-  const sitemap = walk(DIST, (p) => /sitemap-\d+\.xml$/.test(p))
+  const sitemap = walk(DIST, (p) => /sitemap-(?:[a-z-]+-)?\d+\.xml$/.test(p))
     .flatMap((file) => [...readFileSync(file, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!))
   const listed = new Set<string>()
   for (const loc of sitemap) {
