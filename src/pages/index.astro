@@ -92,8 +92,8 @@ const structuredData = {
         </h1>
         <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href={loginUrl('/')} data-hero-cta data-umami-event="hero-connect" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
-          <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
+          <a href={loginUrl('/')} data-hero-cta data-analytics-placement="hero" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
+          <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
         <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
       </div>
@@ -120,13 +120,13 @@ const structuredData = {
 
   <script>
     // Hero visual A/B: pick the variant from `?hero=` (default: overview)
-    // and tag the CTA click with it, so Umami can compare them.
+    // and tag the CTA click with it, so analytics can compare them.
     const requested = new URLSearchParams(window.location.search).get('hero')
     const variant = requested === 'task' ? requested : 'overview'
     for (const element of document.querySelectorAll<HTMLElement>('[data-hero-variant]')) {
       element.hidden = element.dataset.heroVariant !== variant
     }
-    document.querySelector('[data-hero-cta]')?.setAttribute('data-umami-event-variant', variant)
+    document.querySelector('[data-hero-cta]')?.setAttribute('data-analytics-variant', variant)
   </script>
 
   <!-- Companies -->

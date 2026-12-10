@@ -13,6 +13,8 @@ const RESERVED_ROOT_SEGMENTS = new Set([
   'ssg-logos',
   'tweets',
   'videos',
+  // The analytics relay (see `src/worker.ts`).
+  'relay',
   'agents',
   'alternatives',
   'api',

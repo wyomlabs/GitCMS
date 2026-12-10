@@ -10,7 +10,7 @@ interface Props {
   size?: 'md' | 'sm'
   /** Overlapping logos shown in place of the copy icon, e.g. the agents a prompt is for. */
   logos?: ReadonlyArray<string>
-  /** Umami event for the click, and its `placement` property. */
+  /** Analytics event for the click, and its `placement` property (see `src/lib/analytics.ts`). */
   event?: { name: string; placement?: string }
   class?: string
 }
@@ -25,7 +25,7 @@ const sizes = {
   sm: 'h-8 gap-1.5 rounded-lg px-2.5 text-[12.5px] [&_svg]:size-3.5',
 }
 ---
-<button type="button" data-copy={text} data-umami-event={event?.name} data-umami-event-placement={event?.placement} class:list={['group/copy inline-flex shrink-0 items-center font-medium transition-colors', sizes[size], tones[tone], className]}>
+<button type="button" data-copy={text} data-analytics-event={event?.name} data-analytics-placement={event?.placement} class:list={['group/copy inline-flex shrink-0 items-center font-medium transition-colors', sizes[size], tones[tone], className]}>
   <span class="contents group-data-[copied=true]/copy:hidden">
     {logos
       ? <span class="flex shrink-0 -space-x-2">{logos.map((logo) => <span class="grid size-6 place-items-center rounded-full border border-neutral-200 bg-white"><img src={logo} alt="" class="size-3.5 object-contain" /></span>)}</span>

@@ -1,7 +1,10 @@
+import { ANALYTICS_RELAY_PATH, relayAnalytics } from './analytics-relay'
+import type { RateLimit } from './analytics-relay'
 import { legacyRepoViewerTarget } from './lib/legacy-repo-redirect'
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
+  ANALYTICS_RELAY_RATE_LIMIT?: RateLimit
 }
 
 const APP_ORIGIN = 'https://app.gitcms.dev'
@@ -86,6 +89,9 @@ function permanentTrailingSlashRedirect(url: URL, response: Response) {
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url)
+    if (url.pathname.startsWith(`${ANALYTICS_RELAY_PATH}/`)) {
+      return relayAnalytics(request, url, env.ANALYTICS_RELAY_RATE_LIMIT)
+    }
     if ((request.method === 'GET' || request.method === 'HEAD') && url.pathname.endsWith('.mdx')) {
       const target = new URL(url)
       target.pathname = `${url.pathname.slice(0, -'.mdx'.length)}.md`
