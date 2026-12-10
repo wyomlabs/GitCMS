@@ -144,11 +144,15 @@ For most marketing sites, blogs, and docs in 2027, adopting WordPress or a drag-
 
 ## My recommendation
 
-- **You want to run and grow an AI-built site—with clients, a team, or AI agents:** pick a CMS that connects to your repo without code changes, surfaces Search Console/Bing data beside entries, and keeps humans in charge of approving and scheduling changes. That's the GitCMS sweet spot. See [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/) or the [AI and MCP overview](/docs/ai-mcp/ai-overview/).
-- **You want on-page visual layout editing and hosting from one vendor:** CloudCannon.
-- **You're a developer who wants a TypeScript schema or GraphQL live preview inside the codebase:** TinaCMS or Keystatic.
-- **You have zero budget and a developer on hand:** Sveltia CMS (with Additions if you need non-Git logins) or Pages CMS.
-- **The client wants to redesign pages themselves:** Webflow, Framer, or WordPress—and accept the move off a custom-coded repo.
+| Your situation | Best pick | Why |
+|---|---|---|
+| **Agency handing off AI-built client sites** | **GitCMS** | Connects without code changes, Google login for clients, one-link client Search Console setup, and review before publish. See [how to hand off a Claude Code website](/blog/hand-off-claude-code-website-to-client/). |
+| **Solo builder whose publishing keeps slipping** | **GitCMS** | Search opportunities surface what to write next, AI Skills draft inside tasks, and a calendar with scheduled publishing keeps cadence going. |
+| **Startup with marketers + AI agents editing code sites** | **GitCMS** | Marketers edit visually, Claude/ChatGPT draft over MCP under shared rules, and Cloudflare/Vercel previews + approvals prevent unreviewed publishes. See the [AI and MCP overview](/docs/ai-mcp/ai-overview/). |
+| **Want on-page visual layout editing + hosting in one vendor** | **CloudCannon** | Strongest combination of rendered-page visual editing, Bookshop components, and managed builds. |
+| **Developer-led team wanting TypeScript schemas or GraphQL preview** | **Keystatic** or **TinaCMS** | Schema lives directly in your Next.js or Astro codebase with typed APIs and live local workflows. |
+| **Zero budget with a developer on hand** | **Sveltia CMS** or **Pages CMS** | Free, MIT-licensed, and fast to wire up if you don't need search data, scheduling, or grouped review tasks. |
+| **Client insists on redesigning layouts themselves** | **Webflow**, **Framer**, or **WordPress** | Only when layout freedom or a heavy plugin stack outweighs keeping a custom-coded repo. |
 
 Whichever route you pick, do the same first step: move the copy people will edit out of hardcoded components and into content files or structured site data. Here's a step-by-step guide on [how to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/).
 
