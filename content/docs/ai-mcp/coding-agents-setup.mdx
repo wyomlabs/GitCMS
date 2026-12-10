@@ -31,6 +31,10 @@ See [CLI Onboarding](/docs/getting-started/cli-onboarding/) for flags, and the [
 
 If copy is hardcoded in components, ask the agent to move it into content collections first. See [Make a site client-editable](/prompts/make-site-client-editable/).
 
+The CLI also adds a GitCMS skill to the repository, so agents working in it know which files writers edit, how to link a pull request to a content task, and which branches never to rebase. See [A skill for coding agents](/docs/getting-started/cli-onboarding#a-skill-for-coding-agents).
+
+When a writer hands work off to a developer, GitCMS gives them **Copy prompt for coding agent** with the task's context. Open the pull request with `Closes #<number>` as the prompt says, and the task follows it from **Code ready to review** to live. See [Handing off code work](/docs/features/editorial-workflow#handing-off-code-work).
+
 ## Connect over MCP
 
 All three clients use the GitCMS connector URL and sign in to GitCMS with OAuth:
