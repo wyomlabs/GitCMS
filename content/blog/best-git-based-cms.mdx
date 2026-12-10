@@ -1,7 +1,7 @@
 ---
 title: "7 Best Git-Based CMS Platforms for 2027"
-description: "Compare seven Git-based CMS platforms for 2027 by Git support, client editing, review workflows, AI access, setup and cost. Find the right fit for your site."
-date: "2026-12-01"
+description: "Compare the 7 best Git-based CMS platforms for 2027—GitCMS, CloudCannon, TinaCMS, Keystatic, Pages CMS, Sveltia, and Decap—on editing, previews, SEO, and AI."
+date: "2026-12-10"
 category: guides
 authors:
   - Waishnav
@@ -10,207 +10,188 @@ tags:
   - git-based-cms
   - comparison
   - custom-coded-websites
+  - astro
+  - mcp
 ---
 
-The best Git-based CMS is the one that fits the way your website is already built and the people who will run it. For an agency handing a GitHub-backed site to clients, GitCMS is our pick for a hosted editing and review workflow. CloudCannon is worth evaluating for on-page editing, TinaCMS for React visual editing, Keystatic for typed content models, Pages CMS for lightweight repository editing, and Sveltia CMS or Decap CMS for a self-managed open-source admin.
+The best Git-based CMS is the one that fits the repository you already have and the people (and AI agents) who will run it every week. For agencies, solo builders, and teams running custom-coded or AI-built GitHub sites, **GitCMS** is my pick for a hosted editing, review, and search-guided growth workflow. **CloudCannon** is strongest for on-page visual editing with hosting, **TinaCMS** for React live preview, **Keystatic** for TypeScript schemas in code, **Pages CMS** for lightweight GitHub editing, and **Sveltia CMS** or **Decap CMS** for a free, self-managed open-source admin.
 
-All seven keep published content in Git. The differences are the editor, permissions, integration work, hosting and what happens between saving a change and deploying it.
+All seven keep published content as files in Git. The real differences are zero-code setup, preview environments, permissions, search data, AI agent access, and how much maintenance lands back on developers after launch.
 
-I build GitCMS, so this is a disclosed buyer's guide, not an independent test or a ranking by popularity. I reviewed the products' public documentation on December 1, 2026 for teams choosing a CMS in 2027. Pricing and plans can change; verify them before purchasing.
+A disclosure up front: I build GitCMS. I reviewed each product's public documentation as of December 2026 for teams choosing a CMS heading into 2027, and I've tried to be blunt about where each competitor beats GitCMS. Check pricing on each vendor's site before buying, because plans change often.
 
 ## Best Git-based CMS platforms at a glance
 
-| CMS | Best for | Editor and setup | Pricing model |
+| CMS | Best for | Setup model | Pricing model |
 | --- | --- | --- | --- |
-| GitCMS | Client sites and teams coordinating human and AI edits | Hosted admin for an existing GitHub repository | Monthly plan per site; a Preview plan to look around first |
-| CloudCannon | Agencies needing on-page editing | Visual editor with build and editable-region configuration | Commercial subscription |
-| TinaCMS | React sites needing contextual visual editing | Embedded admin, typed schema and content API | Open-source core; hosted or self-hosted backend |
-| Keystatic | Developer-led Astro and Next.js projects | TypeScript schema and integrated admin | Open-source core; optional Cloud |
-| Pages CMS | Lightweight GitHub editing | Hosted or self-hosted editor with YAML config | Free and paid hosted tiers |
-| Sveltia CMS | Self-managed sites needing backend flexibility | Browser admin and YAML config | Open-source core; optional self-hosted Additions |
-| Decap CMS | Established static-site workflows | Browser admin and configurable Git backend | Open-source core; infrastructure costs vary |
-
-These are recommendations by use case, not scores. A free open-source editor can be the best answer for a personal site; a commercial product can make more sense when the alternative is maintaining dozens of client editing setups.
+| **GitCMS** | Agencies, teams, and solo builders running and growing custom-coded sites | Zero-code hosted workspace for GitHub repos | Monthly plan per site (Solo, Team, Agency); Preview plan to explore |
+| **CloudCannon** | Teams wanting on-page visual editing, builds, and hosting in one place | Repo connection + build & editable-region config | Commercial subscription |
+| **TinaCMS** | React/Next.js teams wanting live contextual visual editing | Embedded admin, TypeScript schema, and GraphQL API | Open-source core (Apache 2.0); TinaCloud or self-hosted backend |
+| **Keystatic** | Developer-led Astro, Next.js, or Remix sites wanting schema-as-code | Embedded admin and TypeScript schema in your app | Open-source core (MIT); optional Keystatic Cloud |
+| **Pages CMS** | Personal or small GitHub sites wanting a lightweight editor | Hosted or self-hosted editor with `.pages.yml` | Free tier + paid hosted Pro plan |
+| **Sveltia CMS** | Self-managed sites needing a fast Decap upgrade, i18n, or GitLab/Forgejo | Self-hosted `/admin` app + YAML config | Open-source core (MIT); optional self-hosted Additions |
+| **Decap CMS** | Existing static sites already running a Decap `config.yml` | Self-hosted `/admin` app + YAML config | Open-source core (MIT); you run auth and hosting |
 
 ## What is a Git-based CMS?
 
-A [Git-based CMS](/glossary/git-based-cms/) lets people edit website content stored as files in a Git repository. Markdown and MDX commonly hold posts and docs; JSON or YAML often hold menus, FAQs and other structured data. The website reads those files through its own framework.
-
-When published changes reach the deployment branch, the site's existing build or deployment pipeline can update the live website. Individual products differ in how they handle drafts, branches, approval and authentication.
+A [Git-based CMS](/glossary/git-based-cms/) lets editors update website content stored as plain files in a Git repository—usually Markdown or MDX for posts and docs, and JSON, YAML, or TOML for menus, FAQs, and site settings. Your framework reads those files directly, and every publish becomes a real commit that triggers your existing Vercel, Cloudflare, or Netlify deploy.
 
 ![Architecture diagram contrasting repository-backed content and Git history with a separate API-based content service](/images/blog/git-based-cms-vs-headless-cms/architecture-comparison.webp)
 
-A Git-based CMS can also be headless: headless simply means the content system is separate from presentation. Some Git-based tools expose an API, and some use a backend for authentication or indexing. The defining feature is that Git holds the published content, not that the entire product runs without a server.
+A Git-based CMS is still headless—the content editor is decoupled from presentation—just without a separate cloud database to pay for or sync. If you're still weighing file-based content against an API-backed database CMS, read [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) first.
 
-If you're still deciding between file-based and database-backed content, read [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) first. The rest of this guide assumes Git-backed content is a reasonable fit for your site.
+## The 7 best Git-based CMS platforms for 2027
 
-## The seven best Git-based CMS platforms
+### 1. GitCMS — for running and growing custom-coded sites with clients and AI agents
 
-### 1. GitCMS — for client handoff and editorial review
+**Best for:** agencies handing off custom-coded or AI-built sites, solo builders who want publishing to stick, and teams coordinating marketers and AI agents in one repo.
 
-**Best for:** agencies, freelancers and startup teams running existing custom-coded websites.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+Instead of adding CMS packages, GraphQL layers, or `/admin` routes to your app, GitCMS connects to GitHub from outside. Clients sign in with Google, edit Markdown, docs components (Fumadocs, Starlight, Docusaurus), and JSON/YAML/TOML site data visually, and work across multi-site or localized (i18n) setups without touching Git.
 
-Instead of putting an admin route or content API inside every website, GitCMS connects to GitHub and exposes configured collections, content files and site data. Clients can use Google sign-in; the framework can keep reading local content. A coding agent or the onboarding CLI can help configure the repository.
-
-The distinguishing workflow is a Content Task. Consider launching a new service: the team needs to change a homepage headline, add a service page, update a navigation item and write an announcement. Those edits can live together in one task rather than four unrelated changes.
+The core unit of work is a **Content Task**. Launching a new feature might require updating a homepage section, adding a docs page, tweaking navigation, and drafting a changelog—all grouped into one task with inline comments, visual diffs against live pages, and Cloudflare or Vercel preview deployment links.
 
 ![GitCMS review interface showing proposed edits, inline comments and approval controls](/images/docs/screenshots/review-inline-comments-approval.webp)
 
-On review-mode sites, tasks can be drafted and submitted for review. Configure required approval if you need it; it is not on by default, and owners or admins can override it. Solo builders can use direct publishing. MCP clients can work with configured content and submit tasks for review; publishing remains a human-controlled action through GitCMS. The same workspace has a content calendar with scheduled publishing, and shows each page’s search data from Google Search Console and Bing beside its editor.
+What separates GitCMS from file-only Git editors in 2027 is the full **build, run, grow** loop:
 
-**Strengths:** hosted editing, site-scoped access, optional review, multi-entry tasks and content-agent access without adding a content-delivery API to your website.
+- **Search data beside every entry:** connect Google Search Console (including a one-link "Ask client" flow so clients don't need a seat) and Bing Webmaster Tools to spot declining or striking-distance pages and turn them into planned tasks.
+- **On-page SEO checks and safe renames:** catch title/description issues, missing alt text, heading gaps, and broken internal links right in the editor, and rename pages while automatically rewriting internal links and adding redirects.
+- **Content calendar and scheduled publishing:** plan work on a calendar, track what's due from Home, and schedule approved tasks to publish on a set date and time.
+- **Bring-your-own AI agents + AI Skills:** connect Claude, ChatGPT, Codex, or other MCP clients with no extra AI credit markups. Site-level editorial rules and reusable **AI Skills** (like blog refreshes, on-page checks, and internal linking) keep every agent aligned. With review before publish enabled, agents draft and plan—people approve, schedule, and publish. Solo builders who want speed can also use direct publishing.
 
-**Tradeoffs:** a paid monthly plan per site, GitHub only, no website hosting or arbitrary on-page layout editing. Hardcoded content may need to be extracted into manageable files first.
+**Tradeoffs:** paid monthly plan per site (Solo, Team, or Agency; the Preview plan lets you explore on your own site first), GitHub only (no GitLab or Bitbucket), no website hosting, no click-to-edit visual page builder, and no AI-assistant citation tracking.
 
-[See setup requirements](/docs/getting-started/quick-start/) and [how the editorial workflow works](/docs/features/editorial-workflow/).
+[See the quick-start guide](/docs/getting-started/quick-start/) or read [how editorial workflows work](/docs/features/editorial-workflow/).
 
-### 2. CloudCannon — for editing the rendered website
+### 2. CloudCannon — for on-page visual editing and all-in-one hosting
 
-**Best for:** agencies and teams whose editors want to see the actual page while making changes.
+**Best for:** agencies and teams that want click-to-edit visual page building on the rendered site, managed builds, and GitLab or Bitbucket support.
 
-CloudCannon offers visual, content, data and source editing interfaces. Its visual editor works with pages produced by the site's build, and developers configure the regions and components that should be editable. It supports repository connections through GitHub, GitLab and Bitbucket.
+CloudCannon is the most established commercial Git-based CMS. It supports Astro, Next.js, Hugo, Eleventy, Jekyll, Nuxt, and SvelteKit across GitHub, GitLab, and Bitbucket. Its visual editor renders your actual site and lets editors click directly on page elements or assemble layouts using its Bookshop component system, while handling builds and hosting under one roof.
 
-Branching workflows can let teams work on a separate version of the site before merging changes. This is particularly valuable when layout composition and page preview are more important than a simple document editor.
+**Tradeoffs:** it works best when it owns your build pipeline and hosting. If your site already deploys cleanly on Vercel or Cloudflare and you mainly want Search Console/Bing data, scheduled publishing, and governed MCP agent workflows without paying for a second build platform—or jumping to higher tiers for team review—you'll pay for features you don't need.
 
-**Strengths:** on-page editing, support for multiple Git providers, integrated build and publishing tools.
+Read [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) or explore [CloudCannon alternatives](/alternatives/cloudcannon/).
 
-**Tradeoffs:** commercial plans, framework-specific setup for visual editing, and a successful build configuration. Verify which branching features the selected plan includes.
+### 3. TinaCMS — for React live preview and a GraphQL content layer
 
-Read [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) for the difference between an integrated site platform and a hosted editorial interface.
+**Best for:** developer teams on React, Next.js, or Astro who want live click-to-edit preview wired straight into their components.
 
-### 3. TinaCMS — for React and contextual visual editing
+TinaCMS is an open-source (Apache 2.0) Git-backed CMS that adds a TypeScript schema, a GraphQL content API, and an in-context visual editor inside your project. You can connect to TinaCloud for managed auth and indexing, or self-host the backend with your own auth and indexing database.
 
-**Best for:** developers who want typed content schemas and real-time visual editing in React.
-
-TinaCMS is an open-source toolkit that stores content in files and offers a content API for querying those files. Its React visual editing lets the preview update while editors change content. Teams can use TinaCloud or operate a self-hosted backend; hosted plans include different levels of editorial workflow.
-
-This is a useful architecture when content and the rendered component need to stay in close contact. You can model a page as structured content rather than an unrestricted Markdown document.
-
-**Strengths:** contextual editing, typed configuration, Git-backed content, hosted editorial capabilities.
-
-**Tradeoffs:** application integration and a content API add development work. Self-hosting requires operating a backend, and the available features differ from the managed service. Check the plan before relying on branch-based review.
+**Tradeoffs:** it's a codebase integration, not an external add-on. Wiring Tina's schema and GraphQL layer into an existing site takes engineering work and ongoing maintenance, self-hosting means operating a backend, and it doesn't include built-in Search Console/Bing data, a content calendar, or live governed MCP workflows.
 
 Read [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/) and [TinaCMS alternatives](/alternatives/tinacms/).
 
-### 4. Keystatic — for typed schemas and local development
+### 4. Keystatic — for TypeScript schemas and zero-network local editing
 
-**Best for:** developers building with Astro, Next.js or Remix who want content editing integrated into the application.
+**Best for:** developer-led Astro, Next.js, or Remix projects that want schema-as-code and local filesystem editing during development.
 
-Keystatic defines fields and collections in TypeScript. Its local mode writes to the filesystem, while GitHub mode lets editors work with remote repository content and choose branches. Keystatic Cloud simplifies GitHub authentication and offers optional cloud features.
+Keystatic (MIT, from Thinkmill) defines collections and singletons in TypeScript inside your repo, exposes a typed Reader API, and mounts an admin UI in your app. Local mode writes directly to disk with zero remote dependency; GitHub mode commits to branches, and Keystatic Cloud adds hosted login for editors without GitHub accounts.
 
-A developer can keep the content model and application code together, then give an editor an admin interface for those fields. This is appealing when the team wants the editor to be part of the project.
+**Tradeoffs:** you embed and maintain the admin inside your application, and it's built around developer-configured schemas rather than client review workflows, search performance data, scheduled publishing, or AI agent access.
 
-**Strengths:** typed content modeling, local editing, GitHub integration and open-source core.
+Read [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) or compare [Keystatic alternatives](/alternatives/keystatic/).
 
-**Tradeoffs:** the team maintains the admin and configuration in its application. Check format support for Markdoc or custom components when migrating, and evaluate branch review and authentication in the intended deployment. Cloud pricing is not quoted here because the current paid rates were not independently confirmed.
+### 5. Pages CMS — for a lightweight GitHub file editor
 
-Read [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) or compare [Keystatic alternatives](/alternatives/keystatic/) for a different editing workflow.
+**Best for:** personal sites and small GitHub projects that want a free hosted or MIT self-hosted editor configured with one YAML file.
 
-### 5. Pages CMS — for a lightweight GitHub editor
+Pages CMS maps collections, single files, and media folders via `.pages.yml`. Its December 2026 v3 release expanded beyond the free tier with a hosted Pro plan ($29/repo/month), custom roles, external S3/R2 storage, AI-assisted config setup, and a hosted REST API and MCP server for direct commits.
 
-**Best for:** personal sites and teams wanting a small setup with a hosted or self-hosted editor.
+**Tradeoffs:** it stays a straightforward file editor rather than a Day Two growth workspace. Grouped review tasks, staging previews, scheduled publishing, and Search Console/Bing data aren't part of the workflow yet.
 
-Pages CMS maps files and fields using a YAML configuration. It supports email collaborators on the hosted service and can edit content and media in GitHub. Its hosted product now includes REST and MCP access, so it is no longer accurate to describe it as an editor with no AI integrations.
+Read [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/) and [Pages CMS alternatives](/alternatives/pages-cms/).
 
-The Free tier can be enough for small projects. The hosted Pro tier is listed at US$29 per project per month, with granular roles, storage and higher integration allowances. Check the billing model against your repository structure and current needs.
+### 6. Sveltia CMS — for a fast open-source admin, strong i18n, and GitLab/Forgejo
 
-**Strengths:** compact setup, open-source core, hosted free tier and content-access integrations.
+**Best for:** developers who want a free, modern, MIT-licensed drop-in upgrade from Decap CMS—especially on GitLab, Gitea, or Forgejo, or for multi-language sites.
 
-**Tradeoffs:** advanced roles and branch restrictions are plan-dependent. If you need a review of a launch-sized group of changes, verify how your branch and approval workflow will work rather than assuming every edit becomes a Content Task.
+Sveltia CMS runs as a fast browser-based admin using Decap-compatible `config.yml` files, with strong i18n support and branch-based editorial workflows. With optional **Sveltia CMS Additions**, you can also self-host a serverless companion service for non-Git user accounts, entry locking, presence, and comments. (Note: Sveltia's documented MCP server helps coding assistants read Sveltia's docs for setup—it isn't an authenticated MCP server for editing your site's entries.)
 
-See [Pages CMS alternatives](/alternatives/pages-cms/) for the latest hosted feature comparison and migration considerations, alongside [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+**Tradeoffs:** you deploy and maintain the `/admin` bundle, OAuth flow, and any Additions service yourself, form-based editing feels utilitarian to non-technical clients, and there's no built-in search data or content-editing MCP workflow.
 
-### 6. Sveltia CMS — for open-source editing and Git backend choice
+Read [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/) and [Sveltia CMS alternatives](/alternatives/sveltia-cms/).
 
-**Best for:** developers who want a modern browser admin, flexible Git backends and editorial workflow.
+### 7. Decap CMS — for established static-site workflows
 
-Sveltia CMS uses a configuration-driven interface and supports editorial workflow on compatible Git backends, including GitHub and GitLab. Its optional self-hosted Additions service extends collaboration with team roles, entry locking and comments.
+**Best for:** teams that already have a working Decap `config.yml` and editors who know it.
 
-Sveltia also documents a remote MCP server for helping coding assistants understand its documentation. This is useful for setting up collections, but should not be confused with an authenticated server that edits your website's actual entries.
+Decap CMS (formerly Netlify CMS) proved Git-based editing works. With compatible GitHub backends, its editorial workflow opens pull requests for unpublished entries, and it supports multiple Git providers.
 
-**Strengths:** open-source core, backend flexibility, editorial mode and optional team features.
-
-**Tradeoffs:** you deploy and maintain the admin and any additional collaboration service. Authentication and workflow availability depend on the chosen backend.
-
-See [Sveltia CMS alternatives](/alternatives/sveltia-cms/) for the current Additions features and migration considerations, alongside [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/).
-
-### 7. Decap CMS — for established open-source editorial workflows
-
-**Best for:** developers comfortable configuring a static admin and authentication.
-
-Decap CMS, formerly Netlify CMS, uses a browser admin and YAML configuration. With compatible GitHub backends, editorial workflow creates pull requests for unpublished entries. It also documents several other Git backends; individual workflow features vary.
-
-If your site already has a Decap configuration and editors understand it, replacing it may create work without improving the workflow. It remains a practical way to manage a collection of static content files.
-
-**Strengths:** open-source core, established configuration model, configurable widgets and editorial mode.
-
-**Tradeoffs:** authentication, admin hosting and preview customization need attention. Open-source software can still carry infrastructure and maintenance costs.
+**Tradeoffs:** authentication proxies, admin hosting, and preview templates take maintenance, and the UI feels dated next to newer options. If you're starting fresh on an open-source browser admin, Sveltia CMS is usually the better starting point.
 
 Read [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/) and [Decap CMS alternatives](/alternatives/decap-cms/).
 
-## Compare the workflows, not just the feature lists
+## Compare the workflows, not just the checkboxes
 
-| Requirement | Options to shortlist | What to test |
+| Workflow requirement | Best options to shortlist | What to test before committing |
 | --- | --- | --- |
-| Editors should not need Git credentials | GitCMS, CloudCannon, hosted Pages CMS, TinaCloud, or Sveltia with Additions | Invite one client and test their actual permissions |
-| Review before production | GitCMS, CloudCannon, TinaCMS, Decap, Sveltia | Draft, request feedback, revise and publish on the chosen plan/backend |
-| Click and edit on a rendered page | CloudCannon, TinaCMS | Preview an actual page with your framework and components |
-| Typed schema and local editing | Keystatic, TinaCMS | Add a required field and check validation |
-| GitLab support | CloudCannon, Decap, Sveltia | Verify backend-specific features |
-| Direct content access from MCP | GitCMS, hosted Pages CMS | Check allowed operations, scope and publishing permissions |
-| Minimize software costs | Pages CMS Free, Decap, Sveltia, Keystatic core | Include authentication, hosting, maintenance and editor setup |
+| **Non-technical clients (no Git login)** | GitCMS, CloudCannon, hosted Pages CMS, TinaCloud, Sveltia + Additions | Invite one real client and watch them edit and save |
+| **Grouped review & staging previews** | GitCMS (Vercel/Cloudflare previews), CloudCannon, TinaCMS | Draft a multi-page update, inspect the preview, and approve |
+| **Search data, SEO checks & calendar** | GitCMS (GSC & Bing + scheduled publishing) | Connect Search Console and check how editors find pages to refresh |
+| **Click-to-edit on rendered pages** | CloudCannon, TinaCMS | Test with your real framework components, not a starter template |
+| **Docs-as-code & multi-language (i18n)** | GitCMS (Fumadocs/Starlight/Docusaurus + i18n), Sveltia CMS (i18n) | Edit a tabbed/callout docs page and check clean MDX output |
+| **AI agents over MCP** | GitCMS (governed MCP + AI Skills), hosted Pages CMS Pro (direct-commit MCP) | Check whether agents can publish unreviewed or must draft in tasks |
+| **GitLab, Bitbucket, or Forgejo** | CloudCannon, Sveltia CMS, Decap CMS | Verify whether editorial/branch workflow works on your exact host |
+| **Zero software subscription** | Sveltia CMS, Pages CMS Free, Keystatic core, Decap CMS | Factor in auth setup, hosting, and ongoing developer maintenance |
 
-The list is not exhaustive; not listing a feature for a product does not imply it lacks that feature. It highlights documented reasons to shortlist the options. A useful trial involves your repository, one real editor and one real change, rather than an empty starter project.
+## Best Git-based CMS for Astro, Next.js, and technical docs
 
-## Which Git-based CMS is best for Astro and Next.js?
+### Astro
 
-For Astro, begin with the content model you already use. [Astro content collections](https://docs.astro.build/en/guides/content-collections/) support local content loaders and schema validation. A CMS that writes Markdown or MDX should preserve the paths, frontmatter and fields expected by those collections.
+Start with [Astro content collections](https://docs.astro.build/en/guides/content-collections/) and pick a CMS that respects your existing folder structure and Zod schemas without forcing a wrapper.
 
-GitCMS is a good fit for Astro sites whose clients need a separate hosted editor. Keystatic is a strong option when developers want a TypeScript schema and app-integrated admin. Pages CMS, Decap and Sveltia fit configuration-driven editing. CloudCannon is worth evaluating for on-page editing.
+- **GitCMS** fits best when clients, marketers, or AI agents need a hosted workspace with zero packages added to the Astro repo. See [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/) and the [Astro onboarding guide](/docs/getting-started/frameworks/astro/).
+- **Keystatic** is strong when developers own the site and want TypeScript schemas inside the project.
+- **CloudCannon** fits when editors need on-page visual component editing.
+- **Sveltia CMS** and **Pages CMS** work well for lightweight, config-driven personal Astro sites.
 
-For Next.js, the same file-based pattern works for sites that read local content; TinaCMS is particularly worth testing when the site uses React and needs contextual editing. Next.js projects with complex application data may still need a separate database or API-based CMS for that data.
+### Next.js
 
-Read the [Astro onboarding guide](/docs/getting-started/frameworks/astro/), [Next.js onboarding guide](/docs/getting-started/frameworks/nextjs/) and [how to let clients edit Astro sites](/blog/let-clients-edit-astro-site/).
+If your Next.js site stores marketing pages, blogs, or docs in Markdown/MDX files, **GitCMS** connects without touching your app router or build. **TinaCMS** and **Keystatic** are the main alternatives when you want React live preview or typed local schemas inside the codebase. See the [Next.js onboarding guide](/docs/getting-started/frameworks/nextjs/).
 
-## How to choose a Git-based CMS for your website
+### Technical documentation (Fumadocs, Starlight, Docusaurus)
 
-Before installing another dependency, run through this decision sequence:
+Docs-as-code teams usually outgrow raw Markdown editors the moment non-engineers need to edit callouts, tabs, steps, or cards without breaking MDX syntax. **GitCMS** renders Fumadocs, Starlight, and Docusaurus components as visual blocks while preserving exact MDX formatting, pairs drafts with Cloudflare/Vercel staging previews, and catches broken internal links before merge.
 
-1. **Where does the content live?** If it is already Markdown or structured data in a repository, keep that format where possible. If the copy lives in React or Astro components, separate the editable parts first.
-2. **Who edits it?** A developer can use an integrated admin or even a local editor. A client should be able to sign in, find a field and publish without learning branches.
-3. **Who approves changes?** Decide if direct publishing is acceptable or if every proposed change must be reviewed. Check whether the CMS actually enforces your desired policy.
-4. **Does the team need to edit design?** Changing a headline is not the same as rearranging a page. Test on-page editing if layout is a requirement.
-5. **How does it deploy?** Make sure a published commit reaches the branch your host builds, and preview failures are visible.
-6. **What will it cost to maintain?** Count CMS subscriptions, authentication, hosting, developer configuration, builds and the time spent helping editors.
+## Which Git-based CMS should you pick in 2027?
 
-Do not forget localization, image paths, custom MDX components and schema validation. A CMS can support Markdown without supporting every extension your project uses.
+| Your situation | Best pick | Why |
+| --- | --- | --- |
+| **Agency handing custom-coded or AI-built sites to clients** | **GitCMS** | Zero code changes, Google sign-in, one-link client Search Console setup, review before publish, and Vercel/Cloudflare previews. |
+| **Team running blogs, docs, or marketing sites with AI agents** | **GitCMS** | Search Console/Bing data beside entries, reusable AI Skills over MCP, content calendar, and scheduled publishing. |
+| **Solo builder whose publishing keeps slipping** | **GitCMS** | Search opportunities show what to write next, agents draft inside tasks, and scheduling keeps a steady cadence. |
+| **Need on-page visual layout editing + managed hosting** | **CloudCannon** | Strongest combination of rendered-page editing, Bookshop components, and multi-Git hosting. |
+| **Developer-led React/Astro team wanting schemas in code** | **Keystatic** or **TinaCMS** | Typed schemas, local workflows, and (with Tina) live contextual preview inside the app. |
+| **Zero budget with a developer on hand (or GitLab/Forgejo)** | **Sveltia CMS** or **Pages CMS** | Free, MIT-licensed, and fast to set up when you don't need search data, scheduling, or grouped review. |
 
-## Is a free Git-based CMS enough?
+Whichever you pick, test it on your real repository with one real editor and one real update—not a blank starter template. If you want to try GitCMS on your own repo first, start with the [quick-start guide](/docs/getting-started/quick-start/) or browse the full [CMS comparison directory](/compare/).
 
-Often, yes. A developer maintaining a personal blog can use an open-source admin or a free hosted tier and commit edits directly. It is a good way to avoid paying for workflows that are not needed.
+## FAQ
 
-For client sites, compare operating cost rather than the subscription price alone. An editor who repeatedly needs help with authentication, previews or failed builds consumes developer time. Conversely, if you already have a reliable open-source setup, adding a commercial subscription may not improve anything.
+### What are the best Git-based CMSs for Astro?
 
-Use one real client handoff as your benchmark. Record how long setup takes, whether editors can make a change without assistance, and how a rejected draft is handled.
+**GitCMS** is the strongest hosted option if clients, marketers, or AI agents will edit your Astro Content Collections without installing CMS packages in your repo. **Keystatic** is great for developer-owned Astro sites that want TypeScript schemas in code, **CloudCannon** for on-page visual editing, and **Sveltia CMS** or **Pages CMS** for free config-based editing.
 
-## Can AI agents edit a Git-based CMS?
+### Which headless CMS offers the best Git branching and preview workflows?
 
-Yes. Coding agents can edit local content files if they have access to the repository and understand the schema. Some CMSs, including GitCMS and hosted Pages CMS, also expose content operations through MCP.
+Look for a CMS that pairs branch-backed drafts with real preview deployments rather than a rough Markdown preview. **GitCMS** groups multi-page updates into Content Tasks with inline review, visual diffs, and automatic Cloudflare and Vercel preview links. **CloudCannon** also offers strong branching and staging previews when it handles your builds, and **Decap/Sveltia** create GitHub pull requests you can pair with preview builds.
 
-That second approach matters when an agent should edit content without receiving unrestricted repository access. Inspect permissions, tool scope and the review process rather than choosing a product because it has an AI label. A documentation MCP server and a content-editing MCP server solve different problems.
+### What is the best Git-based CMS for technical documentation?
 
-On GitCMS review-mode sites, agents can draft changes in Content Tasks and submit them for review. A person with the necessary permission publishes. See [review AI agent website changes](/blog/review-ai-agent-website-changes/) and [AI agent setup](/docs/ai-mcp/ai-overview/).
+For docs built on **Fumadocs**, **Starlight**, or **Docusaurus**, **GitCMS** stands out because it edits docs components (callouts, tabs, steps, cards, accordions) visually without breaking MDX, checks for broken internal links and safe renames, and surfaces preview deployments for review. If your docs team is purely developers who want free, minimal file editing, **Pages CMS** or **Sveltia CMS** can be enough.
 
-## My recommendation for 2027
+### Is a free Git-based CMS enough for client sites?
 
-If you already have a custom-coded client website and the hard part is running it after launch, evaluate a hosted CMS with the real editor and review workflow in mind. If you value on-page editing above all else, start with CloudCannon or TinaCMS. If you value local schemas, start with Keystatic. For lightweight and self-managed editing, try Pages CMS, Sveltia or Decap.
+For a personal blog or developer-run docs site, yes—**Sveltia CMS**, **Pages CMS Free**, or **Keystatic** core are plenty. For client sites, compare total operating cost rather than subscription price: if a client gets stuck on OAuth logins, broken MDX syntax, or missing previews, one hour of developer support costs more than a hosted CMS.
 
-GitCMS is the option I would evaluate when the website already works and the missing layer is a shared place for clients, teammates and agents to edit and review its content.
+### Can AI agents edit a Git-based CMS safely?
 
-The CMS should fit the website, not force the website to fit the CMS. [Connect your existing repository](/docs/getting-started/quick-start/) or explore the [CMS comparison directory](/compare/) to narrow your shortlist.
+Yes—if the CMS separates drafting from publishing. **GitCMS** connects to Claude, ChatGPT, Codex, and other MCP clients with site-level editorial rules and reusable AI Skills so agents draft inside reviewable Content Tasks while people approve, schedule, and publish. **Pages CMS Pro** also offers a hosted MCP server for direct commits on simpler sites. See [how to review AI agent website changes](/blog/review-ai-agent-website-changes/) and the [AI and MCP overview](/docs/ai-mcp/ai-overview/).
 
----
+### Should I pick a Git-based CMS over WordPress in 2027?
 
-**Research notes (December 1, 2026):** This guide is a forward-looking 2027 edition based on published product documentation, not future product announcements or hands-on benchmarks. I reviewed CloudCannon's visual editing, Git providers and branching docs; TinaCMS setup, self-hosting and pricing; Keystatic configuration and storage modes; Pages CMS pricing, billing and MCP docs; Sveltia editorial workflow, Additions and Working with AI; and Decap backend and editorial workflow docs. The framework guidance is based on [Astro's CMS documentation](https://docs.astro.build/en/guides/cms/). Product plans may change.
+For marketing sites, blogs, docs, and agency brochure sites, yes. Coding agents like Claude Code, Codex, and Cursor made custom-coded Astro and Next.js sites fast to build, so adopting WordPress means taking on PHP, MySQL, plugin updates, and security patching just to get an admin screen. The narrow exception is when a site genuinely depends on WooCommerce, memberships, or a deep plugin stack. See [why WordPress lost the agency content site](/blog/wordpress-is-dead-for-agency-sites/) and [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/).
