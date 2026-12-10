@@ -1,8 +1,9 @@
 ---
-// Content board (DESIGN.md "Board") in the CMS frame, or bare columns.
+// The Content tasks page's Board view (DESIGN.md "Board") in the CMS frame, or bare columns.
 import { Plus } from 'lucide-react'
 import AppShell from './AppShell.astro'
 import BoardColumns from './BoardColumns.astro'
+import TasksToolbar from './TasksToolbar.astro'
 
 interface Props {
   class?: string
@@ -12,11 +13,14 @@ const { class: className = '', shell = true } = Astro.props
 ---
 <div class:list={['h-full', className]}>
   {shell ? (
-    <AppShell active="Content board" crumbs={['Content board']}>
+    <AppShell active="Content tasks" crumbs={['Content tasks']}>
       <Fragment slot="actions">
         <span class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white"><Plus className="size-3" /> New idea</span>
       </Fragment>
-      <BoardColumns />
+      <div class="flex h-full flex-col">
+        <TasksToolbar mode="board" class="px-3 pt-3" />
+        <div class="min-h-0 flex-1"><BoardColumns /></div>
+      </div>
     </AppShell>
   ) : <BoardColumns />}
 </div>

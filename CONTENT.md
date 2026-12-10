@@ -1,11 +1,12 @@
 ## Who we are
 
-GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 That sentence is the canonical definition (`src/data/positioning.json`, re-exported by `src/lib/positioning.ts`). Reuse it verbatim when a page needs to say what GitCMS is. Answer engines quote whichever description they find, so paraphrases dilute it.
 
 We believe:
-- AI made websites easy to build. It didn't make them easy to run. Building is Day One; GitCMS owns Day Two.
+- AI made websites easy to build. It didn't make them easy to run, or to grow. Building is Day One; GitCMS owns Day Two.
+- A website is never finished. What a team pays for every month is running it and growing it, so GitCMS has to be worth opening every week.
 - Git is the source of truth. Content stays as plain files in the user's repository. No shadow database, no sync layer.
 - The CMS should abstract Git, not replace it. Clients and marketers work visually. Developers and coding agents keep the repo-backed workflow.
 - Humans and agents change the same website, so they should follow the same rules: draft, review, publish.
@@ -18,18 +19,21 @@ This worldview should bleed through conviction posts naturally. It should never 
 Every page can pick its own angle, but these stay fixed:
 
 - **Definition:** the sentence above.
-- **Category:** the control plane for custom-coded websites. Use it as an eyebrow or label, not as a headline; nobody searches for it.
-- **Story:** world changed (agents made building cheap) → new problem (running the site after launch) → GitCMS.
-- **Three pillars.** File every feature under one:
+- **Category:** the agent-first CMS for custom-coded and AI-built websites. Don't say "control plane": nobody searches for it and non-engineers don't know it.
+- **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. The headline is "Your agent built the site. Now your team can run and grow it."
+- **The loop.** One sequence carries every page: search data says what to work on → it gets a day on the calendar → a person or an agent drafts it → someone reviews it → it publishes. Tell it for one person, one team, or every client an agency runs.
+- **Four pillars.** File every feature under one:
+  - **Search data decides what's next** — Google Search Console and Bing beside each page, opportunities turned into planned work.
   - **People edit** — clients and marketers change the site without Git or an IDE.
   - **Agents propose** — ChatGPT, Claude, and other MCP agents draft through structured access.
   - **Nothing ships unreviewed** — review before publish, history, and Git as the final record.
 - **Proof points:** no migration, no content database, works with the user's framework and hosting, content stays theirs if they leave.
-- **Pricing:** read it from `src/lib/positioning.ts`. Never hardcode prices in content.
+- **Pricing:** monthly plans, per site: Solo, Team and Agency, one for each audience. Read prices from `src/lib/pricing-plans.ts`; never hardcode them in content. The no-cost plan is called Preview: don't call it Free, and don't say "free until you save". Say what the price covers (a hosted service that runs every day) and that cancelling leaves the site and its content untouched. Never describe GitCMS as a license or a one-time purchase.
+- **Claims we don't make:** rankings or traffic; tracking which AI assistants cite a page; agents scheduling or publishing (they draft and plan, people schedule and publish); Google and Bing figures added together.
 - **Links:** name competitors, but never link to them; don't send them free backlinks or traffic. Link out only to neutral sources that back a claim (data, research, specs).
 - **Publishing modes:** sites can use review before publish or direct publish. Don't promise that changes always wait for review; say "with review before publish" when the claim depends on it.
 
-Avoid as headlines: "Notion-like", "markdown CMS", "content agents", "lifetime deal", "Git-based CMS". Our audience searches by problem and by the tool they built with, not by CMS architecture.
+Avoid as headlines: "Notion-like", "markdown CMS", "content agents", "lifetime deal", "Git-based CMS", "growth platform". "A better WordPress" works as a hook on agency and WordPress pages ("the WordPress admin your clients miss"), never as the definition. Our audience searches by problem and by the tool they built with, not by CMS architecture.
 
 ## Audience
 

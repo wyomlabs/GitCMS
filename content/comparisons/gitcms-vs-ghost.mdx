@@ -1,24 +1,24 @@
 ---
-title: 'GitCMS vs Ghost'
-description: 'Ghost is an open-source platform for blogs and newsletters. GitCMS is the CMS for custom-coded websites, with content in your repo. Here''s when each fits.'
+title: 'GitCMS vs Ghost (2027): Pricing, Blogs & Full-Site CMS'
+description: 'Ghost is a publishing platform for newsletters and memberships. GitCMS runs your blog, docs, changelog, and marketing in Git with GSC and AI Skills.'
 competitor: 'Ghost'
 category: 'Docs and publishing platforms'
 cta: 'Blog, docs, and changelog in one admin, on the site you already own.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 11
 ---
 
-Ghost is a focused, opinionated publishing platform. It does blogs, newsletters, and paid memberships well, and Ghost 6.0 added native analytics and distribution to the social web through ActivityPub, so readers on Bluesky, Mastodon, Threads, and Flipboard can follow a publication. If you are a creator, publication, or content team that wants a clean writing experience with built-in email and monetization, Ghost is a strong choice.
+**The short verdict:** pick **Ghost** if your core product is a standalone publication with built-in email newsletters, paid Stripe memberships, and ActivityPub social distribution. Pick **GitCMS** if your blog is part of a broader custom-coded or AI-built website (alongside docs, changelog, and marketing pages) and you want one repo-backed admin with GSC/Bing data, review before publish, and zero Node.js/MySQL servers.
 
-But Ghost is still a **Node.js application backed by a database**. It runs a server, stores its own content, and handles email delivery. That is the right architecture when publishing and monetization are tightly coupled.
+Ghost is a focused, opinionated publishing platform. It does blogs, newsletters, and paid memberships well, and Ghost 6.0 added native analytics and distribution to the social web through ActivityPub, so readers on Bluesky, Mastodon, Threads, and Flipboard can follow a publication.
 
-For teams whose content is part of a broader site (docs alongside a blog, a changelog alongside marketing pages) GitCMS offers a simpler model: Markdown files in your repository, with one workflow for people and AI agents.
+But Ghost is still a **Node.js application backed by a MySQL database**. That is the right architecture when publishing and monetization are tightly coupled. **GitCMS** is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-## What changed in 2026
+## What changed heading into 2027
 
-Ghost is a hosted platform for blogs, newsletters, and memberships. That made sense when building your own site was the expensive part. Now coding agents build a custom site, with marketing pages, docs, blog, and changelog on your own design, in a day, in a repository you own.
+Ghost made sense for company blogs when building your own fast site was the expensive part. Now coding agents build a custom Astro or Next.js site—with marketing pages, docs, blog, and changelog on one unified design system—in a day, in a repository you own.
 
-What that site still needs is **the admin**: an editor for the people who write, review before publish, and a safe way for AI agents to draft. GitCMS adds that to the site you already have, instead of moving one slice of your content onto a separate platform. That's Day Two: running the website after it ships.
+What that site needs on Day Two is **the admin and the search growth loop**: a visual editor for writers, review before publish, scheduled publishing, and built-in search data so your blog and docs keep earning traffic from Google, Bing, and AI answer engines. GitCMS adds that to your existing repo instead of splitting your blog onto a separate Ghost theme and database.
 
 ## The short verdict
 
@@ -72,7 +72,13 @@ AI coding agents (Claude Code, Codex, Cursor) work natively with files in a repo
 
 Ghost has an Admin API, and you can connect agents to it with integrations. But an agent working through it writes straight into the live publication's database.
 
-GitCMS has an **MCP app** for content agents. ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. GitCMS sells no AI credits; you bring the agent you already use.
+GitCMS has an **MCP app** for ChatGPT, Claude, and other MCP clients—paired with reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). Agents read and edit entries and site data, draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. GitCMS sells no AI credits; you bring the agent you already use.
+
+## Search, SEO, and answer-engine growth
+
+A company blog only pays off if posts keep attracting readers from search engines and AI answer engines months after launch. Ghost gives you post metadata and publication analytics, but search performance still lives outside the editor.
+
+GitCMS connects **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, full-text-searchable collections and a Content Calendar with scheduled publishing, keeping your blog and docs fresh becomes a simple weekly routine.
 
 ## Feature comparison
 
@@ -91,9 +97,19 @@ GitCMS has an **MCP app** for content agents. ChatGPT, Claude, and other MCP cli
       competitor: 'Post history',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks; reviews in the editor with approve or request changes',
-      competitor: 'Draft and published states; contributors draft, editors publish',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Draft, scheduled, and published states; contributors draft, editors publish',
+    },
+    {
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Posts and pages list in Ghost Admin (MySQL)',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Meta fields, sitemaps, and Ghost native traffic analytics',
     },
     {
       category: 'Writing experience',
@@ -139,8 +155,8 @@ GitCMS has an **MCP app** for content agents. ChatGPT, Claude, and other MCP cli
     },
     {
       category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; coding agents work in the repo',
-      competitor: 'Via Admin API integrations',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Via Admin API integrations (direct database writes)',
     },
     {
       category: 'Portability',
@@ -155,16 +171,16 @@ GitCMS has an **MCP app** for content agents. ChatGPT, Claude, and other MCP cli
 <PricingCompare
   competitorName="Ghost"
   gitcms={{
-    note: 'No CMS server to host. No member limits. Content lives in your repo.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No CMS server, no member caps, no AI credit packs.',
   }}
   competitor={{
-    free: 'Self-hosted: free (you pay for hosting)',
-    paid: 'Ghost(Pro): $18/mo Starter, $29/mo Publisher, $199/mo Business, billed yearly (as of October 2026)',
-    note: 'Starter: 1 staff user, 1,000 members, no paid subscriptions. Publisher: 3 staff users. Business: 15 staff users and 10,000 members. Prices rise with audience size.',
+    free: 'Self-hosted: free, MIT-licensed (you host Node.js + MySQL)',
+    paid: 'Ghost(Pro): $15/mo Starter, $29/mo Publisher, $199/mo Business, billed yearly — checked December 2026',
+    note: 'Starter: 1 staff user, 1,000 members, no custom themes or paid subscriptions. Publisher: 3 staff users, custom themes, paid memberships. Business: 15 staff users, 10,000 members. Prices scale with audience size.',
   }}
 />
 
-Ghost(Pro) pricing is fair for what you get: hosting, email delivery, analytics, and member management. But it's a publishing platform price, scaled by staff users and members. If you don't need newsletters or paid memberships, you're paying for features you don't use. See [GitCMS pricing](/pricing/) for the current plans.
+Ghost(Pro) pricing is fair when you want hosting, email delivery, and member management in one bill—starting at $15/mo yearly (Starter) or $29/mo yearly (Publisher for custom themes and 3 staff users), scaling up with audience size. If your company blog doesn't need paid memberships or newsletters, you are paying for a publication stack you don't use while still managing the rest of your website elsewhere. See [GitCMS pricing](/pricing/) for current per-site plans.
 
 ## Where Ghost is genuinely better
 
@@ -205,16 +221,27 @@ GitCMS covers all of it in one admin: a visual editor, reviews in the editor, Go
   <p>For teams whose content is part of a broader site and doesn't need newsletters or memberships, these tradeoffs are usually worth it. You get one workflow for all content, full portability, and a system that works for people and AI agents alike.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Ghost to GitCMS
 
-**Standalone publication with newsletters and paid memberships:** Ghost is the better fit.
+1. **Export your Ghost JSON (15 minutes).** In Ghost Admin, go to Settings → Import/Export and download your JSON export along with your `content/images` folder.
+2. **Convert posts to Markdown (30–60 minutes).** Hand the JSON export to a coding agent to generate one Markdown/MDX file per post with frontmatter (title, date, slug, tags, excerpt, feature image) matching your Astro or Next.js blog collection.
+3. **Preserve URLs and connect GitCMS (15 minutes).** Match every existing post URL (or add redirects), connect your repo to GitCMS, and run `npx create-gitcms@latest`.
+4. **Connect GSC and invite writers (10 minutes).** Link Google Search Console, enable review before publish and Content Calendar scheduling, and invite writers via Google sign-in.
 
-**Docs, blog, changelog, and marketing pages on one site:** GitCMS is the better fit.
+## FAQ
 
-**Creator who wants managed hosting, email delivery, and a social web presence:** Ghost is the better fit.
+### Does Ghost store posts as Markdown files?
 
-**Developer-led team that wants content as portable Markdown files:** GitCMS is the better fit.
+No. Ghost stores posts in a MySQL database using its Lexical JSON format. Leaving Ghost requires exporting JSON and converting posts to Markdown. GitCMS stores every post natively as Markdown or MDX in your Git repository.
 
-**Blog as the primary product with subscriber management:** Ghost is the better fit.
+### Can GitCMS schedule blog posts like Ghost?
 
-**Startup or agency that wants AI agents and people working through one review workflow:** GitCMS is the better fit.
+Yes. GitCMS includes a Content Calendar with drag-to-plan and timezone-aware scheduled publishing. On review sites, approval is always enforced so neither teammates nor AI agents can schedule or publish without human sign-off.
+
+### When should I keep Ghost instead of moving my blog into my main repo?
+
+Keep Ghost if email newsletters, paid Stripe memberships, and ActivityPub distribution are core to your business model. Move to GitCMS when your blog sits alongside docs, changelogs, and marketing pages that belong in one unified design system and repo.
+
+---
+
+*Research basis: Ghost(Pro) pricing and Ghost documentation alongside GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

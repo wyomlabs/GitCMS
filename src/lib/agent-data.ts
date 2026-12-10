@@ -1,6 +1,7 @@
 /**
  * Agents with a page under /agents. Each family connects differently:
- * - assistant: chat assistants with a guided OAuth connector (ChatGPT, Claude)
+ * - assistant: chat assistants that connect over OAuth, guided for ChatGPT and
+ *   Claude, by hand for Gemini
  * - coding: coding agents that build the site and connect over OAuth MCP
  * - personal: general-purpose agents that connect with a personal access token
  */
@@ -52,7 +53,7 @@ export const AGENT_FAMILY_LABELS: Record<AgentFamily, string> = {
 
 export const AGENT_FAMILY_DESCRIPTIONS: Record<AgentFamily, string> = {
   assistant:
-    'Chat assistants your team already uses. Draft and edit website content in conversation, with the GitCMS editor inside the chat.',
+    'Chat assistants your team already uses. Draft and edit website content in conversation. In ChatGPT and Claude, the GitCMS editor opens inside the chat.',
   coding:
     'The agents that build custom-coded sites. Set up GitCMS on the repository, then draft content changes through the same review flow.',
   personal:
@@ -76,6 +77,13 @@ const TOKEN_STEPS = (name: string): ReadonlyArray<AgentSetupStep> => [
   },
 ]
 
+/** How each family connects: all use the same connector URL and the same review workflow. */
+export const AGENT_CONNECTIONS: ReadonlyArray<{ family: AgentFamily; method: string; auth: string; signIn: 'Sign-in' | 'Token'; bestFor: string }> = [
+  { family: 'assistant', method: 'App or custom connector', auth: 'Sign in to GitCMS (OAuth)', signIn: 'Sign-in', bestFor: 'Drafting in conversation with the assistant your team already uses' },
+  { family: 'coding', method: 'Remote MCP server', auth: 'Sign in to GitCMS (OAuth)', signIn: 'Sign-in', bestFor: 'Content changes next to the code you just shipped' },
+  { family: 'personal', method: 'Remote MCP server', auth: 'Personal access token (bearer)', signIn: 'Token', bestFor: 'Background and scheduled work on your site’s content' },
+]
+
 export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Can the agent publish to my live site?',
@@ -90,7 +98,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Do I need a paid GitCMS plan?',
     answer:
-      'Agent access through MCP requires a licensed site. In preview mode you can explore the site in the web app, but MCP stays locked.',
+      'To draft or change content, yes. On the Preview plan an agent can read your site over MCP; creating tasks, drafting and submitting for review need a paid plan.',
   },
 ]
 
@@ -241,6 +249,77 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       },
       ...SHARED_AGENT_FAQS,
     ],
+  },
+  {
+    slug: 'gemini',
+    name: 'Gemini',
+    logoPath: '/ai-logos/gemini.svg',
+    accentColor: '#4285F4',
+    family: 'assistant',
+    support: 'self-managed',
+    heroTitle: 'Let Gemini draft for your website, with your team’s review.',
+    description:
+      'Add GitCMS to Gemini as a custom app so it can read your site’s content, draft changes in a content task, and leave them for a person to review and publish.',
+    whatIs:
+      'Gemini is Google’s AI assistant, on the web and in its mobile apps. Custom apps let Gemini use remote MCP servers, so it can work with tools from products like GitCMS during a chat or a longer task.',
+    whyGitcms:
+      'Gemini can write, but a chat doesn’t know your website. With GitCMS connected, Gemini works from your collections, fields, and CONTENT.md writing instructions, and what it writes arrives as a draft in a content task instead of text you paste somewhere else. On sites with review before publish, a person approves it before it goes live.',
+    setupSteps: [
+      {
+        title: 'Open connected apps in Gemini',
+        body: 'On a computer, go to gemini.google.com and open Settings → Connected Apps. On some accounts the same list is under Customize → Connectors. Custom apps can only be added on the web; once added, they work in the mobile app too.',
+      },
+      {
+        title: 'Add GitCMS as a custom app',
+        body: 'Under Custom apps, choose Add a custom app, paste the GitCMS connector URL, and continue. Gemini sets the connection up itself, so there are no credentials to enter.',
+        showConnector: true,
+      },
+      {
+        title: 'Sign in to GitCMS',
+        body: 'A browser window opens. Sign in to GitCMS with Google or GitHub and approve the access Gemini asks for.',
+      },
+      {
+        title: 'Use it in a chat',
+        body: 'Ask Gemini to list your GitCMS sites. Gemini asks before each action that changes something until you tell it otherwise on the app’s page.',
+      },
+    ],
+    prompts: [
+      {
+        title: 'Plan before writing',
+        prompt:
+          'Using GitCMS, look at the blog collection on [site] and suggest three posts we haven’t written for [audience]. Don’t create anything yet.',
+      },
+      {
+        title: 'Draft for review',
+        prompt:
+          'Create a content task on [site] for the best of those ideas and draft the first version in the blog collection, following our CONTENT.md voice. Submit it for review.',
+      },
+      {
+        title: 'Work from search data',
+        prompt:
+          'Using GitCMS, show me the search opportunities for [site] that are near page one. Pick the strongest, and draft the change to that page in a content task.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'I don’t see Custom apps in Gemini. Why?',
+        answer:
+          'As of November 2026, Google lists custom apps for personal Google accounts in the US, aged 18 or over, in English, with Gemini’s history turned on. Work and school accounts use a separate route their administrator manages. Check Google’s Gemini help for the current list.',
+      },
+      {
+        question: 'Can I connect from the terminal or my editor instead?',
+        answer:
+          'Yes, with Antigravity, Google’s coding agent, which has a CLI and an IDE. It connects to the same GitCMS URL as an MCP server. See the Antigravity page for its setup.',
+      },
+      {
+        question: 'Does the GitCMS editor open inside Gemini?',
+        answer:
+          'No. Gemini works through GitCMS’s tools and replies in text. Open the content task in GitCMS to read the draft, comment, and publish.',
+      },
+      ...SHARED_AGENT_FAQS,
+    ],
+    compatibilityNote:
+      'Gemini’s custom apps are set up on the web, and Google currently offers them to personal accounts in the US, in English. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
   },
   {
     slug: 'claude-code',
@@ -434,6 +513,75 @@ export const agentList: ReadonlyArray<AgentInfo> = [
         question: 'Should I put the MCP config in the project or my user settings?',
         answer:
           'Use ~/.cursor/mcp.json to make GitCMS available in every project. Use .cursor/mcp.json in a repository to share the setup with your team; each person still signs in with their own GitCMS account.',
+      },
+      ...SHARED_AGENT_FAQS,
+    ],
+  },
+  {
+    slug: 'antigravity',
+    name: 'Antigravity',
+    logoPath: '/ai-logos/antigravity.svg',
+    accentColor: '#4285F4',
+    family: 'coding',
+    support: 'self-managed',
+    heroTitle: 'Build the site with Antigravity. Let your team run it with GitCMS.',
+    description:
+      'Use Antigravity to prepare your repository and set up GitCMS, then connect it over MCP so its content changes arrive as reviewable drafts.',
+    whatIs:
+      'Antigravity is Google’s coding agent, available as a desktop app, an IDE and a CLI. Its agents plan and change code across a repository, and it connects to outside tools through MCP servers.',
+    whyGitcms:
+      'Antigravity makes building and changing a site fast. GitCMS makes it runnable by everyone else. Antigravity sets up GitCMS on the repo, clients and marketers edit through the GitCMS editor, and when Antigravity drafts content through GitCMS, it goes through review instead of straight to production.',
+    setupSteps: [
+      {
+        title: 'Make the site client-editable',
+        body: 'Ask Antigravity to move hardcoded copy into content collections without changing the rendered site. See the “Make a site client-editable” prompt.',
+      },
+      {
+        title: 'Set up GitCMS on the repository',
+        body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Antigravity. It runs the setup CLI and pushes the .gitcms configuration.',
+        code: 'npx create-gitcms@latest --yes',
+      },
+      {
+        title: 'Add GitCMS as an MCP server',
+        body: 'Run this in your terminal. In the IDE you can paste the same server instead: open … at the top of the agent panel, then MCP Servers → Manage MCP Servers → View raw config.',
+        code: 'agy mcp add gitcms https://mcp.gitcms.dev',
+      },
+      {
+        title: 'Sign in to GitCMS',
+        body: 'In the CLI, run /mcp, select gitcms where it says Auth Needed, and choose Authenticate. In the app, open Customizations → Installed and click Authenticate beside GitCMS. Sign in to GitCMS in the browser, then paste the code Antigravity asks for.',
+      },
+      {
+        title: 'Check the connection',
+        body: 'Ask Antigravity to list your GitCMS sites.',
+      },
+    ],
+    prompts: [
+      {
+        title: 'Announce what you just built',
+        prompt:
+          'Read the changes on this branch. Using GitCMS, draft a changelog entry for [site] that explains them to customers, and submit it for review.',
+      },
+      {
+        title: 'Work from search data',
+        prompt:
+          'Using GitCMS, list the search opportunities for [site] that are near page one. Draft the change to the strongest page in one content task and submit it for review.',
+      },
+      {
+        title: 'Prepare a client handoff',
+        prompt:
+          'Move all client-editable copy into content collections, keep the design identical, then run the GitCMS setup and summarize what the client will be able to edit.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I add GitCMS in Antigravity’s config file instead?',
+        answer:
+          'Yes. Add "gitcms": { "serverUrl": "https://mcp.gitcms.dev" } under mcpServers in ~/.gemini/config/mcp_config.json, or in .agents/mcp_config.json to keep it with one project. The field is serverUrl; Antigravity doesn’t read httpUrl.',
+      },
+      {
+        question: 'Is this the same as connecting Gemini?',
+        answer:
+          'No. Gemini is Google’s chat assistant and connects as a custom app. Antigravity is its coding agent and connects as an MCP server in your coding environment. Both can use GitCMS; see the Gemini page for its setup.',
       },
       ...SHARED_AGENT_FAQS,
     ],

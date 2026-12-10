@@ -1,14 +1,6 @@
 {
   "header": {
-    "extraFeatureLinks": [
-      {
-        "label": "SEO & AEO",
-        "href": "/#seo",
-        "blurb": "Search data and content checks for your agent",
-        "icon": "search-check",
-        "badge": "Alpha"
-      }
-    ],
+    "extraFeatureLinks": [],
     "platformLinks": [
       {
         "label": "Agents & MCP",

@@ -1,134 +1,115 @@
 ---
-title: 'GitCMS vs Sveltia CMS'
-description: 'Sveltia CMS is a free, fast successor to Decap CMS. GitCMS is a hosted admin with review before publish, roles, and AI agents. Here''s when each fits.'
+title: 'GitCMS vs Sveltia CMS (2027): Workflow, Additions & MCP'
+description: 'Sveltia CMS is a free, fast Decap successor with serverless Additions. GitCMS adds search data, scheduled publishing, AI Skills, and governed MCP.'
 competitor: 'Sveltia CMS'
 category: 'Git-based CMS'
-cta: 'Same Git foundation, built for clients, marketers, and agents.'
-lastReviewed: '2026-10-28'
+cta: 'Same Git foundation—add search data, scheduled publishing, inline review, and governed MCP.'
+lastReviewed: '2026-12-10'
 order: 16
 ---
 
-Sveltia CMS is what Decap CMS users hoped Decap would become. It is a successor to Netlify and Decap CMS that keeps compatibility with existing configurations, but with a modern UI, much better performance, first-class internationalization, and fixes for 390 issues reported against Decap. Built with Svelte, it runs as a small single-page app served from a CDN. It's MIT-licensed, ships releases several times a week, and expects its 1.0 release in late 2026.
+**The short answer:** pick **Sveltia CMS** if you want a free, MIT-licensed, drop-in upgrade from Decap CMS with fast performance, strong i18n, and GitLab or Forgejo support. Pick **GitCMS** if you want a hosted Day Two workspace with zero `/admin` bundle to maintain, Google Search Console and Bing data beside every page, scheduled publishing, and governed MCP with reusable AI Skills.
 
-If you're on Decap CMS today and want a better experience without changing your setup, Sveltia CMS is probably the shortest path to an upgrade.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-GitCMS solves a different problem. It doesn't try to be a better Decap. Decap and Sveltia are admin panels a developer adds to a site; GitCMS is built for the people and agents who run the site after launch, with a visual editor for clients and marketers, review before publish, and AI agents through MCP. The content model is the same (files in Git); who the tool is for is not.
+Both tools keep content as plain files in Git with no content database. The difference is between **a faster browser-based admin panel** and **a hosted operating loop for teams, clients, and AI agents**.
 
-## What changed in 2026
+## What is Sveltia CMS (and Sveltia CMS Additions)?
 
-Git-based CMSs started as tools for developers who already preferred static sites and Markdown. That audience still exists. But a much larger group now arrives at the same architecture by a different road: they had Claude Code, Codex, or Cursor build the site, and the site naturally lives in Git.
+Sveltia CMS is a free, open-source (MIT) Git-based headless CMS built with Svelte as a modern, drop-in successor to Netlify CMS and Decap CMS. It runs as a lightweight single-page app in the browser using Decap-compatible `config.yml` files, works with GitHub, GitLab, and Gitea/Forgejo, and offers strong multi-language (i18n) support and a branch-based editorial workflow.
 
-That group doesn't mainly need a nicer way for developers to edit Markdown. They need **Day Two**: a way for clients and marketers to run the site without Git, and a way to review what AI agents change before it goes live. Sveltia CMS is a fast, free, modern successor to Decap. GitCMS is built around that Day Two workflow: a hosted admin you connect to an existing GitHub repo, review before publish, and bring-your-own agents through MCP.
+With **Sveltia CMS Additions**, teams can also deploy a free optional serverless companion service that adds non-Git user accounts (admin, editor, viewer roles), real-time entry locking, presence indicators, and entry comments. That closes a major gap from Decap—at the cost of deploying and maintaining the `/admin` entry point, auth flow, and Additions service yourself.
 
 ## The short verdict
 
 <Verdict>
   <VerdictCompetitor title="Sveltia CMS">
-    - You're migrating from Decap CMS and want to keep your config
-    - You want a free, open-source CMS with no server to run
+    - You are migrating from Decap CMS and want to keep your `config.yml`
+    - You want a free, MIT-licensed CMS with no monthly subscription
     - Your repositories live on GitLab, Gitea, or Forgejo
-    - You need strong i18n support for multi-language content
+    - Multi-language i18n is a core requirement and you're comfortable self-hosting Additions
   </VerdictCompetitor>
   <VerdictGitCMS>
-    - Your site was built with code or a coding agent and already deploys
-    - Clients and marketers edit without Git, and changes are reviewed before publishing
-    - You want ChatGPT, Claude, or other MCP agents drafting through the same workflow
-    - You want review, roles, and client access, not just a better admin panel
+    - You want zero `/admin` bundle, OAuth proxy, or companion service to host and maintain
+    - You want Google Search Console and Bing data, a content calendar, and scheduled publishing
+    - Clients and marketers need a document-style editor, visual docs components, grouped review, and Cloudflare/Vercel draft previews
+    - You want ChatGPT, Claude, or other MCP agents running reusable AI Skills inside reviewable tasks
   </VerdictGitCMS>
 </Verdict>
 
-## Two approaches to improving on Decap
+## Where the approaches diverge
 
-Decap CMS proved that Markdown in Git works as a CMS. Sveltia CMS and GitCMS both respond to what came after, in very different ways.
+### Sveltia CMS: a faster, cleaner Decap architecture
 
-### Sveltia CMS: polish the same model
+Sveltia CMS keeps Decap's core architecture and executes it far better: faster collection loading, cleaner widget UI, first-class i18n, branch editorial workflow, and—via Sveltia CMS Additions—non-Git user roles, entry locking, and comments.
 
-Sveltia CMS keeps Decap's architecture and improves the execution. Same configuration format. Same widget-based editing model. Same browser-based admin. But the UI is cleaner, collections load much faster, i18n is first-class, and hundreds of long-standing Decap issues are fixed. Its editorial workflow (submit for review, approve, publish) works on GitHub, GitLab, and Gitea/Forgejo.
+What Sveltia does not try to be is a hosted content-operations and growth platform:
+- **You own the glue.** You still wire up `/admin`, OAuth, and (if needed) the self-hosted Additions service.
+- **Form-first editing.** Even modernized, Decap-style widget forms feel heavier for long-form writing and MDX/docs components than a document-style editor.
+- **No search data, calendar, or scheduled publishing.** Sveltia focuses on editing files, not telling your team which pages are slipping in search or scheduling multi-file launches.
+- **No content-editing MCP server.** Sveltia publishes an official setup skill and docs MCP for coding agents, not a hosted MCP server that lets ChatGPT or Claude draft and update site content through a review queue.
 
-Migration is close to zero effort: swap the script, keep your config. For teams with existing Decap setups, Sveltia is the pragmatic upgrade.
+### GitCMS: zero CMS infrastructure + the full Day Two loop
 
-### GitCMS: a different job
+GitCMS connects directly to your existing GitHub repository via `npx create-gitcms@latest` (run by you or by Claude Code, Codex, or Cursor)—no `/admin` route, no OAuth proxy, and multi-site repos work out of the box.
 
-GitCMS doesn't start from Decap's architecture. A coding agent runs `create-gitcms` in the repo, detects your collections, and writes the `.gitcms/` configuration; there's no admin page to add. One repository can hold several websites, each configured separately.
+Around your files, GitCMS handles the weekly workflow that keeps a site growing:
 
-Around the files, GitCMS runs a workflow for people who don't use Git: a content board (Ideas, Draft, Review, Published), reviews in the editor with inline comments and approvals, Google sign-in for invited editors, and per-site access. It's a bigger change than moving to Sveltia, and it's aimed at a different reader of the admin.
-
-## The editor gap
-
-Sveltia modernizes Decap's widget-based editor. Fields are cleaner and interactions are smoother, but the model is still form-based: you fill in fields, each mapped to a frontmatter key or the body.
-
-GitCMS gives you a **document-style visual editor**: slash commands, drag-and-drop blocks, tables, callouts, and frontmatter as typed form fields. MDX components and SSG shortcodes are kept intact (beta). Site data like menus and footers in JSON, YAML, or TOML is edited as forms, and only changed values are written back.
-
-For short, structured entries, a form editor can be the more natural fit. For long-form content like blog posts, docs, and guides, a writing-focused editor usually wins.
-
-## AI agents and MCP
-
-Sveltia takes AI seriously on the developer side. It publishes an official agent skill that teaches Claude, Codex, Cursor, and other coding agents to install, configure, migrate, and debug Sveltia CMS, plus `llms.txt` files for its docs. Its docs say it doesn't have its own MCP server yet, and in-editor AI writing is on the roadmap.
-
-GitCMS's agent story is aimed at the content side. ChatGPT, Claude, and other MCP clients connect to GitCMS, read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. Two beta features close the loop with coding agents: **Change Requests**, where clients pin feedback on the live site and it becomes a GitHub issue that "Copy prompt" hands to Claude Code, Codex, or Cursor, and **preview deployments**, so reviewers see drafts on the real site before publishing.
+- **Search data inside the editor.** Connect Google Search Console (including one-link "Ask client" onboarding that requires no GitCMS seat) and Bing to spot striking-distance queries, declining pages, and indexing gaps—and turn them into planned tasks on the board.
+- **Calendar, scheduled publishing, and Site Home.** Plan dates on a calendar, schedule timezone-aware publishes (with approval enforced so agents can never bypass review), and track what's due or paused from Home.
+- **Grouped multi-file tasks and previews.** Bundle posts, docs, and [site data](/docs/features/site-data/) (menus, footers, lists) into one [content task](/docs/features/editorial-workflow/) with inline comments, Cloudflare Pages/Workers or Vercel draft previews, and build/SEO checks before publishing. Solo builders can switch to direct publish anytime.
+- **Document-style editor + content ops at scale.** Slash commands, in-place tables, visual editing for Fumadocs, Starlight, and Docusaurus components, reusable Snippets, filterable/inline-editable collection tables, site-wide Find & Replace, broken-link/backlink checks, and safe page renames that rewrite internal links and add redirects.
+- **Governed MCP + portable AI Skills.** Write a workflow once (or enable the 11 starter SEO Skills) so ChatGPT, Claude, and other MCP clients inspect search data, draft inside reviewable tasks, and wait for a human to publish.
 
 ## Feature comparison
+
+Facts and documentation checked December 10, 2026.
 
 <FeatureTable
   competitor="Sveltia CMS"
   rows={[
     {
       category: 'Content storage',
-      gitcms: 'Markdown, MDX, and data files in Git',
+      gitcms: 'Markdown, MDX, and data files in GitHub',
       competitor: 'Markdown and data files in Git',
-      note: 'Same model: both store content as files in a repo',
+      note: 'Same model: plain files in your repo',
     },
     {
-      category: 'Version control',
-      gitcms: 'native',
-      competitor: 'native',
+      category: 'Hosting & maintenance',
+      gitcms: 'Hosted app; zero CMS code in repo',
+      competitor: 'Self-hosted /admin bundle + optional Additions service',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content board, reviews in the editor',
-      competitor: 'Editorial workflow (Decap-compatible)',
+      category: 'Search data & SEO checks',
+      gitcms: 'GSC & Bing beside entries, broken-link checks, safe renames',
+      competitor: 'not-core',
+    },
+    {
+      category: 'Drafts, calendar & scheduling',
+      gitcms: 'Grouped tasks, inline reviews, calendar, scheduled publishing',
+      competitor: 'Branch editorial workflow; entry locking & comments via Additions',
     },
     {
       category: 'Editor experience',
-      gitcms: 'Document-style visual editor',
-      competitor: 'Modernized widget-based editor',
+      gitcms: 'Document-style editor, visual docs components, Snippets',
+      competitor: 'Modernized Decap-style widget editor',
     },
     {
-      category: 'MDX support',
-      gitcms: 'native',
-      competitor: 'Planned for 1.0',
-    },
-    {
-      category: 'Configuration',
-      gitcms: 'Written by create-gitcms, then the Settings UI',
-      competitor: 'Decap-compatible config file',
-    },
-    {
-      category: 'Internationalization',
-      gitcms: 'Locales per site',
-      competitor: 'First-class i18n support',
-      note: 'Sveltia has stronger built-in i18n than most Git-based CMSs',
-    },
-    {
-      category: 'Decap CMS migration',
-      gitcms: 'New setup',
-      competitor: 'Drop-in replacement',
+      category: 'AI agents & MCP',
+      gitcms: 'Hosted MCP + reusable AI Skills drafting into reviewable tasks',
+      competitor: 'Setup skill and docs MCP only; no content-editing MCP',
     },
     {
       category: 'Git providers',
       gitcms: 'GitHub',
       competitor: 'GitHub, GitLab, Gitea/Forgejo',
-      note: 'GitCMS is GitHub-only today',
+      note: 'Sveltia supports multiple Git hosts',
     },
     {
-      category: 'Infrastructure',
-      gitcms: 'Hosted GitCMS app',
-      competitor: 'Browser-based (no server)',
-    },
-    {
-      category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; drafts go to review',
-      competitor: 'Agent skill for coding agents; no MCP server yet',
+      category: 'Internationalization (i18n)',
+      gitcms: 'Locales per site',
+      competitor: 'First-class i18n support',
+      note: 'Sveltia is one of the strongest Git CMSs for multi-language sites',
     },
     {
       category: 'Open source',
@@ -144,62 +125,64 @@ GitCMS's agent story is aimed at the content side. ChatGPT, Claude, and other MC
 <PricingCompare
   competitorName="Sveltia CMS"
   gitcms={{
-    note: 'Hosted admin with the visual editor, review workflow, and MCP access.',
+    note: 'Hosted monthly per-site plans (Solo, Team, Agency) covering the visual editor, search data, calendar, scheduled publishing, review workflow, and MCP. Try Preview on your own site first.',
   }}
   competitor={{
-    free: 'Free (MIT licensed)',
+    free: 'Free (MIT licensed), including self-hosted Sveltia CMS Additions on free serverless tiers',
     paid: 'No paid tier',
-    note: 'As of October 2026. Free and open source; it runs in the browser, so there is no CMS server to pay for.',
+    note: 'Checked December 10, 2026 on Sveltia CMS website and GitHub repo. You manage your own /admin, auth, and Additions deployment.',
   }}
 />
 
-Sveltia CMS is free, and like Decap, the browser-based model means no hosting cost for the CMS itself. If your budget is zero and Sveltia's editor fits your team, the price can't be beat.
+Sveltia CMS is free—including Sveltia CMS Additions when deployed on free serverless infrastructure. If zero CMS subscription cost is your hard constraint, Sveltia wins on price.
 
-GitCMS is a paid hosted product. You're paying for a different editing experience, the review workflow, and MCP access; see pricing above.
+GitCMS is a paid hosted service covering ongoing hosting, search data integration, scheduled publishing, review workflows, and governed MCP access. Cancelling leaves your repository and content completely untouched. See [GitCMS pricing](/pricing/).
+
+## How to switch from Sveltia CMS to GitCMS
+
+Because your content lives as plain files in GitHub, switching takes **25 to 45 minutes** with zero content migration:
+
+1. **Review your `config.yml` (5–10 min).** List your collections, file entries, media paths, and locale structure.
+2. **Connect your repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and verify fields and site data match your repo.
+3. **Test one complex entry and preview (10 min).** Edit an entry in a draft task, check the Cloudflare/Vercel preview, and verify the Git diff matches your existing format.
+4. **Invite editors and connect search data (10 min).** Invite clients or marketers via Google sign-in and connect Google Search Console (or send the "Ask client" link).
+5. **Remove `/admin`, `config.yml`, and Additions last (5 min).** Delete the old admin route only after your team publishes live updates cleanly through GitCMS.
+
+Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or compare other options in [Sveltia CMS alternatives](/alternatives/sveltia-cms/).
 
 ## Where Sveltia CMS is genuinely better
 
-Sveltia CMS is the stronger choice when you're **upgrading from Decap CMS** or when **free and simple matters most**.
-
-- **Drop-in Decap successor.** Keep your config and get a faster, cleaner admin.
-- **Free and open source**, with no server to run.
-- **More Git hosts.** GitHub, GitLab, and Gitea/Forgejo. GitCMS supports GitHub only.
-- **Strong i18n** for multi-language sites.
-- **Very active development.** Multiple releases a week through October 2026.
-
-If you like Decap's model and want it done well, Sveltia is the pragmatic choice.
-
-## Where GitCMS is better
-
-GitCMS is better when **the people running the site aren't developers, and some of them are agents**.
-
-- **A writing-focused editor** non-technical editors adopt without training, plus forms for site data
-- **Review as the product**: content board, reviews in the editor, preview deployments (beta)
-- **Client access**: Google sign-in, per-site access, and Change Requests (alpha) on the live site
-- **MCP access** so content agents draft for review instead of committing directly
-- **Setup by your coding agent**, including several sites in one repository
+- **Drop-in Decap CMS upgrade.** Swap one script tag, keep your `config.yml`, and immediately get a faster, cleaner UI with hundreds of Decap bugs fixed.
+- **Zero subscription cost (MIT).** Free open-source core plus free serverless Sveltia CMS Additions for teams that want non-Git logins and entry locking without paying monthly fees.
+- **GitLab, Gitea, and Forgejo support.** GitCMS is GitHub-only today; Sveltia supports multiple Git platforms.
+- **First-class i18n.** If multi-language content architecture is your #1 requirement, Sveltia's built-in i18n depth is hard to match.
 
 <Tradeoffs>
   <p>Choosing GitCMS over Sveltia CMS is a real tradeoff:</p>
   <ul>
-    <li>Sveltia CMS is free and open source. GitCMS is a paid hosted product.</li>
-    <li>Sveltia is a drop-in Decap replacement. Moving to GitCMS is a new setup.</li>
-    <li>Sveltia supports GitLab and Gitea/Forgejo. GitCMS works with GitHub only.</li>
-    <li>Sveltia has stronger built-in i18n and runs entirely in the browser with no server dependency.</li>
+    <li>Sveltia CMS is free and MIT-licensed; GitCMS requires a monthly plan after Preview.</li>
+    <li>Sveltia is a drop-in replacement for Decap CMS and supports GitLab and Gitea/Forgejo; GitCMS is GitHub-only and uses its own config.</li>
+    <li>Sveltia has deeper built-in i18n and runs in the browser without depending on a commercial hosted service.</li>
   </ul>
-  <p>For agencies and teams handing a site to clients and marketers, and letting AI agents propose changes, these tradeoffs are usually worth it.</p>
+  <p>For agencies and teams who want zero CMS infrastructure to maintain, a writing-first editor for clients, Search Console data in the workflow, scheduled publishing, and governed MCP agents, GitCMS removes a lot of weekly friction.</p>
 </Tradeoffs>
 
-## Decision by use case
+## FAQ
 
-**Upgrading from Decap CMS with minimal effort:** Sveltia CMS is the obvious choice.
+### Decap CMS vs Sveltia CMS: which should I pick if I want open source?
 
-**Zero budget, simple content site:** Sveltia CMS is the right answer.
+For most teams on GitHub, GitLab, or Gitea/Forgejo, **Sveltia CMS** is the stronger open-source pick over Decap CMS: it reads the same `config.yml`, loads much faster, fixes hundreds of Decap issues, and adds non-Git accounts and entry locking through Sveltia CMS Additions. Pick Decap only if you need Bitbucket/Azure DevOps support or prefer Decap Turbo's managed login backend (read [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/)).
 
-**Multi-language content with strong i18n needs:** Sveltia CMS has an edge.
+### What is Sveltia CMS Additions?
 
-**Repository on GitLab, Gitea, or Forgejo:** Sveltia CMS is the better fit.
+Sveltia CMS Additions is an optional, free companion service you deploy on serverless infrastructure to give Sveltia CMS non-Git user accounts (admin, editor, viewer roles), real-time entry locking, presence indicators, and entry comments.
 
-**Agency handing a Claude Code or Astro site to a client:** GitCMS is the better fit.
+### Does Sveltia CMS have an MCP server for editing content?
 
-**AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+Sveltia provides an official agent skill and documentation MCP to help coding agents install and configure Sveltia, not a hosted MCP server that edits site content through a review queue. GitCMS's hosted MCP server lets ChatGPT, Claude, and other agents read search data, follow reusable AI Skills, and draft inside reviewable tasks.
+
+### Do I lose my content if I leave GitCMS for Sveltia CMS (or vice versa)?
+
+No. Both tools read and write plain Markdown, YAML, and JSON files in your repository. Switching only changes the CMS configuration, never your content files or hosting.
+
+**Research basis:** Sveltia CMS website, Sveltia CMS Additions announcement, and GitHub repository; GitCMS documentation and v1.5–v1.9 changelogs. Checked December 10, 2026.

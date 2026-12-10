@@ -1,20 +1,22 @@
 ---
-title: 'GitCMS vs Drupal'
-description: 'Drupal is a powerful enterprise CMS. GitCMS is for custom-coded websites whose content lives in a Git repo, not a PHP application. Here''s when each fits.'
+title: 'GitCMS vs Drupal (2027): Upgrades, Security & Modern CMS'
+description: 'Drupal is a PHP/database enterprise CMS with ongoing upgrade cycles. GitCMS runs custom-coded sites in Git with GSC/Bing data, previews, and AI Skills.'
 competitor: 'Drupal'
 category: 'Website builders and traditional CMS'
 cta: 'The admin for a custom-coded website. No PHP, no database, no module stack.'
-lastReviewed: '2026-10-28'
+lastReviewed: '2026-12-10'
 order: 10
 ---
+
+**The short verdict:** pick **Drupal** if you run a large enterprise, government, or university web platform that needs granular multi-step moderation, complex relational content types, and enterprise multisite governance. Pick **GitCMS** if your content powers a marketing site, blog, or docs hub and you want queryable Git collections, review before publish, Cloudflare/Vercel previews, and built-in GSC/Bing SEO workflows—without PHP, databases, or major-version Drupal upgrade projects.
 
 Drupal is a serious content management system. It runs government sites, universities, media organizations, and large enterprise web properties. It is open source, highly configurable, and battle-tested across two decades. In January 2026 it shipped Drupal CMS 2.0, with the Canvas visual page builder as the default editing experience and optional AI tools built in.
 
 But Drupal is still a **PHP application backed by a database**, with a real learning curve and operational overhead. For teams publishing text-heavy content (marketing pages, blogs, docs, changelogs) the question is whether Drupal's power is worth the complexity.
 
-GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-## What changed in 2026
+## What changed heading into 2027
 
 For two decades, choosing Drupal made sense for one reason: building a custom website in code was slow and expensive, and Drupal gave non-developers a structured way to run the site.
 
@@ -44,7 +46,7 @@ What a custom-coded site doesn't come with is **the admin**: a safe place for ed
 Drupal runs a PHP application backed by a database (typically MySQL, MariaDB, or PostgreSQL). Every uncached page request executes PHP, queries the database, and assembles HTML. That means:
 
 - **Significant infrastructure.** Drupal needs PHP hosting, a database, and usually a caching layer. Large deployments often have a dedicated platform team.
-- **Upgrade cycles.** Core updates, module updates, security releases, and major-version upgrades are ongoing work. The [official schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule) has Drupal 10 reaching end of life on 9 December 2026, the same week Drupal 12 is due, so every Drupal 10 site needs an upgrade project.
+- **Upgrade cycles.** Core updates, module updates, security releases, and major-version upgrades are ongoing work. Under the [official schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule), Drupal 10 reached end of life in December 2026 alongside Drupal 12, leaving every remaining Drupal 10 site facing an upgrade project.
 - **The PHP runtime too.** In October 2026 the PHP project shipped emergency releases for two critical remote code execution bugs. Every Drupal host had to patch PHP itself, separately from Drupal.
 - **Learning curve.** Configuring content types, views, permissions, and workflows takes real expertise.
 - **Database-bound content.** Content lives in Drupal's database schema. Getting it out means migration tooling or custom exports.
@@ -73,7 +75,13 @@ GitCMS takes a different route. AI coding agents (Claude Code, Codex, Cursor) wo
 - Content is **inspectable**: an agent opens the file and understands the structure
 - Every agent edit lands in a Git commit, reviewable by people before it ships
 
-For content agents, GitCMS has an **MCP app**. ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. A person publishes. GitCMS sells no AI credits; you bring the agent you already use.
+For content workflows, GitCMS has an **MCP app** plus reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). ChatGPT, Claude, and other MCP clients read and edit entries and site data, draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. GitCMS sells no AI credits; you bring the agent you already use.
+
+## Search, SEO, and answer-engine growth
+
+Keeping a marketing or documentation site visible to Google, Bing, and AI answer engines requires weekly upkeep—not just one-off metatag modules.
+
+GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), teams get database-like organization without maintaining PHP or SQL.
 
 ## Feature comparison
 
@@ -92,16 +100,21 @@ For content agents, GitCMS has an **MCP app**. ChatGPT, Claude, and other MCP cl
       competitor: 'Content revisions',
     },
     {
-      category: 'Drafts and review',
-      gitcms: 'Content tasks with review before publish',
-      competitor: 'Content moderation workflows',
+      category: 'Drafts, previews & scheduling',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      competitor: 'Content moderation workflows and scheduler modules',
       note: 'Drupal moderation states are highly configurable',
     },
     {
-      category: 'Content modeling',
-      gitcms: 'Frontmatter fields + collections',
-      competitor: 'Content types + fields (very flexible)',
-      note: 'Drupal has one of the most powerful content models of any CMS',
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Content types, fields & Views (SQL database)',
+      note: 'Drupal has deeper relational modeling; GitCMS removes the database',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor, SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Via contributed modules (Metatag, Redirect, Pathauto); no native GSC/Bing editor loop',
     },
     {
       category: 'Content editing',
@@ -144,8 +157,8 @@ For content agents, GitCMS has an **MCP app**. ChatGPT, Claude, and other MCP cl
     },
     {
       category: 'AI agents',
-      gitcms: 'MCP for ChatGPT, Claude, and other clients; coding agents work in the repo',
-      competitor: 'Drupal AI modules; MCP via contributed modules',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
+      competitor: 'Drupal AI modules; MCP via contributed modules (MCP Server / MCP Tools)',
     },
     {
       category: 'Portability',
@@ -160,11 +173,11 @@ For content agents, GitCMS has an **MCP app**. ChatGPT, Claude, and other MCP cl
 <PricingCompare
   competitorName="Drupal"
   gitcms={{
-    note: 'No CMS server or database to run. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. No PHP server, database, or major-version upgrade projects.',
   }}
   competitor={{
-    free: 'Software is free and open source',
-    paid: 'You pay for hosting, operations, and upgrades',
+    free: 'Software is free and open source (GPL)',
+    paid: 'You pay for managed hosting, operations, security patching, and major-version upgrades — checked December 2026',
     note: 'Managed Drupal hosting from providers like Acquia and Pantheon scales from small plans to enterprise contracts. Self-hosting needs PHP, database, and ops expertise.',
   }}
 />
@@ -214,16 +227,27 @@ If your Drupal 10 site needs an upgrade project anyway, it's a natural moment to
   <p>For text-heavy sites that are read-only for visitors, these tradeoffs are usually worth it. You trade Drupal's enterprise depth for simpler architecture, a smaller attack surface, lower costs, and a workflow built for people and AI agents.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Drupal to GitCMS
 
-**Enterprise content platform with complex permissions and many sites:** Drupal is the better fit.
+1. **Export content via JSON:API or Views Data Export (1–2 hours).** Export nodes, taxonomy terms, URL aliases, and media files from Drupal so a coding agent can turn them into clean Markdown/MDX files with frontmatter.
+2. **Rebuild templates in Astro or Next.js (3–8 hours).** Have Claude Code, Codex, or Cursor recreate your design in code—preserving every URL alias and generating redirect rules for any changed paths.
+3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and enable review before publish.
+4. **Connect GSC and retire the Drupal server (15 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews and redirects, then decommission your PHP/database stack.
 
-**Marketing site, blog, docs, and changelog in one repo:** GitCMS is the better fit.
+## FAQ
 
-**Government, education, or large media organization with compliance requirements:** Drupal is the better fit.
+### Should I upgrade Drupal 10 or migrate to a custom-coded site with GitCMS?
 
-**Team facing a Drupal 10 upgrade for what is mostly a content site:** GitCMS is worth a look.
+If your site relies on complex relational data, multi-step enterprise moderation, or dozens of custom Drupal modules, upgrading to Drupal 11/12 makes sense. If it is primarily a marketing site, blog, or docs hub, moving to Astro/Next.js + GitCMS removes PHP, database maintenance, and future major-version upgrades permanently.
 
-**Multilingual content management at enterprise scale:** Drupal is the better fit.
+### Can GitCMS replace Drupal Views for browsing and filtering content?
 
-**Startup or agency that wants AI agents and people working through one review workflow:** GitCMS is the better fit.
+For editorial management of website collections, yes. GitCMS displays your Astro Content Collections and Git folders as filterable, sortable, groupable, inline-editable tables with full-text search and Reference fields across collections—without a SQL database.
+
+### Does GitCMS support scheduled publishing and editorial review?
+
+Yes. GitCMS includes review before publish (with approval enforced), inline comments, Content Calendar, timezone-aware scheduled publishing, and automatic Cloudflare/Vercel draft previews.
+
+---
+
+*Research basis: Drupal release schedules, Drupal CMS 2.0 documentation, Drupal MCP module pages, and GitCMS shipped releases. Facts and pricing checked December 10, 2026.*

@@ -10,7 +10,7 @@ interface Props {
 const { class: className = '' } = Astro.props
 ---
 <div data-seq="4" data-ms="850" data-hold="1:1200 4:1800" class:list={['relative flex h-full flex-col bg-white text-[12px]', className]}>
-  <div class="flex items-center gap-2 border-b border-neutral-200 px-4 py-2.5">
+  <div class="flex items-center gap-2 border-b border-black/[0.07] px-4 py-2.5">
     <span class="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700">#57 · Review</span>
     <span class="font-medium text-neutral-900">Q4 pricing update</span>
     <span class="ml-auto flex items-center gap-1 text-[11px] text-neutral-500"><img src="/ai-logos/claude-orange.svg" alt="" class="size-3" /> Drafted by Claude</span>
@@ -33,7 +33,7 @@ const { class: className = '' } = Astro.props
         Crews are on site <span data-cursor-at="0" class="rounded-sm bg-emerald-50 text-emerald-800 underline decoration-violet-400 decoration-2 underline-offset-2">within 90 minutes</span>, and every repair is photographed for your insurer.
       </div>
     </div>
-    <div class="ml-[104px] max-w-[290px] rounded-lg border border-neutral-200 bg-white p-2.5" data-at="1">
+    <div class="ml-[104px] max-w-[290px] rounded-lg border border-black/[0.07] bg-white p-2.5" data-at="1">
       <div class="flex items-center gap-1.5 text-[11px]">
         <span class="grid size-4 place-items-center rounded-full bg-amber-500 text-[9px] font-semibold text-white">J</span>
         <span class="font-medium">Jess</span><span class="text-neutral-400">client · 2m</span>
@@ -45,7 +45,7 @@ const { class: className = '' } = Astro.props
       </div>
     </div>
   </div>
-  <div class="flex items-center gap-2 border-t border-neutral-200 px-4 py-2.5">
+  <div class="flex items-center gap-2 border-t border-black/[0.07] px-4 py-2.5">
     <span class="flex items-center gap-1 text-[11px] text-neutral-500"><MessageSquare className="size-3.5" /> 1 thread</span>
     <!-- One button: disabled, then Approve and publish, then Published (green). -->
     <span class="ml-auto [&.on>span]:!bg-emerald-600 [&.on_[data-base]]:hidden" data-at="4" data-fx="state">

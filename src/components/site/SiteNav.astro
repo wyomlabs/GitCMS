@@ -15,9 +15,9 @@ import type { NavLink } from '@/lib/site-nav'
 
 const [latestPost] = await getPublishedPosts()
 
-type Menu = { label: string; columns: ReadonlyArray<{ title: string; links: ReadonlyArray<NavLink> }>; highlight: 'change-requests' | 'founder' | 'latest-post' }
+type Menu = { label: string; columns: ReadonlyArray<{ title: string; links: ReadonlyArray<NavLink> }>; highlight: 'search' | 'founder' | 'latest-post' }
 const menus: ReadonlyArray<Menu> = [
-  { label: 'Product', columns: [{ title: 'Features', links: FEATURE_LINKS }, { title: 'Works with', links: PLATFORM_LINKS }], highlight: 'change-requests' },
+  { label: 'Product', columns: [{ title: 'Features', links: FEATURE_LINKS }, { title: 'Works with', links: PLATFORM_LINKS }], highlight: 'search' },
   { label: 'Use cases', columns: [{ title: 'By team', links: USE_CASE_LINKS }], highlight: 'founder' },
   { label: 'Resources', columns: [{ title: 'Learn', links: LEARN_LINKS }, { title: 'Updates', links: UPDATE_LINKS }], highlight: 'latest-post' },
 ]
@@ -67,13 +67,13 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
                   </div>
                 </div>
               )}
-              {menu.highlight === 'change-requests' && (
-                <a href="/features/change-requests/" class="group/card relative flex flex-col justify-between overflow-hidden rounded-xl bg-neutral-950 p-6 text-white">
+              {menu.highlight === 'search' && (
+                <a href="/features/seo/" class="group/card relative flex flex-col justify-between overflow-hidden rounded-xl bg-neutral-950 p-6 text-white">
                   <div class="absolute -right-10 -top-10 size-44 rounded-full bg-[#DCF986]/20 blur-3xl"></div>
                   <span class:list={['relative w-fit', badge]}>New</span>
                   <div class="relative">
-                    <div class="text-[18px] font-semibold leading-snug tracking-tight">Change requests on preview deployments</div>
-                    <p class="mt-2 text-[13px] leading-relaxed text-neutral-400">Clients pin feedback on the page. Your agent fixes it, and GitCMS checks the preview.</p>
+                    <div class="text-[18px] font-semibold leading-snug tracking-tight">Search data that says what to publish next</div>
+                    <p class="mt-2 text-[13px] leading-relaxed text-neutral-400">Connect Search Console or Bing. GitCMS marks the pages worth working on and puts them on your calendar.</p>
                     <span class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#DCF986]">See how it works <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>
                   </div>
                 </a>

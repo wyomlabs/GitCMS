@@ -1,0 +1,261 @@
+---
+// The Content tasks page's Calendar view (apps/web `task-calendar.tsx`): a
+// month, Monday first, with each task on its date as a chip (stage dot and
+// title; a check once published; red when a planned date has passed), and
+// the open tasks without a date in the Unplanned tray.
+//
+// The demo plans one idea the way the app does, by dragging its chip from the
+// tray onto a day, then opens a task in review and schedules it: the chip
+// gains its publish time. People schedule; the dialog's words are the app's.
+//
+// Lines are the app's hairlines, a touch lighter: a demo renders below full
+// size, where a 1px line weighs more than it does in the product.
+import { Check, ChevronLeft, ChevronRight, Clock, PanelRightClose, Plus, Search } from 'lucide-react'
+import AppShell from './AppShell.astro'
+import Cursor from './Cursor.astro'
+import TasksToolbar from './TasksToolbar.astro'
+
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+
+type Stage = 'ideas' | 'draft' | 'review' | 'published'
+type Chip = { id: number; title: string; stage: Stage; overdue?: boolean }
+
+// The app's stage colours (packages/ui `base.css`), as on the board.
+const dot: Record<Stage, string> = {
+  ideas: 'bg-[oklch(0.74_0.175_84)]',
+  draft: 'bg-[oklch(0.65_0.175_234)]',
+  review: 'bg-[oklch(0.6_0.22_292)]',
+  published: 'bg-[oklch(0.66_0.175_160)]',
+}
+
+// December 2026 starts on a Tuesday; the grid shows whole weeks, Monday first.
+const FIRST = { year: 2026, month: 11, weekdayFromMonday: 1 }
+const TODAY = 9
+const PLAN_DAY = 17
+const SCHEDULE_DAY = 11
+const days = Array.from({ length: 35 }, (_, index) => {
+  const date = new Date(Date.UTC(FIRST.year, FIRST.month, 1 - FIRST.weekdayFromMonday + index))
+  return { day: date.getUTCDate(), outside: date.getUTCMonth() !== FIRST.month }
+})
+
+const placed: Record<number, ReadonlyArray<Chip>> = {
+  2: [{ id: 39, title: 'Hail damage FAQ', stage: 'published' }],
+  4: [{ id: 37, title: 'Warranty page refresh', stage: 'published' }],
+  8: [{ id: 55, title: 'Gutter guard comparison', stage: 'draft', overdue: true }],
+  15: [{ id: 48, title: 'New Round Rock location page', stage: 'draft' }],
+  22: [{ id: 59, title: 'Holiday opening hours', stage: 'ideas' }],
+}
+const scheduling: Chip = { id: 57, title: 'Q4 pricing update', stage: 'review' }
+const planning: Chip = { id: 53, title: 'Metal roof cost guide', stage: 'ideas' }
+const unplanned: ReadonlyArray<Chip> = [
+  { id: 60, title: 'Roof insurance claim guide', stage: 'ideas' },
+  { id: 51, title: 'Spring storm checklist', stage: 'ideas' },
+]
+
+// Steps: the cursor presses the idea's chip (1 → 2), carries it to its day
+// (2) and lets go (3); then it opens the review task's schedule (3 → 4) and
+// confirms it (4 → 5). The script below moves the carried chip with the cursor.
+const DRAG = 2
+const PLANNED = 3
+const DIALOG = 4
+const SCHEDULED = 5
+
+const hairline = 'border-black/[0.06]'
+// A chip is a white card on the calendar's grey: a hairline ring and a soft shadow, no border.
+const chip = 'flex w-full min-w-0 items-start gap-1 rounded-[5px] bg-white px-1 py-[3px] text-left text-[10px] leading-[13px] shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.04)]'
+const tab = 'inline-flex items-center gap-1 rounded px-2 py-0.5'
+const tabOn = 'bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.08)]'
+---
+<div class:list={['h-full', className]}>
+  <AppShell active="Content tasks" crumbs={['Content tasks']}>
+    <Fragment slot="actions">
+      <span class="inline-flex w-[120px] items-center gap-1.5 rounded-md bg-black/[0.04] px-2 py-1 text-[11px] text-neutral-400"><Search className="size-3" /> Search…</span>
+      <span class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white"><Plus className="size-3" /> New idea</span>
+    </Fragment>
+
+    <div data-calendar-demo data-drag-step={DRAG} data-seq={SCHEDULED + 1} data-final={SCHEDULED + 1} data-ms="1100" data-hold={`0:900 ${DRAG}:1300 ${DIALOG}:1700 ${SCHEDULED + 1}:2600`} class="relative flex h-full flex-col gap-2 p-3">
+      <TasksToolbar mode="calendar" sort="Planned date" />
+
+      <!-- The calendar's own header: the month, Month or Week, and moving through time. -->
+      <div class="flex items-center gap-1.5">
+        <span class="text-[13px] font-semibold text-neutral-900">December 2026</span>
+        <span class="ml-auto inline-flex items-center rounded-md bg-neutral-100 p-0.5 text-[10.5px]">
+          <span class:list={[tab, tabOn]}>Month</span>
+          <span class:list={[tab, 'text-neutral-500']}>Week</span>
+        </span>
+        <span class="px-1.5 py-0.5 text-[10.5px] text-neutral-400">Today</span>
+        <ChevronLeft className="size-3.5 text-neutral-500" />
+        <ChevronRight className="size-3.5 text-neutral-500" />
+      </div>
+
+      <div class="flex min-h-0 flex-1 gap-2">
+        <!-- Month grid -->
+        <div class:list={['flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border bg-[#f8f8f8]', hairline]}>
+          <div class:list={['grid grid-cols-7 border-b text-[10px] text-neutral-500', hairline]}>
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((weekday) => <span class="px-1.5 py-1">{weekday}</span>)}
+          </div>
+          <div class="grid min-h-0 flex-1 grid-cols-7 grid-rows-5">
+            {days.map(({ day, outside }) => {
+              const inMonth = !outside
+              const isPlanDay = inMonth && day === PLAN_DAY
+              const isToday = inMonth && day === TODAY
+              return (
+                <div
+                  class:list={[
+                    'flex min-w-0 flex-col gap-0.5 border-b border-r p-1 [&:nth-child(7n)]:border-r-0 [&:nth-last-child(-n+7)]:border-b-0',
+                    hairline,
+                    outside && 'bg-black/[0.02]',
+                    // The app marks today with a tint and a firmer bottom edge.
+                    isToday && 'bg-neutral-900/[0.03] shadow-[inset_0_-2px_0_rgb(23_23_23/0.35)]',
+                    // A day lights up while a chip is carried over it (the script sets `data-over`).
+                    isPlanDay && 'transition-[background-color,box-shadow] data-[over=true]:bg-neutral-900/[0.05] data-[over=true]:shadow-[inset_0_0_0_1px_rgb(23_23_23/0.25)]',
+                  ]}
+                  {...(isPlanDay ? { 'data-cursor-at': DRAG, 'data-drop-day': '' } : {})}
+                >
+                  <span class:list={['grid size-4 place-items-center rounded-full text-[10px] tabular-nums', isToday ? 'bg-neutral-900 font-medium text-white' : outside ? 'text-neutral-300' : 'text-neutral-500']}>{day}</span>
+                  {inMonth && placed[day]?.map((task) => (
+                    <span class:list={[chip, task.overdue && 'bg-red-50 shadow-[0_0_0_1px_rgb(239_68_68/0.4)]', task.stage === 'published' && 'opacity-60']}>
+                      {task.stage === 'published' ? <Check className="mt-px size-2.5 shrink-0 text-emerald-600" /> : <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[task.stage]]}></span>}
+                      <span class="line-clamp-2 min-w-0">{task.title}</span>
+                    </span>
+                  ))}
+                  {isPlanDay && (
+                    <span data-at={PLANNED} data-fx="collapse" class={chip}>
+                      <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
+                      <span class="line-clamp-2 min-w-0">{planning.title}</span>
+                    </span>
+                  )}
+                  {inMonth && day === SCHEDULE_DAY && (
+                    <span data-cursor-at={PLANNED} class={chip}>
+                      <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[scheduling.stage]]}></span>
+                      <span class="flex min-w-0 flex-col items-start gap-0.5">
+                        <span class="line-clamp-2 min-w-0">{scheduling.title}</span>
+                        <span data-at={SCHEDULED} data-fx="collapse" class="inline-flex items-center gap-0.5 rounded bg-violet-50 px-1 text-[9px] tabular-nums leading-[13px] text-violet-700"><Clock className="size-2.5" /> 9:00 AM</span>
+                      </span>
+                    </span>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <!-- Unplanned tray: open tasks without a date. The planned one leaves it. -->
+        <aside data-at={PLANNED} data-fx="state" class:list={['flex w-[150px] shrink-0 flex-col rounded-lg border bg-[#f8f8f8] [&.on_[data-base]]:hidden', hairline]}>
+          <div class:list={['flex items-center gap-1.5 border-b py-1 pl-2 pr-1 text-[10.5px] font-medium text-neutral-500', hairline]}>
+            Unplanned
+            <span data-base class="tabular-nums">{unplanned.length + 1}</span>
+            <span data-at={PLANNED} data-fx="collapse" class="tabular-nums">{unplanned.length}</span>
+            <PanelRightClose className="ml-auto size-3 text-neutral-400" />
+          </div>
+          <div class="flex flex-col gap-1 p-1">
+            {/* Pressed, it fades in place while its copy is carried; it leaves the tray once dropped. */}
+            <span data-base data-drag-source data-at={DRAG} data-fx="state" data-cursor-at={DRAG - 1} class:list={[chip, 'transition-opacity [&.on]:opacity-35']}>
+              <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
+              <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{planning.id}</span> {planning.title}</span>
+            </span>
+            {unplanned.map((task) => (
+              <span class={chip}>
+                <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[task.stage]]}></span>
+                <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{task.id}</span> {task.title}</span>
+              </span>
+            ))}
+          </div>
+        </aside>
+      </div>
+
+      <!-- The chip in the hand: the script keeps it under the cursor through the drag step. -->
+      <span data-drag-chip aria-hidden="true" class:list={[chip, 'pointer-events-none absolute left-0 top-0 z-20 opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_10px_20px_-8px_rgb(0_0_0/0.3)] will-change-transform']}>
+        <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
+        <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{planning.id}</span> {planning.title}</span>
+      </span>
+
+      <!-- The app's Schedule dialog for the task in review. -->
+      <div data-at={DIALOG} data-until={SCHEDULED} class="absolute left-1/2 top-[86px] z-20 w-[280px] -translate-x-1/2 rounded-xl bg-white p-3.5 shadow-[0_0_0_1px_rgb(0_0_0/0.07),0_20px_40px_-16px_rgb(0_0_0/0.3)]">
+        <div class="text-[13px] font-semibold text-neutral-900">Schedule</div>
+        <p class="mt-1 text-[10.5px] leading-snug text-neutral-500">This version of task #{scheduling.id} publishes on its own. Any new change pauses it.</p>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-[10.5px]">
+          <div>
+            <div class="font-medium text-neutral-700">Date</div>
+            <div class="mt-1 rounded-md border border-black/[0.1] px-2 py-1 text-neutral-800">Fri, Dec 11</div>
+          </div>
+          <div>
+            <div class="font-medium text-neutral-700">Time</div>
+            <div class="mt-1 rounded-md border border-black/[0.1] px-2 py-1 tabular-nums text-neutral-800">9:00 AM</div>
+          </div>
+        </div>
+        <div class="mt-2 text-[10px] text-neutral-400">America/Chicago</div>
+        <div class="mt-3 flex justify-end gap-1.5 text-[11px]">
+          <span class="rounded-md bg-black/[0.05] px-2.5 py-1 text-neutral-700">Cancel</span>
+          <span data-cursor-at={DIALOG} class="rounded-md bg-neutral-900 px-2.5 py-1 font-medium text-white">Schedule</span>
+        </div>
+      </div>
+
+      <Cursor />
+    </div>
+  </AppShell>
+</div>
+
+<script>
+  // The drag: while the Sequencer's drag step plays, a copy of the chip rides
+  // under its cursor from the tray to the day, the way the app carries one.
+  // The Sequencer still owns the timing, the cursor and what shows at each
+  // step; this only keeps the carried chip where the cursor is.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-calendar-demo]')) {
+    const carried = root.querySelector<HTMLElement>('[data-drag-chip]')
+    const source = root.querySelector<HTMLElement>('[data-drag-source]')
+    const cursor = root.querySelector<HTMLElement>('[data-cursor]')
+    const day = root.querySelector<HTMLElement>('[data-drop-day]')
+    const dragStep = Number(root.dataset.dragStep)
+    if (!carried || !source || !cursor || !day) continue
+
+    let frame = 0
+    // Where in the chip the cursor took hold, in the demo's own pixels.
+    let hold = { x: 0, y: 0 }
+
+    // The demo may sit in a scaled frame: work in its own coordinates.
+    const local = (element: HTMLElement) => {
+      const box = root.getBoundingClientRect()
+      const rect = element.getBoundingClientRect()
+      const scale = box.width / root.offsetWidth || 1
+      return { x: (rect.left - box.left) / scale, y: (rect.top - box.top) / scale, width: rect.width / scale }
+    }
+
+    const follow = () => {
+      const point = local(cursor)
+      carried.style.transform = `translate(${point.x - hold.x}px, ${point.y - hold.y}px)`
+      // The day under the cursor is where the chip would land.
+      const at = cursor.getBoundingClientRect()
+      const target = day.getBoundingClientRect()
+      day.dataset.over = String(at.left >= target.left && at.left <= target.right && at.top >= target.top && at.top <= target.bottom)
+      frame = window.requestAnimationFrame(follow)
+    }
+
+    const drop = () => {
+      window.cancelAnimationFrame(frame)
+      frame = 0
+      carried.style.opacity = '0'
+      day.dataset.over = 'false'
+    }
+
+    root.addEventListener('seq:step', (event) => {
+      const step = event instanceof CustomEvent ? Number(event.detail) : -1
+      if (step !== dragStep) {
+        drop()
+        return
+      }
+      if (frame !== 0) return
+      // Pick the chip up where it lies, under the cursor that just pressed it.
+      const from = local(source)
+      const point = local(cursor)
+      hold = { x: point.x - from.x, y: point.y - from.y }
+      carried.style.width = `${from.width}px`
+      carried.style.transform = `translate(${from.x}px, ${from.y}px)`
+      carried.style.opacity = '0.95'
+      frame = window.requestAnimationFrame(follow)
+    })
+  }
+</script>

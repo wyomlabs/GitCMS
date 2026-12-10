@@ -1,9 +1,9 @@
 ---
-title: 'The Best TinaCMS Alternatives for Client Sites'
-description: 'Six TinaCMS alternatives, ranked on client editing, review before publish, keeping your codebase clean, and AI agents. GitCMS is our pick for agencies.'
+title: 'Best TinaCMS Alternatives (2027): Git-Native CMS Picks'
+description: 'Six TinaCMS alternatives compared on client editing, review before publish, SEO/AEO workflows, clean codebases, and AI agents. GitCMS is our pick.'
 competitor: 'TinaCMS'
 cta: 'No SDK in your site and no GraphQL layer. Your files, a real editor, and review for every change.'
-lastReviewed: '2026-11-14'
+lastReviewed: '2026-12-10'
 order: 3
 ---
 
@@ -33,9 +33,9 @@ Content models are defined in `tina/config.{ts,js,tsx}` with `defineConfig`, and
 
 Tina's contextual editing re-hydrates page data as you type, and its docs show that through the `useTina` React hook, with support for other frameworks such as Vue still in progress. If your site is Hugo, Jekyll, or mostly static Astro, the headline feature is harder to get.
 
-### GitHub only, and AI is "coming soon"
+### GitHub only, and AI/MCP are still "coming soon"
 
-Tina's FAQ says GitHub is the Git provider TinaCloud integrates with, and GitHub Enterprise support sits on the Enterprise plan. Its pricing page lists AI Assist as "coming soon" on every tier.
+Tina's FAQ says GitHub is the Git provider TinaCloud integrates with, and GitHub Enterprise support sits on the Enterprise plan. As of December 2026, its pricing page still lists both the MCP Server and AI Assist as "coming soon" on every tier.
 
 ## How we ranked them
 
@@ -44,35 +44,40 @@ A disclosure first: I build GitCMS, so treat the ranking as an informed opinion.
 1. **Clients edit without Git accounts.** Editors shouldn't need a GitHub login.
 2. **Review before publish.** Client edits and AI drafts should be able to wait for approval, without a per-project upgrade.
 3. **Nothing in your codebase.** No SDK, data layer, or backend for your site to depend on.
-4. **It works with agents.** Content agents can draft, and coding agents can change the site.
+4. **It works with agents and search growth.** Managing a site today means keeping pages fresh so search engines and AI answer engines keep sending traffic. Adopting a CMS with built-in search data, SEO checks, and governed MCP workflows prepares your business or your clients' sites for an agent-first workflow without letting agents publish unchecked.
 
-Facts and prices were checked on November 14, 2026. Check each vendor's site before you commit.
+Facts and prices were checked on December 10, 2026. Check each vendor's site before you commit.
 
-| | Clients edit without Git accounts | Review before publish | Nothing in your codebase | Agents |
+| | Clients edit without Git accounts | Review before publish | Nothing in your codebase | Agents & SEO |
 |---|---|---|---|---|
-| **1. GitCMS** | ✓ Google sign-in | ✓ Built in | ✓ Only a `.gitcms/` config folder | ✓ MCP for content agents |
+| **1. GitCMS** | ✓ Google sign-in | ✓ Built in (approval enforced) | ✓ Only a `.gitcms/` config folder | ✓ Governed MCP + 11 SEO AI Skills + GSC/Bing |
 | **2. CloudCannon** | ✓ Invited editors | Team plan and up | Editable markup in templates; builds on CloudCannon | Plain files for coding agents |
 | **3. Keystatic** | With Keystatic Cloud | Branches in GitHub mode | ✗ Admin and schema in your app | ✗ None listed |
-| **4. Pages CMS** | ✓ Email invites | ✗ Not documented | ✓ Only a `.pages.yml` file | ✗ None listed |
-| **5. Sveltia CMS** | ✗ Git accounts with write access | ✓ Editorial workflow | An `/admin` page, plus an OAuth helper | Agent skill for setup; no MCP |
+| **4. Pages CMS** | ✓ Email invites | Custom roles/branch permissions on Pro | ✓ Only a `.pages.yml` file | Hosted REST & MCP on Pro (direct commits) |
+| **5. Sveltia CMS** | Optional via Sveltia CMS Additions | ✓ Editorial workflow | An `/admin` page, plus optional serverless Additions | Setup skill & docs MCP only |
 | **6. Decap CMS** | With Decap Turbo | ✓ Editorial workflow | An `/admin` page, plus Turbo or your own auth | ✗ None listed |
 
 ## The best TinaCMS alternatives, ranked
 
-<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" pick="Our pick for client sites" bestFor="Agencies and freelancers handing Astro, Next.js, or AI-built sites to clients and AI agents" pricing="Paid plans; connect a site and try it free">
+<AlternativePick rank={1} name="GitCMS" logo="/brand/gitcms-logo.svg" pick="Our pick for client sites" bestFor="Agencies and freelancers handing Astro, Next.js, or AI-built sites to clients and AI agents" pricing="Monthly plans, per site; preview on your own site first">
 
-GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-The contrast with Tina is where the CMS lives. GitCMS adds nothing to your codebase except a `.gitcms/` config folder: no SDK, no GraphQL client, no change to how your site loads content. Editors get a document-style editor for Markdown and MDX, with frontmatter as form fields and MDX components kept intact (in beta). Changes move through content tasks, and with review before publish nothing merges until someone approves it.
+The contrast with Tina is where the CMS lives. GitCMS adds nothing to your codebase except a `.gitcms/` config folder: no SDK, no GraphQL client, and no change to how your site loads content. Collections still feel close to a database-backed CMS—you can filter, sort, group, inline-edit, and full-text search across titles, paths, fields, and live URLs, and link entries with Reference fields—right on top of Astro Content Collections or plain Git folders.
+
+Editors get a visual editor for Markdown, MDX (including Fumadocs, Starlight, and Docusaurus components), reusable Snippets, and in-place tables. Changes move through content tasks with a Content Calendar, scheduled publishing, and automatic Cloudflare Pages and Vercel draft previews. With review before publish, approval is always enforced—neither clients nor AI agents can bypass review or publish unchecked.
+
+Built-in Google Search Console and Bing data (with a one-link **"Ask client"** GSC invite), automated SEO and broken-link checks, safe page renames that rewrite internal links and add redirects, and **11 starter SEO AI Skills** keep client sites growing in search engines and AI answer engines every week.
 
 ![The GitCMS content board: ideas, drafts, reviews, and published changes for a site](/images/docs/screenshots/content-board-1280.webp)
 
 <Strengths>
 
-- Your framework keeps reading files the way it already does.
-- Editors sign in with Google, no GitHub account needed.
-- Review before publish without a per-project upgrade.
-- ChatGPT, Claude, and other MCP clients draft inside the same tasks.
+- Queryable, searchable collections and Reference fields on top of Git—no GraphQL server or database.
+- Editors sign in with Google, no GitHub account needed, and clients connect GSC in one link.
+- Review before publish, Content Calendar, scheduled publishing, and Cloudflare/Vercel draft previews built in.
+- ChatGPT, Claude, and other MCP clients run reusable AI Skills and draft inside the same tasks.
+- Built-in SEO/broken-link checks and safe link-rewriting renames with redirects.
 
 </Strengths>
 
@@ -136,68 +141,67 @@ Keystatic is the closest in spirit for developers. Collections are defined in Ty
 
 </AlternativePick>
 
-<AlternativePick rank={4} name="Pages CMS" bestFor="Small GitHub sites where the goal is “the client can fix a typo” and the budget is zero" pricing="Free (MIT), hosted or self-hosted" compareHref="/compare/gitcms-vs-pages-cms/">
+<AlternativePick rank={4} name="Pages CMS" bestFor="Small GitHub sites that want a free config-only editor or lightweight Pro permissions" pricing="Free (MIT), hosted or self-hosted; Pro $29/repo/mo ($288/yr)" compareHref="/compare/gitcms-vs-pages-cms/">
 
-Pages CMS is a free admin for GitHub repositories. Add a `.pages.yml` file, sign in at the hosted app, and invite collaborators by email. There's no build step, no SDK, and nothing in your frontend.
+Pages CMS is an open-source admin for GitHub repositories. Add a `.pages.yml` file, sign in at the hosted app, and invite collaborators by email. Its Pro tier ($29/repo/mo or $288/yr) adds custom roles, branch and collection permissions, S3/R2 storage, and hosted REST and MCP access.
 
 <Strengths>
 
-- Zero setup and zero cost.
-- Editors join by email.
-- Nothing added to your site's code.
+- Fast setup with a free hosted tier and nothing added to your frontend code.
+- Editors join by email without needing GitHub accounts.
+- Pro adds custom roles, S3/R2 storage, and hosted REST/MCP.
 
 </Strengths>
 
 <Limits>
 
-- GitHub only, with no on-page editing.
-- No review or approval step described in its docs.
+- GitHub only, with no on-page editing or built-in GSC/SEO loop.
+- Hosted MCP commits directly to branches rather than through an editorial review board.
 
 </Limits>
 
-**Choose it if** changes can go live directly and the site is small.
+**Choose it if** you want a lightweight free editor for small GitHub sites and don't need review boards or built-in search analytics.
 
 </AlternativePick>
 
-<AlternativePick rank={5} name="Sveltia CMS" bestFor="Developers who want a free, modern, config-only admin" pricing="Free and open source (MIT)" compareHref="/compare/gitcms-vs-sveltia-cms/">
+<AlternativePick rank={5} name="Sveltia CMS" bestFor="Developers who want a free, modern, config-only admin" pricing="Free and open source (MIT), plus optional free serverless Sveltia CMS Additions" compareHref="/compare/gitcms-vs-sveltia-cms/">
 
-Sveltia CMS is a modern rewrite of Decap CMS: a single-page admin that reads a YAML config, with a faster UI and strong internationalization.
+Sveltia CMS is a modern rewrite of Decap CMS: a single-page admin that reads a YAML config, with a faster UI and strong internationalization. Its optional free serverless **Sveltia CMS Additions** layer adds non-Git user accounts, roles, entry locking, presence, and comments.
 
 <Strengths>
 
-- Free, fast, and config-only.
-- Editorial workflow compatible with Decap's.
+- Free, fast, and config-only with Decap-compatible editorial workflow.
+- Optional Sveltia CMS Additions removes the Git-account requirement for editors.
 - GitHub, GitLab, and Gitea/Forgejo.
 
 </Strengths>
 
 <Limits>
 
-- Still labeled beta (v0.253).
-- Editors sign in with a Git account that has write access.
-- Form-based editing with no live preview on your real site.
+- Setup skill and docs MCP only—no content-editing MCP or built-in SEO/GSC workflow.
+- Form-based editing with no automatic draft preview integration on your live host.
 
 </Limits>
 
-**Choose it if** you want the opposite of Tina: no code in your site and no backend.
+**Choose it if** you want the opposite of Tina: no code in your site and a free open-source admin.
 
 </AlternativePick>
 
-<AlternativePick rank={6} name="Decap CMS" bestFor="Free admin with the widest Git provider support" pricing="Free (MIT); Decap Turbo free for 1 site and 1 seat, Pro €19/mo" compareHref="/compare/gitcms-vs-decap-cms/">
+<AlternativePick rank={6} name="Decap CMS" bestFor="Free admin with the widest Git provider support" pricing="Free (MIT); Decap Turbo Free (€0, 1 site/1 seat), Starter €6.90/mo, Pro €24/mo, Agency from €129/mo" compareHref="/compare/gitcms-vs-decap-cms/">
 
-Decap CMS is the original config-driven Git CMS, now on a roughly monthly release cadence. In October 2026 it added Decap Turbo, a hosted backend where editors don't need Git accounts.
+Decap CMS (3.19.0) is the original config-driven Git CMS. Its hosted **Decap Turbo** add-on removes OAuth proxy plumbing so editors don't need Git accounts, with plans updated in December 2026 starting at €6.90/mo (Starter) and €24/mo (Pro with custom roles and S3/R2).
 
 <Strengths>
 
 - Supports GitHub, GitLab, Bitbucket, Azure, and Gitea/Forgejo.
 - Editorial workflow built in.
-- Decap Turbo removes the auth plumbing for a small fee.
+- Decap Turbo removes the auth plumbing for a low monthly fee.
 
 </Strengths>
 
 <Limits>
 
-- Form-based editing, with a new rich text widget still in beta.
+- Form-based editing, with no built-in GSC/Bing data or content-editing MCP.
 - Without Turbo, editors need Git accounts and you run an OAuth proxy.
 
 </Limits>
@@ -221,7 +225,7 @@ And stay if the bill fits. One project on Team for a small team is cheaper than 
 Your content is already Markdown, MDX, or JSON in your repository, so nothing has to be exported. The work is in your code, because Tina is part of it.
 
 1. **Find every place the site queries Tina.** Pages that load content through Tina's generated client or GraphQL need to read files directly instead, for example through Astro content collections or your framework's own loaders. This is the biggest job, and a good one to hand to a coding agent with the list of files.
-2. **Check your MDX.** If your editors used custom components inside Tina's rich text, those live in your MDX files. Any Git-backed editor you move to has to preserve them. GitCMS keeps MDX components intact (in beta), and it's worth testing a few of your most complex entries early.
+2. **Check your MDX.** If your editors used custom components inside Tina's rich text, those live in your MDX files. Any Git-backed editor you move to has to preserve them. GitCMS edits MDX components visually (including Fumadocs, Starlight, and Docusaurus components plus reusable Snippets), and it's worth testing a few of your most complex entries early.
 3. **Remove Tina last.** Once nothing imports it, delete the `tina/` folder, the Tina packages, and any Tina commands in your build scripts, then cancel the TinaCloud project.
 
 To move to GitCMS, connect the repository and run `npx create-gitcms@latest`, or ask Claude Code, Codex, or Cursor to run it. It scans your content folders and writes collections to `.gitcms/`. Your `tina/config.ts` is a useful checklist for the fields each collection should have. The [quick start](/docs/getting-started/quick-start/) covers the rest, and [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the wider field if your site came from a coding agent.

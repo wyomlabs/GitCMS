@@ -1,20 +1,22 @@
 ---
-title: 'GitCMS vs Squarespace'
-description: 'Compare Squarespace, an all-in-one website builder with hosting and commerce, with GitCMS, the CMS for custom-coded websites you own in Git.'
+title: 'GitCMS vs Squarespace (2027): Pricing, Export & Ownership'
+description: 'Squarespace bundles templates, hosting, and commerce per site with partial export. GitCMS runs your coded client site in Git with GSC and AI Skills.'
 competitor: 'Squarespace'
 category: 'Website builders and traditional CMS'
 cta: 'Build the client site in code. Hand it off with an editor they can use.'
-lastReviewed: '2026-11-14'
+lastReviewed: '2026-12-10'
 order: 3
 ---
 
+**The short verdict:** pick **Squarespace** if a small business wants templates, hosting, store, bookings, and email campaigns in one no-code subscription. Pick **GitCMS** if you build client sites in code (or with coding agents) and want full repo ownership, review before publish, queryable Git collections, and built-in GSC/Bing SEO workflows—without per-site builder lock-in or Squarespace's partial export.
+
 Most designers and small agencies don't pick Squarespace for its templates. They pick it because of what happens after launch: the client can log in, change a headline, publish a blog post, and never call them about a typo. Squarespace bundles the build, the hosting, and that editor into one subscription per site, and for a decade that bundle was the sensible default for small-business websites.
 
-GitCMS starts from where client sites get built now: **in code**, often by a coding agent like Claude Code, Codex, or Cursor. GitCMS is the CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one safe place to edit, review, and publish website changes, while everything stays in your site's repository.
+GitCMS starts from where client sites get built now: **in code**, often by a coding agent like Claude Code, Codex, or Cursor. GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 So the question for a Squarespace designer isn't "which builder is better." It's whether you still need a builder to give your client an editor.
 
-## What changed in 2026
+## What changed heading into 2027
 
 The expensive part of a client website used to be the build. A custom site meant days of development, so a template you could restyle in a visual editor was the efficient way to deliver. That math has flipped. A coding agent can build a fast, custom marketing site in an afternoon, and keep changing it whenever you ask.
 
@@ -81,7 +83,13 @@ On GitCMS, review before publish is built in. With the editorial workflow on, a 
 
 Squarespace meters AI by plan. Its AI features draw on monthly credits: 10 one-time credits on Basic, 20 a month on Core, and 120 a month on Advanced. Its MCP server is the first step towards outside agents working on Squarespace sites, still in Squarespace's format.
 
-GitCMS takes the opposite bet: **bring your own agent**. The coding agent you already pay for builds and improves the site in the repository. ChatGPT, Claude, and other MCP clients connect to GitCMS, draft content inside content tasks, and submit it for review. You don't buy AI credits from your CMS, and the agent works on plain code and Markdown, the formats it's best at.
+GitCMS takes the opposite bet: **bring your own agent**. The coding agent you already pay for builds and improves the site in the repository. ChatGPT, Claude, and other MCP clients connect to GitCMS, run reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking), draft content inside content tasks, and submit it for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. You don't buy AI credits from your CMS, and the agent works on plain code and Markdown, the formats it's best at.
+
+## Search, SEO, and answer-engine growth
+
+A local business or agency client site only pays for itself if people keep finding it through Google, Bing, and AI answer engines. Squarespace gives you basic SEO fields, while search performance lives in external tools.
+
+GitCMS brings **Google Search Console and Bing data** directly beside every page—with a one-link **"Ask client"** GSC invite so clients connect their own Google account without needing a seat—flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), it keeps client sites growing week after week.
 
 ## Feature comparison
 
@@ -116,9 +124,19 @@ GitCMS takes the opposite bet: **bring your own agent**. The coding agent you al
       competitor: 'Website editor contributor role; 2 contributors on Basic',
     },
     {
-      category: 'Review before publish',
-      gitcms: 'native',
+      category: 'Review, previews & scheduling',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
       competitor: 'Needs Review status for blog posts; page edits publish on save',
+    },
+    {
+      category: 'Collections & search',
+      gitcms: 'Filterable, sortable, full-text searchable tables + Reference fields (zero DB)',
+      competitor: 'Squarespace pages and blog collections',
+    },
+    {
+      category: 'SEO & search data',
+      gitcms: 'GSC & Bing in editor (+ "Ask client" link), SEO/broken-link checks, safe renames + redirects',
+      competitor: 'Basic SEO titles/descriptions and Squarespace analytics',
     },
     {
       category: 'Commerce, scheduling, email campaigns',
@@ -133,7 +151,7 @@ GitCMS takes the opposite bet: **bring your own agent**. The coding agent you al
     },
     {
       category: 'AI agents',
-      gitcms: 'Bring your own (ChatGPT, Claude, MCP clients); coding agents work in the repo',
+      gitcms: 'Governed MCP + 11 starter SEO AI Skills; no AI credits; human approval enforced',
       competitor: 'Built-in AI on monthly credits; MCP server for domain search',
     },
     {
@@ -154,11 +172,11 @@ GitCMS takes the opposite bet: **bring your own agent**. The coding agent you al
 <PricingCompare
   competitorName="Squarespace"
   gitcms={{
-    note: 'Unlimited content edits. Host the site wherever you already host.',
+    note: 'Monthly per-site plans (Solo, Team, Agency) with Preview to try on your own site first. Host on a free static tier; no AI credit meters.',
   }}
   competitor={{
-    free: 'No free plan; a free trial before you pay',
-    paid: 'Basic, Core, and Advanced plans, billed per site (as of November 2026)',
+    free: 'No free plan; free trial before you pay',
+    paid: 'Basic, Core, and Advanced plans, billed per site (regional pricing) — checked December 2026',
     note: 'Basic allows 2 contributors and no code injection. Annual prices rose by up to 26% in July 2026.',
   }}
 />
@@ -193,14 +211,27 @@ GitCMS is better when the site is **already code**, or when you'd rather build i
   <p>For designers who already build with coding agents, these are usually the right trades: a site you own, faster changes, and a client who can still edit without calling you.</p>
 </Tradeoffs>
 
-## Decision by use case
+## Switching from Squarespace to GitCMS
 
-**Small business that needs a store, bookings, or email campaigns in one place:** Squarespace is the better fit.
+1. **Export what Squarespace allows (20 minutes).** Export basic pages and the main blog as a WordPress XML file, and save images and any store/portfolio pages Squarespace excludes.
+2. **Rebuild in code with a coding agent (2–5 hours).** Give Claude Code, Codex, or Cursor live screenshots and the XML export to build an Astro or Next.js site—converting posts with the [convert WordPress posts to Markdown prompt](/prompts/convert-wordpress-posts-to-markdown/) and preserving every URL.
+3. **Make copy client-editable (20 minutes).** Move headlines, hours, and contact info into content files using the [make a site client-editable prompt](/prompts/make-site-client-editable/).
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite the client via Google sign-in.
 
-**Owner who wants to build and restyle the site alone:** Squarespace is the better fit.
+## FAQ
 
-**Designer or agency building client sites with Claude Code and handing them off:** GitCMS is the better fit.
+### Can I export my Squarespace design and move it to another host?
 
-**Client who edits content but should never touch the design:** GitCMS is the better fit.
+No. Squarespace only exports basic pages and one blog as a WordPress XML file—all styling, custom CSS, store pages, and extra blogs stay behind. Moving off Squarespace requires rebuilding the frontend, which coding agents now do in hours.
 
-**AI agents drafting website changes with human review before publishing:** GitCMS is the better fit.
+### Will my client be able to edit a custom-coded site without breaking the layout?
+
+Yes. With GitCMS, clients sign in with Google, edit copy, posts, menus, and footers in a visual editor, and never touch components or CSS. With review before publish enabled, every change can wait for your approval alongside a live preview link.
+
+### When should a client stay on Squarespace instead of moving to GitCMS?
+
+When they need an online store, appointment scheduling, or email marketing bundled in one subscription and want to edit layouts themselves without a developer or coding agent.
+
+---
+
+*Research basis: Squarespace pricing, Circle Day 2026 announcements, help center export docs, and GitCMS shipped releases. Facts and pricing checked December 10, 2026.*
