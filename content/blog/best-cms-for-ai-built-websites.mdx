@@ -181,13 +181,13 @@ A common question from teams starting fresh is: *"Should I just use an all-in-on
 
 Platforms like Webflow, Framer, Wix, or hosted AI app builders (such as Lovable, Bolt, or Replit paired with a hosted database) bundle generation, visual layout editing, and hosting into one product.
 
-That choice makes sense when:
+For two decades, WordPress and drag-and-drop builders made sense because building custom code was slow. In 2027, that math has flipped: adopting WordPress for a marketing site or blog means carrying PHP, MySQL, plugin updates, and security patching just to get an admin screen—and moving to a closed page builder means giving up repo ownership and the ability to keep iterating with Claude Code, Codex, or Cursor.
 
-- A client expects to redesign page layouts and drag sections around themselves after launch.
-- The site depends on a heavy plugin ecosystem (like WordPress for complex e-commerce or memberships).
+Those platforms still have a narrow lane when:
+
+- The site genuinely depends on WooCommerce, memberships, or a deep plugin stack.
+- A client insists on dragging sections around and redesigning layouts themselves after launch.
 - Nobody on the team wants to touch a Git repository ever again.
-
-The tradeoff is portability and velocity with coding agents. Once your site lives inside a proprietary builder, you give up clean Git ownership, framework-level performance, and the ability to hand the codebase to Claude Code, Codex, or Cursor for custom features.
 
 If your site was already built in code—or you're migrating an AI-built prototype into a real production site—attaching a repo-native CMS gives you the best of both worlds: developers and coding agents keep the repository, while clients and marketers get a visual CMS.
 
@@ -260,4 +260,4 @@ You don't need to migrate platforms—you just need to separate content from lay
 
 ### Is WordPress still a good option for an AI-built site?
 
-Yes, when the client needs WordPress plugins, themes, or full visual design control. It's a poor fit when the site was already built in code with Astro or Next.js and you want to keep improving it with coding agents.
+Rarely—not for a marketing site, blog, or docs site in 2027. Now that coding agents build fast, custom Astro or Next.js sites in hours, adopting WordPress means taking on PHP, MySQL, plugin conflicts, and security patching just to get an admin screen. The narrow exception is when a site genuinely depends on WooCommerce, memberships, or a deep plugin stack; otherwise, keeping your repo and adding a Git-based CMS gives you better performance, zero plugin bloat, and a codebase your agents can keep improving. See [why WordPress lost the agency content site](/blog/wordpress-is-dead-for-agency-sites/).
