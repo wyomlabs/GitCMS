@@ -4,6 +4,8 @@
 
 # TanStack Start served /sitemap.xml; Astro's sitemap integration writes an index.
 /sitemap.xml /sitemap-index.xml 301
+# One sitemap per page type replaced the single sitemap-0.xml.
+/sitemap-0.xml /sitemap-index.xml 301
 
 # Product routes moved to the TanStack Start app. 307 preserves methods for
 # auth/API compatibility while browser-only pages can move permanently.

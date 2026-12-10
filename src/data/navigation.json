@@ -75,6 +75,10 @@
     },
     "companyLinks": [
       {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
         "label": "Manifesto",
         "href": "/manifesto/"
       },
