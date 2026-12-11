@@ -1,0 +1,34 @@
+---
+// A page of the blog list: category filter, the posts, and pagination. Filter
+// pills and page numbers are links between static pages, so every post stays
+// reachable without JavaScript.
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import PostCard from '@/components/blog/PostCard.astro'
+import { blogCategoryLabels, type BlogCategory } from '@/lib/blog'
+import { type BlogListPage, blogListHref, usedCategories } from '@/lib/blog-index'
+
+interface Props {
+  list: BlogListPage
+}
+const { list } = Astro.props
+const categories = await usedCategories()
+const pill = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-500 transition-colors hover:text-neutral-900 aria-[current=page]:border-neutral-900 aria-[current=page]:text-neutral-900'
+const filters: Array<{ label: string; category?: BlogCategory }> = [{ label: 'All' }, ...categories.map((category) => ({ label: blogCategoryLabels[category], category }))]
+---
+{categories.length > 1 && (
+  <nav aria-label="Blog categories" class="flex flex-wrap gap-2">
+    {filters.map(({ label, category }) => (
+      <a href={blogListHref({ category })} aria-current={category === list.category ? 'page' : undefined} class={pill}>{label}</a>
+    ))}
+  </nav>
+)}
+<div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{list.posts.map((post) => <PostCard post={post} />)}</div>
+{list.pages > 1 && (
+  <nav aria-label="Pagination" class="mt-12 flex flex-wrap items-center justify-center gap-2">
+    {list.page > 1 && <a href={blogListHref(list, list.page - 1)} rel="prev" class={pill}><ArrowLeft className="size-4" /> Newer</a>}
+    {Array.from({ length: list.pages }, (_, index) => index + 1).map((page) => (
+      <a href={blogListHref(list, page)} aria-current={page === list.page ? 'page' : undefined} class:list={[pill, 'w-9 justify-center px-0']}>{page}</a>
+    ))}
+    {list.page < list.pages && <a href={blogListHref(list, list.page + 1)} rel="next" class={pill}>Older <ArrowRight className="size-4" /></a>}
+  </nav>
+)}

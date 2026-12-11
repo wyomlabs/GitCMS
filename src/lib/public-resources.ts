@@ -187,7 +187,7 @@ function resource(input: Omit<PublicResource, 'markdownPath' | 'ogPath'>): Publi
     ...input,
     htmlPath,
     markdownPath: markdownPathForHtmlPath(htmlPath),
-    ogPath: ogPathForHtmlPath(htmlPath),
+    ogPath: input.kind === 'blog' ? `${htmlPath}/cover.png` : ogPathForHtmlPath(htmlPath),
   }
 }
 

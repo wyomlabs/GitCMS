@@ -4,9 +4,10 @@
 // scrolls. Each menu opens a full-width panel on hover or keyboard focus:
 // two link columns and a highlight card. On small screens the links collapse
 // into a native <details> menu, so no menu script is needed.
-import { ArrowRight, ChevronDown, ChevronRight, Menu, Newspaper, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { badge } from '@/components/site/styles'
+import { coverArtPath } from '@/lib/blog-cover/variants'
 import { getPublishedPosts } from '@/lib/content'
 import { formatDate } from '@/lib/format-date'
 import { loginUrl } from '@/lib/start-login'
@@ -90,10 +91,8 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
               )}
               {menu.highlight === 'latest-post' && latestPost && (
                 <a href={`/blog/${latestPost.id.replace(/\.mdx?$/, '')}/`} class="group/card flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-[#f4f4f4]">
-                  {latestPost.data.cover
-                    ? <img src={latestPost.data.cover} alt="" loading="lazy" class="aspect-[1.9/1] w-full border-b border-neutral-200 object-cover" />
-                    : <span class="m-6 mb-0 grid size-10 place-items-center rounded-lg border border-neutral-200 bg-white text-neutral-700"><Newspaper className="size-[18px]" strokeWidth={1.75} /></span>}
-                  <div class="p-6">
+                  <img src={coverArtPath(latestPost.id.replace(/\.mdx?$/, ''))} alt="" width="600" height="360" loading="lazy" class="aspect-[600/360] w-full border-b border-neutral-200 object-cover" />
+                  <div class="p-5">
                     <div class="text-[12px] text-[#898989]">Latest post · <time datetime={latestPost.data.date}>{formatDate(latestPost.data.date)}</time></div>
                     <div class="mt-1.5 line-clamp-3 text-[17px] font-semibold leading-snug tracking-tight text-neutral-900">{latestPost.data.title}</div>
                     <span class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900">Read the post <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>

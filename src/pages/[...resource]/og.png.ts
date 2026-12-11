@@ -4,7 +4,8 @@ import { renderOgImage } from '@/lib/og-image'
 
 export const getStaticPaths: GetStaticPaths = async () =>
   (await getPublicResources())
-    .filter((resource) => resource.htmlPath !== '/')
+    // The home page has its own route; blog posts use their cover (blog/[slug]/cover.png).
+    .filter((resource) => resource.htmlPath !== '/' && resource.kind !== 'blog')
     .map((resource) => ({
       params: { resource: resource.htmlPath.slice(1) },
       props: { resource },

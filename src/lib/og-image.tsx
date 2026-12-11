@@ -8,8 +8,12 @@ import type { OgOrbitOut, OgScene, PublicResource } from '@/lib/public-resources
 
 const WIDTH = 1200
 const HEIGHT = 630
-const CACHE_DIR = resolve('.cache/og/astro-endpoints')
-const FONT_CACHE_DIR = resolve('.cache/og/fonts')
+// Inside Astro's cache folder because Workers Builds keeps only that one between
+// builds for Astro sites (with build caching on); anywhere else, every deploy
+// renders every image again.
+export const OG_CACHE_DIR = resolve('node_modules/.astro/og')
+const CACHE_DIR = resolve(OG_CACHE_DIR, 'astro-endpoints')
+const FONT_CACHE_DIR = resolve(OG_CACHE_DIR, 'fonts')
 
 const FONT_SOURCES = [
   {
@@ -141,7 +145,7 @@ async function loadFonts() {
   }))
 }
 
-function asset(path: string) {
+export function asset(path: string) {
   const cached = assetCache.get(path)
   if (cached) return cached
   const extension = extname(path).slice(1)
@@ -158,7 +162,7 @@ function sceneFor(resource: PublicResource): OgScene {
   return { type: 'orbit', out: [{ label: 'WordPress', logo: '/logos/wordpress.svg' }, { label: 'Webflow', logo: '/logos/webflow.svg' }, { label: 'Framer', logo: '/logos/framer.svg' }] }
 }
 
-function LogoSvg({ size = 40 }: { size?: number }) {
+export function LogoSvg({ size = 40 }: { size?: number }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none">
       <rect x="0.5" y="0.5" width="23" height="23" rx="3.5" fill={LIME} stroke={LIME_STROKE} />
@@ -167,7 +171,7 @@ function LogoSvg({ size = 40 }: { size?: number }) {
   )
 }
 
-function Brand({ size = 38 }: { size?: number }) {
+export function Brand({ size = 38 }: { size?: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <LogoSvg size={size} />
@@ -786,9 +790,14 @@ function getCachePath(resource: PublicResource, fontBytes: Awaited<ReturnType<ty
   return resolve(CACHE_DIR, `${hash.digest('hex')}.png`)
 }
 
-export async function renderOgImage(resource: PublicResource) {
+/** Fonts shared by every satori image the site renders (OG images and blog covers). */
+export function ogFonts() {
   fontsPromise ??= Promise.resolve(loadFonts())
-  const fonts = await fontsPromise
+  return fontsPromise
+}
+
+export async function renderOgImage(resource: PublicResource) {
+  const fonts = await ogFonts()
   const cachePath = getCachePath(resource, fonts)
   if (existsSync(cachePath)) return readFileSync(cachePath)
 

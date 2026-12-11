@@ -1,17 +1,17 @@
 ---
+import { ArrowRight } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import PostCard from '@/components/blog/PostCard.astro'
-import { blogCategories, blogCategoryLabels } from '@/lib/blog'
-import { getAllCategories, getPublishedPostSummaries } from '@/lib/content'
+import BlogList from '@/components/blog/BlogList.astro'
+import { card, h2 } from '@/components/site/styles'
+import CoverThumb from '@/components/blog/CoverThumb.astro'
+import { BLOG_DESCRIPTION, allPostPages } from '@/lib/blog-index'
+import { formatDate } from '@/lib/format-date'
 
-const posts = await getPublishedPostSummaries()
-const usedCategories = new Set((await getAllCategories()).map((item) => item.category))
-const categories = blogCategories.filter((category) => usedCategories.has(category))
-const description = 'Guides, workflows, and deep dives on content management for developers, marketers, and writers.'
-const pill = 'rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors border-neutral-200 bg-white text-neutral-500 hover:text-neutral-900 aria-pressed:border-neutral-900 aria-pressed:text-neutral-900'
+const { latest, pages: [first] } = await allPostPages()
+const description = BLOG_DESCRIPTION
 ---
 <MarketingLayout
   title="Blog — GitCMS"
@@ -27,27 +27,37 @@ const pill = 'rounded-full border px-3.5 py-1.5 text-[13px] font-medium transiti
 >
   <Section first>
     <SectionHeading level={1} eyebrow="Blog" title="Notes on running custom-coded websites" description={description} />
-    {categories.length > 1 && (
-      <div data-blog-filter class="mt-10 flex flex-wrap justify-center gap-2">
-        <button type="button" data-filter="all" aria-pressed="true" class={pill}>All</button>
-        {categories.map((category) => <button type="button" data-filter={category} aria-pressed="false" class={pill}>{blogCategoryLabels[category]}</button>)}
-      </div>
-    )}
-    {posts.length === 0
+    {!latest
       ? <p class="mt-16 text-center text-[#898989]">No posts yet. Check back soon.</p>
-      : <div data-blog-posts class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{posts.map((post) => <PostCard post={post} />)}</div>}
+      : (
+        <div class="mt-16">
+          <a href={`/blog/${latest.slug}/`} class:list={['group grid overflow-hidden transition-colors hover:border-neutral-300 lg:grid-cols-[3fr_2fr]', card]}>
+            <CoverThumb slug={latest.slug} title={latest.title} cover={latest.cover} loading="eager" class="border-b border-neutral-200/70 lg:border-b-0 lg:border-r" />
+            <div class="flex flex-col p-7">
+              <span class="text-[12px] font-medium text-neutral-500">Latest · <time datetime={latest.date}>{formatDate(latest.date)}</time> · {latest.readingTime} min read</span>
+              <h2 class="mt-3 text-[24px] font-semibold leading-snug tracking-tight text-neutral-900">{latest.title}</h2>
+              <p class="mt-2 line-clamp-3 text-[15px] leading-relaxed text-neutral-500">{latest.description}</p>
+              <div class="mt-auto flex items-center justify-between gap-3 pt-6">
+                <span class="inline-flex items-center gap-1.5 text-sm font-medium">Read the post <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+                <span class="flex items-center gap-2 text-[12px] text-neutral-500">
+                  <img src="/images/founder-waishnav-192.webp" alt="" class="size-5 rounded-full bg-neutral-100 object-cover" />
+                  {latest.authors[0]}
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      )}
   </Section>
+
+  {first && first.posts.length > 0 && (
+    <Section>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class={h2}>All posts</h2>
+        <a href="/changelog/" class="inline-flex items-center gap-1.5 text-sm font-medium">Product updates live in the changelog <ArrowRight className="size-4" /></a>
+      </div>
+      <div class="mt-8"><BlogList list={first} /></div>
+    </Section>
+  )}
   <CtaBand />
 </MarketingLayout>
-
-<script>
-  // Category filter: every post is in the HTML; buttons only hide the others.
-  const filter = document.querySelector<HTMLElement>('[data-blog-filter]')
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-blog-posts] [data-category]')]
-  filter?.addEventListener('click', (event) => {
-    const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-filter]') : null
-    if (!button) return
-    for (const other of filter.querySelectorAll('[data-filter]')) other.setAttribute('aria-pressed', String(other === button))
-    for (const card of cards) card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter
-  })
-</script>
