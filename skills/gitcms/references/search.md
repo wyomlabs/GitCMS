@@ -13,8 +13,10 @@ Search data comes from Google Search Console or Bing Webmaster Tools, whichever 
 | When did content last change? | `history` |
 | Is the page indexed? | `index` |
 
+Run these in the site's folder, where `.` is the site. From anywhere else, add `--site <key>`, as in the last line.
+
 ```bash
-gitcms search opportunities --kind all
+gitcms search opportunities . --kind all
 gitcms search opportunities content/blog --kind striking_distance --period 3m --limit 10
 gitcms search pages content/blog --sort decline --json
 gitcms search page content/blog/spring-launch.md --period 3m
@@ -22,6 +24,7 @@ gitcms search site content/blog --by date --period 6m
 gitcms history content/blog --last-updated
 gitcms history content/blog/spring-launch.md --since 90d
 gitcms index content/blog/spring-launch.md
+gitcms --site docs search opportunities . --kind all
 ```
 
 `gitcms search --help` lists every flag.
@@ -52,6 +55,6 @@ gitcms index content/blog/spring-launch.md
 One task per entry to refresh or page to write. Put the search, the numbers, the period and the intended change in the brief, then plan it:
 
 ```bash
-gitcms task new "Answer 'is there a free plan' on pricing" --brief "Question search, 1,200 impressions in 28d, no direct answer on the page"
+gitcms task new . "Answer 'is there a free plan' on pricing" --brief "Question search, 1,200 impressions in 28d, no direct answer on the page"
 gitcms task plan tasks/14 2027-04-05
 ```

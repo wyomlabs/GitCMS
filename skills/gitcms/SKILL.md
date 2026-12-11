@@ -16,10 +16,10 @@ In GitCMS, Git is the only source of truth: content is Markdown, MDX and data fi
 
 **Every `gitcms …` command in this skill runs as `npx @gitcms/cli …`.**
 
-| Commands | What they work on | Needs |
-| --- | --- | --- |
-| `init`, `doctor`, `migrate` | your checkout; run them at the repository root | no sign-in |
-| everything else (`sites`, `task`, `search`, `history`, `check` …) | GitCMS | sign-in |
+| Commands | Work on | Run them | Sign-in |
+| --- | --- | --- | --- |
+| `init`, `doctor`, `migrate` | your checkout | **at the repository root**; they don't look upward for it | no |
+| the rest (`task`, `search`, `history`, `check` …) | GitCMS | **inside a site's folder, or with `--site <key>`** (`sites` works anywhere) | yes |
 
 To sign in, ask the person to run `gitcms login` once (it asks for an agent token from their account settings), or to set `GITCMS_TOKEN`. Don't ask for the token in chat, write it to a file or pass it as an argument. `gitcms whoami` shows whether you're signed in.
 
@@ -36,45 +36,63 @@ Use the site's real address, or leave `--website-url` out when the framework con
 
 ## Naming sites and content
 
-- GitCMS finds the site from the `origin` remote and the current folder. In a repository with several sites, run inside the site's folder or pass `--site <key>`. For `init`, `doctor` and `migrate`, put `--site` after the command.
-- Paths in commands that run on GitCMS are **GitCMS paths, not repository paths**:
-  - `content/blog/launch.md`: the entry `launch.md` of the collection named `blog` in `.gitcms`, wherever its folder is
-  - `content/blog/fr/launch.md`: the same in a translated collection
-  - `tasks/12`: task number 12
-  - `tasks/12/content/blog/launch.md`: that entry as task 12's draft has it
-- Add `--json` to parse output. For flags, run `gitcms <group> --help` (`task`, `search`, `media`, `entry`), or `gitcms doctor --help`.
+GitCMS finds the site from the `origin` remote and the current folder. Where a command takes a `<site path>`, `.` is that site:
 
 ```bash
-gitcms sites
-gitcms task --help
-gitcms --site docs task list --json
+gitcms task list .
 ```
+
+From anywhere else, including the root of a repository with several sites, name the site (`gitcms sites` lists the keys):
+
+```bash
+gitcms --site docs task list .
+```
+
+The examples below are written for the site's folder; add `--site <key>` to use them elsewhere. `--site` also works before or after `doctor` and `migrate`, which check every site without it. `init`, `login`, `logout` and `whoami` don't take it.
+
+Paths in commands that run on GitCMS are **GitCMS paths, not repository paths**:
+
+- `content/blog/launch.md`: the entry `launch.md` of the collection named `blog` in `.gitcms`, wherever its folder is
+- `content/blog/fr/launch.md`: in a translated collection every path starts with a locale, the default one too
+- `tasks/12`: task number 12
+- `tasks/12/content/blog/launch.md`: that entry as task 12's draft has it
+
+Add `--json` to parse output. For flags, run `gitcms <group> --help` (`task`, `search`, `media`, `entry`), or `gitcms doctor --help`.
 
 ## Loop 1: after changing content structure
 
-Run this after adding or renaming collections, front-matter fields, locales or data files:
+Run this at the repository root after adding or renaming collections, folders, front-matter fields, locales or data files.
 
-```bash
-gitcms doctor --json
-gitcms doctor --fix i18n --dry-run
-gitcms doctor --fix i18n
-gitcms doctor
-```
+1. See where things stand:
 
-1. Fix every problem (`doctor` exits 1 while any remain). For `config_outdated`, run `gitcms migrate --write`.
-2. Apply the `"fixable": true` suggestions that match what the site intends, one at a time. `i18n` above is an example: use the ids `doctor` printed.
-3. Run `doctor` again. A newly added collection brings new field suggestions.
-4. Commit the `.gitcms/` changes with the content change.
+   ```bash
+   gitcms doctor --json
+   ```
 
-Don't hand-edit `.gitcms/` unless `doctor` can't fix the issue. What it can and can't fix: [references/doctor.md](references/doctor.md).
+2. Fix every **problem** first (`doctor` exits 1 while any remain). For `config_outdated`, run `gitcms migrate --write`. For `collection_path_missing` after a rename, point the collection's `git_path` at the new folder.
+3. Run `gitcms doctor --json` again. Problems come first because they change the suggestions: after a folder rename, `doctor` also offers to add a collection for the new folder, and that offer goes away once `git_path` is fixed.
+4. For each `"fixable": true` suggestion the site wants, preview it and apply it, with the id `doctor` printed in place of `<id>`:
+
+   ```bash
+   gitcms doctor --fix "<id>" --dry-run
+   gitcms doctor --fix "<id>"
+   ```
+
+5. Check the result. A newly added collection brings new field suggestions.
+
+   ```bash
+   gitcms doctor
+   ```
+
+Commit the `.gitcms/` changes with the content change. A clean `doctor` doesn't prove everything is configured, translations especially: see what it can't detect in [references/doctor.md](references/doctor.md). Otherwise, don't hand-edit `.gitcms/` where `doctor` can fix the issue.
 
 ## Loop 2: content tasks
 
 Sites that review changes (`gitcms sites` shows `review`) plan and draft content in tasks.
 
 ```bash
-gitcms task list
-gitcms task new "Spring launch post" --brief "Announce the spring release to existing users"
+gitcms task list .
+gitcms task new . "Spring launch post" --brief "Announce the spring release to existing users"
 gitcms task show tasks/12
 gitcms task plan tasks/12 2027-03-01
 ```
@@ -108,12 +126,12 @@ Sites shown as `direct` have no tasks: whatever reaches their production branch 
 Needs Google Search Console or Bing Webmaster Tools connected in GitCMS.
 
 ```bash
-gitcms search opportunities --kind all
+gitcms search opportunities . --kind all
 gitcms search pages content/blog --sort decline
 gitcms search page content/blog/spring-launch.md
 gitcms history content/blog/spring-launch.md
 gitcms index content/blog/spring-launch.md
-gitcms task new "Refresh the spring launch post" --brief "Clicks are falling; update the screenshots and answer the pricing question"
+gitcms task new . "Refresh the spring launch post" --brief "Clicks are falling; update the screenshots and answer the pricing question"
 gitcms task plan tasks/13 2027-03-15
 ```
 

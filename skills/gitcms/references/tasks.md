@@ -9,13 +9,20 @@ A task is one piece of content work, from idea to published. Its number names it
 | `review` | Submitted and waiting for a person. |
 | `published` | Live. |
 
+Run these in the site's folder, where `.` is the site. From anywhere else, add `--site <key>`:
+
+```bash
+gitcms --site docs task list .
+gitcms --site docs task show tasks/12
+```
+
 ## Find and plan
 
 ```bash
-gitcms task list --stage idea --json
-gitcms task list --window all
+gitcms task list . --stage idea --json
+gitcms task list . --window all
 gitcms task show tasks/12 --json
-gitcms task new "Pricing page FAQ"
+gitcms task new . "Pricing page FAQ"
 gitcms task plan tasks/12 2027-03-01
 gitcms task plan tasks/12 none
 ```
