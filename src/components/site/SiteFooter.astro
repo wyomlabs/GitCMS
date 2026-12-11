@@ -1,12 +1,14 @@
 ---
-// Footer on the page background inside the framed column (cal.com): brand
-// and the canonical definition on the left, four link columns on the right,
+// Footer on the page background inside the framed column (cal.com): brand,
+// the one-line category and social links on the left, four link columns on the right,
 // then a directory of agent, site builder, comparison, alternatives and framework pages. The directory
 // is the site-wide internal link to those pages, so keep it complete.
+import { Github } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
-import { PRODUCT_DEFINITION } from '@/lib/positioning'
+import { DiscordIcon } from '@/components/icons/discord-icon'
+import { PRODUCT_CATEGORY } from '@/lib/positioning'
 import { FEATURE_LINKS, RESOURCE_LINKS, USE_CASE_LINKS } from '@/lib/site-nav'
-import { DISCORD_INVITE_URL, FOOTER_COMPANY_LINKS, SITE_REPOSITORY_URL } from '@/lib/support-links'
+import { DISCORD_INVITE_URL, FOOTER_COMPANY_LINKS, SITE_REPOSITORY_URL, X_URL } from '@/lib/support-links'
 import { directoryAgentList } from '@/lib/agent-data'
 import { frameworkList } from '@/lib/framework-data'
 import { getBuilderDirectoryLinks } from '@/lib/site-builders'
@@ -23,7 +25,8 @@ const companyColumnLinks: Array<[string, string]> = [
 const columns = [
   { title: 'Product', links: [['Docs', '/docs/'], ...FEATURE_LINKS.filter((item) => item.badge !== 'Soon').map((item) => [item.label, item.href]), ['Agents and MCP', '/agents/'], ['Pricing', '/pricing/'], ['Browser extension', '/extension/'], ['Changelog', '/changelog/']] },
   { title: 'Use cases', links: USE_CASE_LINKS.map((item) => [item.label, item.href]) },
-  { title: 'Resources', links: RESOURCE_LINKS.filter((item) => item.href !== '/changelog/').map((item) => [item.label, item.href]) },
+  // Blog is a top-level header link, not a Resources menu item; the footer still lists it first here.
+  { title: 'Resources', links: [['Blog', '/blog/'], ...RESOURCE_LINKS.filter((item) => item.href !== '/changelog/').map((item) => [item.label, item.href])] },
   { title: 'Company', links: companyColumnLinks },
 ]
 const directory = [
@@ -35,10 +38,17 @@ const directory = [
 ]
 ---
 <footer class="grid gap-14 border-t border-neutral-200 px-6 pb-24 pt-20 lg:grid-cols-[1fr_2fr] lg:px-16">
-  <div class="max-w-xs">
+  <div class="max-w-sm">
     <a href="/" class="flex items-center gap-2"><GitCMSLogo className="size-9" /><span class="font-logo text-[32px] font-medium tracking-tight">GitCMS</span></a>
-    <p class="mt-5 text-[14px] leading-relaxed text-[#898989]">{PRODUCT_DEFINITION}</p>
-    <p class="mt-6 text-[14px] text-[#898989]">© {new Date().getFullYear()} GitCMS, a <a href="https://wyomlabs.com" class="hover:text-neutral-900">Wyom Labs</a> product</p>
+    <p class="mt-5 text-[15px] leading-relaxed text-neutral-600">{PRODUCT_CATEGORY}.</p>
+    <div class="mt-6 flex items-center gap-4 text-neutral-500">
+      <a href={SITE_REPOSITORY_URL} aria-label="GitHub" class="transition-colors hover:text-neutral-900"><Github className="size-5" /></a>
+      <a href={DISCORD_INVITE_URL} aria-label="Discord" class="transition-colors hover:text-neutral-900"><DiscordIcon className="size-5" /></a>
+      <a href={X_URL} aria-label="X" class="transition-colors hover:text-neutral-900">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-[18px]"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+      </a>
+    </div>
+    <p class="mt-6 text-[13px] text-[#898989]">© {new Date().getFullYear()} GitCMS, a <a href="https://wyomlabs.com" class="hover:text-neutral-900">Wyom Labs</a> product</p>
   </div>
   <div class="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4">
     {columns.map((column) => (

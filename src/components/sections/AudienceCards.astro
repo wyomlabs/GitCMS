@@ -16,7 +16,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Solo builders',
     plan: 'solo',
     href: '/for-solo-builders/',
-    backdrop: 'from-[#f6fbe3] to-[#e9f5c4]',
+    backdrop: 'from-[#EEF5D2] to-[#DCEDA8]',
     headline: 'Get found while you build the product',
     body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
   },
@@ -25,7 +25,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Startups',
     plan: 'team',
     href: '/for-startups/',
-    backdrop: 'from-[#f1f5fd] to-[#dfe9fa]',
+    backdrop: 'from-[#E1EDFD] to-[#CADDFB]',
     headline: 'Marketing ships without an engineering ticket',
     body: 'Marketing plans the calendar, edits visually and reviews what agents draft. Engineering only sees real code changes.',
   },
@@ -34,7 +34,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Agencies',
     plan: 'agency',
     href: '/for-agencies/',
-    backdrop: 'from-[#fbf6ea] to-[#f5e9cd]',
+    backdrop: 'from-[#FDEBD8] to-[#F9D9B5]',
     headline: 'Run every client site as a monthly service',
     body: 'Clients edit and approve for free. You see every site, review and agent in one workspace, and bring each client the search opportunities worth acting on.',
     aside: 'The WordPress admin your clients miss, on the Astro or Next.js site your agent built.',
@@ -76,7 +76,7 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
                 <span>Clicks · 28 days</span>
                 <span class="inline-flex items-center gap-0.5 font-medium text-emerald-700"><TrendingUp className="size-3" /> +38</span>
               </div>
-              <p class="mt-0.5 text-[20px] font-semibold tabular-nums tracking-tight text-neutral-900">539</p>
+              <p class="mt-0.5 text-[22px] font-semibold tabular-nums tracking-tight text-neutral-900">539</p>
               <svg viewBox="0 0 220 56" class="mt-1 h-14 w-full" preserveAspectRatio="none">
                 <path d="M0 46 L22 43 L44 44 L66 38 L88 39 L110 31 L132 32 L154 22 L176 24 L198 12 L220 8 L220 56 L0 56 Z" fill="#DCF986" fill-opacity="0.55" />
                 <path d="M0 46 L22 43 L44 44 L66 38 L88 39 L110 31 L132 32 L154 22 L176 24 L198 12 L220 8" fill="none" stroke="#8DB833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
@@ -121,11 +121,11 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
         </div>
         <div class="flex flex-1 flex-col p-7">
           <span class="text-[12px] font-medium text-neutral-500">For {audience.label.toLowerCase()}</span>
-          <h3 class="mt-3 text-[20px] font-semibold leading-snug tracking-tight">{audience.headline}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{audience.body}</p>
-          {audience.aside && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[14px] leading-snug text-neutral-700">{audience.aside}</p>}
+          <h3 class="mt-3 text-[22px] font-semibold leading-snug tracking-tight">{audience.headline}</h3>
+          <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">{audience.body}</p>
+          {audience.aside && <p class="mt-4 border-l-2 border-[#DCF986] pl-3 text-[15px] leading-snug text-neutral-700">{audience.aside}</p>}
           <div class="mt-auto flex items-center justify-between gap-3 pt-6">
-            <span class="inline-flex items-center gap-1.5 text-sm font-medium">See how <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+            <span class="inline-flex items-center gap-1.5 text-[15px] font-medium">See how <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
             <span class="text-[12px] text-neutral-400">{plan.name} · {plan.priceLabel}</span>
           </div>
         </div>

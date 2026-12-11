@@ -1,0 +1,37 @@
+---
+// A post's cover at card size: the panel image with the hook set over it as
+// HTML text, so it is as sharp as the page's own text. Positions and sizes are
+// the OG render's (src/lib/blog-cover/hook.ts), scaled to the card width with
+// container units (1200 cover pixels = 100cqw).
+import { COVER_LAYOUT, coverPanelPath } from '@/lib/blog-cover/variants'
+import { HOOK_BOX, HOOK_LINE_HEIGHT, HOOK_TRACKING, HOOK_WORD_GAP, accentStyle, hookSize, hookStyles, hookWords } from '@/lib/blog-cover/hook'
+import { DEFAULT_HUE, hues } from '@/lib/blog-cover/palette'
+import type { CoverFields } from '@/lib/blog-cover/render'
+
+interface Props {
+  slug: string
+  title: string
+  cover?: CoverFields
+  loading?: 'lazy' | 'eager'
+  class?: string
+}
+const { slug, title, cover = {}, loading = 'lazy', class: className } = Astro.props
+const words = hookWords({ title, hook: cover.hook })
+const size = hookSize(words)
+const style = hookStyles[COVER_LAYOUT]
+const accent = accentStyle(hues[cover.hue ?? DEFAULT_HUE])
+const cqw = (pixels: number) => `${(pixels / 12).toFixed(3)}cqw`
+---
+<div class:list={['relative aspect-[1200/630] overflow-hidden bg-[#F7F6F1] [container-type:inline-size]', className]}>
+  <img src={coverPanelPath(slug)} alt="" width="1200" height="630" loading={loading} class="absolute inset-0 size-full" />
+  <div aria-hidden="true" class="absolute inset-y-0 flex items-center" style={{ left: cqw(HOOK_BOX.left), width: cqw(HOOK_BOX.width) }}>
+    <p
+      class="flex flex-wrap text-[#141414]"
+      style={{ fontSize: cqw(size), fontWeight: style.weight, lineHeight: HOOK_LINE_HEIGHT, letterSpacing: `${HOOK_TRACKING}em`, textTransform: style.lowercase ? 'lowercase' : 'none' }}
+    >
+      {words.map((word) => (
+        <span style={{ marginRight: `${HOOK_WORD_GAP}em` }}>{word.map((part) => <span style={part.accent ? accent : undefined}>{part.text}</span>)}</span>
+      ))}
+    </p>
+  </div>
+</div>

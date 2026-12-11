@@ -37,7 +37,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
         <p class="mt-6 text-[13.5px] text-[#898989]">{feature.seeAlso.text} <a href={feature.seeAlso.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{feature.seeAlso.label}</a></p>
       )}
     </SectionHeading>
-    <DemoWindow demo={feature.demo} class="mx-auto mt-16 max-w-5xl" />
+    <DemoWindow demo={feature.demo} class="mt-16" />
   </Section>
 
   <Section>
@@ -58,7 +58,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
       {feature.steps.map((step, index) => (
         <li class:list={['flex flex-col p-7', card]}>
           <span class="grid size-6 place-items-center rounded-full bg-neutral-900 text-[11px] font-semibold text-white">{index + 1}</span>
-          <h3 class="mt-4 text-[16px] font-semibold tracking-tight">{step.title}</h3>
+          <h3 class="mt-4 text-[17px] font-semibold tracking-tight">{step.title}</h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{step.body}</p>
           {step.inRepo && (
             <p class="mt-auto flex min-w-0 items-center gap-2 pt-5 text-[12px] text-neutral-500">
@@ -72,7 +72,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
     {feature.showcase && (
       <div class="mt-24">
         <SectionHeading title={feature.showcase.title} description={feature.showcase.description} />
-        <DemoWindow demo={feature.showcase.demo} class="mx-auto mt-12 max-w-5xl" />
+        <DemoWindow demo={feature.showcase.demo} class="mt-12" />
       </div>
     )}
   </Section>
@@ -84,10 +84,10 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
         <a href={useCase.path} class:list={['group/audience flex flex-col p-7 transition-colors hover:border-neutral-300', card]}>
           <span class="flex items-center gap-3">
             <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-neutral-200/80 bg-neutral-100 text-neutral-700"><Icon className="size-[18px]" strokeWidth={1.75} /></span>
-            <span class="text-[16px] font-semibold tracking-tight">{useCase.name}</span>
+            <span class="text-[17px] font-semibold tracking-tight">{useCase.name}</span>
           </span>
           <p class="mt-4 text-[14.5px] leading-relaxed text-[#898989]">{body}</p>
-          <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[13px] font-medium text-neutral-900">GitCMS for {useCase.name.toLowerCase()} <ArrowRight className="size-3.5 transition-transform group-hover/audience:translate-x-0.5" /></span>
+          <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-neutral-900">GitCMS for {useCase.name.toLowerCase()} <ArrowRight className="size-3.5 transition-transform group-hover/audience:translate-x-0.5" /></span>
         </a>
       ))}
     </div>
@@ -115,7 +115,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
     <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {feature.details.map((detail) => (
         <div class:list={['p-7', card]}>
-          <h3 class="flex items-center gap-2 text-[16px] font-semibold tracking-tight">{detail.title} {detail.soon && <span class={badge}>Soon</span>}</h3>
+          <h3 class="flex items-center gap-2 text-[17px] font-semibold tracking-tight">{detail.title} {detail.soon && <span class={badge}>Soon</span>}</h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{detail.body}</p>
         </div>
       ))}
@@ -125,7 +125,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
   <Section>
     <SectionHeading eyebrow="FAQ" icon={Quote} title="Questions, answered" />
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={feature.faqs} /></div>
-    <div class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-[14px]">
+    <div class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
       <span class="text-[#898989]">Read next:</span>
       {feature.related.map((link) => <a href={link.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{link.label}</a>)}
     </div>

@@ -59,6 +59,58 @@
       ],
       "allowCustom": true,
       "color": "blue"
+    },
+    {
+      "name": "cover",
+      "type": "object",
+      "label": "Cover",
+      "description": "The post's card and social preview image, drawn when the site builds. See the Blog covers skill.",
+      "required": false,
+      "fields": [
+        {
+          "name": "hook",
+          "type": "text",
+          "label": "Hook",
+          "required": false
+        },
+        {
+          "name": "logos",
+          "type": "list",
+          "label": "Logos",
+          "description": "Up to 3 brands the post is about, main one first. Leave empty for the GitCMS mark.",
+          "required": false,
+          "itemLabel": "{src}",
+          "fields": [
+            {
+              "name": "src",
+              "type": "image",
+              "label": "Logo",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "hue",
+          "type": "select",
+          "label": "Color",
+          "required": false,
+          "options": [
+            "orange",
+            "teal",
+            "blue",
+            "indigo",
+            "violet",
+            "pink",
+            "lime"
+          ]
+        },
+        {
+          "name": "scene",
+          "type": "text",
+          "label": "Scene",
+          "required": false
+        }
+      ]
     }
   ]
 }

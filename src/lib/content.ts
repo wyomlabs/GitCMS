@@ -18,10 +18,11 @@ export function readingTimeFromStructuredData(data: StructuredData) {
   return Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE))
 }
 
+/** Published posts, newest first. `astro dev` also lists drafts so they can be previewed. */
 export async function getPublishedPosts() {
   const now = new Date()
   return (await getCollection('blog'))
-    .filter((post) => !post.data.draft && new Date(post.data.date) <= now)
+    .filter((post) => (import.meta.env.DEV || !post.data.draft) && new Date(post.data.date) <= now)
     .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
 }
 

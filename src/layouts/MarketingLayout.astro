@@ -1,7 +1,7 @@
 ---
 // Every marketing and content page (not docs): grey page background, the
-// floating header, a bordered 1200px column holding the page's sections, the
-// footer inside that column, and the floating Discord support button. Pages
+// floating header, a bordered column (`frame`) holding the page's sections, the
+// footer inside that column, and the floating Try demo and Discord buttons. Pages
 // compose Section and SectionHeading.
 import '@/styles/global.css'
 import BaseLayout from './BaseLayout.astro'
@@ -9,7 +9,9 @@ import SiteNav from '@/components/site/SiteNav.astro'
 import SiteFooter from '@/components/site/SiteFooter.astro'
 import Sequencer from '@/components/site/Sequencer.astro'
 import DiscordSupportButton from '@/components/site/DiscordSupportButton.astro'
+import DemoButton from '@/components/site/DemoButton.astro'
 import type { SeoOptions } from '@/lib/seo'
+import { frame } from '@/components/site/styles'
 
 interface Props extends SeoOptions {
   structuredData?: unknown
@@ -19,11 +21,12 @@ interface Props extends SeoOptions {
   <div class="min-h-screen bg-[#f4f4f4] text-neutral-900">
     <SiteNav />
     <!-- The fixed header floats over this column; the top padding clears it. -->
-    <div class="mx-auto max-w-[1200px] border-x border-neutral-200 pt-[88px]">
+    <div class:list={[frame, 'border-x border-neutral-200 pt-[88px]']}>
       <main><slot /></main>
       <SiteFooter />
     </div>
   </div>
+  <DemoButton />
   <DiscordSupportButton />
   <Sequencer />
 </BaseLayout>

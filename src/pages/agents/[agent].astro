@@ -52,7 +52,7 @@ const others = directoryAgentList
     </div>
     {agent.family === 'coding'
       ? (
-        <AppWindow url={`${agent.name} · acme-roofing`} height={460} class="mx-auto mt-16 max-w-5xl">
+        <AppWindow url={`${agent.name} · acme-roofing`} height={460} fill class="mt-16">
           <BuilderSessionMock
             agent={{ name: agent.name, logo: agent.logoPath }}
             prompt="Make the copy editable for my client and set up GitCMS. Keep the design exactly the same."
@@ -64,7 +64,7 @@ const others = directoryAgentList
         </AppWindow>
       )
       : (
-        <AppWindow url={chatUrls[agent.slug] ?? `${agent.name} · GitCMS connector`} height={460} class="mx-auto mt-16 max-w-5xl">
+        <AppWindow url={chatUrls[agent.slug] ?? `${agent.name} · GitCMS connector`} height={460} fill class="mt-16">
           <div class="h-full"><AgentChatMock agent={agent.slug === 'claude' ? undefined : { name: agent.name, logo: agent.logoPath }} /></div>
         </AppWindow>
       )}
@@ -73,14 +73,14 @@ const others = directoryAgentList
   <Section>
     <div class="grid gap-5 md:grid-cols-2">
       <div class:list={['p-8', card]}>
-        <span class="text-[13px] font-medium text-[#898989]">{AGENT_FAMILY_LABELS[agent.family]}</span>
-        <h2 class:list={['mt-3 text-[26px]', heading]}>What is {agent.name}?</h2>
-        <p class="mt-3 text-[15px] leading-relaxed text-[#898989]">{agent.whatIs}</p>
+        <span class="text-[14px] font-medium text-[#898989]">{AGENT_FAMILY_LABELS[agent.family]}</span>
+        <h2 class:list={['mt-3 text-[28px]', heading]}>What is {agent.name}?</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-[#898989]">{agent.whatIs}</p>
       </div>
       <div class:list={['p-8', card]}>
-        <span class="text-[13px] font-medium text-[#898989]">Why connect it</span>
-        <h2 class:list={['mt-3 text-[26px]', heading]}>Why use {agent.name} with GitCMS?</h2>
-        <p class="mt-3 text-[15px] leading-relaxed text-[#898989]">{agent.whyGitcms}</p>
+        <span class="text-[14px] font-medium text-[#898989]">Why connect it</span>
+        <h2 class:list={['mt-3 text-[28px]', heading]}>Why use {agent.name} with GitCMS?</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-[#898989]">{agent.whyGitcms}</p>
       </div>
     </div>
   </Section>
@@ -93,12 +93,12 @@ const others = directoryAgentList
           <li class="flex gap-4">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-neutral-900 text-[12px] font-semibold text-white">{index + 1}</span>
             <div class="min-w-0 pt-0.5">
-              <h3 class="text-[16px] font-semibold tracking-tight">{step.title}</h3>
+              <h3 class="text-[17px] font-semibold tracking-tight">{step.title}</h3>
               <p class="mt-1.5 text-[14.5px] leading-relaxed text-[#898989]">{step.body}</p>
               {step.code && <pre class="mt-3 overflow-x-auto rounded-lg bg-neutral-950 px-4 py-3 font-mono text-[12.5px] text-neutral-100">{step.code}</pre>}
               {step.showConnector && (
                 <div class="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 py-1.5 pl-3 pr-1.5">
-                  <code class="font-mono text-[13px] text-neutral-900">{MCP_CONNECTOR_URL}</code>
+                  <code class="font-mono text-[14px] text-neutral-900">{MCP_CONNECTOR_URL}</code>
                   <CopyButton size="sm" text={MCP_CONNECTOR_URL} label="Copy" class="ml-auto" />
                 </div>
               )}
@@ -110,7 +110,7 @@ const others = directoryAgentList
         {guided?.videoSrc
           ? <video src={guided.videoSrc} autoplay controls loop muted playsinline preload="metadata" class="aspect-video w-full rounded-2xl border border-neutral-200 bg-neutral-100">{guided.name} setup walkthrough</video>
           : <ConnectionMethods current={agent.family} currentLabel={agent.name} />}
-        <p class="mt-4 flex items-start gap-2 text-[13px] leading-relaxed text-[#898989]">
+        <p class="mt-4 flex items-start gap-2 text-[14px] leading-relaxed text-[#898989]">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-600" />
           {agent.compatibilityNote ?? 'Agents can read a site on the Preview plan. Drafting and changing content need a paid plan.'}
         </p>
@@ -123,19 +123,19 @@ const others = directoryAgentList
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       {agent.prompts.map((prompt) => (
         <div class:list={['flex flex-col p-7', card]}>
-          <h3 class="text-[16px] font-semibold tracking-tight">{prompt.title}</h3>
+          <h3 class="text-[17px] font-semibold tracking-tight">{prompt.title}</h3>
           <p class="mt-3 flex-1 rounded-lg bg-neutral-50 p-4 font-mono text-[12.5px] leading-relaxed text-neutral-700">{prompt.prompt}</p>
           <CopyButton size="sm" text={prompt.prompt} label="Copy prompt" class="mt-5 self-start" />
         </div>
       ))}
     </div>
-    <div class="mt-8 text-center"><a href="/prompts/" class="inline-flex items-center gap-1.5 text-sm font-medium">Browse the prompt library <ArrowRight className="size-4" /></a></div>
+    <div class="mt-8 text-center"><a href="/prompts/" class="inline-flex items-center gap-1.5 text-[15px] font-medium">Browse the prompt library <ArrowRight className="size-4" /></a></div>
   </Section>
 
   <Section>
     <SectionHeading eyebrow="One workflow" icon={Workflow} title={`${agent.name} proposes. Your team publishes.`} description={`Whatever ${agent.name} drafts lands in a content task on your real site. On sites with review before publish, people review it, comment, and decide what goes live, with Git recording every change.`} />
     <DemoWindow demo="review" class="mt-16" />
-    {agent.slug !== 'claude' && <p class="mt-3 text-center text-[13px] text-[#898989]">Example shown with Claude. Every agent uses the same content task and review.</p>}
+    {agent.slug !== 'claude' && <p class="mt-3 text-center text-[14px] text-[#898989]">Example shown with Claude. Every agent uses the same content task and review.</p>}
   </Section>
 
   <Section>
@@ -146,7 +146,7 @@ const others = directoryAgentList
   <Section>
     <SectionHeading title="One workflow, whichever agent you choose" />
     <div class="mt-12"><LinkGrid links={others} /></div>
-    <div class="mt-8 text-center"><a href="/agents/" class="inline-flex items-center gap-1.5 text-sm font-medium">Compare all agents <ArrowRight className="size-4" /></a></div>
+    <div class="mt-8 text-center"><a href="/agents/" class="inline-flex items-center gap-1.5 text-[15px] font-medium">Compare all agents <ArrowRight className="size-4" /></a></div>
   </Section>
 
   <CtaBand title={`Give ${agent.name} a safe way into your website`} description="Keep the agent you already use. GitCMS gives it structured access to your content, and gives your team the final say." />

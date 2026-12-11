@@ -1,5 +1,7 @@
 import { glob } from 'astro/loaders'
 import { defineCollection, z } from 'astro:content'
+import { coverLogoProblem, hueNames } from './lib/blog-cover/palette'
+import { coverSceneNames } from './lib/blog-cover/scene-library'
 
 const dateSchema = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().split('T')[0] : value,
@@ -18,7 +20,14 @@ const blog = defineCollection({
     category: z.enum(blogCategories),
     authors: z.array(z.string()),
     tags: z.array(z.string()).optional(),
-    cover: z.string().optional(),
+    // Blog cover: a short hook (not the title; *stars* mark the subject word),
+    // up to three logos on stickers, its color, and the scene drawn beside it.
+    cover: z.object({
+      hook: z.string().optional(),
+      logos: z.array(z.object({ src: z.string().superRefine((path, context) => { const problem = coverLogoProblem(path); if (problem) context.addIssue({ code: 'custom', message: problem }) }) })).max(3, 'A cover shows at most 3 logos.').optional(),
+      hue: z.enum(hueNames).optional(),
+      scene: z.string().refine((name) => coverSceneNames().includes(name), (name) => ({ message: `No cover scene "${name}". Scenes: ${coverSceneNames().join(', ')}` })).optional(),
+    }).optional(),
     draft: z.boolean().optional(),
   }),
 })

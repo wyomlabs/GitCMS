@@ -5,7 +5,7 @@ function TeamLogo({ team }: { team: CodeFirstTeam }) {
   return (
     <span className="flex items-center gap-2 opacity-60 grayscale transition-opacity hover:opacity-100">
       <img src={team.logoPath} alt="" aria-hidden="true" className="size-6" />
-      <span className="font-logo text-lg font-semibold tracking-tight text-neutral-800">
+      <span className="font-logo text-[20px] font-semibold tracking-tight text-neutral-800">
         {team.name}
       </span>
     </span>
@@ -17,7 +17,7 @@ export function CodeFirstTeamsStrip() {
   return (
     <section className="px-6 py-14">
       <div className="mx-auto max-w-6xl text-center">
-        <p className="text-sm text-neutral-500">
+        <p className="text-[15px] text-neutral-500">
           Teams already running their content as code
         </p>
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">

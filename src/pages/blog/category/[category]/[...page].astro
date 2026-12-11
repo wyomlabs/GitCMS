@@ -1,0 +1,15 @@
+---
+// /blog/category/<category>/ and its later pages, /blog/category/<category>/<n>/.
+import type { GetStaticPaths } from 'astro'
+import BlogListPage from '@/components/blog/BlogListPage.astro'
+import { type BlogListPage as List, categoryPages } from '@/lib/blog-index'
+
+export const getStaticPaths = (async () =>
+  (await categoryPages()).map((list) => ({
+    params: { category: list.category, page: list.page === 1 ? undefined : String(list.page) },
+    props: { list },
+  }))) satisfies GetStaticPaths
+
+const { list } = Astro.props as { list: List }
+---
+<BlogListPage list={list} />

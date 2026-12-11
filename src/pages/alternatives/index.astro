@@ -18,9 +18,9 @@ const alternatives = await getAlternatives()
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {alternatives.map((alternative) => (
         <a href={`/alternatives/${alternative.id.replace(/\.mdx?$/, '')}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
-          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{alternative.data.competitor} alternatives</h2>
+          <h2 class="text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{alternative.data.competitor} alternatives</h2>
           <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{alternative.data.description}</p>
-          <div class="mt-5 text-[13px] font-medium text-neutral-900">Read guide →</div>
+          <div class="mt-5 text-[14px] font-medium text-neutral-900">Read guide →</div>
         </a>
       ))}
     </div>
