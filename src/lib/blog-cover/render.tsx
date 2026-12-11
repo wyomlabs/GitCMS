@@ -114,14 +114,16 @@ function panelSvg(frame: Frame, hue: Hue, scene: string) {
  * panel's stickers, clouds and scene scaled into a short landscape frame, so
  * a card with it stays as tall as the menu's link columns.
  */
-const ART = { width: 600, height: 360, scale: 0.6, x: -252, y: -17 }
+// The scene spans about 545 cover px from sticker top to ground; 0.46 fits it
+// in 280px with a margin, centered on the stickers (x 945 → 300).
+const ART = { width: 600, height: 280, scale: 0.46, x: -135, y: -13 }
 
 function artSvg(hue: Hue, scene: string) {
   return dataUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${ART.width}" height="${ART.height}" viewBox="0 0 ${ART.width} ${ART.height}">
     <defs>${WOBBLE}${tint(hue)}</defs>
     <rect width="${ART.width}" height="${ART.height}" fill="url(#cover-tint)"/>
     <g filter="url(#cover-wobble)">
-      ${ground('M-10 330 Q 150 306 300 324 T 610 318 V 370 H -10 Z', hue)}
+      ${ground('M-10 252 Q 150 228 300 246 T 610 240 V 290 H -10 Z', hue)}
       <g transform="translate(${ART.x} ${ART.y}) scale(${ART.scale})">${CLOUDS}${placedScene(scene)}</g>
     </g>
   </svg>`)

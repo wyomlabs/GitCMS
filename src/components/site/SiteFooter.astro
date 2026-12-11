@@ -25,7 +25,8 @@ const companyColumnLinks: Array<[string, string]> = [
 const columns = [
   { title: 'Product', links: [['Docs', '/docs/'], ...FEATURE_LINKS.filter((item) => item.badge !== 'Soon').map((item) => [item.label, item.href]), ['Agents and MCP', '/agents/'], ['Pricing', '/pricing/'], ['Browser extension', '/extension/'], ['Changelog', '/changelog/']] },
   { title: 'Use cases', links: USE_CASE_LINKS.map((item) => [item.label, item.href]) },
-  { title: 'Resources', links: RESOURCE_LINKS.filter((item) => item.href !== '/changelog/').map((item) => [item.label, item.href]) },
+  // Blog is a top-level header link, not a Resources menu item; the footer still lists it first here.
+  { title: 'Resources', links: [['Blog', '/blog/'], ...RESOURCE_LINKS.filter((item) => item.href !== '/changelog/').map((item) => [item.label, item.href])] },
   { title: 'Company', links: companyColumnLinks },
 ]
 const directory = [
