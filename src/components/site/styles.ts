@@ -30,6 +30,8 @@ export const heading = HEADING_FONT === 'brand' ? 'font-heading font-medium trac
 export const h1 = `text-balance text-[42px] leading-[1.06] text-[#242424] sm:text-[64px] ${heading}`
 export const h2 = `text-balance text-[34px] leading-[1.08] sm:text-[50px] ${heading}`
 export const sub = 'text-pretty text-[17px] leading-[1.6] text-[#898989] sm:text-[19px]'
+/** The floating buttons pinned to the page's bottom corners (Try demo, Join Discord); each adds its own position. */
+export const floatingButton = 'fixed z-40 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white p-3.5 text-[16px] font-semibold text-neutral-900 shadow-lg shadow-neutral-900/10 transition-all hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:px-5 sm:py-3'
 export const primaryButton = 'inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800'
 export const secondaryButton = 'inline-flex h-10 items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 text-[14px] font-medium text-neutral-900 hover:bg-neutral-50'
 /** Long-form article body: blog posts, glossary terms, prompts, changelog, comparisons. */
