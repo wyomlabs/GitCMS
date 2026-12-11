@@ -1,4 +1,5 @@
 {
+  "label": "",
   "git_path": "/content/comparisons/",
   "file_extension": ".mdx",
   "filename_pattern": "",
@@ -25,8 +26,15 @@
     },
     {
       "name": "category",
-      "type": "text",
-      "label": "Category"
+      "type": "select",
+      "label": "Category",
+      "options": [
+        "Docs and publishing platforms",
+        "Git-based CMS",
+        "Headless CMS",
+        "Website builders and traditional CMS"
+      ],
+      "allowCustom": true
     },
     {
       "name": "cta",
