@@ -2,7 +2,7 @@
 // Homepage — "Day Two". Live app UI in the hero, then agent setup, the Day
 // Two story, change requests, integrations, proof, and what running a site
 // really costs.
-import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, MessageSquareText, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, MessageSquareText, Plug, Quote, Rocket, Search, Terminal } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { loginUrl } from '@/lib/start-login'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
@@ -24,7 +24,7 @@ import { publishedTestimonials } from '@/lib/testimonials'
 import ChangeRequestMock from '@/components/mock/ChangeRequestMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
-import CostComparator from '@/components/sections/CostComparator.astro'
+import RealCost from '@/components/sections/RealCost.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
 import AudienceCards from '@/components/sections/AudienceCards.astro'
@@ -431,10 +431,7 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
   </Section>
 
   <!-- Cost comparator -->
-  <Section>
-    <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
-    <div class="mt-16"><CostComparator /></div>
-  </Section>
+  <RealCost />
 
   <!-- Pricing -->
   <Section id="pricing">

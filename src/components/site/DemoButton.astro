@@ -1,0 +1,24 @@
+---
+// Demo entry point pinned to the bottom left of every marketing page, the
+// mirror of the Discord button. It opens this website in the real CMS: the
+// app shows any public repository as a read-only preview, signed in or not,
+// so visitors see gitcms.dev itself, built and grown in public with GitCMS.
+// Below `sm` it shrinks to the mark so it never covers content.
+import { GitCMSLogo } from '@/components/gitcms-logo'
+import { appUrl } from '@/lib/start-login'
+import { SITE_REPOSITORY_URL } from '@/lib/support-links'
+
+const demoUrl = appUrl(new URL(SITE_REPOSITORY_URL).pathname)
+const description = 'See gitcms.dev in GitCMS. We build and grow it in public.'
+---
+<a
+  href={demoUrl}
+  aria-label={`Try demo: ${description}`}
+  title={description}
+  target="_blank"
+  rel="noopener"
+  class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white p-3.5 text-sm font-semibold text-neutral-900 shadow-lg shadow-neutral-900/10 transition-all hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:bottom-6 sm:left-6 sm:px-5 sm:py-3"
+>
+  <GitCMSLogo className="size-5" />
+  <span class="hidden sm:inline">Try demo</span>
+</a>
