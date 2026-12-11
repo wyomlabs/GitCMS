@@ -6,13 +6,14 @@ GitCMS suggests site configuration when you connect a website. You can change an
 
 ## Accessing settings
 
-Open your website and choose **Configure** in the sidebar. Use **Settings** in the main menu for workspace members, billing, and storage accounts.
+Open your website and choose **Site settings** at the bottom of the sidebar. It has two groups:
+
+- **Content**: Collections, Site data, and Components.
+- **Site**: Languages, Media & files, Publishing, People, Website, and Advanced.
+
+Workspace members, billing, search data, and storage accounts are under **Settings** in the account menu instead.
 
 Press `/` to search settings, collections, fields, or languages. Review your changes and save when ready.
-
-<video src="/videos/docs/site-settings-walkthrough-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/site-settings-walkthrough-trimmed.webp">
-  Walkthrough of site settings.
-</video>
 
 ## Site settings
 
@@ -43,16 +44,18 @@ Set the website address and sitemap so editors can search internal pages and ope
 
 ## Publishing modes
 
-In **Configure → Publishing**, choose **How changes go live**:
+In **Site settings → Publishing**, choose **How changes go live**:
 
-| Mode in Configure | Mode during setup | Behavior |
+| Mode in Site settings | Mode during setup | Behavior |
 |---|---|---|
-| **Review first** | Review before publishing | Changes stay in a draft until approved and published. Work moves through the Content Board. |
+| **Review first** | Review before publishing | Changes stay in a draft until approved and published. Work moves through [Content tasks](/docs/features/editorial-workflow/). |
 | **Right away** | Publish right away | Saves go straight to the publishing branch and may trigger deployment immediately. |
 
-Enable **Require approval before publishing** to block publishing until the latest draft is approved (owners and admins can still override it). See [review and publish](/docs/features/editorial-workflow/).
+Enable **Require approval before publishing** to block publishing until the latest draft is approved (publishers, admins, and owners can still override it). See [review and publish](/docs/features/editorial-workflow/).
 
-![Publishing settings showing Review first, Right away, and Require approval before publishing](/images/docs/screenshots/publishing-settings.webp)
+![Publishing settings for gitcms.dev: How changes go live set to Review first, Require approval, and Previews](/images/docs/screenshots/publishing-settings-review.webp)
+
+**Previews** finds your host's preview deployments, such as Vercel and Cloudflare, so reviewers can open a task's preview from its **Checks**.
 
 ## Configuration and upgrades
 

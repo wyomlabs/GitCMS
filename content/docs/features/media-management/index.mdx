@@ -9,7 +9,7 @@ GitCMS includes a media library for images, videos, downloads, and other static 
 
 ### From the sidebar
 
-Open a site and click **Media** in the sidebar. From there you can:
+Open a site and click **Media & files** in the sidebar. From there you can:
 
 - Browse files in a grid or list view.
 - Switch between media libraries.
@@ -20,6 +20,8 @@ Open a site and click **Media** in the sidebar. From there you can:
 - Delete files you no longer need.
 
 When you upload inside a folder, the file is placed in that folder.
+
+![Media & files for gitcms.dev: a blog post's image folder in the grid view, with search, sort, and Upload](/images/docs/screenshots/media-library.webp)
 
 ### From the editor
 
@@ -32,7 +34,7 @@ While editing content, you can insert images without leaving the editor:
 
 Image fields in the frontmatter form also open the media picker. [File fields](/docs/features/field-reference/#file) open it too, showing only the file types the field allows, and reject uploads of any other type.
 
-![Media picker showing existing images, upload and library selection](/images/docs/screenshots/media-picker-upload.webp)
+![The Choose an image picker, browsing a folder of repository media, with Embed link and Upload](/images/docs/screenshots/media-picker.webp)
 
 For most blogs, docs sites, and small marketing sites, repository media is the simplest option. Files are version-controlled, appear in review with the content change, and deploy through the same pipeline as the rest of your site.
 
@@ -93,7 +95,7 @@ GitCMS suggests a default folder during onboarding based on your framework:
 | VuePress | `docs/.vuepress/public` |
 | MkDocs | `docs/assets` |
 
-You can change this in the site's **Configure** → **Media & files**. In a monorepo, the folder is resolved from the selected site root.
+You can change this in the site's **Site settings** → **Media & files**. In a monorepo, the folder is resolved from the selected site root.
 
 <Callout type="warn">
 **Git LFS is not compatible with GitCMS uploads.** Uploads do not use Git LFS even if your repository has LFS tracking rules. If repository size is a concern, use R2 or S3 for large media.
@@ -106,7 +108,7 @@ Object storage keeps media files outside the Git repository while content remain
 The production shape is usually:
 
 1. In **Settings** → **Media storage**, use **Add account** to connect your Cloudflare R2 or AWS S3 account.
-2. In the site's **Configure** → **Media & files**, use **Add library** and choose that **Account**.
+2. In the site's **Site settings** → **Media & files**, use **Add library** and choose that **Account**.
 3. Choose the bucket and optional folder where uploads should go.
 4. Set the public URL GitCMS should use for previews and inserted links.
 5. Choose **Links**: how links look in Markdown and frontmatter.

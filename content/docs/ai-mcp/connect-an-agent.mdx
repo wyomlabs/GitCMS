@@ -1,0 +1,47 @@
+---
+title: Connect an agent
+description: Connect ChatGPT, Claude, Gemini, or another MCP agent to GitCMS with one connector URL, then check what it can do on your site.
+---
+Every agent connects to GitCMS the same way: add GitCMS as a connector in your agent, using this URL, and sign in.
+
+```
+https://mcp.gitcms.dev
+```
+
+GitCMS keeps the URL, and setup guides for each agent, on every site's **AI & Skills** page:
+
+![The Connect your AI agent card on the AI & Skills page, with the MCP URL and setup guides for ChatGPT, Claude, Grok Bot, Gemini, OpenClaw, Hermes, and Muse](/images/docs/screenshots/connect-agent.webp)
+
+## Connect your agent
+
+1. In your agent, add a custom connector (it may be called an app, connector, or MCP server) and paste the URL.
+2. Sign in to GitCMS with Google or GitHub when the agent asks, and allow access.
+3. Start a new conversation and make sure GitCMS is turned on for it.
+
+The menu names change as agents update their apps, so follow the guide for yours: [ChatGPT](/agents/chatgpt/), [Claude](/agents/claude/), [Gemini](/agents/gemini/), [Grok Bot](/agents/grok-bot/), [OpenClaw](/agents/openclaw/), [Hermes](/agents/hermes/), or [Muse](/agents/muse/). For Claude Code, Codex, Cursor, and other coding agents, see [coding agents](/docs/ai-mcp/coding-agents-setup/). Agents that can't sign in use a [personal access token](/docs/ai-mcp/personal-access-tokens/).
+
+An agent can read your sites on the Preview plan. Drafting and saving need a [paid plan](/docs/getting-started/licensing/).
+
+## Check that it works
+
+Start read-only:
+
+```text
+Using GitCMS, show me the websites I can edit.
+```
+
+```text
+Read our getting-started page and suggest three improvements.
+Don't edit it yet.
+```
+
+When you're ready, ask for an outcome: "Rewrite the introduction and leave it ready for review." On sites set to **Review first**, the agent's changes stay in a task until a person publishes them. On sites set to **Right away**, a save can deploy, so ask for a read-only pass first if you're unsure.
+
+Next, give the agent your [writing guidance and skills](/docs/ai-mcp/ai-skills/), and see [what to ask it](/docs/ai-mcp/task-first-workflows/).
+
+## Troubleshooting
+
+- **The agent doesn't use GitCMS.** Start a new conversation, check that GitCMS is turned on for it, and say "Using GitCMS, …" in your request.
+- **Sign-in failed or expired.** Remove GitCMS from the agent's connectors, add it again, and finish the GitCMS sign-in.
+- **It can't find your site.** The agent sees only the sites your GitCMS account can access. Ask it to list your websites, or open **Settings → Sessions & agents** to see what's connected.
+- **It asks to upgrade the site configuration.** A workspace owner or admin needs to accept the upgrade in GitCMS first.

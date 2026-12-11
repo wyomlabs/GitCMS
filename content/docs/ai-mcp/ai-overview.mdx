@@ -2,24 +2,25 @@
 title: Use AI with GitCMS
 description: Connect your AI assistant to GitCMS to draft, edit and review website content in conversation.
 ---
-Ask your AI assistant to update a page, write a blog post, or review your documentation. GitCMS gives it access to your site's content, writing instructions and publishing workflow.
-
-![GitCMS visual editor inside ChatGPT](/images/docs/screenshots/editor-inside-chatgpt.webp)
+Ask your AI assistant to update a page, write a blog post, or review your documentation. GitCMS gives it access to your site's content, writing instructions, search data, and publishing workflow.
 
 ## Before you start
 
 You need a connected GitCMS site and an account with access to it. Agents can read a site on the Preview plan; drafting and saving need a paid plan. If GitCMS asks you to upgrade your site configuration, ask a workspace owner or admin to do so in GitCMS.
 
-## Supported clients
+## Connect the agent you use
 
-Choose the assistant you already use:
-
-- [ChatGPT](/docs/ai-mcp/chatgpt-setup/)
-- [Claude](/docs/ai-mcp/claude-setup/)
+- [ChatGPT, Claude, Gemini, and other chat agents](/docs/ai-mcp/connect-an-agent/)
 - [Claude Code, Codex and Cursor](/docs/ai-mcp/coding-agents-setup/)
 - [Other agents that accept access tokens](/docs/ai-mcp/personal-access-tokens/)
 
 Other MCP-compatible clients may work; supported features vary by client.
+
+## How we use it on gitcms.dev
+
+This website runs on GitCMS, and many of its content changes start with an agent. The agent reads the site's [search data](/docs/features/seo/), picks pages that are almost on page one, and drafts improvements inside content tasks. Every task waits on the board until a person reviews and publishes it.
+
+![The gitcms.dev content board: ideas, drafts, and a task in Review, each planned for a day next week, beside recently published tasks](/images/docs/screenshots/content-tasks-board.webp)
 
 ## How GitCMS MCP works today
 
@@ -53,9 +54,9 @@ See [example AI workflows](/docs/ai-mcp/task-first-workflows/).
 
 AI can draft and revise pages, update metadata and site data, audit content, and help with translations. It uses your configured editable fields and access permissions.
 
-## CONTENT.md matters
+## CONTENT.md and skills matter
 
-[Set your writing guidelines](/docs/ai-mcp/content-instructions/) once so assistants can reuse your audience, terminology and voice.
+[Set your writing guidance and skills](/docs/ai-mcp/ai-skills/) once so every agent reuses your audience, terminology, voice, and proven workflows.
 
 ## Safety and limits
 

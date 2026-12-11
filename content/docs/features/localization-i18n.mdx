@@ -8,11 +8,9 @@ If your website has multiple languages, GitCMS lets you switch between translati
 
 Open an entry and choose its language in the editor's language switcher. Check the selected language before editing or creating a page. Each language keeps its own draft, and switching languages keeps your current context.
 
-![Locale switcher in the editor](/images/docs/screenshots/locale-switcher.webp)
+## Languages in Site settings
 
-## Languages in Configure
-
-Owners and admins can open **Configure → Languages** to add languages and choose the default. Under **Translated collections**, select which collections have translations and confirm where their files live.
+Owners and admins can open **Site settings → Languages** to add languages and choose the default. Under **Translated collections**, select which collections have translations and confirm where their files live.
 
 GitCMS suggests language folders during setup. Review the suggestions against your website's actual content structure.
 
@@ -35,14 +33,14 @@ Setup, in the web app and the CLI, detects your languages automatically.
 - Next.js `i18n` in `next.config` or `next-i18next.config`
 - Nuxt `i18n`
 
-For Hugo, the default language has no URL prefix unless `defaultContentLanguageInSubdir` is enabled, even when its pages live inside a folder like `content/en/`. Confirm **Default locale path** in **Configure → Languages** if your site uses a custom setup.
+For Hugo, the default language has no URL prefix unless `defaultContentLanguageInSubdir` is enabled, even when its pages live inside a folder like `content/en/`. Confirm **Default locale path** in **Site settings → Languages** if your site uses a custom setup.
 
 **Otherwise, GitCMS reads language folders.** Only valid language codes (such as `fr` or `pt-br`) count:
 
 - When a collection holds two or more language folders and nothing else (`content/en/`, `content/fr/`), each is treated as a language.
 - When a language-code folder sits beside untranslated pages, it counts only if its pages mirror them (so an `it/` folder of IT service pages stays an ordinary folder).
 
-If the suggested default or translated folder is wrong, adjust it in **Configure → Languages** before editing. See [framework setup](/docs/getting-started/frameworks/).
+If the suggested default or translated folder is wrong, adjust it in **Site settings → Languages** before editing. See [framework setup](/docs/getting-started/frameworks/).
 
 ## MCP and AI behavior
 
