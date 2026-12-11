@@ -1,0 +1,57 @@
+---
+title: AI & Skills
+description: Give every connected agent your writing guidance in CONTENT.md and repeatable workflows as skills, from each site's AI & Skills page in GitCMS.
+---
+Each site has an **AI & Skills** page. It holds what every connected agent reads before it works on that site:
+
+- **CONTENT.md**: your voice, audience, and facts, followed on every request.
+- **Skills**: named workflows an agent follows step by step, such as refreshing a post that's slipping in search.
+
+Write them once and they work in any connected agent, including ChatGPT and Claude. You don't need a coding agent.
+
+![The AI & Skills page for gitcms.dev, with the connect card, CONTENT.md, and eleven skills such as Blog refresher, Comparison pages, and Internal linking](/images/docs/screenshots/ai-skills.webp)
+
+Publishers, admins, and owners can change CONTENT.md and skills.
+
+## CONTENT.md
+
+`CONTENT.md` is the editorial brief for AI on this site. Open it from **AI & Skills**; if it doesn't exist yet, GitCMS creates it and saves it to your repository like any other file.
+
+Put site-wide writing guidance in it:
+
+- who you write for, and the tone
+- terminology to use, and words to avoid
+- facts agents get wrong: product names, prices, claims you don't make
+- formatting habits, with an example or two
+
+Keep out secrets, one-off campaign notes, per-article outlines, and repository configuration. If a rule helps across many future pages, it belongs here.
+
+```md
+# Writing instructions
+
+## Audience
+- Frontend engineers evaluating our product.
+
+## Voice
+- Clear, calm, and direct. No hype.
+
+## Facts
+- The free plan is called Preview.
+
+## Avoid
+- Buzzwords, emojis, long intros.
+```
+
+gitcms.dev keeps its own [CONTENT.md](https://github.com/wyomlabs/GitCMS/blob/main/CONTENT.md) in the open, if you want a full example.
+
+## Skills
+
+A skill is a workflow with a name, a description, and its steps. When you ask for that kind of work, the agent reads the skill first and follows it.
+
+- **Add from the library.** Open **Skill library** for proven content SEO workflows, such as **Blog refresher**, **Internal linking**, **On-page check**, and **Questions to pages**, and add the ones you want.
+- **Write your own.** Choose **New skill**, then describe when to use it and the steps.
+- **Copy a prompt.** Each skill has a ready prompt to paste into your agent, such as "@GitCMS on gitcms.dev: use the Blog refresher skill on the post that has lost the most search traffic."
+
+Several library skills work from your [search data](/docs/features/seo/), so connect it first.
+
+Skills are saved in your repository under `.gitcms/sites/<site>/skills/<skill>/SKILL.md`, so they're versioned and reviewed like the rest of your site.

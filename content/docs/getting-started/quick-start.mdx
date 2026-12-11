@@ -4,10 +4,6 @@ description: Connect your existing website to GitCMS, preview its content, and m
 ---
 Connect your website, check what your team can edit, and make your first change without changing your hosting or framework.
 
-<video src="/videos/docs/quick-start-speedrun-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/quick-start-speedrun-trimmed.webp">
-  Quick walkthrough of connecting a website.
-</video>
-
 ## Prerequisites
 
 - A website in a GitHub repository, with content in Markdown or MDX files.
@@ -34,8 +30,6 @@ You can leave setup and return later. Before naming a workspace, progress stays 
 
 Choose **Connect GitHub** or **Add site → GitHub**. Install the GitCMS GitHub App on the repositories you want to manage, authorize access, and select your website's repository.
 
-![Connect a repository to your workspace](/images/docs/screenshots/connect-repository.webp)
-
 ## Step 3: Set up your sites
 
 GitCMS scans the repository and suggests what your team can edit:
@@ -48,17 +42,19 @@ Each collection's fields come from its entries: GitCMS reads every one, up to ab
 
 Untick anything your editors shouldn't change. If content is missing, see [framework setup](/docs/getting-started/frameworks/) or [collections](/docs/features/collections/).
 
-Choose how changes go live: **Review before publishing** for team approval, or **Publish right away** for direct commits. You can change this later in **Configure → Publishing**.
+Choose how changes go live: **Review before publishing** for team approval, or **Publish right away** for direct commits. You can change this later in **Site settings → Publishing**.
 
 Finish setup. If **Open as pull request** is on, choose **Open for review** and merge the setup pull request before opening your website; otherwise GitCMS commits the setup directly.
 
 ![Setup checklist with detected content, site data, media, and publishing options](/images/docs/screenshots/setup-content-checklist.webp)
 
-Prefer a coding agent? Choose **Set up with your coding agent**, paste the prompt into Claude Code, Codex, or Cursor, and keep the setup dialog open until the agent pushes `.gitcms/`.
+Prefer a coding agent? Choose **Set up with a coding agent**, copy the prompt into Claude Code, Codex, Cursor, Gemini CLI, or OpenCode, and keep the dialog open until the agent pushes `.gitcms/`. See [CLI setup](/docs/getting-started/cli-onboarding/).
 
 ## Step 4: Open your site
 
-Open your website from the dashboard. Select a collection, open a page, and check that its content and fields look right.
+Open your website from the dashboard. It opens on the site's [Home](/docs/features/site-home/): what's due, what's in progress, and how the site does in search once you connect it. Select a collection, open a page, and check that its content and fields look right.
+
+![A site's Home in GitCMS, with the week ahead, work in progress, recently published tasks, and search data](/images/docs/screenshots/site-home.webp)
 
 ## Step 5: Choose a plan to save and publish
 
@@ -66,20 +62,16 @@ On the Preview plan you can explore the editor, type changes, and let an AI agen
 
 ## Step 6: Make your first edit
 
-Open a page, change a sentence, and save. On sites set to **Review first**, request review and publish once authorized. On sites set to **Right away**, saving commits straight to your publishing branch and may trigger deployment immediately.
+Open a page, change a sentence, and save. On sites set to **Review first**, your edit goes into a task: submit it for review and publish once authorized. On sites set to **Right away**, saving commits straight to your publishing branch and may trigger deployment immediately.
 
 Check the live page after your hosting provider finishes deploying.
 
-<video src="/videos/docs/first-edit-to-publish.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/first-edit-to-publish.webp" aria-label="First edit walkthrough">
-  Walkthrough of opening an existing page, editing a sentence, saving, requesting review, and publishing.
-</video>
-
 ## Step 7: Invite teammates or collaborators
 
-Open **Settings → Members** and invite an editor or reviewer. Choose which websites they can access and whether they can publish.
+Open **Settings → Members** and invite a teammate or client. Their role decides whether they can publish, and you choose which websites they can access.
 
 See [client handoff](/docs/getting-started/client-handoff/) or [roles and access](/docs/features/access-control/).
 
 ## What's next?
 
-[Edit your content](/docs/features/markdown-editor/), [connect an AI agent](/docs/ai-mcp/ai-overview/), or [find your framework](/docs/getting-started/frameworks/).
+[Connect your search data](/docs/features/seo/), [edit your content](/docs/features/markdown-editor/), [connect an AI agent](/docs/ai-mcp/connect-an-agent/), or [find your framework](/docs/getting-started/frameworks/).

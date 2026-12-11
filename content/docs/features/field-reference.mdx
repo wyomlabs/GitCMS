@@ -4,7 +4,7 @@ description: Supported field types, validation options and content formats for G
 ---
 Use this reference when configuring editable fields for your website. Choose field names and formats that match your website's content model.
 
-Open **Configure → Collections**, select a collection, and edit its fields. The same field types are available for site data.
+Open **Site settings → Collections**, select a collection, and edit its fields. The same field types are available for site data.
 
 ## Field types
 
@@ -33,7 +33,7 @@ The settings page shows each type by its label. In the configuration, the `type`
 
 A group's type is `object`, not `group`. Use these values when reading configuration errors.
 
-![Frontmatter fields rendered in the editor — title, description, date, image, authors, and tags](/images/docs/screenshots/fields-in-editor.webp)
+![A blog post in the editor with its fields above the body: description, category, date, authors, and tags](/images/docs/screenshots/editor-entry.webp)
 
 ### Title
 
@@ -96,7 +96,7 @@ A dropdown menu for choosing a single value from predefined options — category
 | Option | Description |
 |--------|-------------|
 | `options` | List of allowed values |
-| `allowCustom` | Allow other values than the listed options (**Allow other values** in Configure). On by default; `false` limits the field to the list |
+| `allowCustom` | Allow other values than the listed options (**Allow other values** in Site settings). On by default; `false` limits the field to the list |
 | `color` | Tag color for visual distinction |
 
 In frontmatter, the value is stored as a plain string.
@@ -108,7 +108,7 @@ A tag-style input for choosing multiple values — tags, categories, labels.
 | Option | Description |
 |--------|-------------|
 | `options` | List of suggested values |
-| `allowCustom` | Allow other values than the listed options (**Allow other values** in Configure). On by default; `false` limits the field to the list |
+| `allowCustom` | Allow other values than the listed options (**Allow other values** in Site settings). On by default; `false` limits the field to the list |
 | `color` | Tag color for visual distinction |
 
 In frontmatter, values are stored as an array of strings:
@@ -192,9 +192,9 @@ Links an entry to entries of another collection, such as a post to its author or
 
 | Option | Description |
 |--------|-------------|
-| `collection` | The name of the collection to pick from (**Pick from** in Configure) |
-| `data` | Instead of `collection`: a site data list or map to pick items from (**Pick from** in Configure). The stored value is the item's id; see [lists and maps](/docs/features/site-data/#lists-and-maps-of-items) |
-| `multiple` | `true` to pick several entries, stored as a list (**Allow several entries** in Configure) |
+| `collection` | The name of the collection to pick from (**Pick from** in Site settings) |
+| `data` | Instead of `collection`: a site data list or map to pick items from (**Pick from** in Site settings). The stored value is the item's id; see [lists and maps](/docs/features/site-data/#lists-and-maps-of-items) |
+| `multiple` | `true` to pick several entries, stored as a list (**Allow several entries** in Site settings) |
 
 ```json
 { "name": "author", "type": "reference", "collection": "authors" }
@@ -215,7 +215,7 @@ The picker lists the collection's entries in the entry's language, plus the ones
 
 In a collection's table, a reference column shows the referenced entries' titles, and you can sort, filter and group by it.
 
-A reference that names no collection or site data, or one the site no longer has, never stops the site or an entry from opening: the editor shows its value as plain text. Configure won't save one, though, so repoint or remove those fields when you remove a collection.
+A reference that names no collection or site data, or one the site no longer has, never stops the site or an entry from opening: the editor shows its value as plain text. Site settings won't save one, though, so repoint or remove those fields when you remove a collection.
 
 AI agents see a reference as an id (or a list of ids), with the referenced collection and how its ids are formed in its description.
 

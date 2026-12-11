@@ -8,7 +8,7 @@ Edit website-wide content such as navigation links, contact details, FAQs and fo
 
 Open your website and select an item under **Site data** in the sidebar. Change a value, add, edit or remove list items, and save.
 
-![Navigation form showing an editable list of menu labels and links](/images/docs/screenshots/site-data-navigation-editor.webp)
+![The Header navigation site data for gitcms.dev, with a Works with list of labels, paths, blurbs, and icons](/images/docs/screenshots/site-data-list-editor.webp)
 
 Saving follows your website's publishing mode. Review-first changes remain in a draft until published; direct-publish saves may trigger deployment.
 
@@ -20,17 +20,17 @@ GitCMS suggests data files from your website's common data folders, including JS
 
 ## How it works
 
-To expose a new piece of site data, open **Configure → Site data**. Choose the data file and, if necessary, the specific section editors should access. Select **Auto-detect** to suggest fields, then refine labels and types.
+To expose a new piece of site data, open **Site settings → Site data**. Choose the data file and, if necessary, the specific section editors should access. Select **Auto-detect** to suggest fields, then refine labels and types.
 
 For example, make the navigation section of a Hugo configuration editable without exposing unrelated build settings.
 
-![Site data configuration selecting a file section and editable fields](/images/docs/screenshots/site-data-configure-section.webp)
+![Site settings for a Navigation site data item: data file, part of the file, and its fields](/images/docs/screenshots/site-data-settings.webp)
 
 Only configured fields can be edited. GitCMS preserves unrelated data and existing formatting where possible.
 
 ## Lists and maps of items
 
-Some data files hold records rather than settings: a list of team members, or blog authors keyed by id. Set **Holds** in **Configure → Site data** to **A list of items** or **Items by id**, and the fields describe one item. The page then shows the items in a table, like a collection: search, filter, sort and group them, open one to edit it in a side panel, and use **New**, **Duplicate** and **Delete**. A list keeps its order in the file; sorting the table doesn't change it, and new or duplicated items are added at the end. To reorder existing items, edit the file directly.
+Some data files hold records rather than settings: a list of team members, or blog authors keyed by id. Set **Holds** in **Site settings → Site data** to **A list of items** or **Items by id**, and the fields describe one item. The page then shows the items in a table, like a collection: search, filter, sort and group them, open one to edit it in a side panel, and use **New**, **Duplicate** and **Delete**. A list keeps its order in the file; sorting the table doesn't change it, and new or duplicated items are added at the end. To reorder existing items, edit the file directly.
 
 | Framework | File | Holds |
 |---|---|---|

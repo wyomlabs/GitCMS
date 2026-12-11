@@ -1,0 +1,65 @@
+---
+title: SEO and search data
+description: Connect Google Search Console or Bing Webmaster Tools, see which searches each page shows up for, and turn opportunities into planned work in GitCMS.
+---
+Connect your search data once and GitCMS shows it where you decide what to work on: on the site's [Home](/docs/features/site-home/), on an **SEO** page for the whole site, and beside every entry you edit. Your agents read the same data.
+
+## Connect search data
+
+Owners and admins open **Settings → Search data** and choose **Add account**:
+
+- **Google Search Console**: sign in with a Google account that has your sites in Search Console.
+- **Bing Webmaster Tools**: sign in with the Microsoft account that has your sites in Bing.
+
+GitCMS links each website to the property that covers its address, so there's nothing to match by hand. New sites link themselves when a connected account can read them.
+
+![Search data settings with a connected Google Search Console account and gitcms.dev reading search data](/images/docs/screenshots/search-data-settings.webp)
+
+If the property belongs to a client, choose **Ask client**. They get a link, sign in with their own account, and don't need a GitCMS seat.
+
+Google's data runs about three days behind, as it does in Search Console. Bing reports by week, so its periods read **Last 4 weeks**. GitCMS shows one source at a time and never adds Google and Bing numbers together.
+
+## The SEO page
+
+Open **SEO** in the site's sidebar. It lists what people searched, grouped by the page that showed up, with position, impressions, and clicks for the period you choose (**Last 28 days**, **Last 3 months**, or **Last 12 months**).
+
+![The SEO page for gitcms.dev, with searches grouped by page, problem badges, and one page's searches selected for Add to Ideas](/images/docs/screenshots/seo-search-opportunities.webp)
+
+GitCMS marks the searches worth acting on:
+
+| Badge | Meaning |
+|---|---|
+| **Near page one** | Ranks 4–20. Strengthening the entry can bring it onto the first page. |
+| **Few clicks** | Shown often but clicked less than half as often as usual for its position. A clearer title and description can help. |
+| **Losing clicks** | Lost at least 30% of its clicks since the previous period. It may need a refresh. |
+| **Competing** | Several of your entries compete for the same search. Combining or differentiating them helps one rank. |
+| **No page** | People see the site for this search but nothing ranks well: an idea for a new entry. |
+| **Question** | A question people search for. Direct answers help in search results and AI answers. |
+
+Filter by problem, sort by any column, and search the list. Select searches, or a whole page with the checkbox on its row, and choose **Add to Ideas**: each page becomes an idea on the [content board](/docs/features/editorial-workflow/), with its searches in the idea's notes.
+
+## Search data beside each entry
+
+Open an entry and its **SEO** panel shows:
+
+- How the page looks in a search result, from the entry's fields as you edit.
+- Whether Google has indexed it and when it was last crawled.
+- Clicks, impressions, click-through, and average position, with the change from the period before.
+- **What to improve**, and every search the page shows up for.
+
+![An entry open in the editor with its SEO panel: search result preview, indexed status, clicks, impressions, and the searches it shows for](/images/docs/screenshots/seo-page-panel.webp)
+
+The same panel checks title and description length, duplicates, missing alt text, heading order, and broken internal links, and lists the pages that link here under **Backlinks**. **Edit field** fixes a check on the spot. The checks advise; they never block publishing.
+
+In a collection list, add the **Clicks**, **Impressions**, and **Issues** columns under **View** to compare every entry.
+
+## Let an agent do the legwork
+
+Connected agents read the same search data: the site's opportunities, a page's searches, and whether a page is indexed. Ask in plain words:
+
+```text
+Using GitCMS, find the gitcms.dev pages that are almost on page one
+and draft an improvement for the top one. Leave it for my review.
+```
+
+[Skills](/docs/ai-mcp/ai-skills/) such as **Blog refresher**, **Questions to pages**, and **On-page check** give agents a repeatable way to work from this data. Agents draft and plan; people review, schedule, and publish.
