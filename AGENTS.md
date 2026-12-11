@@ -24,5 +24,6 @@ Set `PUBLIC_APP_URL` to point product links and tool embeds at a local or previe
 - Free tool pages are the `tools` collection. Their interactive part is framed from the app at `/embed/v1/tools/<slug>`; the slug must be one the app serves.
 - Marketing and content pages use `src/layouts/MarketingLayout.astro` and compose `src/components/site` (Section, SectionHeading, CtaBand, CopyButton, shared classes in `styles.ts`). Product demos live in `src/components/mock`. Use-case pages (`/for-*`) share one template; their copy is `src/lib/use-cases.ts`. Docs keep their own layout (`DocsShell`); don't move them onto MarketingLayout.
 - Page and section headings take their typeface from `heading`, `h1`, `h2` and `prose` in `src/components/site/styles.ts`. `HEADING_FONT` there switches every heading between the brand serif and Geist; don't set heading fonts per page.
+- `skills/gitcms` is the agent skill people install with `npx skills add wyomlabs/GitCMS --skill gitcms`. It is copied here from the app repository when `@gitcms/cli` is released, so change it there; the next copy replaces edits made here.
 - Preserve the visual design unless a task asks for a redesign.
 - See `CONTENT.md` for writing guidelines.
