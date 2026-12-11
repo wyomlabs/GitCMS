@@ -11,6 +11,8 @@
     "access-control",
     "localization-i18n",
     "sitemaps-internal-links",
+    "search-connections",
+    "search-data",
     "chrome-extension"
   ]
 }
