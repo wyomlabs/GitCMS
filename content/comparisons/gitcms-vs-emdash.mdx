@@ -16,9 +16,9 @@ Both tools are built for teams leaving WordPress and working with AI agents. The
 
 ## What is EmDash?
 
-EmDash is an open-source (MIT) full-stack TypeScript CMS from Cloudflare, built on Astro and positioned as a modern, agent-ready successor to WordPress (v1.6 as of late 2026).
+EmDash is an open-source (MIT) full-stack TypeScript CMS from Cloudflare, built on Astro and positioned as a modern, agent-ready successor to WordPress. After launching as a preview in April 2026, it hit stable 1.0 in September 2026 and is at **v1.7.1** as of December 2026.
 
-Instead of storing content as Markdown files in Git, EmDash stores structured content (**Portable Text** JSON) in a SQL database—Cloudflare D1, SQLite, Turso, or PostgreSQL via Kysely—and renders pages dynamically on the server through Astro Live Collections (`getEmDashCollection()`, `getEmDashEntry()`). It ships with an admin UI, visual schema builder, inline visual editing, passkey-first (WebAuthn) auth, a built-in MCP server, a WordPress WXR/REST importer, and **sandboxed plugins** that run in isolated Worker sandboxes with explicit capability manifests.
+Instead of storing content as Markdown files in Git, EmDash stores structured content (**Portable Text** JSON) in a SQL database—Cloudflare D1, SQLite, Turso, or PostgreSQL via Kysely—and renders pages dynamically on the server through Astro Live Collections (`getEmDashCollection()`, `getEmDashEntry()`). It ships with an admin UI, visual schema builder, inline visual editing, opt-in real-time co-editing (added in 1.5.0), passkey-first (WebAuthn) auth, a built-in 72-tool MCP server, a WordPress WXR/REST importer, and **sandboxed plugins** that run in isolated Worker sandboxes with explicit capability manifests.
 
 ## The short verdict
 
@@ -45,8 +45,8 @@ Choosing between GitCMS and EmDash is primarily a [static vs. dynamic website](/
 
 EmDash replaces WordPress's PHP/MySQL stack with TypeScript, Astro SSR, and SQL (Cloudflare D1, SQLite, Turso, or Postgres).
 
-- **Upside:** Changes go live immediately without waiting for a static build. You get live SQL queries, built-in FTS5 full-text search, dynamic plugins (forms, webhooks, audit logs), and a REST API out of the box.
-- **Tradeoff:** Every site you ship is a live full-stack application you have to operate. You provision and maintain a database, object storage (R2/S3), passkey/OAuth auth, runtime updates, and database backups per client site—and your content lives in SQL tables as Portable Text rather than plain Markdown files your coding agent can read directly on disk.
+- **Upside:** Changes go live immediately without waiting for a static build. You get live SQL queries, built-in FTS5 full-text search, opt-in real-time co-editing, dynamic plugins (forms, webhooks, audit logs), and a REST API out of the box.
+- **Tradeoff:** Every site you ship is a live full-stack application you have to operate. You provision and maintain a database, object storage (R2/S3), KV sessions, Cron Triggers, an email/SMTP provider (required for invites and passkey recovery), and raw DB + media backups (built-in JSON exports are not restorable). Content types live in SQL (`_emdash_collections`) rather than Git—`.emdash/seed.json` is only an exported snapshot—so schema edits bypass pull-request review. And because EmDash moves quickly (six minor releases from 1.0 to 1.7.1 in ten weeks) with forward-only core database migrations, upgrades require staging checks and planned maintenance windows.
 
 ### GitCMS: static-first, repo-native files in Git
 
@@ -59,7 +59,7 @@ GitCMS connects to your existing GitHub repository from outside without adding a
 
 Both EmDash and GitCMS treat AI agents as first-class users and ship MCP servers, but they solve different parts of Day Two:
 
-- **EmDash MCP** exposes your live SQL content, schemas, media, taxonomies, menus, and revisions so Claude, Codex, or Cursor can create drafts, edit entries, and call `content_schedule` directly—mirroring its CLI and REST API. EmDash uses fixed WordPress-style roles (Administrator, Editor, Author, Contributor) without configurable multi-entry review stages or approval gates.
+- **EmDash MCP** ships enabled by default at `/_emdash/api/mcp` (72 tools, OAuth 2.1 + PKCE) and exposes your live SQL content, schemas, media, taxonomies, menus, and revisions so Claude, Codex, or Cursor can run database CRUD (`content_create`, `content_schedule`) directly. EmDash uses five fixed WordPress-style roles without a built-in review or approval state (`draft`, `scheduled`, and `published` only—adding an approval gate requires writing a custom `content-policy` plugin), and SEO field edits on a published post go live immediately on save without clicking Publish.
 - **GitCMS MCP** connects the same agents to both your repository files and your **Google Search Console and Bing Webmaster Tools** data. Reusable **AI Skills** on each site (including 11 starter SEO workflows like blog refreshes, on-page checks, and internal linking) keep every connected agent aligned. With review before publish enabled, agents draft and plan inside grouped Content Tasks with Cloudflare/Vercel preview links—and **only people approve, schedule, and publish**.
 
 EmDash also has no built-in search analytics, automated broken-link/SEO checks, or safe link-rewriting renames with redirects. For agencies and solo builders trying to grow organic and AI search traffic every week, that search-to-publish loop is the difference between a CMS you maintain and one that helps you grow.
@@ -98,18 +98,18 @@ Facts and documentation checked December 11, 2026.
     {
       category: 'Editorial review & scheduling',
       gitcms: 'Grouped multi-entry tasks, inline comments, Vercel/Cloudflare previews, approval-enforced scheduling',
-      competitor: 'Drafts, revisions, signed previews, scheduled publishing; fixed roles without approval gates',
+      competitor: 'Drafts, revisions, signed previews, opt-in co-editing, scheduled publishing; no built-in review state (SEO edits go live on save)',
     },
     {
       category: 'AI agents (MCP)',
       gitcms: 'Governed MCP + reusable AI Skills (agents draft & plan; people approve & publish)',
-      competitor: 'Built-in MCP server, CLI, and REST API (agents can create, edit, and schedule)',
+      competitor: 'Built-in 72-tool MCP server (OAuth 2.1), CLI, and REST API for live SQL CRUD and scheduling',
     },
     {
       category: 'Plugins & dynamic features',
       gitcms: 'no',
       competitor: 'yes',
-      note: 'EmDash runs sandboxed Worker plugins with capability manifests, FTS5 search, and forms',
+      note: 'Sandboxed Worker plugins with capability manifests (requires Cloudflare Workers Paid for isolation on Cloudflare), FTS5 search, and forms',
     },
     {
       category: 'Visual editing',
@@ -132,9 +132,9 @@ Facts and documentation checked December 11, 2026.
     note: 'Hosted monthly per-site plans (Solo, Team, Agency) with zero backend to host per site. Preview on your own repo first.',
   }}
   competitor={{
-    free: 'Free & open source (MIT). You pay only for Cloudflare Workers/D1/R2 or Node.js/Postgres/S3 hosting.',
-    paid: 'No managed EmDash Cloud; costs are your hosting usage plus developer setup and maintenance time.',
-    note: 'Checked December 11, 2026 on EmDash docs and GitHub.',
+    free: 'Free & open source (MIT). Core CMS runs on Cloudflare Free or Node.js, but sandboxed plugin isolation on Cloudflare requires the Workers Paid plan.',
+    paid: 'No managed EmDash Cloud; real costs are Cloudflare Workers Paid / D1 / R2 (or Node/Postgres/S3), an email/SMTP provider, and upgrade/backup ops.',
+    note: 'Checked December 11, 2026 on EmDash v1.7.1 docs and GitHub.',
   }}
 />
 
@@ -142,9 +142,9 @@ When comparing a free self-hosted dynamic CMS against a hosted Git-based CMS, lo
 
 | Footprint | EmDash (self-hosted MIT) | GitCMS (hosted per site) |
 | --- | --- | --- |
-| **1 personal Astro site** | $0 CMS fee + Cloudflare free/low-cost Workers, D1, R2 | Solo plan (see [pricing](/pricing/)); static CDN hosting is typically $0 |
-| **5 client sites** | $0 CMS fee + 5 separate D1/SQLite DBs, R2 buckets, auth configs, and EmDash upgrades to maintain | One multi-site workspace, zero client backends to patch or monitor |
-| **20 agency client sites** | $0 CMS fee + 20 full-stack runtimes, DB backups, and plugin updates to manage | Agency per-site pricing with unified home dashboard, GSC/Bing tracking, and Google sign-in |
+| **1 personal Astro site** | $0 CMS fee + Cloudflare Workers (Paid plan if using sandboxed plugins), D1, R2, and SMTP | Solo plan (see [pricing](/pricing/)); static CDN hosting is typically $0 |
+| **5 client sites** | $0 CMS fee + 5 separate D1/SQLite DBs, R2 buckets, SMTP configs, forward-only DB migrations, and raw backup drills | One multi-site workspace, zero client backends to patch or monitor |
+| **20 agency client sites** | $0 CMS fee + 20 full-stack runtimes, DB/media restore plans, and plugin/core upgrade windows to manage | Agency per-site pricing with unified home dashboard, GSC/Bing tracking, and Google sign-in |
 
 *EmDash licensing checked December 11, 2026. Website hosting and external storage are billed by your provider on both stacks. Cancelling GitCMS leaves your static repository and content completely untouched.*
 
@@ -164,7 +164,7 @@ Start with the [Astro onboarding guide](/docs/getting-started/frameworks/astro/)
 
 EmDash is the stronger choice in four clear scenarios:
 
-- **You need a dynamic, server-rendered Astro site with zero rebuilds.** If editors publish constantly or your site relies on live SQL queries and built-in FTS5 full-text search, a static build pipeline adds friction EmDash avoids.
+- **You need a dynamic, server-rendered Astro site with zero rebuilds or real-time co-editing.** If editors publish constantly, collaborate live inside the same entry (opt-in since v1.5.0), or rely on live SQL queries and FTS5 full-text search, a static build pipeline adds friction EmDash avoids.
 - **You want sandboxed plugins inside your CMS.** If you want forms, webhooks, audit logs, custom admin pages, or API routes running inside isolated Worker sandboxes without assembling external SaaS tools, EmDash's plugin architecture is a real advantage.
 - **You want free, MIT-licensed self-hosting on Cloudflare.** If budget or policy requires open-source software running inside your own Cloudflare account with zero CMS subscription fees, EmDash fits cleanly.
 - **Non-developers need to create new content types in the UI and edit inline.** EmDash's visual schema builder and on-page inline editing let editors shape content models without touching code.
@@ -180,6 +180,10 @@ EmDash is the stronger choice in four clear scenarios:
 </Tradeoffs>
 
 ## FAQ
+
+### Is EmDash still in beta, or is it production-ready?
+
+EmDash left beta when stable 1.0 shipped on September 28, 2026, and is at v1.7.1 as of December 2026. Its core publishing loop, WordPress importer, and MCP server are usable today for single-brand Astro sites—but it still moves fast, core database migrations are forward-only (requiring staging checks and occasional maintenance windows), and features like approval workflows or multitenancy are not built in.
 
 ### Is EmDash a Git-based CMS?
 
@@ -201,4 +205,4 @@ EmDash ships a built-in MCP server that exposes live SQL content, schemas, menus
 
 Yes. EmDash includes a built-in WordPress WXR/REST importer if you want a dynamic, database-backed WordPress successor. If you'd rather leave databases and plugin maintenance behind completely, you can migrate WordPress posts into Markdown files in a static Astro repo and connect GitCMS as your client's visual admin.
 
-**Research basis:** EmDash v1.6 website, GitHub repository (`emdash-cms/emdash`), and public documentation (architecture, Portable Text, Astro Live Collections, sandboxed plugins, auth, MCP, and self-hosting); GitCMS documentation and product positioning. Checked December 11, 2026.
+**Research basis:** EmDash v1.7.1 website, GitHub repository and release notes (`emdash-cms/emdash`), Cloudflare Workers EmDash docs, and public documentation (architecture, Portable Text, Astro Live Collections, sandboxed plugins, auth, MCP, backups, and self-hosting); GitCMS documentation and product positioning. Checked December 11, 2026.
