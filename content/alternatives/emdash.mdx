@@ -9,7 +9,7 @@ order: 11
 
 **The short answer:** if you like EmDash's modern Astro and AI-agent pitch but want a **static-first site with plain files in Git**—no SQL database, no self-hosted Worker runtime per client, and built-in Search Console/Bing growth workflows—the best EmDash alternative is **GitCMS**. If you want a **dynamic, database-backed TypeScript CMS** on Next.js instead of Astro, pick **Payload CMS**. If you want a free, zero-database editor embedded in your Astro code, pick **Keystatic**.
 
-EmDash (Cloudflare's open-source, Astro-native WordPress successor) is compelling—especially its sandboxed Worker plugins and Astro Live Collections. But it also commits you to a **dynamic, self-hosted SQL stack** (D1, SQLite, Turso, or PostgreSQL) tied strictly to Astro, with a young plugin ecosystem and no built-in search analytics or multi-entry approval workflows.
+EmDash (Cloudflare's open-source, Astro-native WordPress successor, at v1.7.1 after hitting stable 1.0 in September 2026) is compelling—especially its sandboxed Worker plugins, built-in MCP server, and Astro Live Collections. But it also commits you to a **dynamic, self-hosted SQL stack** (D1, SQLite, Turso, or PostgreSQL) tied strictly to Astro, with forward-only database migrations, Cloudflare Workers Paid required for sandboxed plugin isolation, no built-in review/approval state, and no search analytics.
 
 This guide ranks seven real EmDash alternatives checked on December 11, 2026—spanning both **static-first Git-based CMSs** and **dynamic database-backed CMSs**—so you can pick the right architecture for your team.
 
@@ -210,7 +210,7 @@ Sveltia CMS is a lightweight, MIT-licensed browser admin for GitHub, GitLab, and
 EmDash is genuinely the right call when:
 
 - You want a **free, MIT-licensed, self-hosted Astro CMS** running inside your own Cloudflare account.
-- Your site needs **dynamic, server-rendered SQL content** with instant edits and zero static rebuilds.
+- Your site needs **dynamic, server-rendered SQL content** with instant edits, opt-in real-time co-editing, and zero static rebuilds.
 - You want **sandboxed Worker plugins** (forms, webhooks, audit logs, custom admin pages) and built-in FTS5 search without bolting on third-party services.
 - Non-developers need to create new content types in a visual schema builder and edit inline on rendered pages.
 
@@ -218,7 +218,7 @@ EmDash is genuinely the right call when:
 
 ### Why look for an EmDash alternative?
 
-Most teams look for an EmDash alternative for one of four reasons: they want a **static-first site with plain Markdown files in Git** instead of running a SQL database per site; they build on **Next.js, Hugo, or multiple frameworks** (EmDash is Astro-only); they don't want to **self-host and maintain** D1/Postgres, R2, and auth for every client; or they want **built-in Search Console/Bing data, grouped review tasks, and SEO AI Skills**.
+Most teams look for an EmDash alternative for one of four reasons: they want a **static-first site with plain Markdown files in Git** instead of running a SQL database and forward-only migrations per site; they build on **Next.js, Hugo, or multiple frameworks** (EmDash is Astro-only); they don't want to **self-host and maintain** D1/Postgres, R2, SMTP, and raw database/media backups for every client; or they want **built-in Search Console/Bing data, native review/approval workflows, and SEO AI Skills**.
 
 ### What is the best static-first alternative to EmDash for Astro?
 
@@ -232,4 +232,4 @@ If you want a self-hosted, open-source TypeScript + SQL CMS on Next.js instead o
 
 No. GitCMS has zero database on your site—every post, page, and site data file stays as plain Markdown, MDX, JSON, YAML, or TOML in your GitHub repository, compiled into fast static HTML by your existing host.
 
-**Research basis:** EmDash v1.6 documentation and GitHub repository (`emdash-cms/emdash`), plus verified December 2026 documentation for GitCMS, Keystatic, CloudCannon, TinaCMS, Payload CMS, Sanity, and Sveltia CMS. Checked December 11, 2026.
+**Research basis:** EmDash v1.7.1 documentation and GitHub repository (`emdash-cms/emdash`), plus verified December 2026 documentation for GitCMS, Keystatic, CloudCannon, TinaCMS, Payload CMS, Sanity, and Sveltia CMS. Checked December 11, 2026.
