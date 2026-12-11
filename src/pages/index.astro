@@ -2,14 +2,14 @@
 // Homepage — "Day Two". Live app UI in the hero, then agent setup, the Day
 // Two story, change requests, integrations, proof, and what running a site
 // really costs.
-import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
+import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, MessageSquareText, Plug, Quote, Rocket, Search, Sparkles, Terminal } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { loginUrl } from '@/lib/start-login'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import { card, eyebrow, heading } from '@/components/site/styles'
+import { badge, card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
@@ -77,25 +77,101 @@ const structuredData = {
     { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS).mainEntity },
   ],
 }
+const heroSubjects: ReadonlyArray<{ name: string; logo?: string }> = HERO_COPY.headlineSubjects
+// What search engines and screen readers read: the generic name (no logo), not a brand.
+const heroSubject = (heroSubjects.find((subject) => !subject.logo) ?? heroSubjects[0])?.name
+// The headline's first word stays on the name's line ("Claude Code built"),
+// so it slides as the name's width changes; the rest starts the next line.
+const [heroVerb, ...heroRest] = HERO_COPY.headline.split(' ')
+// The verb sits in two boxes, after the name on line 1 and before the rest on
+// line 2. One is open at a time; swapping eases both widths at the slot's
+// pace, so the word slides out of one line and into the other instead of
+// jumping (the rotation script below picks which edge each box pins it to).
+const heroVerbBox = 'inline-flex justify-end overflow-hidden whitespace-nowrap'
+const heroVerbMotion = 'transition: width 600ms cubic-bezier(0.65, 0, 0.35, 1), opacity 400ms ease'
+// The muted clause's *starred* word gets a hand-drawn underline.
+const heroMuted = HERO_COPY.headlineMuted.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
+const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
 ---
 <MarketingLayout structuredData={structuredData}>
   <!-- Hero -->
   <section class="px-3 pb-3 pt-2">
-    <div class="grid min-h-[700px] items-center gap-14 overflow-hidden rounded-xl bg-white px-6 py-16 shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)] lg:grid-cols-[500px_1fr] lg:py-20 lg:pl-16 lg:pr-0">
+    <div class="grid min-h-[700px] items-center gap-14 overflow-hidden rounded-xl bg-white px-6 py-16 shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)] lg:grid-cols-[572px_1fr] lg:py-20 lg:pl-16 lg:pr-0">
       <div>
         <a href={HERO_COPY.announcementHref} class={eyebrow}>
-          {HERO_COPY.announcementBadge && <span class="rounded-full bg-[#DCF986] px-1.5 text-[10px] font-semibold text-neutral-900">{HERO_COPY.announcementBadge}</span>}
+          {HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}
           {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
         </a>
-        <h1 class:list={['mt-5 text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]}>
-          {HERO_COPY.headline} <span class="text-neutral-400">{HERO_COPY.headlineMuted}</span>
+        <!-- The headline's name slot works like postiz.com's: a reel of names
+             stacked in one column, stepped up one row at a time (the first
+             repeated at the end so the loop snaps back unseen), and a slot
+             whose width eases to each name so the verb beside it slides along.
+             A name too long to share its line slides the verb down to lead the
+             next one. Below sm the name always takes its own line. The first name renders
+             server-side; the accessible name uses the generic one. -->
+        <h1 data-hero-crowded="0.92" class:list={['mt-5 text-pretty text-[44px] leading-[1.1] text-[#242424] sm:text-[64px]', heading]} aria-label={`${heroSubject} ${HERO_COPY.headline} ${heroMutedText}`}>
+          <span aria-hidden="true">
+            <span class="sm:whitespace-nowrap">
+              <!-- Padding with a matching negative margin leaves room for
+                   descenders; the mask fades names in and out at the edges. -->
+              <span data-hero-slot class="relative block overflow-hidden text-left sm:inline-block sm:align-top" style="height: 1.1em; padding: 0.24em 0; margin: -0.24em 0; box-sizing: content-box; mask-image: linear-gradient(transparent 0, #000 0.12em, #000 calc(100% - 0.12em), transparent 100%); transition: width 600ms cubic-bezier(0.65, 0, 0.35, 1)">
+                {heroSubjects.slice(0, 1).map(({ name, logo }) => (
+                  <span class="invisible flex h-[1.1em] w-max items-center gap-[0.2em] whitespace-nowrap">{logo && <img src={logo} alt="" class="size-[0.8em] shrink-0 object-contain" />}{name}</span>
+                ))}
+                <span data-hero-reel class="absolute left-0 top-[0.24em] flex flex-col" style="row-gap: 0.4em; transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1)">
+                  {[...heroSubjects, ...heroSubjects.slice(0, 1)].map(({ name, logo }) => (
+                    <span class="flex h-[1.1em] w-max shrink-0 items-center gap-[0.2em] whitespace-nowrap">
+                      {logo && <img src={logo} alt="" class="size-[0.8em] shrink-0 object-contain" />}{name}
+                    </span>
+                  ))}
+                </span>
+              </span><span data-hero-verb="up" class={heroVerbBox} style={heroVerbMotion}><span class="shrink-0">&nbsp;{heroVerb}</span></span>
+            </span><br class="max-sm:hidden" />
+            <span data-hero-verb="down" class={heroVerbBox} style={`width: 0; opacity: 0; ${heroVerbMotion}`}><span class="shrink-0">{heroVerb}&nbsp;</span></span>{heroRest.join(' ')} <span class="text-neutral-400">{heroMuted.map(({ text, marked }) => marked ? (
+              <span class="relative inline-block">{text}<svg data-hero-marker viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute -bottom-[0.14em] -left-[0.04em] h-[0.26em] w-[calc(100%+0.08em)] overflow-visible"><path d="M3 13 C 45 6, 110 4, 197 9" fill="none" stroke="#B5E34F" stroke-width="7" stroke-linecap="round" pathLength="1" /></svg></span>
+            ) : text)}</span>
+          </span>
         </h1>
-        <p class="mt-5 max-w-[500px] text-[16px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
+        <!-- Runs as the headline is parsed, before first paint, so a name too
+             long to share its line never shows "built" beside it first and
+             then jumps. Placed again once web fonts load, if the reel hasn't
+             moved yet. The rotation script below handles later names. -->
+        <script is:inline>
+          (() => {
+            const h1 = document.currentScript.previousElementSibling
+            const slot = h1.querySelector('[data-hero-slot]')
+            const reel = h1.querySelector('[data-hero-reel]')
+            const up = h1.querySelector('[data-hero-verb="up"]')
+            const down = h1.querySelector('[data-hero-verb="down"]')
+            const place = () => {
+              if (reel.style.transform) return
+              const word = up.firstElementChild.offsetWidth
+              const crowded = getComputedStyle(slot).display === 'inline-block' && reel.firstElementChild.offsetWidth + word > h1.clientWidth * Number(h1.dataset.heroCrowded)
+              for (const box of [up, down]) {
+                const open = (box === down) === crowded
+                box.style.width = open ? `${box.firstElementChild.offsetWidth}px` : '0px'
+                box.style.opacity = open ? '1' : '0'
+              }
+              h1.dataset.heroVerbDown = String(crowded)
+            }
+            place()
+            document.fonts?.ready.then(place)
+          })()
+        </script>
+        <p class="mt-5 max-w-[540px] text-[17px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
         <div class="mt-7 flex flex-wrap gap-3">
           <a href={loginUrl('/')} data-hero-cta data-analytics-placement="hero" class="inline-flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-[14px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
           <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" logos={['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/cursor.svg', '/ai-logos/pi.svg']} />
         </div>
-        <p class="mt-4 text-[14px] text-[#898989]">{HERO_COPY.subline}</p>
+        <!-- Social proof closes the pitch, under the buttons; the visual on the right stands alone. -->
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-[14px] text-neutral-500">
+          <span class="flex items-center gap-2.5">
+            <span class="flex shrink-0 -space-x-2">
+              {publishedTestimonials.filter((item) => item.avatarSrc).map((item, index) => <img src={item.avatarSrc} alt="" class:list={['size-7 rounded-full object-cover ring-2 ring-white', index >= 3 && 'hidden sm:block']} />)}
+            </span>
+            {HERO_COPY.socialProofLabel}
+          </span>
+        </div>
       </div>
       <div class="min-w-0">
         <!-- Bleeds past the card's right edge, which crops it (cal.com).
@@ -106,14 +182,6 @@ const structuredData = {
              `?hero=task` shows the original task widget. -->
         <div data-hero-variant="task" hidden><ScaleFrame width={760} height={408} until="lg"><HeroWidget /></ScaleFrame></div>
         <div data-hero-variant="overview" class="lg:pr-12"><ScaleFrame width={548} height={540} fill><HeroOverview /></ScaleFrame></div>
-        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-[13px] text-neutral-500">
-          <span class="flex items-center gap-2.5">
-            <span class="flex shrink-0 -space-x-2">
-              {publishedTestimonials.filter((item) => item.avatarSrc).map((item, index) => <img src={item.avatarSrc} alt="" class:list={['size-7 rounded-full object-cover ring-2 ring-white', index >= 3 && 'hidden sm:block']} />)}
-            </span>
-            {HERO_COPY.socialProofLabel}
-          </span>
-        </div>
       </div>
     </div>
   </section>
@@ -131,13 +199,13 @@ const structuredData = {
 
   <!-- Companies -->
   <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
-    <p class="text-sm leading-snug text-neutral-500">The best product sites ship as code now</p>
+    <p class="text-[15px] leading-snug text-neutral-500">The best product sites ship as code now</p>
     <div class="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
       <div class="marquee flex w-max items-center group-hover:[animation-play-state:paused]">
         {[0, 1].map((copy) => (
           <div class="flex items-center gap-14 pr-14" aria-hidden={copy === 1 ? 'true' : undefined}>
             {companies.map((company) => (
-              <span class="flex shrink-0 items-center gap-2 text-[17px] font-semibold tracking-tight text-neutral-500"><img src={company.logo} alt="" class="size-[18px] opacity-60" />{company.name}</span>
+              <span class="flex shrink-0 items-center gap-2 text-[18px] font-semibold tracking-tight text-neutral-500"><img src={company.logo} alt="" class="size-[18px] opacity-60" />{company.name}</span>
             ))}
           </div>
         ))}
@@ -153,16 +221,16 @@ const structuredData = {
     <div class:list={['mt-16 grid gap-10 p-6 text-left sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-x-5', card]}>
       <div class="min-w-0">
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">01</span>
-        <h3 class="mt-4 text-2xl font-semibold tracking-tight">Hand your agent one prompt</h3>
-        <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">Paste it into Claude Code, Codex, Cursor or any coding agent. It runs <code class="font-mono text-[13px] text-neutral-700">create-gitcms</code>, which finds your sites, framework, content folders and website address, then commits the setup.</p>
-        <ul class="mt-6 space-y-2 text-[14px] text-neutral-600">
+        <h3 class="mt-4 text-[28px] font-semibold tracking-tight">Hand your agent one prompt</h3>
+        <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">Paste it into Claude Code, Codex, Cursor or any coding agent. It runs <code class="font-mono text-[14px] text-neutral-700">create-gitcms</code>, which finds your sites, framework, content folders and website address, then commits the setup.</p>
+        <ul class="mt-6 space-y-2 text-[15px] text-neutral-600">
           {['Every site in the repository, monorepos included', 'Collections, media folder and frontmatter format', 'Nothing to migrate: config is a folder in your repo'].map((item) => (
             <li class="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />{item}</li>
           ))}
         </ul>
         <div class="mt-8 flex flex-col items-start gap-3">
           <CopyButton tone="lime" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" />
-          <a href="/docs/getting-started/cli-onboarding/" class="text-[13px] text-neutral-500 hover:text-neutral-900">or run <code class="font-mono text-[12px] text-neutral-700">{SETUP_CLI_COMMAND}</code> yourself →</a>
+          <a href="/docs/getting-started/cli-onboarding/" class="text-[14px] text-neutral-500 hover:text-neutral-900">or run <code class="font-mono text-[12px] text-neutral-700">{SETUP_CLI_COMMAND}</code> yourself →</a>
         </div>
       </div>
       <div class="min-w-0"><AgentSetupMock /></div>
@@ -170,8 +238,8 @@ const structuredData = {
     <div class="mt-5 grid gap-5 text-left md:grid-cols-2">
       <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">02</span>
-        <h3 class="mt-4 text-lg font-semibold tracking-tight">Invite people and agents</h3>
-        <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Clients and teammates by email. Agents over MCP, with the same rules.</p>
+        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Invite people and agents</h3>
+        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Clients and teammates by email. Agents over MCP, with the same rules.</p>
         <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
           {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor · Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Publisher']].map(([initial, color, email, role]) => (
             <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
@@ -185,8 +253,8 @@ const structuredData = {
       </div>
       <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">03</span>
-        <h3 class="mt-4 text-lg font-semibold tracking-tight">Review on a real preview</h3>
-        <p class="mt-1 text-[15px] leading-relaxed text-neutral-500">Every draft gets the preview deployment your host already builds. GitCMS finds it for you.</p>
+        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Review on a real preview</h3>
+        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Every draft gets the preview deployment your host already builds. GitCMS finds it for you.</p>
         <!-- The hosts circle GitCMS, the way the social cards draw it: whichever one builds the site, its preview is the one GitCMS opens. -->
         <div class="@container mt-8">
         <!-- Side by side when the card has room; in a narrow card the orbit sits above the rows. -->
@@ -264,8 +332,8 @@ const structuredData = {
 
   <!-- SEO + Search Console -->
   <Section id="seo">
-    <SectionHeading eyebrow="Search data" icon={Search} title="Know what to publish next" description="Connect Google Search Console and Bing Webmaster Tools. GitCMS marks the pages near page one, the ones losing clicks and the questions people search, and turns the ones you pick into ideas on your board.">
-      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
+    <SectionHeading eyebrow="Search data" badge="New" icon={Search} title="Know what to publish next" description="Connect Google Search Console and Bing Webmaster Tools. GitCMS marks the pages near page one, the ones losing clicks and the questions people search, and turns the ones you pick into ideas on your board.">
+      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
       <EditorMock panel="seo" />
@@ -275,8 +343,8 @@ const structuredData = {
 
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
-    <SectionHeading eyebrow="Calendar" icon={CalendarDays} title="Plan the month, schedule the publish" description="Give ideas and drafts a date on the calendar. Schedule a reviewed change to go live at a time you choose, and see what’s due on each site’s Home.">
-      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
+    <SectionHeading eyebrow="Content calendar" badge="New" icon={CalendarDays} title="Never miss a publish day" description="Give ideas and drafts a date on the calendar. Schedule a reviewed change to go live at a time you choose, and see what’s due on each site’s Home.">
+      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
       <CalendarMock />
@@ -289,17 +357,17 @@ const structuredData = {
       ].map((item, index) => (
         <div class:list={['p-7', card]}>
           <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">0{index + 1}</span>
-          <h3 class="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{item.body}</p>
+          <h3 class="mt-4 text-[20px] font-semibold tracking-tight">{item.title}</h3>
+          <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">{item.body}</p>
         </div>
       ))}
     </div>
-    <p class="mt-6 text-center text-[13px] text-neutral-400">Scheduling works on sites that review before publishing. Agents can plan a date; a person schedules the publish.</p>
+    <p class="mt-6 text-center text-[14px] text-neutral-400">Scheduling works on sites that review before publishing. Agents can plan a date; a person schedules the publish.</p>
   </Section>
 
   <!-- Change requests -->
   <Section id="change-requests">
-    <SectionHeading eyebrow="Change requests" badge="New" title="Feedback pinned to the page, not buried in email" description="Clients click the thing they want changed. Each pin becomes a change request your coding agent can pick up with one copied prompt. When the fix deploys, GitCMS finds the preview and checks every pin against it." />
+    <SectionHeading eyebrow="Change requests" badge="New" icon={MessageSquareText} title="Feedback pinned to the page, not buried in email" description="Clients click the thing they want changed. Each pin becomes a change request your coding agent can pick up with one copied prompt. When the fix deploys, GitCMS finds the preview and checks every pin against it." />
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/change-requests/61" height={440} fill class="mt-16">
       <ChangeRequestMock />
     </AppWindow>
@@ -316,10 +384,10 @@ const structuredData = {
           <span class="block h-0.5 overflow-hidden rounded-full bg-neutral-200 transition-colors group-hover:bg-neutral-300">
             <span data-chapter-bar class="block h-full w-0 bg-neutral-900"></span>
           </span>
-          <span class="mt-3 flex items-baseline gap-2 text-sm font-medium text-neutral-400 transition-colors group-hover:text-neutral-700 group-aria-pressed:text-neutral-900">
+          <span class="mt-3 flex items-baseline gap-2 text-[15px] font-medium text-neutral-400 transition-colors group-hover:text-neutral-700 group-aria-pressed:text-neutral-900">
             <span class="font-mono text-[11px]">0{index + 1}</span>{title}
           </span>
-          <span class="mt-1 block text-[13px] leading-snug text-neutral-400 transition-colors group-hover:text-neutral-500 group-aria-pressed:text-neutral-600">{body}</span>
+          <span class="mt-1 block text-[14px] leading-snug text-neutral-400 transition-colors group-hover:text-neutral-500 group-aria-pressed:text-neutral-600">{body}</span>
         </button>
       ))}
     </div>
@@ -331,7 +399,7 @@ const structuredData = {
     <div class="mt-16 grid gap-5 lg:grid-cols-3">
       {integrations.map((group) => (
         <div class:list={['p-7', card]}>
-          <div class="text-sm font-medium text-neutral-900">{group.group}</div>
+          <div class="text-[15px] font-medium text-neutral-900">{group.group}</div>
           <div class="mt-4 grid grid-cols-3 gap-2">
             {group.items.map(([name, logo]) => (
               <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 py-3.5 text-[11px] text-neutral-500">
@@ -371,7 +439,7 @@ const structuredData = {
   <!-- Pricing -->
   <Section id="pricing">
     <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
-      <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
+      <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
@@ -451,3 +519,75 @@ const structuredData = {
     .orbit-tile { animation: none; rotate: calc(var(--angle) * -1); }
   }
 </style>
+
+<script>
+  // Hero: every few seconds, step the name reel up one row (1.1em name +
+  // 0.4em gap) and ease the slot's width to the new name, so the verb beside
+  // it slides. When a name and the verb would crowd the line, the verb slides
+  // down to lead the next line: its line-1 box closes as its line-2 box
+  // opens, on the slot's curve. Widths are in em so they follow the
+  // responsive font size. The reel's last row repeats the first; once there,
+  // jump back to the top with the transition off. Reduced motion keeps the
+  // first name.
+  const headline = document.querySelector<HTMLElement>('h1[data-hero-crowded]')
+  const slot = headline?.querySelector<HTMLElement>('[data-hero-slot]')
+  const reel = headline?.querySelector<HTMLElement>('[data-hero-reel]')
+  const up = headline?.querySelector<HTMLElement>('[data-hero-verb="up"]')
+  const down = headline?.querySelector<HTMLElement>('[data-hero-verb="down"]')
+  const rows = reel ? [...reel.children] as HTMLElement[] : []
+  if (headline && slot && reel && up && down && rows.length > 2) {
+    const em = () => parseFloat(getComputedStyle(slot).fontSize)
+    const inEm = (pixels: number) => `${pixels / em()}em`
+    const word = () => up.firstElementChild!.clientWidth
+    const limit = Number(headline.dataset.heroCrowded)
+    const crowded = (row: HTMLElement) => getComputedStyle(slot).display === 'inline-block' && row.offsetWidth + word() > headline.clientWidth * limit
+    // Open one box to the word's width and close the other. Line 1's box
+    // pins the word right while opening (it slides in from the right behind a
+    // shrinking name) and left while closing (the growing name carries it
+    // out to the right); it's fully open when it switches, so nothing jumps.
+    const placeVerb = (verbDown: boolean) => {
+      up.style.justifyContent = verbDown ? 'flex-start' : 'flex-end'
+      for (const box of [up, down]) {
+        const open = (box === down) === verbDown
+        box.style.width = open ? inEm(box.firstElementChild!.clientWidth) : '0em'
+        box.style.opacity = open ? '1' : '0'
+      }
+      headline.dataset.heroVerbDown = String(verbDown)
+    }
+    // Snap without animating (first paint is placed by the inline script; this
+    // re-places after a resize).
+    const snap = (row: HTMLElement) => {
+      const boxes = [slot, up, down]
+      const transitions = boxes.map((box) => box.style.transition)
+      for (const box of boxes) box.style.transition = 'none'
+      slot.style.width = inEm(row.offsetWidth)
+      placeVerb(crowded(row))
+      void slot.offsetWidth
+      boxes.forEach((box, at) => { box.style.transition = transitions[at]! })
+    }
+    let index = 0
+    snap(rows[0]!)
+    window.addEventListener('resize', () => snap(rows[index]!))
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const reelTransition = reel.style.transition
+      window.setInterval(() => {
+        if (document.hidden) return
+        index += 1
+        const row = rows[index]!
+        reel.style.transform = `translateY(-${index * 1.5}em)`
+        slot.style.width = inEm(row.offsetWidth)
+        const verbDown = crowded(row)
+        if (String(verbDown) !== headline.dataset.heroVerbDown) placeVerb(verbDown)
+        if (index < rows.length - 1) return
+        window.setTimeout(() => {
+          reel.style.transition = 'none'
+          reel.style.transform = 'translateY(0)'
+          void reel.offsetHeight
+          reel.style.transition = reelTransition
+          index = 0
+        }, 650)
+      }, 2800)
+    }
+  }
+</script>

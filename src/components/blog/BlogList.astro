@@ -12,7 +12,7 @@ interface Props {
 }
 const { list } = Astro.props
 const categories = await usedCategories()
-const pill = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-500 transition-colors hover:text-neutral-900 aria-[current=page]:border-neutral-900 aria-[current=page]:text-neutral-900'
+const pill = 'inline-flex h-9 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-neutral-900 aria-[current=page]:border-neutral-900 aria-[current=page]:text-neutral-900'
 const filters: Array<{ label: string; category?: BlogCategory }> = [{ label: 'All' }, ...categories.map((category) => ({ label: blogCategoryLabels[category], category }))]
 ---
 {categories.length > 1 && (

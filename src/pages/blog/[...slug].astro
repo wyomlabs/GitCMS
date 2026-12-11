@@ -75,7 +75,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>{post.data.description}</p>
       <div class="mt-8 flex items-center justify-center gap-3 text-left">
         <img src="/images/founder-waishnav.jpg" alt={post.data.authors[0]} class="size-10 rounded-full bg-neutral-100 object-cover" />
-        <div class="text-[13px]">
+        <div class="text-[14px]">
           <div class="font-medium text-neutral-900">{post.data.authors[0]}</div>
           <div class="flex flex-wrap items-center gap-x-2 text-[#898989]">
             <time datetime={post.data.date}>{formatDate(post.data.date, 'long')}</time>
@@ -114,7 +114,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
 
   {relatedPosts.length > 0 && (
     <Section>
-      <h2 class:list={['text-[26px]', heading]}>Related posts</h2>
+      <h2 class:list={['text-[28px]', heading]}>Related posts</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-3">{relatedPosts.map((related) => <PostCard post={related} compact />)}</div>
     </Section>
   )}

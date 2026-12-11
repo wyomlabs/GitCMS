@@ -40,7 +40,7 @@ const heights: Record<DemoName, number> = {
   'change-requests': 440,
 }
 ---
-<AppWindow url={urls[demo]} height={heights[demo]} class={className}>
+<AppWindow url={urls[demo]} height={heights[demo]} fill class={className}>
   <div class="relative h-full">
     {demo === 'fleet' && <FleetMock />}
     {demo === 'editor' && <EditorMock siteData />}

@@ -66,7 +66,7 @@ const structuredData = {
 >
   <Section first>
     <ArticleHeader breadcrumbs={[{ label: 'Alternatives', href: '/alternatives/' }, { label: alternative.data.competitor }]} title={alternative.data.title} description={alternative.data.description}>
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[13px] text-[#898989]">
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[14px] text-[#898989]">
         <span>Last reviewed {formatDate(alternative.data.lastReviewed, 'long')}</span>
         {comparisonSlug && (
           <a href={`/compare/${comparisonSlug}/`} class="font-medium text-neutral-900 underline underline-offset-2">GitCMS vs {alternative.data.competitor}, head to head</a>

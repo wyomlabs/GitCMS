@@ -32,9 +32,32 @@
           "pattern": "^(/|#|https?://)"
         },
         {
+          "name": "headlineSubjects",
+          "type": "list",
+          "label": "Headline (rotating names)",
+          "description": "Who built the site, shown one at a time before the headline, in this order. Search engines and screen readers read the first name without a logo, so keep one generic, like “Your AI agent”.",
+          "required": true,
+          "itemLabel": "{name}",
+          "fields": [
+            {
+              "name": "name",
+              "type": "text",
+              "label": "Name",
+              "required": true,
+              "maxLength": 16
+            },
+            {
+              "name": "logo",
+              "type": "image",
+              "label": "Logo",
+              "required": false
+            }
+          ]
+        },
+        {
           "name": "headline",
           "type": "text",
-          "label": "Headline (primary)",
+          "label": "Headline (after the name)",
           "required": true,
           "maxLength": 80
         },
@@ -42,6 +65,7 @@
           "name": "headlineMuted",
           "type": "text",
           "label": "Headline (muted second clause)",
+          "description": "Wrap one word in *stars* to draw a marker under it.",
           "required": true,
           "maxLength": 80
         },
@@ -51,14 +75,6 @@
           "label": "Subheading",
           "required": true,
           "maxLength": 280
-        },
-        {
-          "name": "subline",
-          "type": "text",
-          "label": "CTA subline",
-          "description": "Short reassurance line under the primary CTA buttons.",
-          "required": true,
-          "maxLength": 120
         },
         {
           "name": "socialProofLabel",

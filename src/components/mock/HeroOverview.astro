@@ -9,6 +9,7 @@
 // copy beside it. Every scene fills the scene area, so to resize it change
 // that area's height below and the frame's height in index.astro together.
 import { Bot, Check, Globe, LoaderCircle, Sparkles, TrendingUp } from 'lucide-react'
+import { siteSurface, siteSwatch } from '@/components/site/styles'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 
@@ -95,7 +96,7 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
             </span>
             <span data-at={SEND} data-until={SEND + 1} data-fx="enable" data-cursor-at={SEND} class="grid size-6 place-items-center rounded-full bg-neutral-900 text-[11px] text-white">↑</span>
           </div>
-          <div class="relative flex-1 bg-[#f7f4ee]">
+          <div class:list={['relative flex-1', siteSurface]}>
             <div class="absolute inset-0 grid place-items-center" data-at={SEND + 1} data-until="3" data-fx="fade"><LoaderCircle className="rd-spin size-5 text-neutral-400" /></div>
             <div class="flex h-full flex-col p-6" data-at="3">
               <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
@@ -105,7 +106,7 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
               <div class="mt-auto grid grid-cols-3 gap-2">
                 {services.map((service) => (
                   <div class="rounded-lg bg-white/70 p-2.5">
-                    <span class="block size-5 rounded-md bg-[#e6dfd0]"></span>
+                    <span class:list={['block size-5 rounded-md', siteSwatch]}></span>
                     <p class="mt-2 text-[11.5px] font-medium text-neutral-900">{service.name}</p>
                     <p class="text-[10.5px] text-neutral-500">{service.line}</p>
                   </div>
@@ -248,7 +249,7 @@ const caption = 'mb-3 flex items-center gap-2 text-[15px] font-semibold tracking
         <p class={caption}>Live, and still code you own</p>
         <div class:list={[card, 'flex min-h-0 flex-1 flex-col overflow-hidden']}>
           <div class="flex items-center border-b border-black/[0.07] px-3 py-2 text-[11.5px] text-neutral-500">acme-roofing.com<span class="ml-auto text-emerald-700">● live</span></div>
-          <div class="flex flex-1 flex-col bg-[#f7f4ee] p-6">
+          <div class:list={['flex flex-1 flex-col p-6', siteSurface]}>
             <div class="flex justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
             <p class="mt-6 font-logo text-[28px] leading-tight text-neutral-900"><span class="hov-mark rounded px-1 -mx-1" data-at={LIVE.from + 1} data-fx="state">{edited}</span></p>
             <p class="mt-2 text-[12.5px] text-neutral-600">Fast, insured repairs across Austin.</p>

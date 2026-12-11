@@ -3,10 +3,19 @@
     "announcementBadge": "New",
     "announcementLabel": "Search data and a content calendar",
     "announcementHref": "#seo",
-    "headline": "Your agent built the site.",
-    "headlineMuted": "Now your team can run and grow it.",
+    "headlineSubjects": [
+      { "name": "Claude Code", "logo": "/ai-logos/claude-orange.svg" },
+      { "name": "Codex", "logo": "/ai-logos/openai-bw.svg" },
+      { "name": "Lovable", "logo": "/ai-logos/lovable.svg" },
+      { "name": "Cursor", "logo": "/ai-logos/cursor.svg" },
+      { "name": "Bolt", "logo": "/ai-logos/bolt.svg" },
+      { "name": "Emergent", "logo": "/ai-logos/emergent.png" },
+      { "name": "Antigravity", "logo": "/ai-logos/antigravity.svg" },
+      { "name": "Your AI agent" }
+    ],
+    "headline": "built the site.",
+    "headlineMuted": "Now you can run and *grow* it.",
     "subhead": "Building a site in code is cheap now. Running and growing it isn’t. GitCMS gives your team, clients and AI agents one place to edit, review and schedule changes, with your Google and Bing search data showing what to publish next.",
-    "subline": "Preview on your own site · No migration · Works with your framework and host",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
   "proofPoints": [
