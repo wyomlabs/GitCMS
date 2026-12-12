@@ -32,7 +32,7 @@ Payload Cloud remains closed to new projects, so teams outside Figma Make self-h
   <VerdictGitCMS>
     - You want Git-native storage and Git branching—every content change is a real commit
     - You want database-like querying, filtering, search, and Reference fields on top of Astro/Next.js/Hugo collections without hosting a DB
-    - You want Google Search Console and Bing data, scheduled publishing, and Cloudflare/Vercel draft previews built in
+    - You want Google Search Console and Bing data, scheduled publishing, and Cloudflare/Vercel/Netlify draft previews built in
     - You want ChatGPT, Claude, or other MCP agents drafting inside reviewable tasks instead of mutating a production database
   </VerdictGitCMS>
 </Verdict>
@@ -143,7 +143,7 @@ Because Payload stores content in a database (with Lexical JSON rich text), movi
 
 1. **Export Payload collections to Markdown/MDX.** Write a short Node script using Payload's Local API to serialize each collection entry's fields to frontmatter and Lexical rich text to Markdown/MDX files inside your repo (e.g., `src/content/`).
 2. **Switch templates to local file/collection reads.** Point Astro Content Collections or Next.js loaders at the exported files and verify your static build matches production URLs.
-3. **Connect GitCMS via `npx gitcms@latest init`.** Generate `.gitcms/` config on a branch, verify Reference fields and site data, and test a draft task with Cloudflare/Vercel previews.
+3. **Connect GitCMS via `npx gitcms@latest init`.** Generate `.gitcms/` config on a branch, verify Reference fields and site data, and test a draft task with Cloudflare/Vercel/Netlify previews.
 4. **Invite editors and connect Search Console.** Onboard clients/marketers via Google sign-in and connect GSC/Bing before retiring the Payload database and runtime.
 
 Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or read [Git-based CMS vs Headless CMS](/blog/git-based-cms-vs-headless-cms/) for the broader architecture tradeoff.
@@ -176,7 +176,7 @@ Yes, for content sites. GitCMS indexes your Git and Astro Content Collections so
 
 ### What is the best headless CMS for Git branching?
 
-If you want real Git-branch workflows where content and code travel together, pick a Git-native CMS rather than a database-backed headless CMS like Payload. GitCMS routes multi-file edits and AI drafts through branch-backed content tasks with inline reviews and Cloudflare/Vercel preview builds before merging.
+If you want real Git-branch workflows where content and code travel together, pick a Git-native CMS rather than a database-backed headless CMS like Payload. GitCMS routes multi-file edits and AI drafts through branch-backed content tasks with inline reviews and Cloudflare/Vercel/Netlify preview builds before merging.
 
 ### How does Payload's MCP plugin compare to GitCMS MCP?
 

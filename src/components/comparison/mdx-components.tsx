@@ -1,16 +1,21 @@
 import type { ReactNode } from 'react'
 import { Check, Minus, X } from 'lucide-react'
+import defaultMdxComponents from 'fumadocs-ui/mdx'
 import { cn } from '@/lib/utils'
+import { gitcmsColumn } from '@/components/site/styles'
 import { PRICE_SUMMARY } from '@/lib/positioning'
 
 /**
- * The feature table runs to the article card's edges, cancelling its
- * `px-6 sm:px-12` padding. It drops its own side borders there, so it reads
- * as a band of the card instead of a box on top of the card's border.
+ * Blocks marked `wide-block` use the article's whole column instead of its
+ * reading width (see ComparisonBody.astro): tables and paired cards.
  */
-const cardBleed = '-mx-6 sm:-mx-12'
+const wideBlock = 'not-prose wide-block'
 
 /* ─── Verdict Cards ─── */
+
+// Bullets here, in Tradeoffs and in pick lists hang their marker in the left
+// padding. A flex <li> would make each inline code span or link its own flex
+// item: spaced apart, and unable to wrap as one line of text.
 
 function VerdictCard({
   title,
@@ -24,10 +29,10 @@ function VerdictCard({
   return (
     <div
       className={cn(
-        'rounded-xl border p-5 sm:p-7',
+        'rounded-2xl border p-7 sm:p-10',
         variant === 'gitcms'
           ? 'border-neutral-900 bg-neutral-950 text-white'
-          : 'border-neutral-200 bg-neutral-50 text-neutral-900',
+          : 'border-neutral-200 bg-white text-neutral-900',
       )}
     >
       <p
@@ -40,7 +45,7 @@ function VerdictCard({
       </p>
       <div
         className={cn(
-          'mt-3 text-base leading-relaxed [&>ul]:mt-2.5 [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_li]:before:content-["→"]',
+          'mt-3 text-base leading-relaxed [&>ul]:mt-2.5 [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:content-["→"]',
           variant === 'gitcms'
             ? '[&_li]:before:text-neutral-500'
             : '[&_li]:before:text-neutral-400',
@@ -54,7 +59,7 @@ function VerdictCard({
 
 export function Verdict({ children }: { children: ReactNode }) {
   return (
-    <div className="not-prose my-10 grid gap-4 sm:grid-cols-2">{children}</div>
+    <div className={cn(wideBlock, 'grid gap-4 md:grid-cols-2')}>{children}</div>
   )
 }
 
@@ -100,7 +105,7 @@ export function CaseStudy({
   return (
     <aside
       className={cn(
-        'not-prose my-10 rounded-xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8 md:p-10',
+        'not-prose my-10 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 md:p-10',
       )}
     >
       <div className="flex items-center gap-3">
@@ -147,16 +152,17 @@ export function CaseStudy({
 
 /* ─── Feature Comparison Table ─── */
 
-type CellValue =
+export type CellValue =
   | 'yes'
   | 'no'
   | 'partial'
+  | 'unknown'
   | 'native'
   | 'via-plugin'
   | 'not-core'
   | string
 
-function CellContent({ value }: { value: CellValue }) {
+export function CellContent({ value }: { value: CellValue }) {
   switch (value) {
     case 'yes':
     case 'native':
@@ -187,6 +193,13 @@ function CellContent({ value }: { value: CellValue }) {
           Via plugin
         </span>
       )
+    case 'unknown':
+      return (
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] text-neutral-400">
+          <Minus className="size-4 shrink-0" />
+          Not documented
+        </span>
+      )
     case 'not-core':
       return (
         <span className="inline-flex items-center gap-1.5 text-[16px] text-neutral-400">
@@ -212,18 +225,21 @@ export function FeatureTable({
   }>
 }) {
   return (
-    <div className={cn('not-prose my-10', cardBleed)}>
-      <div className="overflow-x-auto border-y border-neutral-200">
+    <div className={cn(wideBlock, 'overflow-hidden rounded-2xl border border-neutral-200 bg-white')}>
+      <div className="overflow-x-auto">
         <table className="w-full min-w-[580px] text-left">
           <thead>
             <tr className="border-b border-neutral-200 bg-neutral-50">
-              <th className="py-3.5 pr-5 text-[15px] font-semibold uppercase tracking-widest text-neutral-500 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
+              <th className="px-4 py-4 align-middle leading-snug text-[15px] font-semibold uppercase tracking-widest text-neutral-500 first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
                 Capability
               </th>
-              <th className="py-3.5 pr-5 text-[15px] font-semibold uppercase tracking-widest text-neutral-500 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
-                GitCMS
+              <th className={`${gitcmsColumn} px-4 py-4 align-middle leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
+                <span className="flex items-center gap-2 text-[16px] font-semibold text-neutral-900">
+                  <img src="/brand/gitcms-logo.svg" alt="" className="size-5" />
+                  GitCMS
+                </span>
               </th>
-              <th className="py-3.5 pr-5 text-[15px] font-semibold uppercase tracking-widest text-neutral-500 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
+              <th className="px-4 py-4 align-middle leading-snug text-[16px] font-semibold text-neutral-900 first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
                 {competitor}
               </th>
             </tr>
@@ -236,7 +252,7 @@ export function FeatureTable({
                   i !== rows.length - 1 && 'border-b border-neutral-100',
                 )}
               >
-                <td className="py-3.5 pr-5 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
+                <td className="px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
                   <span className="text-[16px] font-medium text-neutral-900">
                     {row.category}
                   </span>
@@ -246,10 +262,10 @@ export function FeatureTable({
                     </p>
                   )}
                 </td>
-                <td className="py-3.5 pr-5 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
+                <td className={`${gitcmsColumn} px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
                   <CellContent value={row.gitcms} />
                 </td>
-                <td className="py-3.5 pr-5 first:pl-6 last:pr-6 sm:pr-6 sm:first:pl-12 sm:last:pr-12">
+                <td className="px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
                   <CellContent value={row.competitor} />
                 </td>
               </tr>
@@ -263,17 +279,19 @@ export function FeatureTable({
 
 /* ─── Tradeoffs ─── */
 
+// The blog covers' orange hue (`hues.orange` in src/lib/blog-cover/palette.ts):
+// its first tint as the wash, its ground as the border, its accent as the marker.
 export function Tradeoffs({ children }: { children: ReactNode }) {
   return (
     <div
       className={cn(
-        'not-prose my-10 rounded-xl border border-amber-200 bg-amber-50/50 p-6 sm:p-8 md:p-10',
+        'not-prose my-10 rounded-2xl border border-[#F5C795] bg-[#FDEBD8]/50 p-6 sm:p-8 md:p-10',
       )}
     >
       <p className="text-[22px] font-semibold tracking-[-0.02em] text-neutral-900">
         Honest tradeoffs
       </p>
-      <div className="mt-4 text-base leading-relaxed text-neutral-700 [&>p]:mt-3.5 [&>p:first-child]:mt-0 [&>ul]:mt-3.5 [&>ul]:list-none [&>ul]:space-y-2.5 [&>ul]:pl-0 [&_li]:flex [&_li]:items-start [&_li]:gap-2.5 [&_li]:before:mt-0.5 [&_li]:before:text-amber-600 [&_li]:before:content-['△']">
+      <div className={cn('mt-4 text-base leading-relaxed text-neutral-700', "[&>p]:mt-3.5 [&>p:first-child]:mt-0 [&>ul]:mt-3.5 [&>ul]:list-none [&>ul]:space-y-2.5 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:text-[#E9720F] [&_li]:before:content-['△']")}>
         {children}
       </div>
     </div>
@@ -293,8 +311,8 @@ export function PricingCompare({
   competitorName: string
 }) {
   return (
-    <div className="not-prose my-10 grid gap-4 sm:grid-cols-2">
-      <div className="rounded-xl border border-neutral-900 bg-neutral-950 p-5 sm:p-7">
+    <div className={cn(wideBlock, 'grid gap-4 md:grid-cols-2')}>
+      <div className="rounded-2xl border border-neutral-900 bg-neutral-950 p-7 sm:p-10">
         <p className="text-[15px] font-semibold uppercase tracking-widest text-neutral-400">
           GitCMS
         </p>
@@ -308,7 +326,7 @@ export function PricingCompare({
           <p className="mt-3 text-[15px] text-neutral-500">{gitcms.note}</p>
         )}
       </div>
-      <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-5 sm:p-7">
+      <div className="rounded-2xl border border-neutral-200 bg-white p-7 sm:p-10">
         <p className="text-[15px] font-semibold uppercase tracking-widest text-neutral-500">
           {competitorName}
         </p>
@@ -327,9 +345,11 @@ export function PricingCompare({
 /* ─── Ranked alternatives (alternatives guides) ─── */
 
 /**
- * One entry in an alternatives guide's ranked list. The body is ordinary
- * Markdown, with `<Strengths>` and `<Limits>` around its two lists, so the
- * `.md` copy reads the same as the page.
+ * One entry in an alternatives guide's ranked list, using the whole column:
+ * rank, mark and name on the left; the write-up, its two lists side by side,
+ * then best-for, price and the head-to-head link on the right. The body is
+ * ordinary Markdown, with `<Strengths>` and `<Limits>` around its two lists,
+ * so the `.md` copy reads the same as the page.
  */
 export function AlternativePick({
   rank,
@@ -354,35 +374,50 @@ export function AlternativePick({
   return (
     <section
       className={cn(
-        'not-prose my-8 rounded-xl border p-6 sm:p-8',
-        pick ? 'border-neutral-900 ring-1 ring-neutral-900' : 'border-neutral-200',
+        'alternative-pick not-prose overflow-hidden rounded-2xl border bg-white',
+        pick ? 'border-[#B5D0F8] shadow-xl shadow-neutral-900/[0.05]' : 'border-neutral-200',
       )}
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-[15px] font-semibold tabular-nums text-neutral-400">#{rank}</span>
-        {logo ? (
-          <img src={logo} alt="" className="size-7 shrink-0 object-contain" />
-        ) : (
-          <span className="grid size-7 shrink-0 place-items-center rounded-md bg-neutral-100 text-[15px] font-semibold text-neutral-700">{name.charAt(0)}</span>
-        )}
-        <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-neutral-900">{name}</h3>
-        {pick && <span className="rounded-full bg-[#DCF986] px-2.5 py-0.5 text-xs font-semibold text-neutral-900">{pick}</span>}
-      </div>
-      <p className="mt-2 text-[16px] text-neutral-500">
-        <span className="font-medium text-neutral-700">Best for:</span> {bestFor}
-      </p>
-      <div className="mt-4 text-base leading-relaxed text-neutral-700 [&_a]:font-medium [&_a]:text-neutral-900 [&_a]:underline [&_a]:underline-offset-2 [&_img]:my-5 [&_img]:w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-neutral-200 [&>p]:mt-3 [&>p:first-child]:mt-0">
-        {children}
-      </div>
-      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-neutral-100 pt-4 text-[15px]">
-        <p className="text-neutral-500">
-          <span className="font-medium text-neutral-700">Pricing:</span> {pricing}
+      {/* The pick reads as a line across the card, not a badge squeezed into the rail. */}
+      {pick && (
+        <p className={cn('flex items-start gap-2 border-b border-[#B5D0F8]/60 px-6 py-2.5 text-[13.5px] font-medium leading-snug text-brand sm:px-10', gitcmsColumn)}>
+          <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-brand" />
+          {pick}
         </p>
+      )}
+      <div className="grid gap-6 p-6 sm:p-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
+      <div className="flex items-center gap-4 md:block">
+        <span className="font-heading text-[40px] leading-none tabular-nums text-neutral-400 md:block">{String(rank).padStart(2, '0')}</span>
+        <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white md:mt-5">
+          {logo
+            ? <img src={logo} alt="" className="size-7 object-contain" />
+            : <span className="text-[17px] font-semibold text-neutral-500">{name.charAt(0)}</span>}
+        </span>
+        <div className="md:mt-4">
+          <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.02em] text-neutral-900">{name}</h3>
+        </div>
+      </div>
+      <div className="min-w-0">
+        <div className="grid gap-x-5 text-base leading-relaxed text-neutral-700 md:grid-cols-2 [&>*]:col-span-full md:[&>.pick-list]:col-span-1 [&_a]:font-medium [&_a]:text-neutral-900 [&_a]:underline [&_a]:underline-offset-2 [&_img]:my-5 [&_img]:w-full [&_img]:rounded-lg [&_img]:border [&_img]:border-neutral-200 [&>p]:mt-3 [&>p:first-child]:mt-0">
+          {children}
+        </div>
+        <dl className="mt-6 grid gap-x-8 gap-y-4 border-t border-neutral-100 pt-5 text-[15px] sm:grid-cols-2">
+          <div>
+            <dt className="text-[12px] font-semibold uppercase tracking-widest text-neutral-400">Best for</dt>
+            <dd className="mt-1 text-neutral-800">{bestFor}</dd>
+          </div>
+          <div>
+            <dt className="text-[12px] font-semibold uppercase tracking-widest text-neutral-400">Pricing</dt>
+            <dd className="mt-1 text-neutral-800">{pricing}</dd>
+          </div>
+        </dl>
         {compareHref && (
-          <a href={compareHref} className="font-medium text-neutral-900 underline underline-offset-2">
-            GitCMS vs {name}
+          <a href={compareHref} className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-4 py-2 text-[14.5px] font-medium text-neutral-900 hover:border-neutral-400">
+            {/* GitCMS's own entry links to its head-to-head with the tool being replaced. */}
+            {name === 'GitCMS' ? 'Read the head-to-head' : `GitCMS vs ${name}`} <span aria-hidden>→</span>
           </a>
         )}
+      </div>
       </div>
     </section>
   )
@@ -390,11 +425,11 @@ export function AlternativePick({
 
 function PickList({ title, tone, children }: { title: string; tone: 'strength' | 'limit'; children: ReactNode }) {
   return (
-    <div className="mt-4">
+    <div className="pick-list mt-5 rounded-xl bg-neutral-50 p-5">
       <p className="text-[15px] font-semibold text-neutral-900">{title}</p>
       <div
         className={cn(
-          'mt-2 [&>ul]:list-none [&>ul]:space-y-1.5 [&>ul]:pl-0 [&_li]:flex [&_li]:items-start [&_li]:gap-2',
+          'mt-3 text-[15px] leading-snug [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:left-0',
           tone === 'strength'
             ? "[&_li]:before:text-emerald-600 [&_li]:before:content-['✓']"
             : "[&_li]:before:text-neutral-400 [&_li]:before:content-['–']",
@@ -416,7 +451,13 @@ export function Limits({ children }: { children: ReactNode }) {
 
 /* ─── Component map for MDX ─── */
 
+// Section headings link to themselves with a copy button, as on the blog and
+// docs. Only the headings: Fumadocs' other defaults (tables, for one) would
+// wrap the blocks these pages style themselves.
 export const comparisonMdxComponents = {
+  h2: defaultMdxComponents.h2,
+  h3: defaultMdxComponents.h3,
+  h4: defaultMdxComponents.h4,
   Verdict,
   VerdictGitCMS: Verdict.GitCMS,
   VerdictCompetitor: Verdict.Competitor,

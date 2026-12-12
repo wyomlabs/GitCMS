@@ -39,14 +39,14 @@ The "Decap is abandoned" story is out of date. Releases went from 3.10.0 in Janu
 
 A disclosure first: I build GitCMS, so treat the ranking as an informed opinion. Every option here keeps your content as files in Git, so the ranking rewards what decides whether a Decap replacement works once a client or an agent is involved:
 
-1. **Clients edit without Git accounts.** A restaurant owner shouldn't need a GitHub login to change the opening hours.
+1. **Edit without Git accounts.** A restaurant owner shouldn't need a GitHub login to change the opening hours.
 2. **Review before publish.** Client edits and AI drafts should be able to wait for approval.
 3. **Nothing to host or maintain.** No OAuth proxy, auth server, or backend of your own.
 4. **It works with agents.** Content agents like ChatGPT and Claude can draft, and coding agents can change the site.
 
 Facts and prices were checked on December 10, 2026. Check each vendor's site before you commit.
 
-| | Clients edit without Git accounts | Review before publish | Nothing to host | Agents |
+| | Edit without Git accounts | Review before publish | Nothing to host | Agents |
 |---|---|---|---|---|
 | **1. GitCMS** | ✓ Google sign-in | ✓ Built in + scheduled publishing | ✓ Hosted app | ✓ Governed MCP + AI Skills |
 | **2. Sveltia CMS** | Via self-hosted Additions | ✓ Editorial workflow | ✗ `/admin` + optional Additions | Setup skill & docs MCP only |
@@ -62,7 +62,7 @@ Facts and prices were checked on December 10, 2026. Check each vendor's site bef
 
 GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-Compared with Decap, there's no `/admin` page in your site and no OAuth proxy to run. You connect a GitHub repository, and invited editors sign in with Google. Google Search Console (including one-link "Ask client" onboarding) and Bing data sit beside every entry; writers get a document-style editor with visual Fumadocs/Starlight/Docusaurus components, queryable collection tables, and Reference fields; and work moves through grouped content tasks with Cloudflare/Vercel previews and scheduled publishing.
+Compared with Decap, there's no `/admin` page in your site and no OAuth proxy to run. You connect a GitHub repository, and invited editors sign in with Google. Google Search Console (including one-link "Ask client" onboarding) and Bing data sit beside every entry; writers get a document-style editor with visual Fumadocs/Starlight/Docusaurus components, queryable collection tables, and Reference fields; and work moves through grouped content tasks with Cloudflare/Vercel/Netlify previews and scheduled publishing.
 
 ![The GitCMS content board: ideas, drafts, reviews, and published changes for a site](/images/docs/screenshots/content-tasks-board-1280.webp)
 
@@ -70,7 +70,7 @@ Compared with Decap, there's no `/admin` page in your site and no OAuth proxy to
 
 - Editors sign in with Google—no Git account, `/admin` bundle, or OAuth proxy to run.
 - Search Console & Bing data beside every page, content calendar, and timezone-aware scheduled publishing.
-- Review before publish with inline comments, Cloudflare/Vercel draft previews, broken-link checks, and safe page renames.
+- Review before publish with inline comments, Cloudflare/Vercel/Netlify draft previews, broken-link checks, and safe page renames.
 - Hosted MCP and 11 starter AI Skills let ChatGPT, Claude, and other agents draft inside reviewable tasks while a person publishes.
 
 </Strengths>
@@ -205,7 +205,7 @@ Keystatic, from Thinkmill, defines collections in TypeScript and mounts an admin
 
 </AlternativePick>
 
-<AlternativePick rank={7} name="Front Matter CMS" bestFor="Developers and technical writers who already work in VS Code" pricing="Free (MIT), with GitHub sponsorship">
+<AlternativePick rank={7} name="Front Matter CMS" logo="/logos/front-matter-cms.png" bestFor="Developers and technical writers who already work in VS Code" pricing="Free (MIT), with GitHub sponsorship">
 
 Front Matter CMS is a VS Code extension that turns the editor into a content dashboard, with SEO checks and support for Hugo, Astro, Eleventy, Jekyll, Docusaurus, Next.js, and others.
 

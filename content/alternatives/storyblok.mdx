@@ -1,0 +1,246 @@
+---
+title: 'Best Storyblok Alternatives (2027): Pricing & Governance'
+description: 'Storyblok alternatives compared on price steps, included roles and review, visual editing and content ownership: Sanity, Strapi, Payload, Directus and more.'
+competitor: 'Storyblok'
+cta: 'If your content only feeds a code-based website, keep it as files in the site repo, with review before publish and no per-seat CMS bill.'
+lastReviewed: '2026-12-12'
+order: 21
+---
+
+**The short answer:** the best Storyblok alternative for most teams is **Sanity**: hosted, a no-cost plan for up to 20 seats, and visual editing and live preview from $15 per seat. If you'd rather own the stack, **Strapi** and **Payload** are MIT-licensed and self-hosted. If your website is code and its content is pages, **GitCMS** keeps content as files with review before publish, but it's a different kind of tool, so it ranks last here.
+
+People look for Storyblok alternatives for three checkable reasons: the price steps from free to $99 to $349 to "contact sales", the governance features (custom roles, workflows, releases) sit on the custom-priced plans, and the free and Growth tiers cap locales and scheduling tightly. This guide ranks replacements on those.
+
+## Why teams leave Storyblok
+
+Facts come from Storyblok's own pricing page, checked on December 12, 2026.
+
+### The price steps are steep
+
+Starter is free. Growth is $99 a month, or $90.75 a month billed annually. Growth Plus is $349 a month ($319.91 annually). Everything above that, Premium and Elite, is custom-priced. Extra seats on Growth and Growth Plus are $15 each. There's no plan between $99 and $349 and none between $349 and a sales call.
+
+### Governance features start on the custom plans
+
+Every plan has a default workflow and the visual editor. But custom workflows (2 on Premium), custom roles (10), content releases (20), pipeline stages, environments, SSO, the GraphQL Content Delivery API and the history comparison view are listed on Premium and above, which is priced by sales. If you need an approval stage that's yours, or a role that can edit but not publish, the self-serve plans don't have it.
+
+### The small plans cap locales, scheduling and history
+
+Starter and Growth each include 2 locales; Growth can add more at $20 per extra locale, and Growth Plus includes 10. Scheduling is 2 stories on Growth and Growth Plus, and none on Starter. Content versioning, the activity log and the webhook log are kept for 1 day on Starter and 30 days on Growth.
+
+### API and content limits are metered
+
+Starter includes 100,000 API requests a month, Growth 1 million (expandable to 5 million), Growth Plus 4 million. Stories cap at 20,000, 25,000 and 100,000 respectively.
+
+### Content is JSON in a hosted database
+
+Storyblok is proprietary and not Git-based; the SDKs are open source, but content lives in Storyblok and is delivered as JSON over an API. There's no files-in-your-repo option, and leaving means an export.
+
+## How we ranked them
+
+A disclosure first: I build GitCMS. The ranking uses the reasons above, with these criteria, stated before the order:
+
+1. **Visual editing or live preview** for non-developers.
+2. **Governance included in the price**: roles, review and scheduling, without a sales call.
+3. **Price predictability** for a team of 5 to 15 editors.
+4. **Content ownership**: where content lives and how easily it leaves.
+5. **Hosting burden**: what you run yourself.
+
+| | Visual editing / preview | Governance included | Price predictability | Content ownership | Hosting burden |
+|---|---|---|---|---|---|
+| **1. Sanity** | ✓ Growth ($15/seat) | Comments, scheduling on Growth; no approval step | ✓ Per seat, monthly | Hosted; Studio is MIT | ✓ None |
+| **2. Strapi** | Live Preview on Growth ($45/mo) | Review workflows Enterprise only | ✓ Free (MIT) or listed Cloud prices | ✓ Your database | You run Node + SQL, or Cloud |
+| **3. Payload** | Live preview in core; visual editor Enterprise | Approvals Enterprise | ✓ Free (MIT); Enterprise by quote | ✓ Your database | You run Next.js + DB |
+| **4. Directus** | ✓ Visual editor | Approval stages via permissions | $89/mo Core, 3 seats; free grant by size | ✓ Your SQL database | You run Node + SQL, or Cloud |
+| **5. Contentful** | Not stated per plan | Workflows via $850/mo Lite Space | $300/mo Lite | Hosted | ✓ None |
+| **6. GitCMS** | ✗ Document-style editor | ✓ Review before publish, scheduling | Per-site plans | ✓ Files in your repo | ✓ None |
+
+## The best Storyblok alternatives, ranked
+
+<AlternativePick rank={1} name="Sanity" bestFor="Teams that want hosted structured content with visual editing and a lower entry price than Storyblok's Growth plan" pricing="Free for up to 20 seats; Growth $15/seat/month, billed monthly" compareHref="/compare/storyblok-vs-sanity/">
+
+Sanity is hosted like Storyblok, so there's no server to run, and its price is per seat rather than per tier. Growth includes visual editing, live preview, comments, tasks and scheduled drafts. The Studio editor is an MIT-licensed React app you customize in code.
+
+The catch: Growth has no approval step, and content releases and custom roles are Enterprise only. Growth is also capped at 25,000 documents and 2 datasets.
+
+<Strengths>
+
+- Free plan with up to 20 seats and unlimited locales.
+- Scheduling, comments and visual editing on Growth.
+- Official MCP server.
+
+</Strengths>
+
+<Limits>
+
+- The backend is proprietary and content lives in Sanity.
+- Only 2 roles on Free, 5 on Growth; custom roles are Enterprise.
+- Self-serve plans are billed monthly only.
+
+</Limits>
+
+**Choose it if** you want Storyblok's hosted model with cheaper governance for small teams.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Strapi" bestFor="Developers who want an open admin over their own database and a fixed, listed price" pricing="Free (MIT) + hosting; self-hosted Growth $45/mo with 3 users; Strapi Cloud from $35/project/mo" compareHref="/compare/gitcms-vs-strapi/">
+
+Strapi is a self-hosted Node admin on Postgres, MySQL or MariaDB, MIT-licensed with unlimited users on Community. Growth adds Live Preview, Releases and 14-day content history; extra users are $15 a month. Strapi Cloud starts at $35 per project per month if you don't want to host.
+
+The catch: review workflows and audit logs are Enterprise only, and you're back to running a server unless you pay for Cloud.
+
+<Strengths>
+
+- Unlimited locales on all plans.
+- Content lives in your database.
+- Scheduled releases on Growth and Enterprise.
+
+</Strengths>
+
+<Limits>
+
+- No review workflows below Enterprise.
+- Live Preview isn't in Community.
+- Starter Cloud sleeps when idle and has no backups.
+
+</Limits>
+
+**Choose it if** developers run the site and you want predictable, listed pricing.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Payload CMS" bestFor="TypeScript and Next.js teams who want the CMS inside their app" pricing="Free (MIT) + hosting; Enterprise by quote" compareHref="/compare/gitcms-vs-payload/">
+
+Payload is an MIT-licensed Next.js framework: your config generates the admin panel, APIs, auth and access control, on MongoDB, Postgres or SQLite. Drafts, versions and scheduled publishing are in the core.
+
+<Strengths>
+
+- Free, MIT, no seat pricing.
+- Field-level localization is free.
+- Official MCP plugin.
+
+</Strengths>
+
+<Limits>
+
+- Approval workflows, inline feedback and the visual editor are Enterprise, with no published price.
+- Schema is code, so editors can't change the model.
+- You host the app and the database.
+
+</Limits>
+
+**Choose it if** your front end is Next.js and developers are comfortable owning the CMS.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Directus" bestFor="Teams with an existing SQL database who want a ready-made admin and a visual editor" pricing="Free grant under $5M revenue and 50 staff, else Core $89/mo billed yearly ($99 monthly), 3 seats; self-hosted">
+
+Directus puts an admin and APIs on top of your SQL database, with a visual editor, draft versions and an MCP server. Approval stages are built from permissions.
+
+The catch is the license. It's source-available (Monospace Sustainable Core License), the free grant depends on company size and who logs in, and Core caps at 3 seats.
+
+<Strengths>
+
+- Works over an existing SQL schema.
+- Roles, comments with @mentions and drafts are available without Enterprise.
+- Visual editor and built-in MCP server.
+
+</Strengths>
+
+<Limits>
+
+- Not OSI open source; each version becomes GPL-3.0 after four years.
+- Scheduling is a Flow you build.
+- You run Node and a database.
+
+</Limits>
+
+**Choose it if** your data is already in SQL and you meet the grant's thresholds.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Contentful" bestFor="Large teams that need a mature hosted platform and can pay for it" pricing="Free; Lite $300/month; Enterprise by quote" compareHref="/compare/storyblok-vs-contentful/">
+
+Contentful is the other big hosted option. Free allows 10 users, 2 locales and 10,000 records; Lite at $300 a month adds comments, tasks and scheduled publishing for 20 users.
+
+<Strengths>
+
+- Official MCP server that reads and writes.
+- Hard usage caps on Free, no surprise overages.
+- Comments, tasks and scheduling on Lite.
+
+</Strengths>
+
+<Limits>
+
+- Workflows come with a Lite Space add-on at $850 a month.
+- Free has no workflows; Lite allows 3 locales and 3 roles.
+- It's costlier than Storyblok's Growth for similar-sized teams.
+
+</Limits>
+
+**Choose it if** you're already sold on a hosted platform and budget isn't the constraint.
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams whose Storyblok content only feeds a custom-coded website" pricing="Monthly plans, per site; preview on your own site first">
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites, and it's not a headless CMS: it edits the Markdown, MDX and data files in your site's repository. If you adopted Storyblok to let marketers edit a marketing site, blog or docs, GitCMS gives them a document-style editor with review before publish, scheduling and Search Console data, and there's no content API or per-tier ladder.
+
+It's wrong if several apps read your content, or if marketers compose pages from visual blocks: GitCMS has no on-page visual editing.
+
+<Strengths>
+
+- Content stays in your repository; no content database.
+- Editors sign in with Google; agents draft, a person confirms publishing.
+- Review before publish and scheduling.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, not open source, paid per site after Preview.
+- No visual page-building.
+- Not a multi-channel content API.
+
+</Limits>
+
+**Choose it if** your site is code and its content is pages. [See pricing](/pricing/).
+
+</AlternativePick>
+
+## When to stay on Storyblok
+
+Stay if marketers build pages from components in the visual editor every week. That's the product's center, and few alternatives match it.
+
+Stay if the free Starter plan covers you: one space, 2 locales and 100,000 requests a month cost nothing.
+
+Stay if you're on Premium or Elite and need custom workflows, roles and environments. Sanity and Contentful gate similar controls at Enterprise or higher tiers.
+
+## Migrating off Storyblok
+
+I found no official one-click importer into other CMSs, so treat it as a data move.
+
+1. **Export your stories.** The Management API lists stories by folder, tag, workflow stage or release, and Storyblok's docs have export pages for individual stories as JSON and XML.
+2. **Map components to the target's model.** Each Storyblok component becomes a document type, content type or collection.
+3. **Rebuild the front end's queries** against the new API, or against files.
+4. **Retire Storyblok last**, after redirects and previews work.
+
+If your content becomes Markdown or MDX in your repo, GitCMS reads it directly; run `npx gitcms@latest init` to generate collections.
+
+## FAQ
+
+### Is there a free Storyblok alternative?
+
+Sanity's free plan allows up to 20 seats. Strapi and Payload are free to self-host, plus the servers and database you run.
+
+### What's the best open source Storyblok alternative?
+
+Strapi or Payload, both MIT. Strapi is a standalone admin; Payload lives inside your Next.js app.
+
+### Which Storyblok alternative has a visual editor?
+
+Sanity has visual editing and live preview on Growth. Directus lists a visual editor; Payload's is Enterprise.
+
+### Does Storyblok lock my content in?
+
+Content is stored in Storyblok and delivered as JSON, with API-based export, so it's portable but not file-based.

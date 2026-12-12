@@ -33,7 +33,7 @@ const sliders = [
   { key: 'editors', label: 'People editing', unit: ['person', 'people'], value: editors, max: 20, marks: [1, 5, 10, 15, 20] },
 ]
 ---
-<div data-cost class="not-prose grid gap-5 lg:grid-cols-[320px_1fr]">
+<div data-cost class="not-prose wide-block grid gap-5 lg:grid-cols-[320px_1fr]">
   <div class="rounded-2xl border border-neutral-200 bg-white p-8">
     {sliders.map((slider, index) => (
       <div class:list={[index > 0 && 'mt-8']}>

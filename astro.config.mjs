@@ -2,9 +2,34 @@ import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
+import { readFileSync, rmSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeCode } from 'fumadocs-core/mdx-plugins'
 import { rehypeTrailingSlash } from './src/lib/rehype-trailing-slash'
+
+/**
+ * `<lastmod>` per page comes from `/sitemap-lastmod.json`, which the build
+ * renders from each page's own dates (src/pages/sitemap-lastmod.json.ts).
+ * The sitemap reads it once it exists, and the file is removed after, so it
+ * never ships.
+ */
+const LASTMOD_FILE = 'sitemap-lastmod.json'
+let outDir
+let lastmods
+
+function lastmodFor(url) {
+  lastmods ??= JSON.parse(readFileSync(new URL(LASTMOD_FILE, outDir), 'utf8'))
+  return lastmods[new URL(url).pathname]
+}
+
+const dropLastmodFile = {
+  name: 'drop-sitemap-lastmod',
+  hooks: {
+    'astro:config:done': ({ config }) => { outDir = config.outDir },
+    // Runs after the sitemap's own build:done, which is listed before it.
+    'astro:build:done': ({ dir }) => rmSync(new URL(LASTMOD_FILE, dir), { force: true }),
+  },
+}
 
 /** Sitemap chunk name → path prefix. Each becomes `sitemap-<name>-0.xml`. */
 const SITEMAP_CHUNKS = {
@@ -53,8 +78,14 @@ export default defineConfig({
           && !pathname.endsWith('.md')
           && !pathname.endsWith('.txt')
           && !pathname.endsWith('.png')
+          && !pathname.endsWith('.json')
+      },
+      serialize: (item) => {
+        const lastmod = lastmodFor(item.url)
+        return lastmod ? { ...item, lastmod } : item
       },
     }),
+    dropLastmodFile,
     react(),
     mdx({
       extendMarkdownConfig: true,

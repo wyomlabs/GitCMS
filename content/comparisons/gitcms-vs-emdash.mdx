@@ -33,7 +33,7 @@ Instead of storing content as Markdown files in Git, EmDash stores structured co
     - You want a static-first site with plain Markdown, MDX, and JSON files in Git—no SQL database or live CMS runtime to maintain per client
     - You build across frameworks (Astro, Next.js, Hugo, Eleventy, Fumadocs, Starlight), not Astro only
     - You want Google Search Console and Bing data (with one-link "Ask client" onboarding), automated SEO/broken-link checks, safe renames, and 11 starter SEO AI Skills
-    - You want grouped multi-entry review tasks, Cloudflare/Vercel draft previews, and human-enforced approval/scheduling for both clients and AI agents
+    - You want grouped multi-entry review tasks, Cloudflare/Vercel/Netlify draft previews, and human-enforced approval/scheduling for both clients and AI agents
   </VerdictGitCMS>
 </Verdict>
 
@@ -60,7 +60,7 @@ GitCMS connects to your existing GitHub repository from outside without adding a
 Both EmDash and GitCMS treat AI agents as first-class users and ship MCP servers, but they solve different parts of Day Two:
 
 - **EmDash MCP** ships enabled by default at `/_emdash/api/mcp` (72 tools, OAuth 2.1 + PKCE) and exposes your live SQL content, schemas, media, taxonomies, menus, and revisions so Claude, Codex, or Cursor can run database CRUD (`content_create`, `content_schedule`) directly. EmDash uses five fixed WordPress-style roles without a built-in review or approval state (`draft`, `scheduled`, and `published` only—adding an approval gate requires writing a custom `content-policy` plugin), and SEO field edits on a published post go live immediately on save without clicking Publish.
-- **GitCMS MCP** connects the same agents to both your repository files and your **Google Search Console and Bing Webmaster Tools** data. Reusable **AI Skills** on each site (including 11 starter SEO workflows like blog refreshes, on-page checks, and internal linking) keep every connected agent aligned. With review before publish enabled, agents draft and plan inside grouped Content Tasks with Cloudflare/Vercel preview links—and **only people approve, schedule, and publish**.
+- **GitCMS MCP** connects the same agents to both your repository files and your **Google Search Console and Bing Webmaster Tools** data. Reusable **AI Skills** on each site (including 11 starter SEO workflows like blog refreshes, on-page checks, and internal linking) keep every connected agent aligned. With review before publish enabled, agents draft and plan inside grouped Content Tasks with Cloudflare/Vercel/Netlify preview links—and **only people approve, schedule, and publish**.
 
 EmDash also has no built-in search analytics, automated broken-link/SEO checks, or safe link-rewriting renames with redirects. For agencies and solo builders trying to grow organic and AI search traffic every week, that search-to-publish loop is the difference between a CMS you maintain and one that helps you grow.
 
@@ -97,7 +97,7 @@ Facts and documentation checked December 11, 2026.
     },
     {
       category: 'Editorial review & scheduling',
-      gitcms: 'Grouped multi-entry tasks, inline comments, Vercel/Cloudflare previews, approval-enforced scheduling',
+      gitcms: 'Grouped multi-entry tasks, inline comments, Vercel/Cloudflare/Netlify previews, approval-enforced scheduling',
       competitor: 'Drafts, revisions, signed previews, opt-in co-editing, scheduled publishing; no built-in review state (SEO edits go live on save)',
     },
     {

@@ -1,0 +1,39 @@
+{
+  "label": "Head-to-head comparisons",
+  "description": "Two other products compared at /compare/<a>-vs-<b>/, with GitCMS as a third table column. Name the file <a>-vs-<b> after the products, and place the table with <FactsTable />.",
+  "git_path": "/content/pairs/",
+  "file_extension": ".mdx",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title"
+    },
+    {
+      "name": "description",
+      "type": "richtext",
+      "label": "Description"
+    },
+    {
+      "name": "products",
+      "type": "reference",
+      "label": "Products",
+      "description": "The two products compared, in the order of the file name.",
+      "collection": "products",
+      "multiple": true,
+      "required": true
+    },
+    {
+      "name": "cta",
+      "type": "text",
+      "label": "CTA line"
+    },
+    {
+      "name": "lastReviewed",
+      "type": "datetime",
+      "label": "Last Reviewed"
+    }
+  ]
+}

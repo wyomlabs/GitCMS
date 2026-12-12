@@ -1,0 +1,86 @@
+---
+title: 'Sanity vs Payload (2027): Hosted Platform or Inside Next.js'
+description: 'Payload puts the admin and database inside your Next.js app, free under MIT. Sanity hosts the content and bills per seat. Which one fits your team and stack.'
+products:
+  - sanity
+  - payload
+cta: 'For one coded website, there’s a third way: content as files in the repo, a visual editor for clients, and agents that draft for review.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Payload** if your site is a Next.js app and you want the CMS, its database and its admin panel to live in that same codebase, with no per-seat bill. Pick **Sanity** if you want a hosted content backend that several apps can share, visual editing on every plan, and no database to run.
+
+Sanity vs Payload is a comparison between two code-first tools. In both, developers define the content model in TypeScript, editors get a generated editing interface, and content is fetched over an API. The split is where things run. Sanity's content lives in its hosted Content Lake. Payload is a framework you install into your Next.js app, storing content in your own MongoDB, Postgres or SQLite database.
+
+## Sanity vs Payload at a glance
+
+We build GitCMS, so its column is there too, as the option that keeps content as files rather than in a database.
+
+<FactsTable />
+
+## How Sanity and Payload differ
+
+### Where the backend runs
+
+Payload's admin panel is part of your Next.js app. You deploy it with your site, anywhere that runs Node.js, with one-click templates for Vercel and Cloudflare. You own the database, the backups and the upgrades.
+
+Sanity separates the two. Its open-source Studio can run on Sanity's hosting or yours, and your frontend can be any framework, but the content always lives in Sanity's cloud. There's no database for you to manage, and no database for you to own.
+
+### Cost: seats against hosting
+
+Payload is MIT-licensed and free to self-host, with unlimited users through its built-in auth. Your cost is hosting the app and its database. Payload's Enterprise tier, priced on request, adds SSO, dedicated support, visual editing and publishing workflows.
+
+Sanity's Free plan includes 20 seats and set usage limits. Growth is $15 per seat a month, and adds scheduled drafts, comments and tasks. A team of 15 editors pays $225 a month on Growth; on Payload, the same team costs only hosting.
+
+### Editing, previews and rich text
+
+Payload's Live Preview renders your frontend inside the admin panel and updates it as editors type, before they save. Sanity's visual editing goes further on the base plan: drafts render on your site with click-to-edit overlays and drag-and-drop page building.
+
+Rich text is JSON in both. Sanity uses Portable Text, with official renderers for React, Vue, Svelte, Astro and more. Payload uses the Lexical editor and stores its editor state as typed JSON, with converters for rendering it.
+
+### Drafts, scheduling and agents
+
+Payload has drafts, autosave and scheduled publish and unpublish, built on its versions feature. Scheduling needs a jobs queue running to fire the events. Approval workflows are an Enterprise feature. Sanity has drafts, and scheduled drafts on Growth; content releases are Enterprise only.
+
+For AI agents, Sanity runs a hosted MCP server where edits land in drafts or releases and publishing is a separate tool. Payload has an official MCP plugin, `@payloadcms/plugin-mcp`, that lets agents find, create, update and delete documents per collection, with access set per API key and enforced by Payload's access control.
+
+### Ownership
+
+Payload has joined Figma, which says it's committed to maintaining and investing in Payload's open-source core. Sanity Studio is MIT-licensed; Sanity's backend is proprietary.
+
+## When Sanity is the better choice
+
+- **Your frontend isn't Next.js**, or several apps and sites read the same content.
+- **You don't want to host a database** or run Payload's jobs queue for scheduling.
+- **Marketers need click-to-edit visual editing** without an Enterprise contract.
+
+## When Payload is the better choice
+
+- **Your site is already a Next.js app**, and you want content, auth and admin in one deploy.
+- **The data must stay in your own database**, whether MongoDB, Postgres or SQLite.
+- **Your editor count is large or growing**, and per-seat pricing would add up.
+- **You want everything under MIT**, backend included.
+
+## Where GitCMS fits
+
+When one content model serves many channels, like a site, a mobile app and partner feeds, use a headless CMS such as Sanity or Payload. GitCMS doesn't serve content over an API to other apps, and it isn't the right tool there.
+
+GitCMS fits a different case: one coded website whose pages, posts and docs are files in its repo. Clients, marketers and AI agents run that site after launch through a hosted editor with [review before publish](/docs/features/editorial-workflow/), scheduling and search data beside each page, and agents draft while a person confirms publishing. The trade-offs: GitHub only, not open source, and paid per site after the Preview plan. Compare [GitCMS vs Sanity](/compare/gitcms-vs-sanity/) and [GitCMS vs Payload](/compare/gitcms-vs-payload/).
+
+## FAQ
+
+### Is Payload really free?
+
+Yes. Payload is MIT-licensed and free to self-host. You pay for the server and database it runs on, and Enterprise features such as SSO and approval workflows are priced on request.
+
+### Does Payload only work with Next.js?
+
+Payload's admin panel installs into a Next.js app. Any frontend can read its content through Payload's APIs, but the CMS itself runs in Next.js.
+
+### Which has better visual editing, Sanity or Payload?
+
+Sanity's visual editing includes click-to-edit overlays on every plan. Payload's free Live Preview updates your frontend as editors type, and its Enterprise tier lists visual editing as a feature.
+
+### Can AI agents edit content in Sanity and Payload?
+
+Yes. Sanity's hosted MCP server lets agents draft and publish documents. Payload's official MCP plugin lets agents find, create, update and delete documents with the permissions you set per API key.

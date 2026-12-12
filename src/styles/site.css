@@ -402,6 +402,71 @@
   background: transparent;
 }
 
+/* Markdown tables in comparison and alternatives articles (ComparisonBody.astro)
+   are white cards across the article's whole column, like the comparison
+   tables, and their first column names the row. These rules sit here because
+   the unlayered prose-neutral reset above would beat Tailwind utilities. */
+.comparison-body > table {
+  max-width: none;
+  margin-block: 3.5rem;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 1rem;
+  background: var(--color-white);
+  font-size: 15px;
+  line-height: 1.375;
+}
+
+.comparison-body > table :where(th, td) {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-neutral-100);
+  vertical-align: top;
+  color: var(--color-neutral-700);
+}
+
+.comparison-body > table th {
+  padding-block: 0.875rem;
+  border-bottom-color: var(--color-neutral-200);
+  background: var(--color-neutral-50);
+  vertical-align: middle;
+  text-align: start;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.comparison-body > table th:first-child {
+  border-start-start-radius: calc(1rem - 1px);
+}
+
+.comparison-body > table th:last-child {
+  border-start-end-radius: calc(1rem - 1px);
+}
+
+.comparison-body > table :where(th, td):first-child {
+  padding-inline-start: 1.5rem;
+}
+
+.comparison-body > table :where(th, td):last-child {
+  padding-inline-end: 1.5rem;
+}
+
+.comparison-body > table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.comparison-body > table td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+/* Narrow screens scroll a wide table sideways instead of the page. */
+@media (max-width: 639px) {
+  .comparison-body > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .prose
   :where(code):not(
     :where(pre code, [class~='not-prose'], [class~='not-prose'] *)

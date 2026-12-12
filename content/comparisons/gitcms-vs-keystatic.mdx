@@ -32,7 +32,7 @@ During development, Keystatic's **local mode** writes directly to your filesyste
   <VerdictGitCMS>
     - You want zero CMS packages added to your site's codebase, across any framework
     - You want Google Search Console and Bing data, a content calendar, and scheduled publishing
-    - Clients and marketers need grouped review before publish, Cloudflare/Vercel draft previews, and safe page renames
+    - Clients and marketers need grouped review before publish, Cloudflare/Vercel/Netlify draft previews, and safe page renames
     - You want ChatGPT, Claude, or other MCP agents running reusable AI Skills inside reviewable tasks
   </VerdictGitCMS>
 </Verdict>
@@ -151,7 +151,7 @@ Because both tools store plain files in GitHub, switching takes **30 to 60 minut
 
 1. **Map your `keystatic.config.ts` collections (10 min).** Note your collection folders, singletons, media paths, and any Markdoc-specific syntax (standard Markdown/MDX transfers directly).
 2. **Connect the repo and run `npx gitcms@latest init` (5–10 min).** Generate `.gitcms/` config on a branch and check the detected fields and site data against your Keystatic schema.
-3. **Test one complex entry and preview (10 min).** Edit an entry with nested frontmatter and images in a draft task, verify the Cloudflare/Vercel preview, and check the Git diff.
+3. **Test one complex entry and preview (10 min).** Edit an entry with nested frontmatter and images in a draft task, verify the Cloudflare/Vercel/Netlify preview, and check the Git diff.
 4. **Invite editors and connect search data (10 min).** Add clients/marketers via Google sign-in and connect Google Search Console (or send the "Ask client" link).
 5. **Remove Keystatic routes and packages last (15 min).** Once your team publishes cleanly in GitCMS, remove `/keystatic` admin routes and `@keystatic/*` dependencies from your app (replacing any Reader API calls with native framework content loaders if needed).
 

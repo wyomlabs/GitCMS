@@ -1,0 +1,83 @@
+---
+title: 'CloudCannon vs Pages CMS (2027): Visual Pages or Forms'
+description: 'CloudCannon bundles visual page editing, builds and hosting in a paid plan. Pages CMS is a simple, free GitHub editor, hosted or self-hosted. Which one fits?'
+products:
+  - cloudcannon
+  - pages-cms
+cta: 'Files stay in your GitHub repo, editors get a document-style editor, and agents draft while a person reviews before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Pages CMS** if your repo is on GitHub and editors need a simple form editor they can be invited to by email. Its hosted plan is free, and it's MIT if you'd rather self-host. Pick **CloudCannon** if editors need to change pages visually, you need review before publish, or you want one paid vendor that also builds and hosts the site.
+
+CloudCannon vs Pages CMS is a choice between two hosted editors at very different price points. Both commit content as files in your repository, both let people edit without a Git account, and both handle YAML and JSON data files. Pages CMS stays deliberately small: forms, media, history, and saves that commit straight to the branch. CloudCannon covers more ground: on-page editing, branch-based review, builds and hosting.
+
+## CloudCannon vs Pages CMS at a glance
+
+We build GitCMS and included it as a third column, since it's another hosted option that works on the same files.
+
+<FactsTable />
+
+## How CloudCannon and Pages CMS differ
+
+### On-page editing versus forms
+
+CloudCannon's Visual Editor shows the built page and lets editors change text, images and lists in place. A developer marks those editable regions in the templates first, and CloudCannon builds the site to render the preview.
+
+Pages CMS is form fields with rich text, configured in a file in your repo. It's fast to set up and easy for a client to learn. Its rich text saves Markdown or HTML, and it doesn't edit MDX components. CloudCannon can edit MDX components once each is configured as a snippet.
+
+### Review before publish
+
+This is the sharpest functional gap. In Pages CMS, a save commits directly; there's no review step. CloudCannon's Team plan adds branching workflows: editors work on a branched copy of the site, and publishing opens a pull request that's reviewed on your Git host before it merges. CloudCannon's Standard plan doesn't list branching workflows.
+
+If any edit going live unreviewed is a problem, that rules out Pages CMS as it stands today.
+
+### AI agents
+
+Pages CMS has a hosted MCP server, so ChatGPT, Claude or another agent can edit content through it, and those writes commit directly too. CloudCannon has no MCP server; it offers skills for coding agents working in the repo. If you want agents in the editor, Pages CMS is the one with the connection, but nothing sits between an agent's edit and the branch.
+
+### Price, seats and hosting
+
+Pages CMS has a free hosted plan with content editing, media, version history and basic collaborators. Pro is $24 per project a month billed yearly ($29 monthly) and adds custom roles, branch permissions and cloud media storage. Self-hosting the MIT core is possible; you run and pay for the infrastructure. Your site's hosting stays wherever it is.
+
+CloudCannon has no free plan, only a 21-day trial. Standard is $49 a month billed yearly ($55 monthly) for three users and unlimited sites, with hosting, bandwidth and custom domains included. Team, with branching workflows and 15 users, is $300 a month billed yearly. Pages CMS prices per project; CloudCannon prices per account and user, so the cheaper one depends on how many sites and editors you have.
+
+### Git hosts
+
+Pages CMS works with GitHub only, with GitLab and Forgejo listed as coming. CloudCannon connects to GitHub, GitLab and Bitbucket, including self-hosted GitLab and GitHub Enterprise Server.
+
+## When CloudCannon is the better choice
+
+- Editors change **landing pages built from sections** and need to see the page as they edit.
+- Changes must go through **review before publish**, and you'll pay for Team to get it.
+- Your repository is on **GitLab or Bitbucket**, or you want the vendor to **build and host** the site as well.
+
+## When Pages CMS is the better choice
+
+- The site is on **GitHub** and editors need **forms for posts, pages and data**, nothing more.
+- The budget is **zero**: the hosted free plan covers basic editing and collaborators.
+- You want **AI agents to edit through MCP** now, and direct commits are acceptable for your site.
+
+## Where GitCMS fits
+
+GitCMS sits between these two for code sites that clients, marketers and AI agents run after launch. It's hosted and edits your GitHub repository, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing and Search Console data beside each page. Agents draft through its MCP server, and a person confirms publishing, so an agent's change doesn't land unreviewed.
+
+It doesn't edit on the rendered page like CloudCannon or build and host your site. It only connects to GitHub, it isn't open source, and it's a paid service per site after the Preview plan. For the full detail, see [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+## FAQ
+
+### Is Pages CMS free?
+
+Yes. The hosted Free plan costs nothing, and the core is MIT-licensed if you self-host. Pro is $24 per project a month billed yearly, or $29 billed monthly.
+
+### Does Pages CMS have review before publish?
+
+No. Saves in Pages CMS commit directly to the branch, including writes from its MCP server. CloudCannon gets review through branching workflows on its Team plan.
+
+### Can CloudCannon host my site?
+
+Yes. Standard and Team include hosting with bandwidth and custom domains. You can also keep Netlify, Vercel or another host and use CloudCannon only for editing.
+
+### Does Pages CMS support GitLab or Bitbucket?
+
+Not today. Pages CMS works with GitHub, and lists GitLab and Forgejo as coming. CloudCannon supports GitHub, GitLab and Bitbucket.

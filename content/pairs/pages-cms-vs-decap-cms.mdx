@@ -1,0 +1,87 @@
+---
+title: 'Pages CMS vs Decap CMS (2027): Hosted App or /admin Page'
+description: 'Pages CMS is a hosted GitHub editor with email invites and direct commits. Decap CMS is a free /admin page with pull request review and more Git hosts.'
+products:
+  - pages-cms
+  - decap-cms
+cta: 'A hosted editor with nothing added to your site, review before publish, and AI agents that draft for a person to confirm.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** choose **Pages CMS** when your repository is on GitHub and you want clients editing this week, signed in by email, with nothing added to your site. Choose **Decap CMS** when edits should go through a pull request before they publish, or when your repository is on GitLab, Bitbucket, Azure DevOps, Gitea or Forgejo.
+
+Pages CMS vs Decap CMS is mostly a question of who runs the editor. Both edit plain files in your repository, both are MIT-licensed, and both offer form fields, rich text, YAML, JSON and TOML data files, and localized content. Decap is software you deploy as part of your site. Pages CMS is a service you point at your repository.
+
+## Pages CMS vs Decap CMS at a glance
+
+The third column is GitCMS, which we make. It's there because it shares Pages CMS's hosted model and Decap's review step, so you can see where each line falls.
+
+<FactsTable />
+
+## How Pages CMS and Decap CMS differ
+
+### What you deploy
+
+Decap CMS is an `/admin` folder in your site: an HTML page that loads Decap's script, and a `config.yml` describing your collections. It ships with every deploy.
+
+Pages CMS needs nothing in your build. Its config is a `.pages.yml` at the root of the repository, and the editor runs either on the hosted service or on your own Node.js or Cloudflare Workers deployment. Its docs list Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit and Docusaurus among the sites it works with, because it only touches content files.
+
+### Signing in
+
+This is where Decap takes more setup than it first appears. Its GitHub backend has editors sign in with their own GitHub accounts, every one of them needs push access to the repository, and GitHub requires a server for that sign-in: Netlify's, an OAuth client you run, or **Decap Turbo**, Decap's hosted sign-in and request proxy. Turbo has a free tier with one seat and paid plans from €6.90 a month.
+
+Pages CMS lets someone with write access invite collaborators by email on its Free plan. They don't need a GitHub account or access to the repository.
+
+### Review before publish
+
+Decap's editorial workflow, switched on with `publish_mode: editorial_workflow`, commits each draft to its own branch and opens a pull request. Entries carry a Draft, In review or Ready badge, and publishing merges the pull request. Its docs note the Gitea backend doesn't support the workflow. If someone saves a typo on a Friday night, it sits in a pull request until Monday.
+
+Pages CMS has no review step in its docs. Each save is a commit to the branch you're editing, usually `main`. Pro adds branch permissions, which limit where collaborators can write but don't add an approval.
+
+### Git hosts
+
+Decap supports GitHub, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo (Turbo covers GitHub and GitLab). Pages CMS supports GitHub only, with GitLab and Forgejo listed as coming. If you're not on GitHub, Decap is the only one of the two that works today.
+
+### AI agents and price
+
+Hosted Pages CMS runs an MCP server, so Claude, ChatGPT or Cursor can create and update entries and upload media. Writes become commits on the selected branch as soon as they succeed, and the Free plan includes a monthly API and MCP allowance. Decap has no MCP server; one for Turbo is on its roadmap.
+
+Decap is free, plus your hosting and whatever sign-in route you pick. Pages CMS is free on its hosted Free plan; Pro costs $24 per project a month billed yearly, or $29 billed monthly, and adds custom roles, granular permissions, cloud storage for media and higher allowances.
+
+## When Pages CMS is the better choice
+
+- You want **no sign-in server, no OAuth app and no `/admin` folder** to maintain.
+- Clients should **sign in by email** and never see GitHub.
+- You want an **AI assistant editing through MCP** today.
+- You'd rather **pay a per-repository fee** for roles and permissions than build them.
+
+## When Decap CMS is the better choice
+
+- Every change should go through **a pull request before it publishes**.
+- Your repository is on **GitLab, Bitbucket, Azure DevOps, Gitea or Forgejo**.
+- You want the editor **versioned and deployed with your site**, with no outside service in the path except sign-in.
+- Your editors are developers who **already have Git accounts** with push access.
+
+## Where GitCMS fits
+
+GitCMS is for teams that want what Pages CMS and Decap each do well at once: a hosted editor for clients and marketers, and [review before publish](/docs/features/editorial-workflow/) for every change, including the ones AI agents draft. It adds comments, scheduled publishing and Search Console data beside each page, and its MCP server lets agents draft while a person confirms publishing.
+
+It isn't for everyone: GitCMS connects only to GitHub today, it isn't open source, and each site is paid once you leave the Preview plan. More detail is in [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/) and [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/).
+
+## FAQ
+
+### Is Pages CMS a replacement for Decap CMS?
+
+For GitHub sites where direct saves are fine, it can be. It uses its own `.pages.yml` rather than Decap's `config.yml`, so you describe your collections again, and you give up Decap's pull request review.
+
+### Do Decap CMS editors need a GitHub account?
+
+With the GitHub backend, yes, and each needs push access to the repository. Decap Turbo is Decap's route to hosted sign-in, with a free tier of one seat.
+
+### Does Pages CMS cost money?
+
+The hosted Free plan costs nothing. Pro is $24 per project a month billed yearly or $29 monthly, and self-hosting the MIT core is free apart from your infrastructure.
+
+### Can AI agents edit content in Decap CMS?
+
+Not through the CMS: Decap has no MCP server today, and one for Turbo is on its roadmap. A coding agent can still edit the files in your repository directly.

@@ -1,0 +1,245 @@
+---
+title: 'Best Strapi Alternatives (2027): Headless CMS Picks'
+description: 'Strapi alternatives for teams tired of running Node and a database: Sanity, Payload, Directus, Storyblok and Contentful compared on hosting, review and cost.'
+competitor: 'Strapi'
+cta: 'If your content only feeds a code-based website, keep it as files in your repo and let clients, marketers and agents edit with review before publish.'
+lastReviewed: '2026-12-12'
+order: 17
+---
+
+**The short answer:** if you're leaving because you're tired of running Node and a database, the best Strapi alternative is **Sanity**: hosted, with a no-cost plan for up to 20 seats. If you want to keep self-hosting but get a TypeScript, code-first CMS, pick **Payload**. If you want an admin over an SQL database you already have, pick **Directus**. All three still store content in a database. If your content only feeds a code-based website, GitCMS is the simpler fit, and it ranks last here for everyone else.
+
+Most Strapi alternatives are other headless CMSs, because most people searching for them still need a content API for an app, several channels, or a product. This guide ranks them on what usually triggers the search: who runs the server, what the paid tiers actually add, and how much you pay as the team grows.
+
+## Why teams leave Strapi
+
+Strapi is MIT-licensed and mature. The reasons below come from its own pricing and docs, as checked on December 12, 2026.
+
+### You run the server
+
+Strapi Community is a self-hosted Node.js admin on your own Postgres, MySQL or MariaDB. That means upgrades, backups, scaling and uptime are yours. Strapi Cloud removes that, at a price that is per project, not per team. The cheapest tier, Starter at $35 a month, lists no backups, no CRON jobs, and a runtime that sleeps when idle. Pro at $90 a month is the first tier that stays always on and takes weekly backups.
+
+### Review workflows are an Enterprise feature
+
+The CMS pricing page lists Review Workflows and Audit Logs on Enterprise only. Growth, at $45 a month with three users included and $15 per extra user, adds Releases (scheduled publishing) and 14 days of content history. Community has none of the three. If clients or editors need an approval step, you're in a sales conversation.
+
+### SSO and AI are priced as add-ons
+
+On Growth, SSO is an add-on at $150 a month plus $50 per user a month. Strapi AI includes 1,000 credits a month on Growth, with extra credits at $1.50 per 100. A small team can end up well above the headline price.
+
+### Cloud limits meter your traffic
+
+Strapi Cloud Starter includes 100,000 API requests a month, 50 GB of asset bandwidth and one environment. Extra requests are $1.50 per 25,000 and extra bandwidth is $30 per 100 GB. Extra environments are $60 a month each on Starter and Pro. For a content site with unpredictable traffic, you'll want to watch these.
+
+### Content lives in a database, not your repo
+
+That's the architecture, not a flaw, but it matters if you built a website with a coding agent. Your content model sits in Strapi's schema and data in SQL, so changing either is a deployment concern, and a page of copy can't be reviewed in a pull request.
+
+## How we ranked them
+
+I build GitCMS, so treat the ranking as an informed opinion, and note that I've placed it where these criteria put it. I ranked on five things that decide whether a Strapi replacement removes the pain:
+
+1. **Who runs it.** A hosted service, or a server you operate.
+2. **Cost for a small team.** What the plan with scheduling and comments costs, not the free tier.
+3. **Review and scheduling without Enterprise.** Whether editors get an approval or workflow step on a published, self-serve plan.
+4. **License.** Open source, source-available or proprietary.
+5. **Agent access.** An official MCP server or plugin.
+
+| | Who runs it | Cost for a small team | Review without Enterprise | License | Agent access |
+|---|---|---|---|---|---|
+| **1. Sanity** | ✓ Hosted | Free for 20 seats; Growth $15/seat/mo | Drafts, comments, scheduled drafts on Growth; no approval step | Studio MIT, backend proprietary | ✓ Official MCP |
+| **2. Payload CMS** | ✗ You host | Free (MIT) + hosting | ✗ Approvals on Enterprise | ✓ MIT | ✓ MCP plugin |
+| **3. Directus** | ✗ You host (or Cloud) | Free self-host under $5M revenue and 50 staff; Cloud from $89/mo yearly | ✓ Draft versions; approval stages from permissions | Source-available | ✓ Built-in MCP |
+| **4. Storyblok** | ✓ Hosted | Free Starter; Growth $99/mo | ✓ Workflow stages | ✗ Proprietary | ✓ Official MCP |
+| **5. Contentful** | ✓ Hosted | Free; Lite $300/mo | ✗ Workflows need an $850/mo Lite Space | ✗ Proprietary | ✓ Official MCP |
+| **6. GitCMS** | ✓ Hosted | Preview plan, then monthly per site | ✓ Review before publish | ✗ Hosted service | ✓ Agents draft, a person confirms |
+
+## The best Strapi alternatives, ranked
+
+<AlternativePick rank={1} name="Sanity" bestFor="Teams that want the same structured content without operating a server" pricing="Free for 20 seats; Growth $15 per seat per month, billed monthly" compareHref="/compare/sanity-vs-strapi/">
+
+Sanity removes the part of Strapi you resent: there's no server to run. Content lives in Sanity's hosted Content Lake, and the editing app, Sanity Studio, is an open-source React project you configure in code and deploy where you like. The free plan covers 20 seats, and Growth, at $15 per seat a month, adds comments, tasks and scheduled drafts.
+
+The catch is that you swap an ops cost for a usage cost. Growth includes 25,000 documents, two datasets and 250,000 API requests a month, with pay-as-you-go overage. Content releases, SSO and custom roles are Enterprise only.
+
+<Strengths>
+
+- Nothing to host, patch or back up.
+- Free plan with 20 seats; a seat price instead of a per-project price.
+- Studio is MIT and extensible in React; Visual Editing is on every plan.
+- Official MCP server that edits and publishes documents.
+
+</Strengths>
+
+<Limits>
+
+- The backend is proprietary and content is stored as Portable Text, not Markdown.
+- Free plan has no comments or scheduling; Growth has no approval step.
+- Extra datasets are priced at $999 a month each on Growth.
+
+</Limits>
+
+**Choose it if** you want a hosted, developer-friendly Strapi replacement and your content volume fits the Growth limits.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Payload CMS" bestFor="Developers who like owning the stack and want the CMS to live in their TypeScript app" pricing="Free (MIT); you run Node.js and a database; Enterprise by quote" compareHref="/compare/strapi-vs-payload/">
+
+Payload is the closest swap if self-hosting was never the problem and you want a stack that's code-first. Config is TypeScript, the admin panel is generated from it, and you can run it on any host that runs Node.js 20.9 or later with MongoDB, Postgres or SQLite. It has one-click templates for Vercel and Cloudflare.
+
+It doesn't remove the operations work. Drafts and versions are available, but approval workflows and inline feedback are Enterprise.
+
+<Strengths>
+
+- MIT, with localization and built-in auth included.
+- Schema, access control and hooks live in your code.
+- Official MCP plugin with per-collection permissions.
+
+</Strengths>
+
+<Limits>
+
+- You still run the server and the database.
+- Approval workflows are Enterprise; scheduled publishing needs a jobs queue running.
+
+</Limits>
+
+**Choose it if** you want open source and code-first, and you're comfortable owning hosting.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Directus" bestFor="Teams that already have an SQL database and want an admin and APIs on top of it" pricing="Self-host free for organizations under $5M revenue and 50 staff; Cloud from $89/mo billed yearly ($99 monthly)" compareHref="/compare/directus-vs-strapi/">
+
+Directus wraps your existing SQL database, Postgres, MySQL, SQLite, SQL Server and others, with an admin app and REST and GraphQL APIs. Unlike Strapi, content versioning, comments with mentions and permission-built approval stages are in the product docs, and an MCP server is built in.
+
+The license is source-available, not open source: each release becomes GPL-3.0 after four years.
+
+<Strengths>
+
+- Works on top of a database you already own.
+- Draft versions and approval stages built from roles and permissions.
+- Built-in MCP server.
+
+</Strengths>
+
+<Limits>
+
+- Source-available license, free only under the revenue and headcount limit.
+- Scheduling is something you build yourself with a Flow.
+- Cloud Core has hard limits of 3 seats, 25 collections and 5 flows.
+
+</Limits>
+
+**Choose it if** the database comes first and you want editing and APIs added to it.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Storyblok" bestFor="Marketing teams that want a visual editor and workflow stages without a server" pricing="Starter free; Growth $99/mo ($90.75/mo billed yearly), 5 seats" compareHref="/compare/gitcms-vs-storyblok/">
+
+Storyblok is hosted and built around a visual editor with live preview. Workflow stages are on every plan, which beats Strapi, Payload and Contentful on review. Content is delivered as JSON over an API.
+
+Limits arrive early: the Starter plan has one seat (up to two), and Growth allows 25,000 stories. SSO, release management, custom roles and custom workflows are Premium, which is quote-based.
+
+<Strengths>
+
+- Visual editor with live preview.
+- Workflow stages on all plans.
+- Official MCP server with full create, read, update and delete.
+
+</Strengths>
+
+<Limits>
+
+- Proprietary, hosted only.
+- Starter has no scheduled stories; Growth allows scheduling single stories.
+- Environments, releases and custom workflows need a sales conversation.
+
+</Limits>
+
+**Choose it if** editors, not developers, drive the choice.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Contentful" bestFor="Larger organizations that want a managed enterprise platform and can pay for it" pricing="Free; Lite $300/mo; Enterprise by quote" compareHref="/compare/contentful-vs-strapi/">
+
+Contentful is the hosted, proprietary option with the most enterprise polish, and the least friendly price curve. The free plan has two locales and a 100,000 API call cap; Lite is $300 a month; workflows need a Lite Space at $850 a month on top.
+
+<Strengths>
+
+- Mature platform, hosted, with comments and scheduled publishing on Lite and up.
+- Official MCP server that reads and writes.
+
+</Strengths>
+
+<Limits>
+
+- Highest entry price here for workflows.
+- Proprietary, with limits on records, locales and content types.
+
+</Limits>
+
+**Choose it if** a vendor with enterprise contracts is the requirement.
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="GitCMS" bestFor="Teams whose content only feeds a code-based website, edited by clients, marketers and AI agents" pricing="Preview plan at no cost; paid monthly plans per site" compareHref="/compare/gitcms-vs-strapi/">
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+
+It solves a narrow version of the Strapi problem. If Strapi is serving Markdown-like pages to one website, you can drop the server and database entirely: content becomes files in your Git repository, with nothing but a config folder added to your site. It's not a content API for apps, and it's the wrong tool if several channels consume the same content.
+
+<Strengths>
+
+- No server, no database; content stays in your repo.
+- Review before publish, scheduling and a content calendar.
+- Agents draft through MCP; a person confirms publishing.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, not open source, paid per site after Preview.
+- No content API for apps; not a replacement for a multi-channel headless CMS.
+
+</Limits>
+
+**Choose it if** one website consumes the content and you'd rather not run any CMS backend. See the [full comparison](/compare/gitcms-vs-strapi/).
+
+</AlternativePick>
+
+## When to stay on Strapi
+
+Stay if you want an open-source CMS you fully control. MIT-licensed Community on your own database is hard to beat on ownership, and none of the hosted options match it.
+
+Stay if your needs are met by the free tier. Community includes RBAC, REST and GraphQL APIs and unlimited usage; if you don't need Releases or review workflows, you're not paying for what's gated.
+
+Stay if you already operate Node services. The hosting burden is only a cost if you don't have the people to carry it, and moving content models between systems is real work.
+
+## Migrating off Strapi
+
+Strapi has a documented export: `strapi export` writes your configuration, entities, relations, assets and schemas to an archive of JSON Lines files, encrypted by default, with plain and directory formats available. It does not export admin users or API tokens. There's no official importer for the other CMSs here, so the steps are:
+
+1. **Export** with `strapi export --no-encrypt` so you can read the files.
+2. **Recreate the content model** in the target CMS. Strapi's schemas are a checklist for fields and relations.
+3. **Write a one-off import script**, or ask a coding agent to, that reads the JSON Lines files and creates entries through the target's API. Check relations and media first, since they're the part that breaks.
+4. **Point your frontend at the new API** and remove the Strapi client, then retire the server.
+
+For GitCMS, step 3 produces Markdown or MDX files in your repo, and `npx gitcms@latest init` creates the collections. See the [quick start](/docs/getting-started/quick-start/).
+
+## FAQ
+
+### What's the best open source Strapi alternative?
+
+Payload, which is MIT-licensed like Strapi. Directus is source-available, not open source, and Sanity's open-source part is only the Studio editor.
+
+### Is there a free Strapi alternative?
+
+Payload is free to self-host. Directus is free to self-host under $5M revenue and 50 staff. Sanity's free plan covers 20 seats on its hosted service.
+
+### What's a hosted Strapi alternative with no servers to run?
+
+Sanity, Storyblok and Contentful are all hosted. Sanity is the cheapest start; Storyblok has workflow stages on every plan.
+
+### Can I replace Strapi without a database?
+
+If the content only feeds one code-based website, yes: keep it as files in your Git repository and use a Git-backed editor like [GitCMS](/compare/gitcms-vs-strapi/).

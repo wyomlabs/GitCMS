@@ -49,7 +49,7 @@ GitCMS adds only a `.gitcms/` config folder to your repository—no SDK, no data
 
 - **Visual editing for modern docs frameworks.** GitCMS natively renders and edits **Fumadocs, Astro Starlight, and Docusaurus** components (callouts, tabs, steps, cards, and accordions with automatic imports), plus reusable **Snippets** via the `/` menu and in-place table editing.
 - **Queryable collections without a database.** Browse and edit collections as filterable, sortable, groupable, inline-editable tables with full-text search across titles, paths, fields, and live URLs—plus **Reference fields** connecting entries across collections. On top of Astro Content Collections or Git folders, it feels close to a database-backed CMS with zero database to operate.
-- **Everything in one editorial flow.** Docs updates, product launches, blog posts, changelogs, and [site data](/docs/features/site-data/) (navigation, pricing tables, footers) share one content board, Content Calendar, scheduled publishing, and automatic **Cloudflare Pages and Vercel draft previews**.
+- **Everything in one editorial flow.** Docs updates, product launches, blog posts, changelogs, and [site data](/docs/features/site-data/) (navigation, pricing tables, footers) share one content board, Content Calendar, scheduled publishing, and automatic **Cloudflare Pages, Vercel and Netlify draft previews**.
 
 ## Keeping docs and marketing visible to search and answer engines
 
@@ -102,7 +102,7 @@ GitCMS takes a **bring-your-own-agent** approach across your whole website. Conn
     },
     {
       category: 'Draft previews & scheduling',
-      gitcms: 'Cloudflare/Vercel draft previews, Content Calendar, scheduled publishing',
+      gitcms: 'Cloudflare/Vercel/Netlify draft previews, Content Calendar, scheduled publishing',
       competitor: 'Preview deployments on Pro ($450/mo) and above',
     },
     {
@@ -163,7 +163,7 @@ Mintlify is the stronger choice when **standalone developer documentation is a d
 
 GitCMS is the stronger choice when **docs are part of your website and you want one repo, one design, and one growth workflow**:
 
-- **Avoid the $450/mo docs-only jump.** Get automatic Cloudflare/Vercel draft previews, review before publish, scheduled publishing, and full-site editing on predictable monthly per-site plans.
+- **Avoid the $450/mo docs-only jump.** Get automatic Cloudflare/Vercel/Netlify draft previews, review before publish, scheduled publishing, and full-site editing on predictable monthly per-site plans.
 - **Full-site coverage.** Manage docs, blog posts, changelogs, landing pages, and [site data](/docs/features/site-data/) in one admin.
 - **Native Fumadocs, Starlight, and Docusaurus editing.** Non-technical teammates sign in with Google and edit rich docs components without touching raw MDX.
 - **Search-guided SEO and AEO maintenance.** GSC/Bing data beside every page, automated SEO and broken-link checks, safe link-rewriting renames, and 11 starter SEO AI Skills.
@@ -185,7 +185,7 @@ Because Mintlify already stores your docs as MDX in Git, migration is mainly swa
 1. **Audit Mintlify-specific MDX components (30 minutes).** Note custom tags (`<Note>`, `<Card>`, `<Steps>`, `<Tabs>`, `<Accordion>`) and your `docs.json` navigation structure.
 2. **Scaffold your docs frontend (2–4 hours).** Use a coding agent to set up Fumadocs, Astro Starlight, or Docusaurus matching your main site's brand, map Mintlify components to your framework equivalents, and preserve every `/docs/...` URL.
 3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, and verify your collections, component editing, and [site data](/docs/features/site-data/) navigation.
-4. **Connect GSC and turn on review before publish (10 minutes).** Link Google Search Console, enable automatic Cloudflare/Vercel previews, and invite editors via Google sign-in.
+4. **Connect GSC and turn on review before publish (10 minutes).** Link Google Search Console, enable automatic Cloudflare/Vercel/Netlify previews, and invite editors via Google sign-in.
 
 ## FAQ
 

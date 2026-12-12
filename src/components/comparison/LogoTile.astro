@@ -1,0 +1,16 @@
+---
+// A product's mark in a white tile: its logo, the GitCMS mark, or its initial.
+interface Props {
+  name: string
+  logo?: string
+  gitcms?: boolean
+  size?: 'lg' | 'sm'
+}
+const { name, logo, gitcms = false, size = 'lg' } = Astro.props
+const src = logo ?? (gitcms ? '/brand/gitcms-logo.svg' : undefined)
+---
+<span class:list={['grid shrink-0 place-items-center border border-neutral-200 bg-white', size === 'lg' ? 'size-12 rounded-xl' : 'size-8 rounded-lg']}>
+  {src
+    ? <img src={src} alt="" class:list={['object-contain', size === 'lg' ? 'size-7' : 'size-[18px]']} />
+    : <span class="text-[15px] font-semibold text-neutral-500">{name.charAt(0)}</span>}
+</span>

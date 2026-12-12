@@ -1,0 +1,87 @@
+---
+title: 'Contentful vs Strapi (2027): Hosted SaaS or Self-Hosted'
+description: 'Contentful is hosted and priced per plan; Strapi is MIT and runs on your server. Contentful vs Strapi on cost, locales, review workflows, scheduling and MCP.'
+products:
+  - contentful
+  - strapi
+cta: 'If the content is your website and the editors are clients, marketers and AI agents, GitCMS edits the files in your repo, with review before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Contentful** if nobody on your team should run a server, and the budget covers $300 a month for scheduling and comments, or more for workflows. Pick **Strapi** if a developer can run Node and a database, or you'd rather pay Strapi Cloud, and you want unlimited locales and a free plan with no user cap.
+
+Contentful vs Strapi is the classic headless trade: a hosted, proprietary platform against an MIT-licensed one you host. Both keep structured content in a database and deliver it over APIs, both give editors roles without Git, and both have official MCP servers. What separates them is who runs it, how pricing grows with your team and languages, and where review and scheduling sit in the plans.
+
+## Contentful vs Strapi at a glance
+
+We make GitCMS, so its column sits next to these two in the table below. It stores content as files in your repository, which is a different model from either.
+
+<FactsTable />
+
+## How Contentful and Strapi differ
+
+### Who runs it
+
+Contentful is a hosted app. There's no server, database or upgrade on your side, and content lives in Contentful spaces.
+
+Strapi is a Node.js app you deploy, with PostgreSQL, MySQL, MariaDB or SQLite behind it. You handle hosting, backups and upgrades, or you pay for Strapi Cloud, from $35 per project a month. For a marketing team without a developer on call, that's the decision.
+
+### How the price grows
+
+Contentful's Free plan allows 10 users, 2 locales and 2 roles. Lite is $300 a month for 20 users, 3 locales and 3 roles, and adds scheduled publishing and comments with tasks.
+
+Strapi's Community plan is free and lists unlimited content types and locales. Growth is $45 a month with three users included and $15 a month for each extra one.
+
+Languages are where teams feel it first. A site in four languages already exceeds Contentful's Lite plan, while every Strapi plan lists locales as unlimited.
+
+### Review before publish
+
+On Contentful, workflows aren't in the Starter Space that comes with Free and Lite. They come with a Lite Space, a larger space that costs $850 a month on top of Lite and includes up to five workflows.
+
+On Strapi, Draft & Publish is free, but Review Workflows, with stages, assigned reviewers and a required stage before publishing, need the Enterprise plan.
+
+Neither puts a formal approval step on a small budget. Contentful's is a published price; Strapi's is a sales call.
+
+### Scheduling and comments
+
+Contentful's Lite plan includes scheduled publishing and comments. Strapi schedules through Releases, on Growth and Enterprise, which can publish a set of entries at a date, time and timezone.
+
+### AI agents
+
+Contentful offers a hosted remote MCP server with OAuth sign-in and an open-source local one, with tools to create, update and publish entries and to manage content types. Strapi's MCP server is a free feature from version 5.47; it can create, update, publish and unpublish entries within an admin token's permissions.
+
+## When Contentful is the better choice
+
+- **No one should run infrastructure.** Contentful is hosted, upgraded and backed up for you.
+- You need **scheduled publishing and comments** for up to 20 people and $300 a month fits the budget.
+- You want **published prices for workflows** rather than an Enterprise quote.
+
+## When Strapi is the better choice
+
+- You publish in **many languages**: every Strapi plan lists unlimited locales.
+- You want the **code and the data on your own servers** under an MIT license.
+- Your team is **bigger than Contentful's Free plan** and $300 a month is too much: Strapi's Community plan has no user cap, and Growth is $45 a month plus $15 per extra user.
+
+## Where GitCMS fits
+
+Contentful and Strapi earn their keep when content feeds apps, several frontends or a product catalogue. Choose one of them then. If your team runs one code website, built in Astro or Next.js and kept as Markdown or MDX in a repository, a headless CMS adds an API and a second content store you don't need. GitCMS edits those files directly: clients and marketers work in a document-style editor, AI agents draft through MCP and a person confirms publishing, and there's [review before publish](/docs/features/editorial-workflow/) and scheduling.
+
+The trade-offs: GitHub only today, not open source, and a paid service per site after the Preview plan. See [GitCMS vs Contentful](/compare/gitcms-vs-contentful/) and [GitCMS vs Strapi](/compare/gitcms-vs-strapi/).
+
+## FAQ
+
+### Is Strapi cheaper than Contentful?
+
+The software usually is: Strapi's Community plan is free and Growth is $45 a month, against Contentful's $300 Lite plan. But Strapi needs a server and a database, so count hosting and someone's time to maintain it, or Strapi Cloud from $35 a month per project.
+
+### Does Contentful have a free plan?
+
+Yes. Contentful's Free plan includes 10 users, 2 locales and 2 roles. Scheduled publishing and comments start on Lite.
+
+### Which has approval workflows, Contentful or Strapi?
+
+Both, at a price. Contentful's workflows come with a Lite Space at $850 a month on top of Lite. Strapi's Review Workflows need the Enterprise plan.
+
+### Is there a hosted version of Strapi?
+
+Yes. Strapi Cloud runs Strapi and its database for you, from $35 per project a month, billed monthly or yearly. It's still Strapi underneath, so the plan features above apply.
