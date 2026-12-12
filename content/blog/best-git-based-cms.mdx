@@ -133,7 +133,7 @@ Read [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/) and [Decap CMS alterna
 | Workflow requirement | Best options to shortlist | What to test before committing |
 | --- | --- | --- |
 | **Non-technical clients (no Git login)** | GitCMS, CloudCannon, hosted Pages CMS, TinaCloud, Sveltia + Additions | Invite one real client and watch them edit and save |
-| **Grouped review & staging previews** | GitCMS (Vercel/Cloudflare previews), CloudCannon, TinaCMS | Draft a multi-page update, inspect the preview, and approve |
+| **Grouped review & staging previews** | GitCMS (Vercel/Cloudflare/Netlify previews), CloudCannon, TinaCMS | Draft a multi-page update, inspect the preview, and approve |
 | **Search data, SEO checks & calendar** | GitCMS (GSC & Bing + scheduled publishing) | Connect Search Console and check how editors find pages to refresh |
 | **Click-to-edit on rendered pages** | CloudCannon, TinaCMS | Test with your real framework components, not a starter template |
 | **Docs-as-code & multi-language (i18n)** | GitCMS (Fumadocs/Starlight/Docusaurus + i18n), Sveltia CMS (i18n) | Edit a tabbed/callout docs page and check clean MDX output |
@@ -158,13 +158,13 @@ If your Next.js site stores marketing pages, blogs, or docs in Markdown/MDX file
 
 ### Technical documentation (Fumadocs, Starlight, Docusaurus)
 
-Docs-as-code teams usually outgrow raw Markdown editors the moment non-engineers need to edit callouts, tabs, steps, or cards without breaking MDX syntax. **GitCMS** renders Fumadocs, Starlight, and Docusaurus components as visual blocks while preserving exact MDX formatting, pairs drafts with Cloudflare/Vercel staging previews, and catches broken internal links before merge.
+Docs-as-code teams usually outgrow raw Markdown editors the moment non-engineers need to edit callouts, tabs, steps, or cards without breaking MDX syntax. **GitCMS** renders Fumadocs, Starlight, and Docusaurus components as visual blocks while preserving exact MDX formatting, pairs drafts with Cloudflare/Vercel/Netlify staging previews, and catches broken internal links before merge.
 
 ## Which Git-based CMS should you pick in 2027?
 
 | Your situation | Best pick | Why |
 | --- | --- | --- |
-| **Agency handing custom-coded or AI-built sites to clients** | **GitCMS** | Zero code changes, Google sign-in, one-link client Search Console setup, review before publish, and Vercel/Cloudflare previews. |
+| **Agency handing custom-coded or AI-built sites to clients** | **GitCMS** | Zero code changes, Google sign-in, one-link client Search Console setup, review before publish, and Vercel/Cloudflare/Netlify previews. |
 | **Team running blogs, docs, or marketing sites with AI agents** | **GitCMS** | Search Console/Bing data beside entries, reusable AI Skills over MCP, content calendar, and scheduled publishing. |
 | **Solo builder whose publishing keeps slipping** | **GitCMS** | Search opportunities show what to write next, agents draft inside tasks, and scheduling keeps a steady cadence. |
 | **Need on-page visual layout editing + managed hosting** | **CloudCannon** | Strongest combination of rendered-page editing, Bookshop components, and multi-Git hosting. |
@@ -181,7 +181,7 @@ Whichever you pick, test it on your real repository with one real editor and one
 
 ### Which headless CMS offers the best Git branching and preview workflows?
 
-Look for a CMS that pairs branch-backed drafts with real preview deployments rather than a rough Markdown preview. **GitCMS** groups multi-page updates into Content Tasks with inline review, visual diffs, and automatic Cloudflare and Vercel preview links. **CloudCannon** also offers strong branching and staging previews when it handles your builds, and **Decap/Sveltia** create GitHub pull requests you can pair with preview builds.
+Look for a CMS that pairs branch-backed drafts with real preview deployments rather than a rough Markdown preview. **GitCMS** groups multi-page updates into Content Tasks with inline review, visual diffs, and automatic Cloudflare, Vercel and Netlify preview links. **CloudCannon** also offers strong branching and staging previews when it handles your builds, and **Decap/Sveltia** create GitHub pull requests you can pair with preview builds.
 
 ### What is the best Git-based CMS for technical documentation?
 

@@ -8,7 +8,7 @@ lastReviewed: '2026-12-10'
 order: 5
 ---
 
-**The short verdict:** pick **Contentful** if you need an enterprise omnichannel content backend feeding multiple apps, personalization, or Salesforce Customer 360 and Agentforce. Pick **GitCMS** if your content powers a custom-coded or AI-built website and you want queryable Git collections, Cloudflare/Vercel draft previews, built-in GSC/Bing SEO workflows, and governed MCP—without $300/mo Lite jumps, 10k-record caps, or bandwidth overages.
+**The short verdict:** pick **Contentful** if you need an enterprise omnichannel content backend feeding multiple apps, personalization, or Salesforce Customer 360 and Agentforce. Pick **GitCMS** if your content powers a custom-coded or AI-built website and you want queryable Git collections, Cloudflare/Vercel/Netlify draft previews, built-in GSC/Bing SEO workflows, and governed MCP—without $300/mo Lite jumps, 10k-record caps, or bandwidth overages.
 
 Most content-heavy websites — docs, blogs, changelogs, marketing pages — are **read-heavy and write-rare**. Your users never write to your blog. They read it.
 
@@ -94,7 +94,7 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
 
 Running a marketing site or docs hub means keeping pages fresh every week so Google, Bing, and AI answer engines keep sending traffic. Contentful gives you structured fields for SEO metadata, but search performance sits outside the CMS.
 
-GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database or 10k-record cap), it turns organic maintenance into a fast weekly routine.
+GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database or 10k-record cap), it turns organic maintenance into a fast weekly routine.
 
 ## Feature comparison
 
@@ -115,7 +115,7 @@ GitCMS connects **Google Search Console and Bing data** directly beside every pa
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Drafts; Comments, task management & scheduled publishing start on Lite ($300/mo)',
     },
     {
@@ -252,7 +252,7 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit visuall
 1. **Export your Contentful space (30–60 minutes).** Use `contentful space export` (or the Delivery API) to dump entries and assets, then have a coding agent convert Rich Text JSON into clean Markdown/MDX files with frontmatter.
 2. **Swap Contentful SDK calls for local loaders (1–3 hours).** Replace API fetches with Astro Content Collections or Next.js file loaders—removing network I/O from builds and deleting Contentful SDK dependencies.
 3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, verify collections and Reference fields, and turn on review before publish.
-4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
+4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel/Netlify draft previews, and invite editors via Google sign-in.
 
 ## FAQ
 
@@ -262,7 +262,7 @@ Contentful Lite starts at $300/month (20 users, 3 roles, 3 locales, 10,000 recor
 
 ### Can GitCMS handle scheduled publishing and review comments like Contentful Lite?
 
-Yes. GitCMS includes inline review comments, review before publish (with approval enforced), a Content Calendar, timezone-aware scheduled publishing, and Cloudflare/Vercel draft previews on flat monthly per-site plans.
+Yes. GitCMS includes inline review comments, review before publish (with approval enforced), a Content Calendar, timezone-aware scheduled publishing, and Cloudflare/Vercel/Netlify draft previews on flat monthly per-site plans.
 
 ### When is Contentful still the better choice over GitCMS?
 
