@@ -1,0 +1,225 @@
+---
+title: 'Best Mintlify Alternatives (2027): Docs Without Pro'
+description: 'Mintlify alternatives for teams leaving the $450 Pro plan: Docusaurus, Starlight or Fumadocs for docs you host, GitBook if you stay hosted, and GitCMS.'
+competitor: 'Mintlify'
+cta: 'Your docs framework, your repository, an editor your writers can use and review before publish, with AI agents that draft and a person who confirms.'
+lastReviewed: '2026-12-12'
+order: 16
+---
+
+**The short answer:** the best Mintlify alternative for a team that wants out of the $450 a month Pro plan is a docs framework you host yourself: **Docusaurus** if you need versioned docs and React, **Starlight** if your site is Astro, **Fumadocs** if the docs live inside a Next.js app. Your MDX files come with you. If you want to stay hosted and pay less, **GitBook** is the other hosted option. **GitCMS** can edit the framework sites so writers don't need Git.
+
+Mintlify alternatives searches usually come from one moment: the Free plan runs out and the next step costs $450 a month billed annually. Free is generous (5 editors, a custom domain, an MCP server), so the question is what you get past it and whether you need it. This guide ranks five options for dev-tools teams, and says when staying on Mintlify is right.
+
+## Why teams leave Mintlify
+
+Mintlify is a good product with a steep first paid step. Everything below comes from Mintlify's own pricing and docs, checked on December 12, 2026.
+
+### Pro is the first paid step, and it costs $450 a month
+
+Pro is $450 a month billed annually, or $540 billed monthly. Free is $0 with 5 editors. There's no plan between them, so a team of six editors, or one that needs a single Pro feature, pays $450 a month for the privilege.
+
+### Several features sit behind Pro
+
+AI assistant, writing agent, preview deployments, platform and agent analytics, the developer API, WebMCP, webhooks and websockets are all Pro or above. Free has no AI features. If preview deployments for docs pull requests are the thing you need, Pro is the price of getting them.
+
+### AI runs on credits
+
+Pro includes 10,000 credits a month, with overage at $0.01 per credit. The pricing page lists 25 credits for each AI assistant answer and 250 credits for each Autopilot update. A busy docs site can spend its credits on readers' questions, and the bill then varies month to month.
+
+### Roles, SSO and audit logs are Enterprise
+
+Role-based permissions, SSO, SCIM, audit logs, automations and instant rollbacks are listed on Enterprise only, which is contact-sales pricing. A team that needs a second tier of access control has no self-serve answer.
+
+### It's a hosted platform
+
+Mintlify hosts and renders your docs. Self-hosting is listed as available on Enterprise only. If your policy says docs run on your own infrastructure, or you want the docs inside your own codebase and design system, the platform isn't the shape you want.
+
+## How we ranked them
+
+A disclosure first: we build GitCMS, so treat the ranking as informed opinion. We ranked on four criteria for developer-tools teams leaving Mintlify:
+
+1. **Monthly cost as you grow.** What it costs with six editors, and what happens to the bill when AI or traffic goes up.
+2. **Your MDX comes with you.** Pages are MDX or Markdown files you can reuse, ideally with React components.
+3. **Docs features included.** Search, versioning and translations ship with the tool, so you build less yourself.
+4. **Writers edit without Git.** People outside engineering can change a page safely.
+
+Hosted and self-hosted options solve different problems, so we weigh criterion 2 and the cost of leaving heaviest. That puts the frameworks first, GitBook as the hosted choice, and GitCMS last because it's an editor, not a docs platform.
+
+| | Monthly cost | MDX comes with you | Docs features included | Writers edit without Git |
+|---|---|---|---|---|
+| **1. Docusaurus** | Free (MIT) + hosting | ✓ MDX with React | ✓ Versioning, i18n, search | ✗ Needs an editor |
+| **2. Starlight** | Free (MIT) + hosting | ✓ Markdown or MDX | ✓ Search, i18n | ✗ Needs an editor |
+| **3. Fumadocs** | Free (MIT) + hosting | ✓ MDX | Search in core | ✗ Needs an editor |
+| **4. GitBook** | Free (1 user); Essential $65/site/mo | Git Sync to Markdown | ✓ Hosted, site variants | ✓ Block editor |
+| **5. GitCMS** | Paid per site, Preview plan to try | ✓ Edits your files | ✗ Not a docs platform | ✓ Google sign-in |
+
+## The best Mintlify alternatives, ranked
+
+<AlternativePick rank={1} name="Docusaurus" bestFor="Teams that want versioned, React-based docs they host and own" pricing="Free and open source (MIT). You pay for hosting only">
+
+Docusaurus is the closest match to what Mintlify users already write: MDX pages with React components embedded in Markdown. It adds document versioning that keeps docs in sync with releases, internationalization and site-wide search, and builds to static HTML you can put on GitHub Pages, Netlify, Vercel and similar hosts. Mintlify's own migration guide lists Docusaurus as a source it can scrape or migrate from, which shows how close the two are.
+
+The cost moves from a subscription to engineering time: you maintain a React app, its theme and its upgrades.
+
+<Strengths>
+
+- Versioning, i18n and search documented on its own site.
+- MDX with React, MIT licensed, and no per-editor or credit pricing.
+- Static output on any host, including your own.
+
+</Strengths>
+
+<Limits>
+
+- No hosted editor or AI assistant: pages are files unless you add an editor.
+- You own theme work, hosting and upgrades.
+- Components specific to Mintlify need replacing.
+
+</Limits>
+
+**Choose it if** you ship versioned software and want the largest step away from per-month fees without leaving MDX.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Starlight" bestFor="Teams on Astro, or anyone who wants a light, fast docs site with Markdown or MDX" pricing="Free and open source (MIT). You pay for hosting only">
+
+Starlight is the documentation framework built on Astro. Create it with `npm create astro@latest -- --template starlight` and write Markdown or MDX with validated frontmatter. Its site lists search, i18n, navigation, SEO, code highlighting and dark mode as built in, and says you can add components from React, Vue, Svelte, Solid and other UI frameworks, so React components can come along.
+
+Its own getting-started page calls it beta software with frequent updates, so budget for keeping up with them.
+
+<Strengths>
+
+- Search and i18n are built in, with no per-editor or credit pricing.
+- Works with React components through Astro, and lives beside an Astro marketing site.
+- MIT licensed.
+
+</Strengths>
+
+<Limits>
+
+- No hosted web editor, no AI assistant; editing is files in a repository.
+- Beta software with frequent updates, according to its docs.
+- Versioning isn't documented on its homepage or getting-started page.
+
+</Limits>
+
+**Choose it if** your marketing site is already Astro and you want docs in the same project.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Fumadocs" bestFor="Teams building docs inside a Next.js or other React app they already run" pricing="Free and open source (MIT). You pay for hosting only">
+
+Fumadocs is a documentation framework that composes into your React framework. Its site lists Next.js, React Router, TanStack Start, Waku and Astro, and describes four layers: a core with document search, a UI package with a default theme, a content source such as Fumadocs MDX, and a CLI that installs components.
+
+A related option, Fumapress, adds routing, `llms.txt` and an MCP server out of the box, according to the same page. That's closer to what Mintlify's built-in features give you, but we haven't evaluated it beyond that page.
+
+<Strengths>
+
+- Docs inside your own app, design system and routing.
+- MDX content source and search in core, MIT licensed.
+- Several React frameworks supported.
+
+</Strengths>
+
+<Limits>
+
+- More assembly than a ready-made docs framework.
+- Editing is files in a repository unless you add an editor.
+- Versioning and i18n aren't covered on its overview page.
+
+</Limits>
+
+**Choose it if** your product is a Next.js app and docs should feel like part of it.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="GitBook" bestFor="Teams who want to stay hosted, pay less than Mintlify Pro, and have non-engineers write the docs" pricing="Free: $0, 1 user, no custom domain. Essential: $65/site/mo billed annually ($79 monthly). Ultimate: $249/site/mo annually ($299 monthly). Extra users $12/mo annually" compareHref="/compare/mintlify-vs-gitbook/">
+
+GitBook is the hosted alternative. Its block editor, change requests and approvals suit writers, support and product people, and a single site on Essential costs a fraction of Mintlify Pro. Git Sync connects a GitHub or GitLab repository on every plan, two-way.
+
+The trade is where the docs live. GitBook's space is the source and the repository is a synced copy, the reverse of Mintlify. You also pay per site and per extra user, and the Free plan has no custom domain.
+
+<Strengths>
+
+- Far cheaper than Pro for one site and a few editors.
+- Editor and approvals aimed at non-engineers; change requests on every plan.
+- Git Sync with GitHub and GitLab on every plan.
+
+</Strengths>
+
+<Limits>
+
+- Per-site and per-user pricing grows with sites and people.
+- Free plan has no custom domain and one user.
+- Docs live in GitBook; your repo is a mirror, and Bitbucket isn't named in its Git Sync docs.
+
+</Limits>
+
+**Choose it if** your writers outnumber your engineers and one or two docs sites is the real scale. More in [Mintlify vs GitBook](/compare/mintlify-vs-gitbook/) and [GitBook alternatives](/alternatives/gitbook/).
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams self-hosting docs on Fumadocs, Starlight or Docusaurus who need writers and AI agents to work without Git" pricing="Monthly plans, per site; try it on your own site on the Preview plan" compareHref="/compare/gitcms-vs-mintlify/">
+
+GitCMS doesn't replace Mintlify. It doesn't host docs or answer readers' questions. It replaces the web editor you'd lose when you move to a framework: connect the repository and writers edit Fumadocs, Starlight and Docusaurus pages in a document-style editor, with callouts, tabs and steps as visual blocks and untouched blocks saved byte-identical.
+
+Editors sign in with Google. Changes can go through review before publish, and AI agents connected over MCP draft while a person confirms what goes live. The same editor handles your blog and changelog, because it edits any content files in the repository.
+
+<Strengths>
+
+- Visual blocks for Fumadocs, Starlight and Docusaurus components, with MDX validated before saving.
+- No Git account for editors; review before publish or direct publish per site.
+- Adds only a config folder to your repository.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, so GitLab and Bitbucket repositories can't connect today.
+- Not open source, and paid per site after the Preview plan.
+- No hosting, no versioning, no reader-facing AI assistant.
+
+</Limits>
+
+**Choose it if** you've moved to a framework and the gap is a safe editor for non-developers. [See pricing](/pricing/).
+
+</AlternativePick>
+
+## When to stay on Mintlify
+
+Stay if the Free plan covers you. Five editors, a custom domain, an MCP server, search and an API playground cost nothing, and moving to a self-hosted framework for a small docs site trades a free plan for maintenance work.
+
+Stay if the AI assistant is how readers use your docs. Pro is where the assistant, writing agent and analytics live, and a framework gives you none of them out of the box.
+
+Stay if you don't want to run a site. Hosting, rendering and upgrades are Mintlify's problem, not your team's. If an engineer would spend more than a few hours a month on a framework's theme, hosting and upgrades, Pro can be the cheaper option.
+
+## Migrating off Mintlify
+
+Mintlify keeps pages as Markdown or MDX files in your own repository, so the content is already yours. We found no documented export tool for moving off Mintlify, and its migration guide covers moving in. What you do is plain work.
+
+1. **Pick the destination and scaffold it.** For Starlight, `npm create astro@latest -- --template starlight`. Docusaurus and Fumadocs have their own starters.
+2. **Move the pages.** Copy the MDX files. Frontmatter fields and sidebar settings differ by framework, so map them once and let a coding agent apply it across the files.
+3. **Rebuild navigation.** Mintlify's navigation is configured in `docs.json`; each framework has its own sidebar config.
+4. **Replace Mintlify-specific pieces.** Any components, the API playground or reader assistant you used need a framework equivalent or have to go.
+5. **Redirect old URLs, then cancel.** Keep paths stable or add redirects so search traffic survives.
+
+To keep non-developers editing, connect the repository to GitCMS afterwards: it detects Starlight and Fumadocs, and Docusaurus needs no choice. The [Fumadocs](/docs/getting-started/frameworks/fumadocs/) and [Starlight](/docs/getting-started/frameworks/starlight/) setup guides walk through it.
+
+## FAQ
+
+### Is there a free Mintlify alternative?
+
+Yes. Docusaurus, Starlight and Fumadocs are MIT licensed and cost only hosting. Mintlify also has a Free plan with 5 editors and a custom domain, and GitBook's Free plan has one user and no custom domain.
+
+### What's the best open source Mintlify alternative?
+
+Docusaurus for versioned, React-based docs, Starlight if you use Astro, Fumadocs if the docs sit inside a Next.js app. All three have MIT-licensed repositories on GitHub.
+
+### Can I keep my MDX files when I leave Mintlify?
+
+Yes, your pages are Markdown or MDX files in your own repository. Frontmatter, navigation and any Mintlify-specific components need to be mapped to the new framework.
+
+### Is GitBook cheaper than Mintlify?
+
+For one site and a few editors, yes: Essential is $65 per site per month billed annually, plus $12 per extra user, against $450 for Pro. The gap narrows as you add sites and writers.
