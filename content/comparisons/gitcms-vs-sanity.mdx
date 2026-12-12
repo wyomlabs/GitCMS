@@ -275,7 +275,7 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit in a vi
 
 1. **Export documents and convert Portable Text (1–3 hours).** Run `sanity dataset export` (or query via GROQ) and have a coding agent convert Portable Text blocks into clean Markdown/MDX files with frontmatter, downloading assets into your repo or media storage.
 2. **Replace GROQ fetches with local loaders (1–3 hours).** Switch your Astro Content Collections or Next.js data layer to read local files directly, eliminating build-time network I/O and preview webhook plumbing.
-3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and enable review before publish.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, verify collections and Reference fields, and enable review before publish.
 4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
 
 ## FAQ

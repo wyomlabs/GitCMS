@@ -1,7 +1,7 @@
 ---
 // Agentic onboarding: the setup prompt is pasted into a coding agent, which
-// runs create-gitcms, commits `.gitcms`, and hands back the link that adds
-// the site in GitCMS. CLI lines mirror packages/create-gitcms output for a
+// runs `gitcms init`, commits `.gitcms`, and hands back the link that adds
+// the site in GitCMS. CLI lines mirror the gitcms CLI's init output (packages/cli) for a
 // single site at the repository root. The agent tabs only change the
 // terminal's chrome; the prompt is the same for every agent.
 import { GitCMSLogo } from '@/components/gitcms-logo'
@@ -17,7 +17,7 @@ const agents = [
   { key: 'pi', label: 'Pi', logo: '/ai-logos/pi.svg', invert: false },
 ] as const
 interface Props {
-  /** The framework id create-gitcms reports (gitcms-config's ssg list), or 'undetected'. */
+  /** The framework id `gitcms init` reports (gitcms-config's ssg list), or 'undetected'. */
   framework?: string
 }
 const { framework = 'astro' } = Astro.props

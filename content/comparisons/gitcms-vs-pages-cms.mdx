@@ -63,7 +63,7 @@ GitCMS is built around the full Day Two loop once a custom-coded or AI-built sit
 - **Search data decides what's next.** Connect Google Search Console and Bing Webmaster Tools to see page-level queries, impressions, striking-distance rankings, and indexing status right beside your entries—and turn opportunities into planned work on the calendar.
 - **Grouped content tasks and review before publish.** Bundle a blog post, updated pricing copy, and [site data](/docs/features/site-data/) changes into one [content task](/docs/features/editorial-workflow/) moving through Ideas, Draft, Review, and Published. Reviewers leave inline comments and approve the whole unit before it merges; solo builders can switch a site to direct publish whenever they prefer.
 - **Document-style visual editor.** Slash commands, drag-and-drop blocks, tables, callouts, and structured forms for site data, with Google sign-in and site-scoped roles for invited editors.
-- **Zero-touch CLI setup.** `npx create-gitcms@latest` detects collections, media folders, and multi-site repositories automatically—whether you run it yourself or hand it to Claude Code, Codex, or Cursor.
+- **Zero-touch CLI setup.** `npx gitcms@latest init` detects collections, media folders, and multi-site repositories automatically—whether you run it yourself or hand it to Claude Code, Codex, or Cursor.
 
 ## MCP and AI agents: direct commits vs. governed drafts
 
@@ -158,7 +158,7 @@ Pages CMS's pricing splits cleanly by project count:
 Because both tools store plain files in GitHub, switching takes about **20 to 45 minutes** with zero content migration:
 
 1. **Review your `.pages.yml` (5 min).** Note your collection paths, singleton files, media folders, and filename conventions.
-2. **Connect the repo and run the CLI (5–10 min).** Connect your GitHub repository to GitCMS and run `npx create-gitcms@latest` (or ask Claude Code, Codex, or Cursor to run it) to generate `.gitcms/` config files on a branch.
+2. **Connect the repo and run the CLI (5–10 min).** Connect your GitHub repository to GitCMS and run `npx gitcms@latest init` (or ask Claude Code, Codex, or Cursor to run it) to generate `.gitcms/` config files on a branch.
 3. **Verify one complex entry (10 min).** Edit an entry with rich frontmatter, nested fields, and images in a draft task, inspect the Git diff, and confirm your site builds cleanly.
 4. **Invite editors and connect search data (10 min).** Assign roles to clients or teammates (Google sign-in, no GitHub account needed) and optionally connect Google Search Console or Bing.
 5. **Remove `.pages.yml` last (5 min).** Delete the old config only after your team has published live updates through GitCMS.

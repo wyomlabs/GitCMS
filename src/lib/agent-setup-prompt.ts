@@ -2,7 +2,7 @@
  * The prompt the "Set up with your coding agent" dialog hands to a coding
  * agent. Marketing pages render the same constant so the two never drift.
  */
-export const SETUP_CLI_COMMAND = 'npx create-gitcms@latest'
+export const SETUP_CLI_COMMAND = 'npx gitcms@latest init'
 
 export const AGENT_SETUP_PROMPT = [
   'Set up GitCMS for this repository so my team can edit its content.',

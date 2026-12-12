@@ -50,7 +50,7 @@ Even with Turbo, Decap's core boundaries stay the same:
 
 ### GitCMS: zero `/admin` maintenance + the full Day Two loop
 
-GitCMS connects straight to your existing GitHub repository via `npx create-gitcms@latest` (run by you or by Claude Code, Codex, or Cursor)—nothing is installed in your site's code, and one repository can hold multiple sites.
+GitCMS connects straight to your existing GitHub repository via `npx gitcms@latest init` (run by you or by Claude Code, Codex, or Cursor)—nothing is installed in your site's code, and one repository can hold multiple sites.
 
 Around your files, GitCMS runs the full weekly workflow:
 
@@ -156,7 +156,7 @@ How Decap Turbo pricing scales across typical setups:
 Your Markdown and data files stay right where they are—switching takes **25 to 45 minutes**:
 
 1. **Review your `config.yml` (5–10 min).** Note your collections, file entries, media paths, and any custom widgets.
-2. **Connect your GitHub repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
+2. **Connect your GitHub repo and run `npx gitcms@latest init` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
 3. **Test one complex entry and preview (10 min).** Edit a post in a draft task, check the Cloudflare/Vercel preview, and verify the Git diff matches your existing format.
 4. **Invite editors and connect search data (10 min).** Add clients or teammates via Google sign-in and connect Google Search Console (or send the "Ask client" link).
 5. **Remove `/admin`, `config.yml`, and Git Gateway/OAuth last (5 min).** Delete the old admin route only after your team publishes live updates cleanly through GitCMS.

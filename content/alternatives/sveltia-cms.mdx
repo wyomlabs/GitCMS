@@ -63,7 +63,7 @@ The practical difference from Sveltia CMS is who operates the workflow and how e
 - No `/admin` bundle, OAuth proxy, or self-hosted Additions service to deploy and maintain.
 - Document-style writing experience with grouped multi-file content tasks and inline editor reviews.
 - Authenticated MCP server lets ChatGPT and Claude draft entries and site data under site permissions.
-- Per-site locales and multi-site monorepo support configured with `npx create-gitcms@latest`.
+- Per-site locales and multi-site monorepo support configured with `npx gitcms@latest init`.
 
 </Strengths>
 
@@ -181,7 +181,7 @@ Your content files and Git history stay intact. Plan the move around configurati
 
 1. **Back up `config.yml`, auth settings, and backend details.** Confirm the replacement supports your Git host (especially if you use GitLab or Gitea/Forgejo) and publishing mode before making changes.
 2. **Inventory Sveltia Additions separately.** Roles, comments, entry locks, and team accounts live in your Additions deployment, not inside your Markdown files.
-3. **Map collections, media paths, relations, and i18n.** For GitCMS, connect the GitHub repo and run `npx create-gitcms@latest`, then verify locale folders and field mappings against `config.yml`.
+3. **Map collections, media paths, relations, and i18n.** For GitCMS, connect the GitHub repo and run `npx gitcms@latest init`, then verify locale folders and field mappings against `config.yml`.
 4. **Test one localized and media-heavy entry on a branch.** Rebuild the site and verify URLs, language variants, frontmatter formatting, and image paths match production.
 5. **Retire `/admin` and Additions after a real publish cycle.** Keep the old admin running until editors have drafted, reviewed, and published successfully in the new CMS.
 

@@ -56,7 +56,7 @@ const others = directoryAgentList
           <BuilderSessionMock
             agent={{ name: agent.name, logo: agent.logoPath }}
             prompt="Make the copy editable for my client and set up GitCMS. Keep the design exactly the same."
-            work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Ran npx create-gitcms@latest --yes', 'Pushed .gitcms/ and content/ to main']}
+            work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Ran npx gitcms@latest init --yes', 'Pushed .gitcms/ and content/ to main']}
             reply="Done. The site looks the same, and Jess can now edit the headline, prices and FAQs in GitCMS."
             sync="git pull · 1 commit"
             previewUrl="localhost:4321"
