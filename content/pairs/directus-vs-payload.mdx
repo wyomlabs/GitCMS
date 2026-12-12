@@ -1,0 +1,93 @@
+---
+title: 'Directus vs Payload (2027): Wrap a Database or Write Code'
+description: 'Directus vs Payload: Directus puts an admin app on your SQL database under a source-available license; Payload is MIT and lives in your Next.js codebase.'
+products:
+  - directus
+  - payload
+cta: 'If the thing you edit is a code website rather than an app backend, GitCMS edits the files in your repo, with review before publish and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Directus** if you have, or want, a SQL database that other systems read too, and you want people to model and edit it in an admin app without a code deploy. Pick **Payload** if your developers want the content model in TypeScript, inside a Next.js app, under an MIT license.
+
+Directus vs Payload is a comparison of two self-hosted backends that give you an admin panel, APIs, auth and roles over a database you run. Both have drafts, field-level translations and an MCP server. The decision comes down to where the schema lives (a database and a Studio, or a config file in your repo), what the license lets you do, and which databases you run.
+
+We already compared each of them with Strapi: see [Directus vs Strapi](/compare/directus-vs-strapi/) and [Strapi vs Payload](/compare/strapi-vs-payload/). This page covers only what separates these two.
+
+## Directus vs Payload at a glance
+
+We build GitCMS and added it as a third column. It stores content as files instead of in a database, so it shows what the other route looks like.
+
+<FactsTable />
+
+## How Directus and Payload differ
+
+### Where the schema lives
+
+Directus starts from the database. You create collections in the Studio's Data Model settings, through its API, or directly in the database. When Directus connects, it reads the existing tables and relationships, and you add Directus metadata (interfaces, displays, access rules) to use them in the Studio. It doesn't support composite keys. 
+Payload starts from code. Every collection is a TypeScript config object, and the admin panel is generated from it. You add Payload to a new or existing Next.js app, so the admin, the API and your site can live in one project. The model changes through code review and a deploy, and nobody edits it in the browser.
+
+That is the real split. Directus suits a team where someone other than a developer adjusts the data model, or where the database predates the CMS. Payload suits a team where the model is part of the product code.
+
+### The license
+
+Payload's repository is MIT.
+
+Directus uses the Monospace Sustainable Core License, which is source-available. A self-hosted instance with no license key runs on the core tier. Directus's pricing page lists that tier as 3 user seats, 25 collections and 5 Flows. Seats are users with App or Admin access; API-only users don't count. Collections include translation collections and junction tables. The Open Innovation Grant lifts the limits for free for organizations under $5M in annual revenue and fewer than 50 employees.
+
+If an instance goes over its limits, Directus doesn't delete data. After a grace period it locks down: common `/items` operations are blocked, and GraphQL, WebSockets and MCP are disabled.
+
+### Databases
+
+Directus supports PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, CockroachDB and Oracle. Payload's official adapters cover MongoDB, Postgres and SQLite. MongoDB points to Payload; SQL Server or Oracle point to Directus.
+
+### Drafts, scheduling and review
+
+Directus versioning is switched on per collection. The published item becomes read-only, edits go into versions, and publishing a version opens a comparison where you accept or reject individual changes. Comments with @mentions are built in. Scheduling is something you build with a timed Flow.
+
+Payload adds a `_status` field when you enable drafts, and scheduled publish is a flag on the collection. It runs as a background job, so your app has to process the jobs queue or scheduled events never run. Approval workflows and inline feedback are Enterprise features.
+
+### Hosting and MCP
+
+Directus offers its own cloud: Core is $89 a month billed yearly or $99 billed monthly, and Team has SSO. Payload's get-started page covers self-hosting and templates.
+
+Both MCP servers edit content. Directus's is built in from v11.12: you enable it under Settings, AI and give it a user's access token. It can also work on the data model, which is worth a deliberate permissions decision. Payload's is the `@payloadcms/plugin-mcp` plugin. You enable collections in config, then allow find, create, update and delete per API key, and your normal access rules still apply.
+
+## When Directus is the better choice
+
+- You have an **existing SQL database**, or you run SQL Server or Oracle.
+- Non-developers need to **change the data model** or build flows without a deploy.
+- You want **versioned drafts with a diff before publishing**, plus comments, without an Enterprise plan, and the core tier or the grant fits your team.
+
+## When Payload is the better choice
+
+- Your site is **Next.js** and you want one codebase and one deploy.
+- You want the **content model reviewed as TypeScript** like any other code.
+- You need **MIT** terms for a client project, a resold product or a team over three editors that doesn't qualify for the grant.
+- You run **MongoDB**.
+
+## Where GitCMS fits
+
+For an app backend, or content that feeds several channels, a headless CMS is the right call and GitCMS isn't. Pick Directus or Payload.
+
+GitCMS is for websites whose content lives as files in a Git repository. It's the agent-first CMS for custom-coded and AI-built websites: clients and marketers edit in a hosted app, agents draft through MCP, and a person confirms what publishes, with [review before publish](/docs/features/editorial-workflow/) when you turn it on. There's no database to run.
+
+The trade-offs: GitCMS connects to GitHub only today, it isn't open source, and it's paid per site after the Preview plan. See [GitCMS vs Payload](/compare/gitcms-vs-payload/) for a direct comparison.
+
+## FAQ
+
+### Is Directus or Payload better for a Next.js site?
+
+Payload, if you want the CMS inside the same app. Directus runs as a separate service that your Next.js site calls over its API, which suits sites that share the backend with other apps.
+
+### Is Directus open source like Payload?
+
+Not under an OSI license. Directus is source-available under its own license, and Payload is MIT. Directus's repository license says each release converts to GPL-3.0 after four years.
+
+### Can Payload use an existing database like Directus can?
+
+Payload generates the database structure from your config through its adapters. Its docs don't describe attaching it to an existing schema. Directus reads existing tables and lets you register them as collections.
+
+### Do Directus and Payload both have MCP servers?
+
+Yes. Directus has a built-in MCP server from v11.12, and Payload has an official MCP plugin. Both act within the permissions you give the token or API key.

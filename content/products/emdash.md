@@ -44,7 +44,7 @@ facts:
     value: "yes"
   mcp:
     value: "yes"
-    note: "Writes stage drafts"
+    note: "Drafts, publishes and schedules, within the token's role"
   searchData:
     value: "unknown"
   price:
