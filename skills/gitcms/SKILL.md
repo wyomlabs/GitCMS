@@ -14,14 +14,20 @@ description: >-
 
 In GitCMS, Git is the only source of truth: content is Markdown, MDX and data files in the repository, and `.gitcms/` says what editors can change. Editors work in the GitCMS app (https://app.gitcms.dev). You use the `gitcms` command line.
 
-**Every `gitcms …` command in this skill runs as `npx @gitcms/cli …`.**
+**Every `gitcms …` command in this skill runs as `npx gitcms-cli@latest …`.**
 
 | Commands | Work on | Run them | Sign-in |
 | --- | --- | --- | --- |
 | `init`, `doctor`, `migrate` | your checkout | **at the repository root**; they don't look upward for it | no |
 | the rest (`task`, `search`, `history`, `check` …) | GitCMS | **inside a site's folder, or with `--site <key>`** (`sites` works anywhere) | yes |
 
-To sign in, ask the person to run `gitcms login` once (it asks for an agent token from their account settings), or to set `GITCMS_TOKEN`. Don't ask for the token in chat, write it to a file or pass it as an argument. `gitcms whoami` shows whether you're signed in.
+`gitcms whoami` shows whether you're signed in. If not, ask the person to sign in; don't run `gitcms login` yourself, since it waits for someone to approve in a browser:
+
+- **A person at this machine:** they run `gitcms login` once and approve "GitCMS CLI" in the browser it opens.
+- **CI, or an agent with no one at a browser:** set `GITCMS_TOKEN` to an agent token from account settings.
+- **A machine with no browser (SSH, containers):** they run `gitcms login --with-token` and paste an agent token at its hidden prompt.
+
+Don't ask for a token in chat, write it to a file or pass it as an argument.
 
 ## Setup
 
@@ -119,7 +125,30 @@ gitcms task submit tasks/12
 
 **Never publish or schedule.** People do that in GitCMS. Don't merge the draft branch or its pull request either: that publishes.
 
+On a plan without agent changes, commands that change things (`task new`, `task plan`, `task submit` and the like) are refused: tell the person what the refusal says instead of retrying.
+
 Sites shown as `direct` have no tasks: whatever reaches their production branch is live, so leave that to the person. More on tasks: [references/tasks.md](references/tasks.md).
+
+## Loop 2b: answer a review
+
+When a reviewer asks for changes or leaves comments on task 12:
+
+1. Read the verdict and the open threads, each with its id:
+
+   ```bash
+   gitcms task review tasks/12 --json
+   ```
+
+2. Fix the content on the draft branch `gitcms-draft-12`, as in Loop 2: pull it and merge, **never rebase**.
+3. Replies open only while the task is in review. If its stage is `draft` (changes asked in GitCMS send it back), submit it again first. Then answer each thread you handled, here thread `345`, and resolve it:
+
+   ```bash
+   gitcms task submit tasks/12   # only when the stage is draft
+   gitcms task reply tasks/12 345 "Shortened the intro and moved pricing up"
+   gitcms task resolve tasks/12 345
+   ```
+
+4. Tell the person it's ready for review again.
 
 ## Loop 3: plan from search performance
 
@@ -136,6 +165,26 @@ gitcms task plan tasks/13 2027-03-15
 ```
 
 Put the numbers behind the decision in the task's brief. How to read them: [references/search.md](references/search.md).
+
+## Media
+
+Find a library and the reference an entry writes for an image:
+
+```bash
+gitcms media list .
+gitcms media list . --library repo_media --prefix blog
+gitcms media url . /images/blog/spring-launch.png
+```
+
+To add an image, commit the file into the library's folder (`storage.root_path` of a `git` library in the site's `config.jsonc`) on the draft branch with the entry that uses it, and write its reference the way `media list` and `media url` show existing ones. `gitcms media upload` only prints a link where a person uploads a file; you can't upload with it.
+
+## When GitCMS gets in the way
+
+If GitCMS can't do what the work needs, tell the GitCMS team, without quoting site content:
+
+```bash
+gitcms feedback "task review shows no threads for a task with comments"
+```
 
 ## Writing content
 
