@@ -134,8 +134,9 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
         </h1>
         <!-- Runs as the headline is parsed, before first paint, so a name too
              long to share its line never shows "built" beside it first and
-             then jumps. Placed again once web fonts load, if the reel hasn't
-             moved yet. The rotation script below handles later names. -->
+             then jumps. Transitions are off while placing: the first view is
+             static. The rotation script below re-places once web fonts load
+             and handles later names. -->
         <script is:inline>
           (() => {
             const h1 = document.currentScript.previousElementSibling
@@ -143,19 +144,18 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
             const reel = h1.querySelector('[data-hero-reel]')
             const up = h1.querySelector('[data-hero-verb="up"]')
             const down = h1.querySelector('[data-hero-verb="down"]')
-            const place = () => {
-              if (reel.style.transform) return
-              const word = up.firstElementChild.offsetWidth
-              const crowded = getComputedStyle(slot).display === 'inline-block' && reel.firstElementChild.offsetWidth + word > h1.clientWidth * Number(h1.dataset.heroCrowded)
-              for (const box of [up, down]) {
-                const open = (box === down) === crowded
-                box.style.width = open ? `${box.firstElementChild.offsetWidth}px` : '0px'
-                box.style.opacity = open ? '1' : '0'
-              }
-              h1.dataset.heroVerbDown = String(crowded)
+            const word = up.firstElementChild.offsetWidth
+            const crowded = getComputedStyle(slot).display === 'inline-block' && reel.firstElementChild.offsetWidth + word > h1.clientWidth * Number(h1.dataset.heroCrowded)
+            for (const box of [up, down]) {
+              const open = (box === down) === crowded
+              const transition = box.style.transition
+              box.style.transition = 'none'
+              box.style.width = open ? `${box.firstElementChild.offsetWidth}px` : '0px'
+              box.style.opacity = open ? '1' : '0'
+              void box.offsetWidth
+              box.style.transition = transition
             }
-            place()
-            document.fonts?.ready.then(place)
+            h1.dataset.heroVerbDown = String(crowded)
           })()
         </script>
         <p class="mt-5 max-w-[540px] text-[17px] leading-[1.5] text-[#898989]">{HERO_COPY.subhead}</p>
@@ -565,6 +565,9 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
     let index = 0
     snap(rows[0]!)
     window.addEventListener('resize', () => snap(rows[index]!))
+    // The first measure may use the fallback font; measure again, still
+    // without motion, once web fonts swap in (unless the reel has moved).
+    document.fonts?.ready.then(() => { if (!reel.style.transform) snap(rows[0]!) })
 
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const reelTransition = reel.style.transition
