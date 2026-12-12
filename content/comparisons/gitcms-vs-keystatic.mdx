@@ -51,7 +51,7 @@ Where Keystatic stops is Day Two operations:
 
 ### GitCMS: Day Two publishing and growth without touching your codebase
 
-GitCMS connects to your existing GitHub repository without installing a CMS package into your app. Run `npx create-gitcms@latest` (or let Claude Code, Codex, or Cursor run it) to generate `.gitcms/` config—even for repositories holding multiple websites.
+GitCMS connects to your existing GitHub repository without installing a CMS package into your app. Run `npx gitcms@latest init` (or let Claude Code, Codex, or Cursor run it) to generate `.gitcms/` config—even for repositories holding multiple websites.
 
 On top of the files, GitCMS runs the full Day Two loop:
 
@@ -150,7 +150,7 @@ How Keystatic Cloud pricing scales by team size:
 Because both tools store plain files in GitHub, switching takes **30 to 60 minutes** without moving your content files:
 
 1. **Map your `keystatic.config.ts` collections (10 min).** Note your collection folders, singletons, media paths, and any Markdoc-specific syntax (standard Markdown/MDX transfers directly).
-2. **Connect the repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and check the detected fields and site data against your Keystatic schema.
+2. **Connect the repo and run `npx gitcms@latest init` (5–10 min).** Generate `.gitcms/` config on a branch and check the detected fields and site data against your Keystatic schema.
 3. **Test one complex entry and preview (10 min).** Edit an entry with nested frontmatter and images in a draft task, verify the Cloudflare/Vercel preview, and check the Git diff.
 4. **Invite editors and connect search data (10 min).** Add clients/marketers via Google sign-in and connect Google Search Console (or send the "Ask client" link).
 5. **Remove Keystatic routes and packages last (15 min).** Once your team publishes cleanly in GitCMS, remove `/keystatic` admin routes and `@keystatic/*` dependencies from your app (replacing any Reader API calls with native framework content loaders if needed).

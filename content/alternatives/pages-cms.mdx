@@ -64,7 +64,7 @@ Compared with Pages CMS, the shift is moving from a file editor to a full Day Tw
 - Groups multi-file content and site data edits into one reviewable task instead of isolated branch commits.
 - Invited editors sign in with Google and see only the sites and roles you assign, with no GitHub account required.
 - Scoped [MCP access](/docs/ai-mcp/ai-overview/) lets ChatGPT, Claude, and other agents draft inside tasks with review before publish while a human publishes.
-- Supports multiple sites inside one repository, configured via `npx create-gitcms@latest`.
+- Supports multiple sites inside one repository, configured via `npx gitcms@latest init`.
 
 </Strengths>
 
@@ -181,7 +181,7 @@ Pages CMS, GitCMS, Sveltia, and Keystatic all separate editing from the live lay
 Because Pages CMS edits ordinary files in GitHub, your Markdown, MDX, JSON, and media stay where they are. Only the CMS configuration changes.
 
 1. **Audit `.pages.yml`.** List every collection path, singleton file, media folder, filename pattern, and custom field type.
-2. **Configure the new CMS on a branch.** For GitCMS, connect the repository and run `npx create-gitcms@latest` (or have Claude Code, Codex, or Cursor run it) to generate `.gitcms/`. Compare the detected fields against `.pages.yml`.
+2. **Configure the new CMS on a branch.** For GitCMS, connect the repository and run `npx gitcms@latest init` (or have Claude Code, Codex, or Cursor run it) to generate `.gitcms/`. Compare the detected fields against `.pages.yml`.
 3. **Test one complex entry end to end.** Pick a post with frontmatter arrays, nested objects, rich text, and uploaded images. Edit and save it on a draft branch, then verify the Git diff and rendered build match your existing output.
 4. **Verify editor login and permissions.** Invite one real non-technical editor and run a full draft, review, and publish cycle.
 5. **Remove `.pages.yml` last.** Delete the old config only after your team has published live edits cleanly through the replacement.

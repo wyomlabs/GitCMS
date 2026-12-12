@@ -242,7 +242,7 @@ And one repository can hold several separately configured sites, so an agency or
 
 1. **Export collections to Markdown/JSON (1–2 hours).** Query Strapi's REST or GraphQL API (or hand a coding agent a quick export script) to write one Markdown/MDX file per post or page, preserving slugs and metadata, and download uploaded media.
 2. **Swap API fetches for local content loaders (1–3 hours).** Update your Astro Content Collections or Next.js loaders to read local files instead of calling the Strapi API—cutting build-time network I/O immediately.
-3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and turn on review before publish.
+3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx gitcms@latest init`, verify collections and Reference fields, and turn on review before publish.
 4. **Connect GSC and retire the Strapi server (15 minutes).** Link Google Search Console, verify your Cloudflare/Vercel previews and redirects, then shut down the Strapi server and database.
 
 ## FAQ

@@ -228,7 +228,7 @@ Your content is already Markdown, MDX, or JSON in your repository, so nothing ha
 2. **Check your MDX.** If your editors used custom components inside Tina's rich text, those live in your MDX files. Any Git-backed editor you move to has to preserve them. GitCMS edits MDX components visually (including Fumadocs, Starlight, and Docusaurus components plus reusable Snippets), and it's worth testing a few of your most complex entries early.
 3. **Remove Tina last.** Once nothing imports it, delete the `tina/` folder, the Tina packages, and any Tina commands in your build scripts, then cancel the TinaCloud project.
 
-To move to GitCMS, connect the repository and run `npx create-gitcms@latest`, or ask Claude Code, Codex, or Cursor to run it. It scans your content folders and writes collections to `.gitcms/`. Your `tina/config.ts` is a useful checklist for the fields each collection should have. The [quick start](/docs/getting-started/quick-start/) covers the rest, and [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the wider field if your site came from a coding agent.
+To move to GitCMS, connect the repository and run `npx gitcms@latest init`, or ask Claude Code, Codex, or Cursor to run it. It scans your content folders and writes collections to `.gitcms/`. Your `tina/config.ts` is a useful checklist for the fields each collection should have. The [quick start](/docs/getting-started/quick-start/) covers the rest, and [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the wider field if your site came from a coding agent.
 
 ## FAQ
 

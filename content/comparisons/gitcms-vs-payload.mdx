@@ -57,7 +57,7 @@ GitCMS keeps 100% of your content as plain Markdown, MDX, JSON, YAML, and TOML f
 - **Site-wide Find & Replace and safe renames.** Replace text across multiple entries in one change, inspect broken internal links and backlinks, and rename/move pages with automatic internal-link rewriting and redirects.
 - **Search data + calendar + scheduled publishing.** Connect Google Search Console (including one-link "Ask client" onboarding) and Bing right beside every page, plan work on a calendar, and schedule timezone-aware publishes with approval enforced.
 - **Grouped review and real previews.** Bundle multi-file content and [site data](/docs/features/site-data/) edits into one [content task](/docs/features/editorial-workflow/) with inline comments, Cloudflare Pages/Workers or Vercel draft previews, and build/SEO checks before merging.
-- **Zero framework lock-in.** Works with Astro, Next.js, Hugo, Eleventy, Nuxt, SvelteKit, Docusaurus, and multi-site repos—configured via `npx create-gitcms@latest`.
+- **Zero framework lock-in.** Works with Astro, Next.js, Hugo, Eleventy, Nuxt, SvelteKit, Docusaurus, and multi-site repos—configured via `npx gitcms@latest init`.
 
 If organic growth from Google, Bing, and AI answer engines matters to your business or your clients, a database CMS still leaves SEO and content refreshes as manual side chores. Putting Search Console data, broken-link checks, safe link-rewriting renames, and reusable SEO AI Skills right where editors and MCP agents already work makes keeping pages fresh and structured for search and answer engines part of the default workflow.
 
@@ -143,7 +143,7 @@ Because Payload stores content in a database (with Lexical JSON rich text), movi
 
 1. **Export Payload collections to Markdown/MDX.** Write a short Node script using Payload's Local API to serialize each collection entry's fields to frontmatter and Lexical rich text to Markdown/MDX files inside your repo (e.g., `src/content/`).
 2. **Switch templates to local file/collection reads.** Point Astro Content Collections or Next.js loaders at the exported files and verify your static build matches production URLs.
-3. **Connect GitCMS via `npx create-gitcms@latest`.** Generate `.gitcms/` config on a branch, verify Reference fields and site data, and test a draft task with Cloudflare/Vercel previews.
+3. **Connect GitCMS via `npx gitcms@latest init`.** Generate `.gitcms/` config on a branch, verify Reference fields and site data, and test a draft task with Cloudflare/Vercel previews.
 4. **Invite editors and connect Search Console.** Onboard clients/marketers via Google sign-in and connect GSC/Bing before retiring the Payload database and runtime.
 
 Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or read [Git-based CMS vs Headless CMS](/blog/git-based-cms-vs-headless-cms/) for the broader architecture tradeoff.

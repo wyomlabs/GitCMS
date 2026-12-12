@@ -1,39 +1,50 @@
 ---
-title: CLI Onboarding
-description: Use create-gitcms to detect site structure, generate .gitcms config, and bootstrap single-site or monorepo repositories.
+title: GitCMS CLI
+description: The gitcms command line sets up a repository's .gitcms config, checks and upgrades it, and gives you and your coding agent GitCMS tasks, search data and history from the terminal.
 ---
 
-GitCMS includes an onboarding CLI (`create-gitcms`) that scans your repository and generates `.gitcms` configuration automatically.
+The GitCMS CLI is the `gitcms` npm package. Run it with npx; there's nothing to install:
 
-It is useful when:
+```bash
+npx gitcms@latest <command>
+```
 
-- You are setting up GitCMS for the first time.
-- You have a monorepo with multiple sites.
-- You want a repeatable, scriptable setup flow.
+It does two jobs:
+
+- **Set up and maintain `.gitcms`.** `init` scans your repository and writes the configuration, `doctor` checks it against your files, and `migrate` upgrades it when GitCMS changes. These run on your checkout and need no sign-in.
+- **Work with GitCMS from the terminal.** Once you sign in, you or your coding agent can list and open content tasks, read reviews, check entries, and read search data and history, the same commands GitCMS's MCP server gives agents.
 
 ## Let your coding agent run it
 
 In GitCMS, choose **Add site → Set up with a coding agent**. Pick Claude Code, Codex, Cursor, Gemini CLI, or OpenCode and copy the prompt: the agent runs the CLI, checks each site's address and folders, and pushes the `.gitcms` folder. Keep the dialog open until it does.
 
-![The Set up with a coding agent dialog: agent choices, the setup prompt, and the npx create-gitcms@latest command](/images/docs/screenshots/setup-coding-agent.webp)
+![The Set up with a coding agent dialog: agent choices, the setup prompt, and the setup command](/images/docs/screenshots/setup-coding-agent.webp)
 
 ## Quick start
 
 Run from your repository root:
 
 ```bash
-npx create-gitcms@latest
+npx gitcms@latest init
 ```
 
 For non-interactive setup (accept inferred defaults):
 
 ```bash
-npx create-gitcms@latest --yes
+npx gitcms@latest init --yes
 ```
 
 ![CLI onboarding output for a single-site repository](/images/docs/screenshots/cli-onboarding-single.webp)
 
-## What the CLI infers
+## Always the latest version
+
+`init`, `doctor` and `migrate` run only as the latest release, which is why every command here says `gitcms@latest`. Each release carries the configuration format as it was when it was published, and an older copy could drop settings it doesn't know when it writes `.gitcms`.
+
+- An older copy refuses and prints the same command to run as `npx gitcms@latest`.
+- When the npm registry can't be reached, `doctor` and the `migrate` preview still run, with a warning; anything that would write `.gitcms` refuses.
+- `npx gitcms@latest --version` prints the version you're running.
+
+## What `init` infers
 
 The CLI inspects your repository and infers:
 
@@ -60,10 +71,10 @@ Examples:
 
 ```bash
 # Auto mode (default)
-npx create-gitcms@latest
+npx gitcms@latest init
 
 # Force monorepo mode with explicit site roots
-npx create-gitcms@latest --mode monorepo --site-root apps/docs --site-root apps/blog
+npx gitcms@latest init --mode monorepo --site-root apps/docs --site-root apps/blog
 ```
 
 ## Website URL mapping
@@ -81,7 +92,7 @@ With `--yes`, a site without an address stops the run and names the site to map.
 Example:
 
 ```bash
-npx create-gitcms@latest --mode monorepo \
+npx gitcms@latest init --mode monorepo \
   --site-root apps/docs \
   --site-root apps/blog \
   --website-url apps/docs=https://docs.example.com \
@@ -92,13 +103,105 @@ npx create-gitcms@latest --mode monorepo \
 
 ## Adding sites to a repository
 
-Run the CLI again after adding a site to the repository. Sites already listed in `.gitcms/sites.jsonc` are left unchanged and reported as already set up; only new sites are added to the manifest. Use `--force` to regenerate the config of sites that are already set up; other sites in the manifest are still kept.
+Run `init` again after adding a site to the repository. Sites already listed in `.gitcms/sites.jsonc` are left unchanged and reported as already set up; only new sites are added to the manifest. Use `--force` to regenerate the config of sites that are already set up; other sites in the manifest are still kept.
 
 ## Finishing in GitCMS
 
-The CLI ends with the next steps: commit and push the `.gitcms` folder, then open the link it prints. GitCMS reads `.gitcms` from the repository and opens every site listed there; nothing needs to be set up again in the web app.
+`init` ends with the next steps: commit and push the `.gitcms` folder, then open the link it prints. GitCMS reads `.gitcms` from the repository and opens every site listed there; nothing needs to be set up again in the web app.
 
 New to GitCMS? Open the same link. After you sign in, GitCMS asks for your website and who it's for, then returns you to **Add site** for that repository. See [Quick Start](/docs/getting-started/quick-start/).
+
+## Checking configuration: `doctor`
+
+```bash
+npx gitcms@latest doctor
+```
+
+`doctor` reads each site's configuration the way GitCMS does and names any broken file or field. It exits with an error when something needs fixing, so you can run it before pushing or in CI. Use `--site <key>` for one site of a monorepo, or `--config <path>` for one config file.
+
+It also suggests what the configuration could cover: fields your entries fill but no collection describes, content folders and data files no collection or site data covers, and languages. Suggestions never change the exit code. Each has an id, and the ones marked fixable can be applied for you:
+
+```bash
+npx gitcms@latest doctor --fix <id> --dry-run   # show the files it would change
+npx gitcms@latest doctor --fix <id>
+```
+
+Coding agents should apply suggestions this way rather than edit `.gitcms` by hand.
+
+With `--json`, `doctor` prints each site's problems and suggestions:
+
+```json
+{
+  "sites": [
+    {
+      "siteKey": "web",
+      "ok": false,
+      "problems": [{ "code": "…", "message": "…", "path": "…" }],
+      "suggestions": [{ "id": "…", "kind": "…", "message": "…", "path": "…", "fixable": true }]
+    }
+  ]
+}
+```
+
+## Upgrading configuration: `migrate`
+
+When GitCMS moves to a new configuration version, `doctor` reports the sites that are behind.
+
+```bash
+npx gitcms@latest migrate          # preview the upgrade
+npx gitcms@latest migrate --write  # apply it
+```
+
+Don't change the config's `version` by hand.
+
+## Signing in
+
+`init`, `doctor` and `migrate` work without an account. Everything else runs on GitCMS and needs you signed in:
+
+| Where you run it | How to sign in |
+|------|----------|
+| Your own machine | `npx gitcms@latest login` opens GitCMS in your browser; approve **GitCMS CLI** and you're signed in. The sign-in renews itself. |
+| A machine with no browser (SSH, containers) | `npx gitcms@latest login --with-token`, then paste an agent token from **Account settings** at the hidden prompt. |
+| CI, or an agent with no one at a browser | Set `GITCMS_TOKEN` to an agent token. It wins over a saved sign-in. |
+
+`whoami` shows how you're signed in and which sites you reach. `logout` revokes the browser sign-in and forgets it. The sign-in shows under connected agents in account settings, where you can revoke it too.
+
+## Working with GitCMS from the terminal
+
+Signed in, the CLI runs the same commands GitCMS's MCP server gives coding agents. Inside a site's repository, paths can be relative to the site: the CLI finds the site from the `origin` remote and the folder you're in. In a repository with several sites, run it from inside a site's folder, or pass `--site <key>`.
+
+```bash
+npx gitcms@latest sites                       # the sites you reach
+npx gitcms@latest task list --stage draft     # content tasks
+npx gitcms@latest task show tasks/12
+npx gitcms@latest task new "Spring launch" --brief "Announce the spring release"
+npx gitcms@latest check content/posts/hello.md
+npx gitcms@latest history content/posts/hello.md
+npx gitcms@latest --site docs search opportunities --kind all
+```
+
+| Commands | What they do |
+|------|----------|
+| `sites` | The sites you reach, with each one's repository and folder |
+| `task list`, `task show`, `task diff`, `task new`, `task plan`, `task submit`, `task close` | Find, start and send content tasks for review. An agent works on a task's draft and sends it for review; people review and publish. |
+| `task review`, `task reply`, `task resolve` | Read a review's threads, answer them and resolve them |
+| `check <entry>` | An entry's search and sharing problems, and its draft preview when there is one |
+| `history` | Who changed a site, collection or entry, and when |
+| `search site`, `search pages`, `search page`, `search opportunities` | Google Search Console and Bing data for a site, its pages and its opportunities, once they're connected |
+| `media list`, `media url`, `media upload` | Find images in a media library and the reference to write; `media upload` prints a link where a person uploads a file |
+| `entry mv`, `entry cp` | Move or copy an entry the way GitCMS does |
+
+`npx gitcms@latest help` lists every command once you're signed in, and `npx gitcms@latest <group> --help` shows a group's options (`task`, `search`, `media`, `entry`).
+
+## The agent skill
+
+Coding agents learn the CLI from the `gitcms` skill. Install it in your project with:
+
+```bash
+npx skills add wyomlabs/GitCMS --skill gitcms
+```
+
+It teaches the setup and `doctor` loop, working on a content task's draft and answering its review, and planning from search data.
 
 ## Agentic onboarding
 
@@ -107,12 +210,12 @@ Use this prompt with a coding agent:
 ```text
 You are onboarding GitCMS for repository <owner>/<repo>.
 
-Use create-gitcms to generate `.gitcms` configuration for each real content site in this repo.
+Use the GitCMS CLI to generate `.gitcms` configuration for each real content site in this repo.
 Inspect the repo first, then prefer the CLI over hand-writing config.
 
 Preferred commands from repo root:
-- Interactive: npx create-gitcms@latest
-- Agentic: npx create-gitcms@latest --yes [--mode ...] [--site-root ...] [--website-url ...] [--dry-run] [--force]
+- Interactive: npx gitcms@latest init
+- Agentic: npx gitcms@latest init --yes [--mode ...] [--site-root ...] [--website-url ...] [--dry-run] [--force]
 
 Flag guidance:
 - Prefer auto detection first.
@@ -127,7 +230,7 @@ Ask the user only if:
 - multiple site-root choices are plausible and inspection cannot resolve them safely
 - website_url is unclear or cannot be inferred safely
 
-After running the CLI, report the created or updated `.gitcms` paths and any warnings, then commit and push `.gitcms`.
+After running the CLI, run npx gitcms@latest doctor and fix what it reports. Then report the created or updated `.gitcms` paths and any warnings, and commit and push `.gitcms`.
 ```
 
 ## Safety flags
@@ -138,7 +241,7 @@ After running the CLI, report the created or updated `.gitcms` paths and any war
 Example:
 
 ```bash
-npx create-gitcms@latest --mode monorepo --dry-run
+npx gitcms@latest init --mode monorepo --dry-run
 ```
 
 ## i18n notes
@@ -149,11 +252,6 @@ If it can't tell which language is the default, it uses the first one it found a
 
 It also warns about what the configuration can't express: [pages that aren't in any collection](/docs/features/collections/#how-folders-become-collections), [translations by file name](/docs/features/localization-i18n/#translations-by-file-name), and the `.md` or `.mdx` files left out of a collection that mixes both.
 
-## Checking and upgrading configuration
-
-- `npx create-gitcms check` reads each site's configuration the way GitCMS does and names any broken file. Run it after generating or upgrading `.gitcms`; it exits with an error when something needs fixing.
-- `npx create-gitcms migrate` previews upgrading older configuration; add `--write` to apply it.
-
 ## Output locations
 
-The CLI creates or updates the repository's `.gitcms/` folder and site writing instructions. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration.
+`init` creates or updates the repository's `.gitcms/` folder and site writing instructions. Review its output, commit and push the generated configuration, then open the link it prints. Don't hand-edit generated configuration; use `doctor --fix` or the GitCMS app.

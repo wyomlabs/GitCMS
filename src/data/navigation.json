@@ -11,7 +11,7 @@
       {
         "label": "One-prompt setup",
         "href": "/docs/getting-started/cli-onboarding/",
-        "blurb": "Your coding agent runs create-gitcms",
+        "blurb": "Your coding agent runs the GitCMS CLI",
         "icon": "square-terminal"
       },
       {

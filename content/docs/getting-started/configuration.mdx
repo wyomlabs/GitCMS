@@ -59,6 +59,6 @@ Enable **Require approval before publishing** to block publishing until the late
 
 ## Configuration and upgrades
 
-GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [onboarding CLI](/docs/getting-started/cli-onboarding/) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, though they may change collection addresses in GitCMS.
+GitCMS stores site settings in the repository's `.gitcms/` folder. Use the web app or [GitCMS CLI](/docs/getting-started/cli-onboarding/) to manage them; don't edit generated configuration by hand. If GitCMS offers an upgrade, review the changes and confirm as an owner or admin. Configuration upgrades do not rewrite content files, though they may change collection addresses in GitCMS.
 
-If configuration is invalid, run `npx create-gitcms check` from the repository root to identify the affected file and field. For monorepos, each website has its own settings.
+If configuration is invalid, run `npx gitcms@latest doctor` from the repository root to identify the affected file and field. For monorepos, each website has its own settings.

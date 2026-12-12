@@ -155,7 +155,7 @@ Because EmDash stores Portable Text in SQL while GitCMS edits Markdown/MDX files
 1. **Export your entries from EmDash (20–40 min).** Pull your collections via EmDash's REST API or CLI and convert Portable Text JSON fields into Markdown or MDX files with standard frontmatter (a coding agent can script this in one pass).
 2. **Switch Astro from Live Collections to standard Content Collections (20–40 min).** Point `src/content.config.ts` at your local Markdown/MDX folders and remove the EmDash runtime, SQL bindings, and Worker adapter.
 3. **Move media to `public/` or R2/S3 (15–30 min).** Keep image paths consistent across your exported Markdown files.
-4. **Connect GitCMS (10 min).** Run `npx create-gitcms@latest` (or add the repo in GitCMS) to auto-detect your Astro Content Collections and media folder.
+4. **Connect GitCMS (10 min).** Run `npx gitcms@latest init` (or add the repo in GitCMS) to auto-detect your Astro Content Collections and media folder.
 5. **Invite clients and connect Search Console (10 min).** Enable review before publish, invite editors with Google sign-in, and connect Google Search Console via the one-link "Ask client" invite.
 
 Start with the [Astro onboarding guide](/docs/getting-started/frameworks/astro/) or read our broader [EmDash alternatives](/alternatives/emdash/) guide if you're also comparing CloudCannon, Keystatic, TinaCMS, Payload, or Sanity.

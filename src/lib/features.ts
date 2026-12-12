@@ -72,7 +72,7 @@ export const features: ReadonlyArray<Feature> = [
     ],
     stepsTitle: 'From file to form, without a migration',
     steps: [
-      { title: 'Point GitCMS at your content', body: 'Your coding agent runs create-gitcms. It finds your collections, frontmatter format and media folder, and infers field types from the entries you already have.', inRepo: '.gitcms/sites/<site>/' },
+      { title: 'Point GitCMS at your content', body: 'Your coding agent runs the GitCMS CLI. It finds your collections, frontmatter format and media folder, and infers field types from the entries you already have.', inRepo: '.gitcms/sites/<site>/' },
       { title: 'Edit like a document', body: 'Type / for headings, tables, callouts, code and images, and drag blocks to reorder them. Frontmatter sits above the body as fields: dates get a picker, tags become chips, images open the media library.' },
       { title: 'Save back to the same file', body: 'GitCMS writes Markdown or MDX in the format your site already uses, and only the changed values in data files. With review before publish, the save becomes a draft; with direct publish, it goes to your default branch.', inRepo: 'src/content/blog/launch-week.mdx' },
     ],

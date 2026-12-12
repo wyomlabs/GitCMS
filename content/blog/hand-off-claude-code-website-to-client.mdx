@@ -75,13 +75,13 @@ GitCMS reads the repository and shows what it found: the site's address, the con
 If you'd rather stay in your terminal, choose **Set up with your coding agent** and paste the prompt into Claude Code. It runs the GitCMS setup CLI, commits the `.gitcms` configuration, and pushes it:
 
 ```bash
-npx create-gitcms@latest --yes
+npx gitcms@latest init --yes
 ```
 
 The CLI reads the site's address from its framework config (for example Astro's `site` option). If the site doesn't declare one, pass it explicitly or the non-interactive run stops before writing anything:
 
 ```bash
-npx create-gitcms@latest --yes --website-url https://client-site.com
+npx gitcms@latest init --yes --website-url https://client-site.com
 ```
 
 Either way, the configuration lives in a `.gitcms/` folder in the client's repository, next to the code.

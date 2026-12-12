@@ -251,7 +251,7 @@ GitCMS keeps the source of truth in the repo. Clients and marketers edit visuall
 
 1. **Export your Contentful space (30–60 minutes).** Use `contentful space export` (or the Delivery API) to dump entries and assets, then have a coding agent convert Rich Text JSON into clean Markdown/MDX files with frontmatter.
 2. **Swap Contentful SDK calls for local loaders (1–3 hours).** Replace API fetches with Astro Content Collections or Next.js file loaders—removing network I/O from builds and deleting Contentful SDK dependencies.
-3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and turn on review before publish.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, verify collections and Reference fields, and turn on review before publish.
 4. **Connect GSC and invite editors (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
 
 ## FAQ

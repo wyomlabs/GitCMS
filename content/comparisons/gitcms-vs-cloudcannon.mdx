@@ -48,7 +48,7 @@ The catch is coupling and pricing tiers:
 
 ### GitCMS: keep your host, own Day Two
 
-GitCMS does not build or host your site. Your existing Vercel, Netlify, Cloudflare Pages/Workers, or GitHub Pages setup stays untouched. Run `npx create-gitcms@latest` (or ask Claude Code, Codex, or Cursor to run it) to generate `.gitcms/` config—even for multi-site repositories.
+GitCMS does not build or host your site. Your existing Vercel, Netlify, Cloudflare Pages/Workers, or GitHub Pages setup stays untouched. Run `npx gitcms@latest init` (or ask Claude Code, Codex, or Cursor to run it) to generate `.gitcms/` config—even for multi-site repositories.
 
 On top of your repository, GitCMS delivers the agency and team workflow that used to require an expensive all-in-one platform:
 
@@ -134,7 +134,7 @@ Because CloudCannon stores plain files in Git, switching takes **30 to 60 minute
 
 1. **Move hosting first (if hosted on CloudCannon).** Connect your repo to Vercel, Netlify, or Cloudflare Pages and verify the build matches production before changing DNS.
 2. **Use `cloudcannon.config.yml` as your checklist.** Note your collections, data files, and media folders. (Keep Bookshop components if you want—they're MIT-licensed—and strip CloudCannon-only Editable Regions later.)
-3. **Connect GitCMS via `npx create-gitcms@latest`.** Generate `.gitcms/` config on a branch and verify collections, site data, and Cloudflare/Vercel draft previews.
+3. **Connect GitCMS via `npx gitcms@latest init`.** Generate `.gitcms/` config on a branch and verify collections, site data, and Cloudflare/Vercel draft previews.
 4. **Invite clients and connect Search Console.** Add editors via Google sign-in and send the one-link "Ask client" GSC invite.
 
 Start with the [GitCMS quick start](/docs/getting-started/quick-start/) or compare all six options in our [CloudCannon alternatives](/alternatives/cloudcannon/) guide.

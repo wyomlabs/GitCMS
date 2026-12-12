@@ -48,7 +48,7 @@ The tradeoffs are infrastructure and workflow scope:
 
 ### GitCMS: zero codebase changes + the full Day Two loop
 
-GitCMS leaves your site's code untouched. Run `npx create-gitcms@latest` (or hand it to Claude Code, Codex, or Cursor) to generate `.gitcms/` config—even across multi-site repositories. Your site keeps reading plain files the way it already does.
+GitCMS leaves your site's code untouched. Run `npx gitcms@latest init` (or hand it to Claude Code, Codex, or Cursor) to generate `.gitcms/` config—even across multi-site repositories. Your site keeps reading plain files the way it already does.
 
 On top of the repository, GitCMS runs the weekly operating loop:
 
@@ -146,7 +146,7 @@ How TinaCloud pricing scales once you need editorial workflow (Team plan):
 If your site is mostly Markdown/MDX collections, switching takes **30 to 90 minutes** depending on how deeply GraphQL queries are wired into your templates:
 
 1. **Audit your `tina/config.ts` collections (10 min).** List your content folders, frontmatter fields, and media paths.
-2. **Connect your repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
+2. **Connect your repo and run `npx gitcms@latest init` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
 3. **Test one complex entry and preview (10 min).** Edit a post or docs page in a draft task, inspect the Cloudflare/Vercel preview, and check the Git diff.
 4. **Invite editors and connect search data (10 min).** Add clients or teammates via Google sign-in and connect Google Search Console (or send the "Ask client" link).
 5. **Unwire Tina GraphQL queries last (15–45 min).** Once your team publishes cleanly in GitCMS, replace `client.queries.*` calls with your framework's native file or content collection loader and remove `/tina` packages.
