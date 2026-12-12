@@ -83,6 +83,7 @@ export type PublicResource = {
   body: string
   listed?: boolean
   noIndex?: boolean
+  /** Last change to the page's main content (`YYYY-MM-DD`); the sitemap's `<lastmod>`. */
   updatedAt?: string
   og?: OgScene
   ogCopy?: OgCopy
@@ -196,6 +197,14 @@ function resource(input: Omit<PublicResource, 'markdownPath' | 'ogPath'>): Publi
   }
 }
 
+
+/**
+ * A page's last real change: its own review date, or the newest check of the
+ * product facts its table shows. Dates are `YYYY-MM-DD`, so they sort as text.
+ */
+function latestDate(...dates: ReadonlyArray<string | undefined>) {
+  return dates.filter((date): date is string => Boolean(date)).sort().at(-1)
+}
 
 /** "Reviewed Dec 1, 2026" as one unbreakable unit, so a wrapping OG subline never splits the date. */
 function reviewedOn(date: string) {
@@ -466,7 +475,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
         title: `GitCMS vs ${entry.data.competitor}`,
         subtitle: `${entry.data.category} · ${reviewedOn(entry.data.lastReviewed)}`,
       },
-      updatedAt: entry.data.lastReviewed,
+      updatedAt: latestDate(entry.data.lastReviewed, gitcms.data.checked, competitorProduct?.data.checked),
     }))
   }
 
@@ -491,7 +500,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
         title: `${a.data.name} vs ${b.data.name}`,
         subtitle: `${a.data.category} · ${reviewedOn(entry.data.lastReviewed)}`,
       },
-      updatedAt: entry.data.lastReviewed,
+      updatedAt: latestDate(entry.data.lastReviewed, ...[a, b, gitcms].map((product) => product.data.checked)),
     }))
   }
 

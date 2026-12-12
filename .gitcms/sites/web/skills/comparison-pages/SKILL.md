@@ -17,6 +17,7 @@ A comparison that says "both are great, it depends" convinces nobody and gives A
 - From public reviews and forums, collect reasons people switch. Keep a reason only if at least three independent people raise it in the last year and it is still true today. Rewrite emotion as fact.
 - Get this product's facts from the site itself. Ask the user what you cannot find.
 - Facts for comparison tables live in the `products` collection, one entry per product. Update an existing entry (its facts, `checked` date and `sources`) instead of restating facts in prose that drifts from the table. A fact you could not find in the product's own docs today is `unknown`, never `no`.
+- Set a page's `lastReviewed` to today when you change what it says (a verdict, a section, a price), not for a typo or a wording tweak. It is the page's "Reviewed" date and its sitemap `<lastmod>`, which tells search engines to recrawl it. A product's `checked` date counts too: re-checking an entry moves `<lastmod>` on every comparison that shows it.
 
 ## 2. Write the entry
 
