@@ -1,7 +1,7 @@
 import { getCollection, getEntries, type CollectionEntry, type ReferenceDataEntry } from 'astro:content'
 import type { MatrixProduct } from '@/components/comparison/ProductMatrix'
 import { PLANS } from '@/lib/pricing-plans'
-import { factRows, GITCMS_PRODUCT_ID, type FactKey } from '@/lib/product-facts'
+import { factRows, GITCMS_PRODUCT_ID, productCategories, type FactKey } from '@/lib/product-facts'
 
 export type Product = CollectionEntry<'products'>
 export type Pair = CollectionEntry<'pairs'>
@@ -130,4 +130,20 @@ export function headlineTextRows(products: ReadonlyArray<Pick<MatrixProduct, 'fa
 export async function alternativeOptions(body: string) {
   const logosByName = new Map((await getCollection('products')).map((product) => [product.data.name, product.data.logo]))
   return [...body.matchAll(/<AlternativePick\b[^>]*?\bname="([^"]+)"/g)].map(([, name]) => ({ name, logo: logosByName.get(name) }))
+}
+
+/** The hubs' "Other" group: items whose product has no entry yet, so a new guide never fails the build. */
+export const OTHER_CATEGORY = 'Other tools'
+
+/**
+ * Hub directory groups: items by product category in `productCategories`
+ * order, each with an anchor id, then any uncategorized items, empty groups
+ * dropped.
+ */
+export function groupByCategory<T>(items: ReadonlyArray<T>, categoryOf: (item: T) => string | undefined) {
+  return [...productCategories, OTHER_CATEGORY].flatMap((category) => {
+    const groupItems = items.filter((item) => (categoryOf(item) ?? OTHER_CATEGORY) === category)
+    const id = category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    return groupItems.length > 0 ? [{ category, id, items: groupItems }] : []
+  })
 }

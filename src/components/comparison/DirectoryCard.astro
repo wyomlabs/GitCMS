@@ -1,0 +1,30 @@
+---
+// One tool in a hub directory: logo, a title whose link covers the card, and
+// a one-line summary. `links` sit above that cover, so each stays clickable.
+import { ArrowRight } from 'lucide-react'
+import LogoTile from './LogoTile.astro'
+import { card } from '@/components/site/styles'
+
+interface Props {
+  href: string
+  title: string
+  name: string
+  logo?: string
+  summary: string
+  links?: ReadonlyArray<{ href: string; label: string }>
+}
+const { href, title, name, logo, summary, links = [] } = Astro.props
+---
+<div class:list={['group relative flex items-start gap-4 p-5 transition-colors hover:border-neutral-300', card]}>
+  <LogoTile name={name} logo={logo} />
+  <div class="min-w-0 flex-1">
+    <a href={href} class="text-[16.5px] font-semibold tracking-[-0.01em] text-neutral-900 after:absolute after:inset-0 after:rounded-2xl">{title}</a>
+    <p class="mt-1 text-[14px] leading-snug text-[#898989]">{summary}</p>
+    {links.length > 0 && (
+      <div class="relative z-10 mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-medium">
+        {links.map((link) => <a href={link.href} class="text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline">{link.label}</a>)}
+      </div>
+    )}
+  </div>
+  <ArrowRight className="mt-1 size-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900" />
+</div>

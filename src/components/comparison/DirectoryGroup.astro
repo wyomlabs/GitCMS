@@ -1,0 +1,20 @@
+---
+// One category of a hub directory: its heading and count, then a grid of cards.
+import { heading } from '@/components/site/styles'
+
+interface Props {
+  id: string
+  title: string
+  count: number
+  description?: string
+}
+const { id, title, count, description } = Astro.props
+---
+<section id={id} class="mt-16 scroll-mt-28">
+  <div class="flex items-baseline justify-between gap-4 border-b border-neutral-200 pb-4">
+    <h3 class:list={['text-[26px] leading-tight text-[#242424]', heading]}>{title}</h3>
+    <span class="shrink-0 font-mono text-[12.5px] text-neutral-400">{count} {count === 1 ? 'tool' : 'tools'}</span>
+  </div>
+  {description && <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#898989]">{description}</p>}
+  <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3"><slot /></div>
+</section>

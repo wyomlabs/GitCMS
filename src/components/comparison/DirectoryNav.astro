@@ -1,0 +1,15 @@
+---
+// Jump links to a hub's category sections, each with how many tools it holds.
+interface Props {
+  groups: ReadonlyArray<{ id: string; category: string; items: ReadonlyArray<unknown> }>
+}
+const { groups } = Astro.props
+---
+<nav aria-label="Categories" class="mt-8 flex flex-wrap gap-2">
+  {groups.map((group) => (
+    <a href={`#${group.id}`} class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-[14px] font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:text-neutral-950">
+      {group.category}
+      <span class="text-[12.5px] tabular-nums text-neutral-400">{group.items.length}</span>
+    </a>
+  ))}
+</nav>

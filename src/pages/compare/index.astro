@@ -3,89 +3,141 @@ import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import { card } from '@/components/site/styles'
-import { getComparisons } from '@/lib/content'
-import { getEntries, type ReferenceDataEntry } from 'astro:content'
+import { ArrowRight } from 'lucide-react'
+import { card, h2 } from '@/components/site/styles'
+import { getAlternatives, getComparisons } from '@/lib/content'
+import { getCollection, getEntries, type ReferenceDataEntry } from 'astro:content'
 import LogoTile from '@/components/comparison/LogoTile.astro'
-import { competitorLogo, getPairs, pairSlug, slugFromEntryId } from '@/lib/products'
-const comparisons = await getComparisons()
-// Each "vs X" card shows the GitCMS mark beside X's, as the related-comparison cards do.
-const logos = new Map(await Promise.all(comparisons.map(async (comparison) => [comparison.id, await competitorLogo(slugFromEntryId(comparison.id).replace(/^gitcms-vs-/, ''))] as const)))
+import DirectoryNav from '@/components/comparison/DirectoryNav.astro'
+import DirectoryGroup from '@/components/comparison/DirectoryGroup.astro'
+import DirectoryCard from '@/components/comparison/DirectoryCard.astro'
+import { GITCMS_PRODUCT_ID, type productCategories } from '@/lib/product-facts'
+import { getPairs, groupByCategory, pairSlug, slugFromEntryId } from '@/lib/products'
+import { formatDate } from '@/lib/format-date'
+import FaqList from '@/components/site/FaqList.astro'
+import { faqStructuredData, itemListStructuredData } from '@/lib/structured-data'
+
+const products = await getCollection('products')
+// The newest fact check across every product, as the hero's freshness line.
+const lastChecked = products.map((product) => product.data.checked).sort().at(-1)
+const comparisonSlugs = new Set((await getComparisons()).map((entry) => slugFromEntryId(entry.id)))
+const alternativeSlugs = new Set((await getAlternatives()).map((entry) => slugFromEntryId(entry.id)))
 const pairs = await Promise.all((await getPairs()).map(async (pair) => ({
-  pair,
+  href: `/compare/${pairSlug(pair)}/`,
   products: await getEntries(pair.data.products as Array<ReferenceDataEntry<'products'>>),
 })))
-const categoryOrder = [
-  'Website builders and traditional CMS',
-  'Headless CMS',
-  'Git-based CMS',
-  'Docs and publishing platforms',
-] as const
-const descriptions = {
+
+// Every product we've written up, A to Z within its category. A card links to
+// its GitCMS comparison, and lists its alternatives guide and head-to-heads.
+const tools = products
+  .filter((product) => product.id !== GITCMS_PRODUCT_ID)
+  .sort((a, b) => a.data.name.localeCompare(b.data.name))
+  .map((product) => {
+    const slug = slugFromEntryId(product.id)
+    const versus = comparisonSlugs.has(`gitcms-vs-${slug}`) ? { href: `/compare/gitcms-vs-${slug}/`, label: 'vs GitCMS' } : null
+    const alternatives = alternativeSlugs.has(slug) ? { href: `/alternatives/${slug}/`, label: 'Alternatives' } : null
+    const headToHeads = pairs
+      .filter(({ products }) => products.some((entry) => entry.id === product.id))
+      .map(({ href, products }) => ({ href, label: `vs ${products.find((entry) => entry.id !== product.id)!.data.name}` }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+    const links = [versus, alternatives, ...headToHeads].filter((link) => link !== null)
+    return { product, links }
+  })
+  .filter(({ links }) => links.length > 0)
+const groups = groupByCategory(tools, ({ product }) => product.data.category)
+const descriptions: Partial<Record<(typeof productCategories)[number], string>> = {
   'Website builders and traditional CMS': 'Builders existed because code was expensive. Agents now build sites in code; the one thing you still need from a builder is the admin.',
   'Headless CMS': 'Content behind an API is a second source of truth your coding agent can’t see. For pages and posts, the repo is simpler.',
   'Git-based CMS': 'Same files-in-Git foundation. The difference is who it’s built for: developers editing Markdown, or clients, marketers, and agents running the site.',
   'Docs and publishing platforms': 'Hosted platforms for one slice of your content. A custom-coded site can hold docs, blog, and changelog in one repo you own.',
-} satisfies Record<(typeof categoryOrder)[number], string>
-// Head-to-heads group by the first product's category, in the same order as below.
-const pairGroups = categoryOrder.flatMap((category) => {
-  const items = pairs.filter(({ products }) => products[0]?.data.category === category)
-  return items.length > 0 ? [{ category, items }] : []
-})
-const groups = categoryOrder.flatMap((category) => {
-  const items = comparisons.filter((entry) => entry.data.category === category)
-  return items.length > 0 ? [{ category, description: descriptions[category], items }] : []
-})
+}
+// Head-to-heads group by the first product's category, in the directory's order.
+const pairGroups = groupByCategory(pairs, ({ products }) => products[0]?.data.category)
+// Short, self-contained answers: answer engines quote them as they stand.
+const faqs = [
+  {
+    question: 'Are these comparisons fair to the other tools?',
+    answer: 'Every fact in a table is checked against the product’s own docs and pricing pages, which each page lists as its sources. A fact we couldn’t confirm shows as “Not documented”, never as “No”. Every page says where the other tool is stronger.',
+  },
+  {
+    question: 'How often are the facts checked?',
+    answer: 'Each product’s facts show the date they were last checked. We re-check every product at least every 90 days, and sooner when it changes its pricing or ships something that changes a row. The method is on the How we compare page.',
+  },
+  {
+    question: 'When is another tool a better choice than GitCMS?',
+    answer: 'When you want a visual page builder, need content served to apps over an API, keep your code on GitLab or Bitbucket, or want open-source software you host yourself. GitCMS is for teams running a custom-coded website from a GitHub repository.',
+  },
+]
+const structuredData = [
+  itemListStructuredData('CMS comparisons', groups.flatMap((group) => group.items).map(({ product, links }) => ({
+    name: product.data.name,
+    url: new URL(links[0]!.href, Astro.site).toString(),
+    description: product.data.summary,
+  }))),
+  faqStructuredData(faqs),
+]
 ---
 <MarketingLayout
   title="GitCMS Comparisons — Honest CMS Comparisons"
   description="Honest comparisons of GitCMS with headless, traditional, Git-based, and docs CMSs for custom-coded and AI-built websites, including where each tool is stronger."
+  structuredData={structuredData}
 >
   <Section first>
-    <SectionHeading level={1} eyebrow="Compare" title="GitCMS vs everything else" description="Agents made code the fastest way to build a website. These pages compare what you use to run it after launch: website builders, headless CMSs, other Git-based CMSs, and docs platforms. Every page says where the other tool is genuinely better." />
+    <SectionHeading level={1} eyebrow="Compare" title="CMS comparisons from checked facts" description={`${tools.length} website builders, headless CMSs, Git-based CMSs and docs platforms, compared on facts checked against each product’s own docs and pricing. Every page says where each tool is stronger, and GitCMS sits in a column so you can see where it fits.`}>
+      <p class="mt-6 text-[14px] text-neutral-500">
+        {tools.length} tools · {comparisonSlugs.size + pairs.length} comparisons{lastChecked && <> · <span class="whitespace-nowrap">Facts checked {formatDate(lastChecked, 'long')}</span></>} · <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How we compare</a>
+      </p>
+    </SectionHeading>
+  </Section>
+  <Section>
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+      <h2 class={h2}>Every CMS we compare</h2>
+      <p class="pb-2 text-[15px] text-[#898989]">{tools.length} tools, A to Z, grouped by what they do.</p>
+    </div>
+    <DirectoryNav groups={groups} />
+    {groups.map((group) => (
+      <DirectoryGroup id={group.id} title={group.category} count={group.items.length} description={descriptions[group.category as (typeof productCategories)[number]]}>
+        {group.items.map(({ product, links }) => (
+          <DirectoryCard
+            href={links[0]!.href}
+            title={product.data.name}
+            name={product.data.name}
+            logo={product.data.logo}
+            summary={product.data.summary}
+            links={links}
+          />
+        ))}
+      </DirectoryGroup>
+    ))}
   </Section>
   {pairs.length > 0 && (
     <Section>
-      <SectionHeading align="left" title="Head to head" description="Two other tools compared directly, for when you’ve narrowed it down to them. GitCMS sits in a third column, so you can see where it fits." />
-      {pairGroups.map((group) => (
-      <>
-      <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-widest text-neutral-500">{group.category}</h3>
-      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {group.items.map(({ pair, products }) => (
-          <a href={`/compare/${pairSlug(pair)}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
-            <span class="flex -space-x-2">
-              {products.map((product) => <LogoTile name={product.data.name} logo={product.data.logo} size="sm" />)}
-            </span>
-            <h3 class="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{products.map((product) => product.data.name).join(' vs ')}</h3>
-            <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{pair.data.description}</p>
-            <div class="mt-5 text-[14px] font-medium text-neutral-900">Read comparison →</div>
-          </a>
-        ))}
+      <div id="head-to-head" class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 scroll-mt-28">
+        <h2 class={h2}>Head to head</h2>
+        <p class="pb-2 text-[15px] text-[#898989]">{pairs.length} comparisons of two other tools, with GitCMS in a third column.</p>
       </div>
-      </>
+      {pairGroups.map((group) => (
+        <>
+          <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-widest text-neutral-500">{group.category}</h3>
+          <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {group.items.map(({ href, products }) => (
+              <a href={href} class:list={['group flex items-center gap-3 px-4 py-3 transition-colors hover:border-neutral-300', card]}>
+                <span class="flex -space-x-2">
+                  {products.map((product) => <LogoTile name={product.data.name} logo={product.data.logo} size="sm" />)}
+                </span>
+                <span class="min-w-0 flex-1 truncate text-[15px] font-medium text-neutral-900">{products.map((product) => product.data.name).join(' vs ')}</span>
+                <ArrowRight className="size-4 shrink-0 text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900" />
+              </a>
+            ))}
+          </div>
+        </>
       ))}
     </Section>
   )}
-  {groups.map((group) => (
-    <Section>
-      <SectionHeading align="left" title={group.category} description={group.description} />
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {group.items.map((comparison) => (
-          <a href={`/compare/${comparison.id.replace(/\.mdx?$/, '')}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
-            <span class="flex -space-x-2">
-              <LogoTile name="GitCMS" gitcms size="sm" />
-              <LogoTile name={comparison.data.competitor} logo={logos.get(comparison.id)} size="sm" />
-            </span>
-            <h3 class="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">vs {comparison.data.competitor}</h3>
-            <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{comparison.data.description}</p>
-            <div class="mt-5 text-[14px] font-medium text-neutral-900">Read comparison →</div>
-          </a>
-        ))}
-      </div>
-    </Section>
-  ))}
   <Section>
-    <p class="text-center text-[14.5px] text-[#898989]">Still deciding what to move to? <a href="/alternatives/" class="font-medium text-neutral-900 underline underline-offset-2">Browse alternatives by situation</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
+    <SectionHeading eyebrow="FAQ" title="Questions about these comparisons" />
+    <div class:list={['mx-auto mt-12 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={faqs} /></div>
+    <p class="mt-12 text-center text-[14.5px] text-[#898989]">Still deciding what to move to? <a href="/alternatives/" class="font-medium text-neutral-900 underline underline-offset-2">Browse alternatives by situation</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
   </Section>
   <CtaBand />
 </MarketingLayout>

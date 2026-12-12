@@ -3,32 +3,59 @@ import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import { card } from '@/components/site/styles'
+import { h2 } from '@/components/site/styles'
 import { getAlternatives } from '@/lib/content'
-import LogoTile from '@/components/comparison/LogoTile.astro'
-import { competitorLogo, slugFromEntryId } from '@/lib/products'
-const alternatives = await getAlternatives()
-const logos = new Map(await Promise.all(alternatives.map(async (alternative) => [alternative.id, await competitorLogo(slugFromEntryId(alternative.id))] as const)))
+import { getCollection } from 'astro:content'
+import DirectoryNav from '@/components/comparison/DirectoryNav.astro'
+import DirectoryGroup from '@/components/comparison/DirectoryGroup.astro'
+import DirectoryCard from '@/components/comparison/DirectoryCard.astro'
+import { groupByCategory, slugFromEntryId } from '@/lib/products'
+import { itemListStructuredData } from '@/lib/structured-data'
+
+// A directory of guides, A to Z within each kind of tool. Each card's logo,
+// category and one-line summary come from the tool's product entry.
+const products = new Map((await getCollection('products')).map((product) => [slugFromEntryId(product.id), product]))
+const guides = (await getAlternatives())
+  .map((alternative) => {
+    const slug = slugFromEntryId(alternative.id)
+    return { slug, alternative, product: products.get(slug) }
+  })
+  .sort((a, b) => a.alternative.data.competitor.localeCompare(b.alternative.data.competitor))
+const groups = groupByCategory(guides, (guide) => guide.product?.data.category)
+const structuredData = itemListStructuredData('CMS alternatives guides', groups.flatMap((group) => group.items).map(({ slug, alternative, product }) => ({
+  name: `${alternative.data.competitor} alternatives`,
+  url: new URL(`/alternatives/${slug}/`, Astro.site).toString(),
+  description: product?.data.summary ?? alternative.data.description,
+})))
 ---
 <MarketingLayout
   title="Alternatives to WordPress and Popular CMSs — GitCMS"
   description="Leaving WordPress, Decap, TinaCMS, or CloudCannon? Ranked alternatives for agencies and teams running custom-coded websites, with the criteria, the tradeoffs, and when to stay."
+  structuredData={structuredData}
 >
   <Section first>
     <SectionHeading level={1} eyebrow="Alternatives" title="Leaving a CMS? Here’s what to pick" description="Each guide starts from why people leave a tool, ranks the alternatives on criteria it states up front, and says when staying is the better call." />
   </Section>
   <Section>
-    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {alternatives.map((alternative) => (
-        <a href={`/alternatives/${alternative.id.replace(/\.mdx?$/, '')}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
-          <LogoTile name={alternative.data.competitor} logo={logos.get(alternative.id)} size="sm" />
-          <h2 class="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{alternative.data.competitor} alternatives</h2>
-          <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{alternative.data.description}</p>
-          <div class="mt-5 text-[14px] font-medium text-neutral-900">Read guide →</div>
-        </a>
-      ))}
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+      <h2 class={h2}>Every alternatives guide</h2>
+      <p class="pb-2 text-[15px] text-[#898989]">{guides.length} tools, A to Z, grouped by what they do.</p>
     </div>
-    <p class="mt-10 text-center text-[14.5px] text-[#898989]">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
+    <DirectoryNav groups={groups} />
+    {groups.map((group) => (
+      <DirectoryGroup id={group.id} title={group.category} count={group.items.length}>
+        {group.items.map(({ slug, alternative, product }) => (
+          <DirectoryCard
+            href={`/alternatives/${slug}/`}
+            title={`${alternative.data.competitor} alternatives`}
+            name={alternative.data.competitor}
+            logo={product?.data.logo}
+            summary={product?.data.summary ?? alternative.data.description}
+          />
+        ))}
+      </DirectoryGroup>
+    ))}
+    <p class="mt-16 text-center text-[14.5px] text-[#898989]">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
   </Section>
   <CtaBand />
 </MarketingLayout>
