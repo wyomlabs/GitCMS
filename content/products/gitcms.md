@@ -23,7 +23,7 @@ facts:
     value: Document-style editor
     note: Frontmatter as form fields, slash commands
   mdx:
-    value: Beta
+    value: 'yes'
     note: Components and shortcodes kept intact
   dataFiles:
     value: 'yes'

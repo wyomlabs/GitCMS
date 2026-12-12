@@ -94,8 +94,10 @@ export function ProductMatrix({ products }: { products: ReadonlyArray<MatrixProd
             <tbody>
               {factGroups.map((group) => (
                 <Fragment key={group}>
+                  {/* A cell per column, so GitCMS's tint runs unbroken through group headings. */}
                   <tr className="border-b border-neutral-100">
-                    <th colSpan={products.length + 1} scope="colgroup" className={cn(cell, 'pb-2 pt-7 text-[12px] font-semibold uppercase tracking-widest text-neutral-400')}>{group}</th>
+                    <th scope="colgroup" className={cn(cell, stickyLabel, 'whitespace-nowrap pb-2 pt-7 text-[12px] font-semibold uppercase tracking-widest text-neutral-400')}>{group}</th>
+                    {products.map((product) => <td key={product.id} className={cn(cell, product.id === GITCMS_PRODUCT_ID && gitcmsColumn)} />)}
                   </tr>
                   {factRows.filter((row) => row.group === group).map((row) => (
                     <tr key={row.key} className="border-b border-neutral-100 last:border-b-0">

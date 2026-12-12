@@ -75,9 +75,9 @@ In the visual editor, a change that would break the MDX, such as a component tha
 Changing only an entry's fields leaves its body unchanged. When you edit the body, untouched blocks keep their original source formatting; edited Markdown blocks may be reformatted. When you change a field, GitCMS writes the frontmatter block again from its values: YAML comments are removed, and quoting and list style can change. The values themselves stay the same.
 
 
-## Custom SSG components in beta
+## Custom SSG components
 
-GitCMS also includes beta support for editing custom SSG syntax inside Markdown and MDX content.
+GitCMS also edits custom SSG syntax inside Markdown and MDX content.
 
 This is useful when your content includes framework-specific components or templating syntax that should be preserved instead of flattened into plain text.
 
@@ -92,8 +92,5 @@ Examples GitCMS can work with include:
 - MkDocs or Jinja-style macros
 - Svelte component syntax
 
-<Callout type="info">
-**Beta:** Custom SSG component editing works today, but it may still have rough edges while parsing or editing framework-specific syntax.
-</Callout>
 
 

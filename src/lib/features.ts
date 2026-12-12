@@ -23,7 +23,7 @@ export type Feature = {
   /** One line for menus. */
   blurb: string
   icon: LucideIcon
-  /** Shipped, but still labeled Beta in the product. */
+  /** Shipped, but still labeled Alpha in the product. */
   alpha?: true
   seoTitle: string
   seoDescription: string
@@ -87,7 +87,7 @@ export const features: ReadonlyArray<Feature> = [
       intro: 'The editor is a view over plain files. This is what each action writes.',
       rows: [
         { action: 'Edit a post', repo: 'The same `.md` or `.mdx` file, with frontmatter in the format you already use: YAML, TOML or JSON.' },
-        { action: 'Use a framework component', repo: 'Your framework’s own syntax, kept as written: MDX components, Hugo shortcodes, Jekyll includes and more (beta).' },
+        { action: 'Use a framework component', repo: 'Your framework’s own syntax, kept as written: MDX components, Hugo shortcodes, Jekyll includes and more.' },
         { action: 'Change the footer', repo: 'Only the edited values in the data file. Comments, key order, quoting and indentation stay as they were.' },
         { action: 'Upload an image', repo: 'A file in your media folder or object storage, referenced by path in the entry.' },
         { action: 'Publish', repo: 'A commit on your default branch, or a draft merged after review, depending on the site’s publishing mode.' },
@@ -98,12 +98,12 @@ export const features: ReadonlyArray<Feature> = [
       { title: 'Slash commands and drag-and-drop', body: 'Headings, lists, to-dos, tables, callouts, code blocks, equations and a table of contents, inserted with / and moved by dragging.' },
       { title: 'Frontmatter as a form', body: 'Text, rich text, numbers, dates, selects, multiselects, URLs, slugs and images, each with its own control and its own validation.' },
       { title: 'Forms for data files', body: 'Menus, footers, team lists and theme settings get tabs, cards and editable tables. Point a form at one part of a file so build settings stay out of reach.' },
-      { title: 'Framework components, in beta', body: 'MDX components and SSG syntax like Hugo shortcodes, Jekyll includes and Nuxt MDC are kept intact instead of flattened into text.' },
+      { title: 'Framework components, kept intact', body: 'MDX components and SSG syntax like Hugo shortcodes, Jekyll includes and Nuxt MDC are kept intact instead of flattened into text.' },
       { title: 'Internal link suggestions', body: 'With a sitemap configured, link search suggests your published pages, so nobody pastes URLs by hand.' },
       { title: 'Draft recovery', body: 'If a tab closes or the connection drops, GitCMS offers your unsaved draft the next time you open the entry, and warns you if the file changed since.' },
     ],
     faqs: [
-      { question: 'Can GitCMS edit MDX files with components?', answer: 'Yes. MDX files open in the same visual editor, and JSX components used by Astro, Next.js, Docusaurus and others are kept instead of flattened to text. Editing component syntax is in beta.' },
+      { question: 'Can GitCMS edit MDX files with components?', answer: 'Yes. MDX files open in the same visual editor, and JSX components used by Astro, Next.js, Docusaurus and others are kept instead of flattened to text.' },
       { question: 'How do editors change menus or footers kept in JSON or YAML?', answer: 'As site data. Setup adds the files in your data folders and detects their fields, and you can add other files later. Each shows in the sidebar as a form, like Navigation or Footer, and saving changes only the values that were edited.' },
       { question: 'Do I have to write a schema first?', answer: 'No. GitCMS infers field types from your existing entries and data files. Refine labels, types, options and validation later in Settings; the result is saved to the .gitcms folder in your repository.' },
       { question: 'Will my frontmatter format change?', answer: 'No. GitCMS keeps the format your site uses, whether that’s YAML, TOML or JSON, so you don’t have to migrate your content model to get a better editor.' },
