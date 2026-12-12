@@ -16,6 +16,7 @@ A comparison that says "both are great, it depends" convinces nobody and gives A
 - From the competitor's own pricing page, docs and changelog, collect current prices, plan limits and features. Note the URL and today's date for each.
 - From public reviews and forums, collect reasons people switch. Keep a reason only if at least three independent people raise it in the last year and it is still true today. Rewrite emotion as fact.
 - Get this product's facts from the site itself. Ask the user what you cannot find.
+- Facts for comparison tables live in the `products` collection, one entry per product. Update an existing entry (its facts, `checked` date and `sources`) instead of restating facts in prose that drifts from the table. A fact you could not find in the product's own docs today is `unknown`, never `no`.
 
 ## 2. Write the entry
 
@@ -29,11 +30,15 @@ A comparison that says "both are great, it depends" convinces nobody and gives A
 
 An "alternatives" page lists 4 to 7 real options, each in the same block: verdict, best for, trade-off, starting price.
 
+A head-to-head page (`pairs` collection) compares two other products, with GitCMS as a third column. Name the file `<a>-vs-<b>` after the two product entries, place the table with `<FactsTable />`, and write the prose for that pair only: how they differ, when each one wins, how to switch between them. Never paste a product description from another page.
+
 ## Rules
 
-- No unsourced claims about the competitor. If you cannot confirm a price, link their pricing page instead of stating it.
+- No unsourced claims about the competitor. If you cannot confirm a fact or a price on their own pages today, set it to `unknown` in the product entry or leave the claim out; don't link their pricing page instead. Record every page you checked in the entry's `sources`: pages cite them with `nofollow`.
+- Don't link to a competitor's homepage or marketing pages, and never use affiliate links.
+- Follow the published method at `/how-we-compare/` (`content/pages/how-we-compare.mdx`). If you change how comparisons are made, update that page in the same task.
 - Never say the competitor lacks a feature without checking their docs today.
-- No competitor logos or screenshots of their product.
+- No screenshots of a competitor's product. Logos come only from the products collection, where they name the product: unaltered, no larger than GitCMS's, never linked, and never in a "trusted by" or "works with" list.
 - Never invent numbers, prices, quotes, customers or test results. If a fact is missing, ask the user or leave the claim out, and say so in your summary.
 
 ## Making the change

@@ -1,0 +1,92 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import MarketingLayout from '@/layouts/MarketingLayout.astro'
+import Section from '@/components/site/Section.astro'
+import CtaBand from '@/components/site/CtaBand.astro'
+import { formatDate } from '@/lib/format-date'
+import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
+import CostComparator from '@/components/sections/CostComparator.astro'
+import ComparisonHero from './ComparisonHero.astro'
+import ComparisonBody from './ComparisonBody.astro'
+import KeepComparing from './KeepComparing.astro'
+import VersusCard from './VersusCard.astro'
+import FactSources from './FactSources.astro'
+import { competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, slugFromEntryId, toMatrixProduct } from '@/lib/products'
+import { relatedComparisonLinks } from '@/lib/comparison-links'
+
+type Props = { comparison: CollectionEntry<'comparisons'>; alternativeSlug: string | null }
+
+const { comparison, alternativeSlug } = Astro.props
+const { Content } = await render(comparison)
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: comparison.data.title,
+      description: comparison.data.description,
+      dateModified: comparison.data.lastReviewed,
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      publisher: {
+        '@type': 'Organization',
+        name: 'GitCMS',
+        url: 'https://gitcms.dev',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Comparisons',
+          item: new URL('/compare/', Astro.site).href,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: comparison.data.title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+  ],
+}
+// The hero shows the headline facts only when the competitor has a product
+// entry; otherwise it shows the two marks without claims.
+const slug = slugFromEntryId(comparison.id).replace(/^gitcms-vs-/, '')
+const competitorProduct = await findProduct(slug)
+const versusMatrix = competitorProduct ? [await getGitCMSProduct(), competitorProduct].map(toMatrixProduct) : []
+const versusColumns = [{ name: 'GitCMS', gitcms: true }, { name: comparison.data.competitor, logo: await competitorLogo(slug) }]
+const related = await relatedComparisonLinks({ slugs: [slug], category: comparison.data.category, currentHref: Astro.url.pathname })
+---
+<MarketingLayout
+  title={`${comparison.data.title} — GitCMS`}
+  description={comparison.data.description}
+  structuredData={structuredData}
+>
+  <Section first>
+    <ComparisonHero breadcrumbs={[{ label: 'Compare', href: '/compare/' }, { label: `vs ${comparison.data.competitor}` }]} title={comparison.data.title} description={comparison.data.description}>
+      <VersusCard
+        slot="aside"
+        columns={versusColumns}
+        textRows={headlineTextRows(versusMatrix)}
+        rows={headlineRows(versusMatrix)}
+        footer={{
+          note: `Reviewed ${formatDate(comparison.data.lastReviewed, 'long')}`,
+          link: alternativeSlug ? { label: `${comparison.data.competitor} alternatives`, href: `/alternatives/${alternativeSlug}/` } : undefined,
+        }}
+      />
+    </ComparisonHero>
+  </Section>
+  <Section>
+    <ComparisonBody>
+      <Content components={{ ...comparisonMdxComponents, CostComparator }} />
+    </ComparisonBody>
+    {competitorProduct && <FactSources products={[competitorProduct]} />}
+  </Section>
+  {related.length > 0 && <Section><KeepComparing links={related} /></Section>}
+  <CtaBand description={comparison.data.cta} />
+</MarketingLayout>

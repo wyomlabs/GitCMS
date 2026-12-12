@@ -1,0 +1,76 @@
+---
+// The hero's right side: the products being compared, two short text facts
+// and the headline facts as marks, then when the page was reviewed. Pairs add
+// GitCMS as a third, tinted column. Facts come from the products collection.
+import { ArrowRight, Check, Minus } from 'lucide-react'
+import { card, gitcmsColumn } from '@/components/site/styles'
+import { cn } from '@/lib/utils'
+import type { FactMark } from '@/lib/products'
+import LogoTile from './LogoTile.astro'
+
+export type VersusColumn = { name: string; logo?: string; gitcms?: boolean }
+
+interface Props {
+  /** The two products the page is about, then GitCMS when it's a third column. */
+  columns: ReadonlyArray<VersusColumn>
+  textRows?: ReadonlyArray<{ label: string; values: ReadonlyArray<string | null> }>
+  rows?: ReadonlyArray<{ label: string; marks: ReadonlyArray<FactMark> }>
+  footer: { note: string; link?: { label: string; href: string } }
+}
+const { columns, textRows = [], rows = [], footer } = Astro.props
+const [left, right] = columns
+const hasFacts = textRows.length > 0 || rows.length > 0
+const hasUnknown = rows.some((row) => row.marks.includes('unknown'))
+// Two columns get room for short text; three stay narrower so labels still fit.
+const gridTemplateColumns = `minmax(0, 1fr) repeat(${columns.length}, ${columns.length === 2 ? '8.5rem' : '6.75rem'})`
+const tint = (index: number) => columns[index]?.gitcms && gitcmsColumn
+const cell = 'flex items-center justify-center border-t border-neutral-100 px-2 py-3 text-center'
+const label = 'flex items-center border-t border-neutral-100 py-3 pr-3 text-[14.5px] text-neutral-700'
+---
+<div class:list={['overflow-hidden shadow-xl shadow-neutral-900/[0.04]', card]}>
+  <div class="flex items-center justify-between gap-4 border-b border-neutral-100 bg-neutral-50/70 px-6 py-5">
+    {/* Names sit under the marks on narrow screens rather than being cut off. */}
+    <span class="flex min-w-0 flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
+      <LogoTile {...left} />
+      <span class="text-[15px] font-semibold leading-tight text-neutral-900 sm:text-[17px]">{left.name}</span>
+    </span>
+    <span class="shrink-0 rounded-full bg-neutral-200/70 px-2.5 py-0.5 text-[12px] font-semibold text-neutral-500">vs</span>
+    <span class="flex min-w-0 flex-col items-center gap-2 text-center sm:flex-row-reverse sm:gap-3 sm:text-right">
+      <LogoTile {...right} />
+      <span class="text-[15px] font-semibold leading-tight text-neutral-900 sm:text-[17px]">{right.name}</span>
+    </span>
+  </div>
+  {hasFacts && (
+    <div class="grid px-6" style={`grid-template-columns: ${gridTemplateColumns}`}>
+      <span />
+      {columns.map((column, index) => <span class={cn('flex justify-center py-3', tint(index))}><LogoTile {...column} size="sm" /></span>)}
+      {textRows.map((row) => (
+        <>
+          <span class={label}>{row.label}</span>
+          {row.values.map((value, index) => (
+            <span class={cn(cell, 'text-[13px] leading-snug', value ? 'font-medium text-neutral-800' : 'text-neutral-400', tint(index))}>{value ?? 'Not documented'}</span>
+          ))}
+        </>
+      ))}
+      {rows.map((row) => (
+        <>
+          <span class={label}>{row.label}</span>
+          {row.marks.map((mark, index) => (
+            <span class={cn(cell, tint(index))} title={mark === 'unknown' ? 'Not in their docs' : undefined} aria-label={`${columns[index]?.name}: ${mark === 'unknown' ? 'not documented' : mark}`}>
+              {mark === 'yes' && <Check className="size-[18px] text-emerald-600" />}
+              {mark === 'partial' && <span class="text-[15px] font-semibold leading-none text-amber-600">~</span>}
+              {mark === 'no' && <Minus className="size-[18px] text-neutral-300" />}
+              {mark === 'unknown' && <span class="text-[14px] font-medium leading-none text-neutral-300">?</span>}
+            </span>
+          ))}
+        </>
+      ))}
+    </div>
+  )}
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-neutral-100 bg-neutral-50/70 px-6 py-3.5 text-[13.5px] text-[#898989]">
+    <span>{footer.note}{hasUnknown && ' · ? not in their docs'}</span>
+    {footer.link && (
+      <a href={footer.link.href} class="inline-flex items-center gap-1 font-medium text-neutral-900 hover:text-neutral-600">{footer.link.label} <ArrowRight className="size-3.5" /></a>
+    )}
+  </div>
+</div>

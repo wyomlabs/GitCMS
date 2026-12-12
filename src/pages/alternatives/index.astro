@@ -5,7 +5,10 @@ import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import { card } from '@/components/site/styles'
 import { getAlternatives } from '@/lib/content'
+import LogoTile from '@/components/comparison/LogoTile.astro'
+import { competitorLogo, slugFromEntryId } from '@/lib/products'
 const alternatives = await getAlternatives()
+const logos = new Map(await Promise.all(alternatives.map(async (alternative) => [alternative.id, await competitorLogo(slugFromEntryId(alternative.id))] as const)))
 ---
 <MarketingLayout
   title="Alternatives to WordPress and Popular CMSs — GitCMS"
@@ -18,13 +21,14 @@ const alternatives = await getAlternatives()
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {alternatives.map((alternative) => (
         <a href={`/alternatives/${alternative.id.replace(/\.mdx?$/, '')}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
-          <h2 class="text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{alternative.data.competitor} alternatives</h2>
+          <LogoTile name={alternative.data.competitor} logo={logos.get(alternative.id)} size="sm" />
+          <h2 class="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-neutral-900 group-hover:text-neutral-600">{alternative.data.competitor} alternatives</h2>
           <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{alternative.data.description}</p>
           <div class="mt-5 text-[14px] font-medium text-neutral-900">Read guide →</div>
         </a>
       ))}
     </div>
-    <p class="mt-10 text-center text-[14.5px] text-[#898989]">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>.</p>
+    <p class="mt-10 text-center text-[14.5px] text-[#898989]">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
   </Section>
   <CtaBand />
 </MarketingLayout>

@@ -1,7 +1,8 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { defineCollection, reference, z } from 'astro:content'
 import { coverLogoProblem, hueNames } from './lib/blog-cover/palette'
 import { coverSceneNames } from './lib/blog-cover/scene-library'
+import { factKeys, productCategories } from './lib/product-facts'
 
 const dateSchema = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().split('T')[0] : value,
@@ -67,6 +68,49 @@ const alternatives = defineCollection({
     cta: z.string().optional(),
     lastReviewed: dateSchema,
     order: z.number().int().optional(),
+  }),
+})
+
+// One entry per product that comparison tables show, GitCMS included. Facts
+// are checked against the product's own docs and pricing; `checked` dates
+// them and `sources` says where. Tables render every row in `factRows`.
+const factSchema = z.object({ value: z.string().min(1), note: z.string().optional() })
+
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/products' }),
+  schema: z.object({
+    name: z.string(),
+    logo: z.string().superRefine((path, context) => { const problem = coverLogoProblem(path, 'Product logo'); if (problem) context.addIssue({ code: 'custom', message: problem }) }),
+    category: z.enum(productCategories),
+    summary: z.string(),
+    checked: dateSchema,
+    sources: z.array(z.object({ url: z.string().url() })).min(1),
+    facts: z.object(Object.fromEntries(factKeys.map((key) => [key, factSchema])) as Record<(typeof factKeys)[number], typeof factSchema>),
+  }),
+})
+
+// Head-to-head pages for two other products, at `/compare/<a>-vs-<b>/`, with
+// GitCMS as a third table column. The file name must be `<a>-vs-<b>`.
+const pairs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './content/pairs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    products: z.array(reference('products')).length(2),
+    cta: z.string().optional(),
+    lastReviewed: dateSchema,
+  }),
+})
+
+// "Best CMS for <framework>" guides, shown on `/git-based-cms-for-<framework>/`.
+// The file name is the framework's slug in `framework-data.ts`.
+const frameworks = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './content/frameworks' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    options: z.array(reference('products')).min(2),
+    lastReviewed: dateSchema,
   }),
 })
 
@@ -161,6 +205,9 @@ export const collections = {
   changelog,
   comparisons,
   alternatives,
+  products,
+  pairs,
+  frameworks,
   glossary,
   prompts,
   tools,

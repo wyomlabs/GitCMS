@@ -1,0 +1,38 @@
+---
+// The pages each product's facts were checked against, so a reader (or an
+// answer engine) can verify them. Links are nofollow: they cite a source, they
+// don't recommend the product. GitCMS's own facts are our claim, so it has none.
+import { formatDate } from '@/lib/format-date'
+import { GITCMS_PRODUCT_ID } from '@/lib/product-facts'
+import type { Product } from '@/lib/products'
+
+interface Props {
+  products: ReadonlyArray<Product>
+}
+const others = Astro.props.products.filter((product) => product.id !== GITCMS_PRODUCT_ID)
+const label = (url: string) => {
+  const { hostname, pathname } = new URL(url)
+  return `${hostname.replace(/^www\./, '')}${pathname === '/' ? '' : pathname.replace(/\/$/, '')}`
+}
+---
+{others.length > 0 && (
+  <details class="group mx-auto mt-16 max-w-[46rem] rounded-2xl border border-neutral-200 bg-white px-6 py-4 text-[14.5px] text-neutral-600 sm:px-8">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-neutral-900 [&::-webkit-details-marker]:hidden">
+      <span>Sources for these facts</span>
+      <span class="text-neutral-400 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <div class="mt-4 space-y-4 border-t border-neutral-100 pt-4">
+      {others.map((product) => (
+        <div>
+          <p class="font-medium text-neutral-900">{product.data.name}<span class="font-normal text-neutral-400">{` · checked ${formatDate(product.data.checked, 'long')}`}</span></p>
+          <ul class="mt-1.5 space-y-1">
+            {product.data.sources.map((source) => (
+              <li><a href={source.url} rel="nofollow noopener noreferrer" target="_blank" class="break-all text-neutral-600 underline decoration-neutral-300 underline-offset-2 hover:text-neutral-900">{label(source.url)}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="border-t border-neutral-100 pt-4 text-neutral-500">GitCMS's facts are our own claims. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How we compare</a></p>
+    </div>
+  </details>
+)}

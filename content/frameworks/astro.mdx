@@ -1,0 +1,82 @@
+---
+title: 'Astro CMS: 7 Options for Astro Sites, Compared (2027)'
+description: 'Keystatic, TinaCMS, Decap, Sveltia, CloudCannon, Sanity and GitCMS compared for Astro content collections: setup, editing, review, AI agents and price.'
+options:
+  - gitcms
+  - keystatic
+  - sveltia-cms
+  - decap-cms
+  - tinacms
+  - cloudcannon
+  - sanity
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** the right Astro CMS depends on who edits the site after it launches.
+
+- **Only developers, free, inside the app:** Keystatic.
+- **A free `/admin` page for a few editors:** Sveltia CMS, or Decap CMS if you're on Bitbucket or Azure DevOps.
+- **Visual editing on the page, from a vendor that can also host:** CloudCannon.
+- **Content that other apps read too:** Sanity.
+- **Clients, marketers and AI agents running the site week to week:** GitCMS.
+
+## How Astro sites hold content, and why it narrows the choice
+
+Most Astro sites keep their words in [content collections](/glossary/content-collections/): Markdown, MDX, JSON or YAML files that a loader in `src/content.config.ts` reads and a schema validates at build time. That gives you two kinds of Astro CMS:
+
+- **A Git-based CMS** edits those same files and commits them, so your collections, your schema and your build stay as they are.
+- **A headless CMS** like Sanity moves content into its own database, and your Astro site fetches it at build time instead of reading files.
+
+Three Astro details decide whether a CMS fits in practice:
+
+- **The schema is strict, which is good.** If your schema expects `pubDate` and the CMS writes `date`, the build fails before anything ships. Match the CMS's field names to your schema when you set it up.
+- **Images can go to two places.** Astro optimizes images that entries reference through the `image()` schema helper, from files next to your source. Files in `public/` are served as they are. Check where each CMS's media library writes, and whether your schema expects `image()`.
+- **MDX components are easy to break.** If posts use components like `<Callout>`, check that saving an entry in the CMS keeps them intact.
+
+One more thing if an agent built your site: coding agents often hardcode page copy inside `.astro` components. Move editable text into a collection first, or no CMS can reach it.
+
+## Astro CMS options compared
+
+<FactsTable />
+
+## The options, by who edits your Astro site
+
+### Keystatic: developers, inside the Astro app
+
+Keystatic runs as part of your Astro project: you define the schema in TypeScript, and its admin pages are routes in your own app. It saves to the local filesystem while you develop and to GitHub in production. Keystatic Cloud, from $10 a month, lets editors sign in without a GitHub account.
+
+The trade-off is that the CMS becomes code you maintain in the app. It only connects to GitHub, MDX components have to be declared in its schema, and its docs don't describe an approval step or scheduled publishing.
+
+### Sveltia CMS and Decap CMS: a free `/admin` page
+
+Both are a single static page in your site, configured with one `config.yml` file, and both are free under MIT. Pick **Sveltia CMS** on GitHub, GitLab, Gitea or Forgejo, especially for multilingual sites. Pick **Decap CMS** on Bitbucket or Azure DevOps, or if you'd rather pay for Decap Turbo's hosted sign-in than deploy Sveltia's Additions service. See [Decap CMS vs Sveltia CMS](/compare/decap-cms-vs-sveltia-cms/) for the details.
+
+The trade-off: editors fill in form fields rather than writing in a document, and you maintain the `/admin` page and its sign-in.
+
+### TinaCMS: visual editing, with a React caveat
+
+TinaCMS adds an `/admin` route to your site and edits the files in your repository, with TinaCloud or a self-hosted backend indexing them. Its live visual editing works on pages rendered with React. Plain `.astro` pages get its form editor instead. It's free for two users, and the Team plan is $290 a year per project, which includes its editorial workflow.
+
+### CloudCannon: visual editing and hosting from one vendor
+
+CloudCannon edits the files in your repository on GitHub, GitLab or Bitbucket, offers visual editing on your rendered pages, and can build and host the site too. It starts at $49 a month, billed yearly, with no free plan. Choose it when you want one vendor for editing and hosting, and the budget fits.
+
+### Sanity: when content outlives the website
+
+Sanity stores content in its own hosted database, and your Astro site fetches it at build time. That's the right shape when the same content feeds an app or several sites, and Sanity's official MCP server lets AI agents edit it. It's free for up to 20 seats, and Growth is $15 per seat a month.
+
+The trade-off is a second source of truth: content leaves your repository, so your Git history and your coding agent no longer see it.
+
+### GitCMS: for clients and agents after launch
+
+GitCMS reads your content collections as they are: the `create-gitcms` command finds your collections and frontmatter and commits a small `.gitcms` folder, and nothing else changes in your Astro project. It's a hosted app, so there's no `/admin` page to maintain. Clients edit in a document-style editor, changes can wait for [review before publish](/docs/features/editorial-workflow/), you can schedule what goes live, and Search Console data sits beside each page. ChatGPT, Claude and other MCP agents draft changes, and a person confirms what's published.
+
+The trade-offs: GitCMS only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan.
+
+## A checklist before you pick an Astro CMS
+
+1. **Save one entry from every collection** and read the commit diff. Field names and frontmatter formatting should match what your schema expects.
+2. **Upload an image** and check where it lands, `public/` or next to your content, and that it renders.
+3. **Open a post with MDX components**, change one sentence, save, and check that the components survive.
+4. **Invite the real editor**, not yourself, and see whether they need a GitHub account to sign in.
+5. **Price it for a year at your real team size**, including seats for clients and reviewers.
