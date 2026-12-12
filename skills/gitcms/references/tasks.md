@@ -72,7 +72,7 @@ gitcms task submit tasks/12
 
 - `check` reports search and sharing problems of an entry, and checks the draft preview when there is one. Fix errors and warnings that concern your change.
 - `submit` needs a draft: push your commits first. A task still at `idea` can't be submitted.
-- After `submit`, tell the person it is ready for review. Publishing and scheduling are theirs.
+- After `submit`, tell the person it is ready for review. Publish or schedule only when they agree: `task publish` and `task schedule` without `--confirm` are a dry run to show them first.
 
 ## Rename, copy or drop
 

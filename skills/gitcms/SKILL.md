@@ -123,7 +123,14 @@ gitcms check tasks/12/content/blog/spring-launch.md
 gitcms task submit tasks/12
 ```
 
-**Never publish or schedule.** People do that in GitCMS. Don't merge the draft branch or its pull request either: that publishes.
+**Publish or schedule only when the person agrees.** Without `--confirm`, these change nothing: they show what would go live, the review state and any check warnings, and end with the command to run.
+
+```bash
+gitcms task publish tasks/12
+gitcms task schedule tasks/12 2027-03-15T09:00:00+01:00
+```
+
+Show the person what it printed. Run the command it ends with (it carries `--confirm <version>`) only once they agree, or if they have already told you that you may publish without asking. If the draft changes in between, run the dry run again. Never merge the draft branch or its pull request: that publishes outside GitCMS.
 
 On a plan without agent changes, commands that change things (`task new`, `task plan`, `task submit` and the like) are refused: tell the person what the refusal says instead of retrying.
 
