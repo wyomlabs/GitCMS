@@ -13,6 +13,10 @@ const wideBlock = 'not-prose wide-block'
 
 /* ─── Verdict Cards ─── */
 
+// Bullets here, in Tradeoffs and in pick lists hang their marker in the left
+// padding. A flex <li> would make each inline code span or link its own flex
+// item: spaced apart, and unable to wrap as one line of text.
+
 function VerdictCard({
   title,
   children,
@@ -41,7 +45,7 @@ function VerdictCard({
       </p>
       <div
         className={cn(
-          'mt-3 text-base leading-relaxed [&>ul]:mt-2.5 [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:flex [&_li]:items-start [&_li]:gap-2 [&_li]:before:content-["→"]',
+          'mt-3 text-base leading-relaxed [&>ul]:mt-2.5 [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:content-["→"]',
           variant === 'gitcms'
             ? '[&_li]:before:text-neutral-500'
             : '[&_li]:before:text-neutral-400',
@@ -287,7 +291,7 @@ export function Tradeoffs({ children }: { children: ReactNode }) {
       <p className="text-[22px] font-semibold tracking-[-0.02em] text-neutral-900">
         Honest tradeoffs
       </p>
-      <div className={cn('mt-4 text-base leading-relaxed text-neutral-700', "[&>p]:mt-3.5 [&>p:first-child]:mt-0 [&>ul]:mt-3.5 [&>ul]:list-none [&>ul]:space-y-2.5 [&>ul]:pl-0 [&_li]:flex [&_li]:items-baseline [&_li]:gap-2.5 [&_li]:before:shrink-0 [&_li]:before:text-[#E9720F] [&_li]:before:content-['△']")}>
+      <div className={cn('mt-4 text-base leading-relaxed text-neutral-700', "[&>p]:mt-3.5 [&>p:first-child]:mt-0 [&>ul]:mt-3.5 [&>ul]:list-none [&>ul]:space-y-2.5 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:text-[#E9720F] [&_li]:before:content-['△']")}>
         {children}
       </div>
     </div>
@@ -425,7 +429,7 @@ function PickList({ title, tone, children }: { title: string; tone: 'strength' |
       <p className="text-[15px] font-semibold text-neutral-900">{title}</p>
       <div
         className={cn(
-          'mt-3 text-[15px] leading-snug [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:flex [&_li]:items-baseline [&_li]:gap-2 [&_li]:before:shrink-0',
+          'mt-3 text-[15px] leading-snug [&>ul]:list-none [&>ul]:space-y-2 [&>ul]:pl-0 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:left-0',
           tone === 'strength'
             ? "[&_li]:before:text-emerald-600 [&_li]:before:content-['✓']"
             : "[&_li]:before:text-neutral-400 [&_li]:before:content-['–']",
