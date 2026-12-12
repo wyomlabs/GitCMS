@@ -8,6 +8,8 @@ sources:
   - url: https://cloudcannon.com/pricing/
   - url: https://cloudcannon.com/ai-llm-cms/
   - url: https://cloudcannon.com/documentation/
+  - url: https://cloudcannon.com/documentation/developer-articles/introduction-to-publishing/
+  - url: https://cloudcannon.com/documentation/developer-articles/snippets-using-mdx-components/
 facts:
   storage:
     value: Files in your Git repo
@@ -22,18 +24,19 @@ facts:
     value: Visual editing on your pages
     note: Plus form and content editors
   mdx:
-    value: unknown
+    value: partial
+    note: Components must be configured as snippets
   dataFiles:
     value: 'yes'
     note: Data editor for YAML and JSON files
   i18n:
     value: partial
-    note: Translation workflows on higher plans
+    note: Geolocation and translation workflows on Standard
   nonGitUsers:
     value: 'yes'
   review:
     value: partial
-    note: Branch publishing on the Team plan
+    note: Publish branches on Standard; site branching on Team
   comments:
     value: unknown
   scheduling:

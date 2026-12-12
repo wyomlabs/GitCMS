@@ -1,0 +1,98 @@
+---
+title: 'Sanity vs Contentful (2027): Per-Seat Pricing or a Platform'
+description: 'Sanity charges per editor and lets developers shape the editor in code. Contentful sells a flat-priced hosted platform. When each is right, and how to move.'
+products:
+  - sanity
+  - contentful
+cta: 'If your content only feeds one website, keep it as files in that site’s repo: a visual editor for your team, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Sanity** if developers want to shape the editing app in code and you'd rather pay per editor as the team grows. Pick **Contentful** if you want a finished hosted platform your marketing team works in from day one, and the jump from its Free plan to $300 a month is a cost you can plan for.
+
+Sanity vs Contentful is a choice between two hosted headless CMSs that look alike from a distance. Both store your content in their own cloud, deliver it over APIs to any website or app, keep rich text as structured JSON rather than HTML, and now ship official MCP servers for AI agents. The differences are how you pay, who controls the editor, and how much of the platform you get before the next price tier.
+
+## Sanity vs Contentful at a glance
+
+We make GitCMS, a different kind of tool, and put it in the third column so you can see where a repo-based option lands on the same questions.
+
+<FactsTable />
+
+## How Sanity and Contentful differ
+
+### Pricing: per seat against a flat tier
+
+Sanity's Free plan includes 20 seats. Its Growth plan is $15 per seat a month, up to 50 seats, and viewers don't take a paid seat. Ten editors on Growth cost $150 a month; twenty cost $300.
+
+Contentful's Free plan covers 10 users, 2 locales, one space with 25 content types and 10,000 records, and a hard cap of 100,000 API calls a month. The next step is Lite at $300 a month for 20 users and 3 locales. Workflows aren't in Lite's included space: they come with a Lite Space add-on at $850 a month on top.
+
+Sanity grows in small steps; Contentful's expensive moment is when you need approval workflows.
+
+### Who owns the editor
+
+Sanity Studio, the editing app, is open source under MIT. You define your content types in code and can customize the Studio's interface, then run it on Sanity's hosting or your own. The content itself still lives in Sanity's hosted Content Lake.
+
+Contentful's editing app is hosted and proprietary; only its field editors are open source. That suits teams who want the vendor to own the editing experience, and gives developers less to change about it.
+
+### Rich text: Portable Text and Contentful Rich Text
+
+Sanity stores rich text as Portable Text, arrays of typed blocks, and publishes renderers for React, Vue, Svelte, Astro and more. Contentful's Rich Text field returns a JSON tree of nodes, with a React renderer and resolvers for linked entries. Contentful also offers plain Markdown fields.
+
+In both, rich text is a format your frontend has to render. That's portable between channels, and it's work to convert if you ever leave.
+
+### Visual editing and previews
+
+Sanity's visual editing shows drafts on your real site inside the Studio, with click-to-edit overlays and drag-and-drop page building; its pricing page lists it on every plan. It has quickstarts for Next.js, Astro, SvelteKit and Nuxt.
+
+Contentful's live preview has an inspector mode: click "Edit" beside a block in the preview and you land on the field that produced it. Fields need tagging, by hand or automatically through Content Source Maps where your plan includes them.
+
+### AI agents and ownership
+
+Both have hosted MCP servers. Sanity's saves agent edits to drafts or releases, never straight to published content, and has a separate publish tool. Contentful's can create, update and publish entries, and its remote server lets admins set each environment to read-only or read and write.
+
+One more fact for long-term buyers: Salesforce completed its acquisition of Contentful on September 1, 2026, and plans to integrate it across its Customer 360 products.
+
+## When Sanity is the better choice
+
+- **Developers want to customize the editor**, not just the content model, and keep that config in code.
+- **Your team is small or growing slowly.** Per-seat billing from $15 beats a $300 tier until you reach 20 editors.
+- **You want visual editing on the base plan**, with click-to-edit on your own frontend.
+
+## When Contentful is the better choice
+
+- **You want a hosted platform that needs no editor code**, run by the vendor end to end.
+- **Your company already runs on Salesforce**, and Contentful becoming part of it is a plus rather than a risk.
+- **You prefer a predictable monthly bill** at around 20 users to a bill that moves with every seat.
+
+## Switching from Contentful to Sanity
+
+1. **Audit the model first.** Decide which content types and locales not to carry over.
+2. **Run Sanity's official `contentful-to-sanity` tool.** It reads your Contentful space, generates Sanity schemas and writes a dataset file you import with Sanity's CLI.
+3. **Check rich text and references by hand.** Open a sample of entries in the Studio and compare them against Contentful.
+4. **Rewrite the frontend's data layer.** Queries, rich text rendering and previews all change, and this is usually the largest part of the work.
+
+The frontend rewrite grows with the number of templates that fetch content.
+
+## Where GitCMS fits
+
+Plainly: if your content feeds several channels at once, like a website, mobile apps and in-store screens, a headless CMS such as Sanity or Contentful is the right call, and GitCMS isn't. It doesn't serve content over an API to other apps.
+
+GitCMS is for one coded website, whose content is files in its own repository: clients, marketers and AI agents running the site after launch. It's a hosted editor with [review before publish](/docs/features/editorial-workflow/), scheduling, search data beside each page, and an MCP server where agents draft and a person confirms publishing. Its trade-offs: GitHub only, not open source, and paid per site after the Preview plan. More detail in [GitCMS vs Sanity](/compare/gitcms-vs-sanity/) and [GitCMS vs Contentful](/compare/gitcms-vs-contentful/).
+
+## FAQ
+
+### Is Sanity cheaper than Contentful?
+
+For most teams under 20 editors, yes. Sanity's Free plan includes 20 seats and Growth is $15 per seat a month; Contentful's paid plan starts at $300 a month.
+
+### Can I self-host Sanity or Contentful?
+
+You can host Sanity Studio yourself, but your content stays in Sanity's hosted Content Lake. Contentful is hosted only.
+
+### What is Portable Text?
+
+Sanity's rich text format: JSON arrays of blocks your frontend renders with a serializer such as `@portabletext/react`. Contentful's Rich Text uses its own JSON structure, so the two aren't interchangeable.
+
+### Do Sanity and Contentful work with AI agents?
+
+Yes. Both run official MCP servers where agents create and edit content. Sanity's writes go to drafts first; Contentful's can be set to read-only per environment.

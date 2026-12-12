@@ -53,9 +53,9 @@ Both are a single static page in your site, configured with one `config.yml` fil
 
 The trade-off: editors fill in form fields rather than writing in a document, and you maintain the `/admin` page and its sign-in.
 
-### TinaCMS: visual editing, with a React caveat
+### TinaCMS: live visual editing on your pages
 
-TinaCMS adds an `/admin` route to your site and edits the files in your repository, with TinaCloud or a self-hosted backend indexing them. Its live visual editing works on pages rendered with React. Plain `.astro` pages get its form editor instead. It's free for two users, and the Team plan is $290 a year per project, which includes its editorial workflow.
+TinaCMS adds an `/admin` route to your site and edits the files in your repository, with TinaCloud or a self-hosted backend indexing them. Its live visual editing works on Astro pages through Tina's Astro integration, without React in your page tree, as well as on pages rendered with React. It's free for two users, and the Team plan is $290 a year per project, which includes its editorial workflow. Its MCP server is still on Tina's roadmap.
 
 ### CloudCannon: visual editing and hosting from one vendor
 

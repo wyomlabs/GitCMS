@@ -42,7 +42,7 @@ facts:
     value: "unknown"
   mcp:
     value: "yes"
-    note: "Framer MCP, in preview"
+    note: "Official Framer MCP edits the canvas and CMS"
   searchData:
     value: "unknown"
   price:

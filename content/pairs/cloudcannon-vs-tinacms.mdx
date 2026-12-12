@@ -1,0 +1,85 @@
+---
+title: 'CloudCannon vs TinaCMS (2027): Hosted Visual or Open Source'
+description: 'CloudCannon and TinaCMS both edit on the rendered page. CloudCannon is hosted, paid and works with any generator; TinaCMS is open source, for React and Astro.'
+products:
+  - cloudcannon
+  - tinacms
+cta: 'Files stay in your repo, nothing is added to your site: a hosted editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **CloudCannon** if you want visual editing on any static site generator, Hugo, Jekyll and Eleventy included, on GitHub, GitLab or Bitbucket, and you're happy to pay for a hosted service. Pick **TinaCMS** if your site is React or Astro on GitHub and you want an open-source editor with a free plan for 2 users.
+
+CloudCannon vs TinaCMS is the comparison for teams who've decided editors should work on the page itself, not in a form. Both commit content to your Git repository, and both show editors the rendered page as they edit. They get there differently, and that decides which sites each one fits, who runs it, and what it costs.
+
+## CloudCannon vs TinaCMS at a glance
+
+Because we build GitCMS, we've added it as the third column: it skips on-page editing in favour of a document editor that needs no changes to your site.
+
+<FactsTable />
+
+## How CloudCannon and TinaCMS differ
+
+### How visual editing is wired
+
+CloudCannon builds your site and opens the output in its Visual Editor. You mark what's editable with HTML attributes, such as `data-editable="text"` on a heading, or with web components, on any page your generator outputs as HTML. Because it works on the built HTML, it doesn't care which generator made it. CloudCannon configures editing out of the box for Jekyll, Eleventy and Hugo.
+
+TinaCMS wires editing into your page code. On React pages, the `useTina` hook re-renders the page with the editor's data. On Astro, Tina's `@tinacms/astro` integration refetches each editable region from an on-demand route, without React in your pages. Other generators, Hugo included, get TinaCMS's form editor and no visual editing.
+
+### Hosted product, or open source
+
+CloudCannon is a hosted app and isn't open source. It can also build and host your site, or edit a site hosted elsewhere: its docs show it pushing commits to the repo while Netlify builds and deploys.
+
+TinaCMS is open source under Apache-2.0. Its editor needs a backend in production: TinaCloud, which indexes your content and serves it over GraphQL, or a self-hosted backend with your own auth, database and Git provider. Tina's FAQ says self-hosted setups lose Git-backed media, runtime branch switching and search.
+
+### Git hosts
+
+CloudCannon connects to GitHub, GitLab and Bitbucket. TinaCloud connects to GitHub, including GitHub Enterprise on-premise; the self-hosted backend ships a GitHub provider and leaves others to a provider you write. If you're not on GitHub, TinaCMS is hard work.
+
+### Price and how it scales
+
+CloudCannon has no free plan; you start with a 21-day trial. **Standard** is $49 a month billed yearly ($55 month to month) with 3 users and unlimited sites, plus $10 a month per extra user. **Team** is $300 a month billed yearly ($350 month to month) with 15 users and adds branching workflows, where editors create and merge branches inside CloudCannon.
+
+TinaCMS is free for 2 users per project. **Team** is $24 per project per month billed yearly ($290 a year), or $29 month to month, with 3 users included and up to 10, and adds the editorial workflow: branches, automatic pull requests and protected branches.
+
+The units differ. CloudCannon charges per organization with unlimited sites, so an agency with many client sites pays once. TinaCMS charges per project, so a single site is cheaper and costs grow with each site you add.
+
+### What neither does yet
+
+Neither ships an MCP server that edits content. CloudCannon offers skills for coding agents; TinaCMS lists an MCP server as coming soon. CloudCannon schedules builds rather than individual entries, and TinaCMS's docs we checked don't cover scheduled publishing.
+
+## When CloudCannon is the better choice
+
+- Your site is built with **Hugo, Jekyll, Eleventy** or another generator TinaCMS's visual editing doesn't reach.
+- Your repository is on **GitLab or Bitbucket**.
+- You're an **agency running many client sites** and want one bill with unlimited sites, plus optional hosting in the same place.
+
+## When TinaCMS is the better choice
+
+- Your site is **React or Astro on GitHub**, so visual editing works where you already are.
+- You want **open source** and the option to self-host the backend.
+- You're running **one or a few sites** with a small team, where the free plan or a per-project Team plan costs less than CloudCannon's minimum.
+
+## Where GitCMS fits
+
+CloudCannon and TinaCMS both bet on editing the rendered page, and both need setup in your site to make it work: editable regions in your templates, or Tina's schema and hooks in your pages. GitCMS takes a different bet for clients, marketers and AI agents running a code site after launch. It's a hosted app that adds nothing to your site's code, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+The trade-offs: GitCMS only connects to GitHub today, it isn't open source, it doesn't edit on the rendered page, and it's a paid service per site once you leave the Preview plan. See [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
+
+## FAQ
+
+### Is TinaCMS a free alternative to CloudCannon?
+
+For React or Astro sites on GitHub, largely yes: TinaCMS is open source and free for 2 users on TinaCloud. For Hugo, Jekyll or Eleventy sites it isn't a like-for-like swap, because TinaCMS's visual editing doesn't cover them.
+
+### Does CloudCannon have a free plan?
+
+No. CloudCannon offers a 21-day trial on its Standard and Team plans, and Standard starts at $49 a month billed yearly.
+
+### Which has better visual editing, CloudCannon or TinaCMS?
+
+CloudCannon's works on any generator's HTML output through editable regions. TinaCMS's is tied to your React or Astro components, which suits component-heavy sites and leaves other generators with forms.
+
+### Can AI agents edit content in CloudCannon or TinaCMS?
+
+Not over MCP. CloudCannon offers skills that help coding agents work in your repository, and TinaCMS lists an MCP server as coming soon.

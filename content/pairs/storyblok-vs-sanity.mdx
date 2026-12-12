@@ -1,0 +1,85 @@
+---
+title: 'Storyblok vs Sanity (2027): Visual Pages or Custom Studio'
+description: 'Storyblok is built around a visual editor where marketers assemble pages from blocks. Sanity is a customizable Studio for structured content. How to choose.'
+products:
+  - storyblok
+  - sanity
+cta: 'If the content is for one coded website, keep it as files in the repo: a visual editor for marketers, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Storyblok** if marketers will build and rearrange pages themselves and you want that visual editor working out of the box, with a review workflow on every plan. Pick **Sanity** if developers will shape a custom editing app around structured content that many pages or channels reuse, and you want 20 seats before paying anything.
+
+Storyblok vs Sanity comes down to what editors look at all day. Both are hosted headless CMSs: content lives in the vendor's cloud and reaches your frontend over an API, both support localized content, and both have official MCP servers for AI agents. Storyblok starts from the page, built out of nested blocks you click on in a live preview. Sanity starts from the document, a structured record you model in code, with visual editing added on top.
+
+## Storyblok vs Sanity at a glance
+
+We build GitCMS and added it as a third column: it keeps content as files in your repository instead of a hosted database.
+
+<FactsTable />
+
+## How Storyblok and Sanity differ
+
+### Page-first against content-first
+
+Storyblok's content model is blocks. A page's body is a list of components, each with its own fields, and the Visual Editor lets editors click any element in the preview to open its block, and the reverse works too. A small script, the Storyblok Bridge, connects your site to the editor.
+
+Sanity models content as documents and references, defined in code in the open-source Studio. Its visual editing adds click-to-edit overlays and drag-and-drop page building on your live frontend, on every plan. It's capable, but it's a layer you wire into the Studio, where Storyblok's whole product is organized around it.
+
+If the same product or author record appears in many places, Sanity's model fits better. If most work is landing pages built by marketers, Storyblok's does.
+
+### Seats and price steps
+
+Storyblok's Starter plan is free with one seat (two at most). Growth is $99 a month billed monthly, or $90.75 a month billed yearly, with 5 seats and up to 10 at $15 per extra seat. Growth Plus is $349 a month with 15 seats. Above that, pricing is custom.
+
+Sanity's Free plan includes 20 seats, and viewers don't take a paid seat. Growth is $15 per seat a month, up to 50 seats.
+
+For a team of five, Storyblok Growth costs $99 a month and Sanity Growth $75. A team that fits Sanity's Free plan may pay nothing at all, while Storyblok's free plan fits one editor.
+
+### Review, scheduling and releases
+
+Storyblok includes a default workflow on every plan: Drafting, Reviewing and Ready to Publish, and only stories in the last stage can be published. Custom workflows start on Premium. Scheduling is limited: none on Starter, 2 scheduled stories on Growth and Growth Plus, and releases on Premium and up.
+
+Sanity has drafts on every plan. Growth adds scheduled drafts, comments and tasks; content releases are an add-on on Growth and included on Enterprise. Its pricing page doesn't list an approval workflow on any plan.
+
+### Locales and AI agents
+
+Storyblok's Starter and Growth plans include 2 locales, Growth can add more, and Growth Plus includes 10. Sanity supports localized content too.
+
+Both run hosted MCP servers. Storyblok's gives agents full create, update and publish access to stories and assets, with destructive operations behind a separate mode. Sanity's writes to drafts or releases and publishes through a separate tool.
+
+## When Storyblok is the better choice
+
+- **Marketers build pages from components** and want to see the page while they do it.
+- **You need a review step on a free or low plan**, with publishing only after Ready to Publish.
+- **Developers want less editor code to maintain.** Storyblok's editor is configured, not built.
+
+## When Sanity is the better choice
+
+- **Content is reused across pages and channels**, and documents with references model it better than page blocks.
+- **Your team is more than one or two editors** and the budget is tight: Sanity's Free plan covers 20 seats.
+- **Developers want to customize the editing app itself** in code.
+
+## Where GitCMS fits
+
+If content from one model feeds a website, apps and other channels, choose Storyblok or Sanity. GitCMS doesn't deliver content over an API to other apps, so it isn't the right call there.
+
+GitCMS is for one coded website whose content is files in its repo, run by clients, marketers and AI agents after launch. It's a hosted editor with [review before publish](/docs/features/editorial-workflow/), scheduling, Search Console and Bing data beside each page, and an MCP server where agents draft and a person confirms publishing. The trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs Storyblok](/compare/gitcms-vs-storyblok/) and [GitCMS vs Sanity](/compare/gitcms-vs-sanity/).
+
+## FAQ
+
+### Is Storyblok or Sanity better for marketers?
+
+Storyblok, if marketers assemble pages themselves: its visual editor is the center of the product. Sanity's visual editing also gives click-to-edit on your site, but its editor is built around structured documents that developers model.
+
+### Which is cheaper, Storyblok or Sanity?
+
+For most small teams, Sanity. Its Free plan includes 20 seats and Growth is $15 per seat a month. Storyblok's free plan has one seat and Growth starts at $99 a month for 5 seats.
+
+### Does Storyblok have approval workflows?
+
+Yes. Every plan includes a default workflow with Drafting, Reviewing and Ready to Publish stages. Custom workflows need Premium or Elite.
+
+### Can AI agents publish in Storyblok and Sanity?
+
+Both official MCP servers can publish. Storyblok's offers full create, update and publish access; Sanity's saves edits as drafts or release versions and publishes through a separate tool.

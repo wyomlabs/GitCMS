@@ -1,0 +1,83 @@
+---
+title: 'CloudCannon vs Keystatic (2027): Hosted Visual or In-App'
+description: 'CloudCannon is a paid hosted CMS that edits on your rendered pages. Keystatic is a free MIT editor that runs inside your Astro, Next.js or Remix app. Pick one.'
+products:
+  - cloudcannon
+  - keystatic
+cta: 'Content stays in your repo, nothing gets added to your app, and clients, marketers and agents get review before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Keystatic** if your site is Astro, Next.js or Remix, a developer owns it, and editors are fine with a typed form editor that lives inside the app. It's free under MIT. Pick **CloudCannon** if non-technical editors need to change pages by clicking on them, your site uses another generator or Git host, and a paid vendor that can also build and host is a plus.
+
+CloudCannon vs Keystatic is really a question about where the editor lives. Both save Markdown, YAML and JSON as files in your repository. Keystatic is a library: you install it, define the schema in TypeScript, and its admin routes ship inside your own app. CloudCannon is an outside service: it reads your repository, builds the site, and gives editors an app on its own domain. That one difference drives the price, the editing experience and who maintains what.
+
+## CloudCannon vs Keystatic at a glance
+
+We make GitCMS, which is why there's a third column: it's a hosted editor too, but one that doesn't build or host your site.
+
+<FactsTable />
+
+## How CloudCannon and Keystatic differ
+
+### Visual editing versus a typed form
+
+CloudCannon's Visual Editor shows the built page and lets editors change text, images and lists in place, inside editable regions your developer marks up in templates. Fields that don't appear on the page open in a panel.
+
+Keystatic's editor is form fields with a rich text editor, generated from a schema you write in TypeScript. Developers like that: the content model is code, checked by the compiler, reviewed in pull requests. Editors get a clean form, but not the page they're changing.
+
+### Framework fit
+
+Keystatic runs inside Astro, Next.js or Remix projects, so the framework decides for you. On Hugo, Eleventy, Jekyll or another static site generator, it isn't an option.
+
+CloudCannon isn't tied to one framework. Its docs pick a static site generator from a list, with a Custom option for anything else, and cover Hugo shortcodes, Eleventy shortcodes and Docusaurus components in the editor.
+
+### MDX components
+
+Keystatic edits MDX, but each component has to be declared in the schema before editors can use it. CloudCannon handles MDX components as "snippets", also configured one by one; an unconfigured component shows up as an unknown block editors can move or delete but not edit. Either way, a developer describes every component once.
+
+### What you pay and what you run
+
+Keystatic is free. If editors shouldn't need GitHub accounts, Keystatic Cloud handles sign-in: free for up to three users per team, Pro from $10 a month per team with $5 for each user past three. The repository still has to be on GitHub. Your hosting is whatever you already use.
+
+CloudCannon has no free plan, just a 21-day trial. Standard is $49 a month billed yearly ($55 monthly) for three users, and Team is $300 a month billed yearly for 15 users. Both include hosting with bandwidth and custom domains, unlimited sites, and GitHub, GitLab or Bitbucket. You can also keep your own host and let CloudCannon only edit.
+
+### Review before publish
+
+Keystatic supports branches, but its docs show no approval step. CloudCannon's Team plan adds branching workflows: editors work on a branched site, publishing opens a pull request, and the review happens on your Git host before it merges.
+
+## When CloudCannon is the better choice
+
+- Editors are **clients or marketers** who need to see the page while they change it.
+- The site is built with **Hugo, Eleventy, Jekyll** or another generator Keystatic doesn't run in, or the repository is on **GitLab or Bitbucket**.
+- You want the vendor to **build and host** too, with domains and visitor passwords in the same place.
+
+## When Keystatic is the better choice
+
+- The site is **Astro, Next.js or Remix**, and you'd rather the content schema be TypeScript in the same repo than config in a vendor's app.
+- The budget is **zero or close to it**: free, MIT, and Keystatic Cloud's free tier covers three editors.
+- You want to **keep your current host** and add no outside service to the build at all.
+
+## Where GitCMS fits
+
+When the people editing after launch are clients, marketers and AI agents, GitCMS is the other path. It's a hosted app that edits your repository's files, so nothing is added to your app and nothing changes about your hosting. It brings a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+It doesn't edit on the rendered page like CloudCannon, and like Keystatic it only connects to GitHub. It isn't open source, and it's a paid service per site after the Preview plan. If that's acceptable, see [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/).
+
+## FAQ
+
+### Is Keystatic free?
+
+Yes. Keystatic is MIT-licensed. Keystatic Cloud, its hosted sign-in, is free for up to three users per team, and Pro starts at $10 a month per team.
+
+### Does Keystatic work with Hugo or Eleventy?
+
+No. Keystatic runs inside Astro, Next.js or Remix projects. CloudCannon works with Hugo, Eleventy, Jekyll and other static site generators.
+
+### Do Keystatic editors need a GitHub account?
+
+In GitHub mode, yes. With Keystatic Cloud, team members can edit without one, though the project is still linked to a GitHub repository.
+
+### Does CloudCannon have an MCP server for AI agents?
+
+No. CloudCannon offers skills for coding agents, and Keystatic's docs show no MCP server either. With both, a coding agent can still edit the files in your repository directly.

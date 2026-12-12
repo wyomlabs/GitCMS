@@ -1,0 +1,87 @@
+---
+title: 'Keystatic vs Pages CMS (2027): In Your Code or Hosted'
+description: 'Keystatic puts a TypeScript-configured editor inside your Astro, Next.js or Remix app. Pages CMS is a hosted editor for any file-based GitHub site. Which fits?'
+products:
+  - keystatic
+  - pages-cms
+cta: 'A hosted editor that adds review before publish, so clients and AI agents propose changes and a person decides what goes live.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** use **Keystatic** if you're a developer on Astro, Next.js or Remix who wants the content model typed in TypeScript and shipped with your app. Use **Pages CMS** if you want to hand a GitHub site to clients without touching its code: it's a hosted editor, invites go out by email, and it works with any site that reads content from files.
+
+Keystatic vs Pages CMS is an unusual pairing because the two agree on more than most. Both are MIT-licensed, both work with GitHub repositories only, and both save content as files with no database. They disagree on where the editor belongs: Keystatic puts it in your code, Pages CMS keeps it out.
+
+## Keystatic vs Pages CMS at a glance
+
+We make GitCMS, a hosted editor like Pages CMS, so we added it as a third column to show what review before publish and search data add to the picture.
+
+<FactsTable />
+
+## How Keystatic and Pages CMS differ
+
+### Code in your app, or a config file in your repo
+
+Keystatic is a package. You install it into an Astro, Next.js or Remix project, write the schema in `keystatic.config.ts`, and the editor appears at `/keystatic` in your app. Its docs say it needs server-side code, so your host has to run Node.js.
+
+Pages CMS reads a `.pages.yml` at the root of the repository and changes only content files. Its docs name Astro, Hugo, Jekyll, Eleventy, Next.js, Nuxt, SvelteKit and Docusaurus among the sites it supports, and your build and hosting stay as they were. It can even generate a first config from your repository with AI.
+
+If you'd describe your content model as part of your application, Keystatic fits that. If you'd describe it as settings on top of a finished site, Pages CMS does.
+
+### Who can sign in
+
+Pages CMS lets anyone with write access invite collaborators by email on the Free plan. Invitees don't need a GitHub account or access to the repository. Pro adds custom roles and permissions per collection, file and media folder.
+
+Keystatic's GitHub mode signs editors in through a GitHub App, and each needs write access to the repository. For editors without GitHub accounts you add **Keystatic Cloud**, which is free for up to 3 users per team. Pro starts at $10 a month, plus $5 a month for each user beyond 3.
+
+### Branches and saving
+
+Neither has a review step in its docs. In Pages CMS each save is a commit to the branch you're editing, usually `main`, and Pro's branch permissions limit which branches collaborators can touch. In Keystatic, editors pick or create a branch from a dropdown in the admin UI, which `branchPrefix` can restrict. That makes "edit on a branch, open a pull request on GitHub" a workable habit for developers, though it's a habit, not a gate.
+
+### Rich content and AI agents
+
+Keystatic's MDX field lets content use components you declare in the schema. Pages CMS doesn't do MDX; its rich text field saves Markdown or HTML.
+
+Pages CMS goes further with agents: hosted Pages CMS runs an MCP server where Claude, ChatGPT or Cursor can create and update entries and upload media, and those writes become commits on the selected branch as soon as they succeed. Keystatic's docs don't mention an MCP server.
+
+### Price
+
+Both are free to start. Keystatic costs your hosting, plus Keystatic Cloud if you need more than 3 users on a team. Pages CMS Pro costs $24 per project a month billed yearly, or $29 billed monthly, for roles, branch permissions, cloud storage for media and higher API and MCP allowances. Self-hosting Pages CMS is free, but those Pro features and the MCP server are hosted only.
+
+## When Keystatic is the better choice
+
+- You're a developer on **Astro, Next.js or Remix**, deployed to a host that runs Node.js.
+- You want the schema **typed, autocompleted and changed in the same commit** as your components.
+- Your content uses **MDX components**.
+- Editors **work on branches** and you review their pull requests on GitHub.
+
+## When Pages CMS is the better choice
+
+- The site is **built and finished**, maybe in Hugo or Jekyll, and you want editing without new app code.
+- Clients should **sign in by email** with no GitHub account, and you have more than 3 of them.
+- You want **AI assistants editing through MCP**.
+- You need **roles and per-collection permissions** without building them.
+
+## Where GitCMS fits
+
+Neither of these holds a change for approval before it publishes. GitCMS does: it's a hosted app for clients, marketers and AI agents running a code site after launch, with [review before publish](/docs/features/editorial-workflow/) or direct publish set per site, comments on drafts, scheduled publishing and Search Console data beside each page. AI agents draft through its MCP server, and a person confirms publishing.
+
+Like both, it's GitHub only today. Unlike both, it isn't open source, and each site is paid once you leave the Preview plan. See [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) and [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+## FAQ
+
+### Does Keystatic work without a GitHub account?
+
+Locally, yes: local mode saves to your filesystem. In production, editors sign in with GitHub, unless you add Keystatic Cloud, which lets team members edit without a GitHub account.
+
+### Does Pages CMS need changes to my site's code?
+
+No. It needs a `.pages.yml` file in the repository and edits content files only. Your build and hosting don't change.
+
+### Can either one review changes before they publish?
+
+Not inside the editor, going by their docs. Pages CMS commits each save to the branch you're editing; Keystatic can save to a separate branch, but approval happens in a pull request on GitHub.
+
+### Which is cheaper for a client site?
+
+Both can cost nothing. Keystatic Cloud stays free up to 3 users per team, and Pages CMS's Free plan includes email invites; paid plans start at $10 a month for Keystatic Cloud Pro and $24 per project a month billed yearly for Pages CMS Pro.

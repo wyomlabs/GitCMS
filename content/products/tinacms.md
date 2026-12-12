@@ -9,6 +9,8 @@ sources:
   - url: https://tina.io/pricing
   - url: https://tina.io/editorial-workflow
   - url: https://github.com/tinacms/tinacms
+  - url: https://tina.io/docs/frameworks/astro
+  - url: https://tina.io/roadmap
 facts:
   storage:
     value: Files in your Git repo
@@ -23,7 +25,7 @@ facts:
     value: GitHub
   editor:
     value: Visual editing on your pages
-    note: Live editing on React-rendered pages; forms elsewhere
+    note: Live editing on React and Astro pages; forms elsewhere
   mdx:
     value: partial
     note: Components must be defined as templates in the schema

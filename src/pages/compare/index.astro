@@ -27,6 +27,11 @@ const descriptions = {
   'Git-based CMS': 'Same files-in-Git foundation. The difference is who it’s built for: developers editing Markdown, or clients, marketers, and agents running the site.',
   'Docs and publishing platforms': 'Hosted platforms for one slice of your content. A custom-coded site can hold docs, blog, and changelog in one repo you own.',
 } satisfies Record<(typeof categoryOrder)[number], string>
+// Head-to-heads group by the first product's category, in the same order as below.
+const pairGroups = categoryOrder.flatMap((category) => {
+  const items = pairs.filter(({ products }) => products[0]?.data.category === category)
+  return items.length > 0 ? [{ category, items }] : []
+})
 const groups = categoryOrder.flatMap((category) => {
   const items = comparisons.filter((entry) => entry.data.category === category)
   return items.length > 0 ? [{ category, description: descriptions[category], items }] : []
@@ -42,8 +47,11 @@ const groups = categoryOrder.flatMap((category) => {
   {pairs.length > 0 && (
     <Section>
       <SectionHeading align="left" title="Head to head" description="Two other tools compared directly, for when you’ve narrowed it down to them. GitCMS sits in a third column, so you can see where it fits." />
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {pairs.map(({ pair, products }) => (
+      {pairGroups.map((group) => (
+      <>
+      <h3 class="mt-12 text-[13px] font-semibold uppercase tracking-widest text-neutral-500">{group.category}</h3>
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {group.items.map(({ pair, products }) => (
           <a href={`/compare/${pairSlug(pair)}/`} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
             <span class="flex -space-x-2">
               {products.map((product) => <LogoTile name={product.data.name} logo={product.data.logo} size="sm" />)}
@@ -54,6 +62,8 @@ const groups = categoryOrder.flatMap((category) => {
           </a>
         ))}
       </div>
+      </>
+      ))}
     </Section>
   )}
   {groups.map((group) => (
