@@ -7,6 +7,7 @@ checked: '2026-12-12'
 sources:
   - url: https://www.squarespace.com/pricing
   - url: https://support.squarespace.com/hc/articles/206543727
+  - url: https://developers.squarespace.com/mcp/overview
 facts:
   storage:
     value: "Squarespace's hosted platform"
@@ -39,7 +40,8 @@ facts:
     value: "yes"
     note: "Blog posts can publish later"
   mcp:
-    value: "unknown"
+    value: "partial"
+    note: "Official MCP covers domains and commerce only"
   searchData:
     value: "unknown"
   price:
