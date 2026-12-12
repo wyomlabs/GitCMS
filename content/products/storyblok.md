@@ -34,7 +34,7 @@ facts:
     value: "yes"
   review:
     value: "yes"
-    note: "Workflow stages on all plans"
+    note: "Default workflow on all plans; custom workflows on Premium"
   comments:
     value: "unknown"
   scheduling:

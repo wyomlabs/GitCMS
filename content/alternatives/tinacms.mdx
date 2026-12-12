@@ -3,7 +3,7 @@ title: 'Best TinaCMS Alternatives (2027): Git-Native CMS Picks'
 description: 'Six TinaCMS alternatives compared on client editing, review before publish, SEO/AEO workflows, clean codebases, and AI agents. GitCMS is our pick.'
 competitor: 'TinaCMS'
 cta: 'No SDK in your site and no GraphQL layer. Your files, a real editor, and review for every change.'
-lastReviewed: '2026-12-10'
+lastReviewed: '2026-12-12'
 order: 3
 ---
 
@@ -29,9 +29,9 @@ You can skip TinaCloud. Tina's self-hosting docs describe three modules you then
 
 Content models are defined in `tina/config.{ts,js,tsx}` with `defineConfig`, and content is queried through Tina's GraphQL Content API. That's a feature if your developers like typed queries. It also means adding a field, changing a collection, or swapping frameworks is code work, and your site's data fetching is tied to Tina's layer.
 
-### Visual editing is React-first
+### Visual editing depends on your framework
 
-Tina's contextual editing re-hydrates page data as you type, and its docs show that through the `useTina` React hook, with support for other frameworks such as Vue still in progress. If your site is Hugo, Jekyll, or mostly static Astro, the headline feature is harder to get.
+Tina's live editing updates the page as you type on React-rendered pages and, through Tina's Astro integration, on Astro pages. Sites built with Hugo, Jekyll and other static site generators get its form editor instead, so the headline feature isn't available there.
 
 ### GitHub only, and AI/MCP are still "coming soon"
 
@@ -83,7 +83,7 @@ Built-in Google Search Console and Bing data (with a one-link **"Ask client"** G
 
 <Limits>
 
-- No click-on-the-page visual editing; for a React site where that's the main requirement, Tina is better.
+- No click-on-the-page visual editing; for a React or Astro site where that's the main requirement, Tina is better.
 - GitHub only, like TinaCloud.
 - A hosted paid product, not open source, and not a page builder.
 
@@ -93,9 +93,9 @@ Built-in Google Search Console and Bing data (with a one-link **"Ask client"** G
 
 </AlternativePick>
 
-<AlternativePick rank={2} name="CloudCannon" bestFor="Teams whose editors need to see the rendered page, especially on non-React static site generators" pricing="Standard $55/mo ($49 billed yearly) with 3 users; Team $350/mo; extra users $10/mo; unlimited sites" compareHref="/compare/gitcms-vs-cloudcannon/">
+<AlternativePick rank={2} name="CloudCannon" bestFor="Teams whose editors need to see the rendered page, especially on static site generators other than React and Astro" pricing="Standard $55/mo ($49 billed yearly) with 3 users; Team $350/mo; extra users $10/mo; unlimited sites" compareHref="/compare/gitcms-vs-cloudcannon/">
 
-If visual editing is the part you'd miss, CloudCannon is the commercial option that isn't tied to React. It builds your site and can host it, and its visual editor works with Hugo, Jekyll, Eleventy, Astro, Next.js, and others. You mark up what's editable with Editable Regions or its Bookshop component system.
+If visual editing is the part you'd miss, CloudCannon is the commercial option that works beyond React and Astro. It builds your site and can host it, and its visual editor works with Hugo, Jekyll, Eleventy, Astro, Next.js, and others. You mark up what's editable with Editable Regions or its Bookshop component system.
 
 <Strengths>
 
@@ -113,7 +113,7 @@ If visual editing is the part you'd miss, CloudCannon is the commercial option t
 
 </Limits>
 
-**Choose it if** on-page editing is non-negotiable and the site isn't React. More in [CloudCannon alternatives](/alternatives/cloudcannon/).
+**Choose it if** on-page editing is non-negotiable and the site isn't React or Astro. More in [CloudCannon alternatives](/alternatives/cloudcannon/).
 
 </AlternativePick>
 
@@ -214,7 +214,7 @@ Some teams pick Tina for the GraphQL layer, then realize that what they want is 
 
 ## When to stay on TinaCMS
 
-Stay if your site is React or Next.js and click-to-edit on the real page is why your editors like the CMS. Few tools on this list do that as directly.
+Stay if your site is React, Next.js or Astro and click-to-edit on the real page is why your editors like the CMS. Few tools on this list do that as directly.
 
 Stay if your developers use the GraphQL layer on purpose: references between documents, typed queries, generated clients. Replacing that with file reads is a real rewrite, not a config change.
 

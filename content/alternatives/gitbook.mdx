@@ -1,0 +1,225 @@
+---
+title: 'Best GitBook Alternatives (2027): Docs You Own and Host'
+description: 'GitBook alternatives for teams leaving per-site pricing: Mintlify if you stay hosted, Starlight, Docusaurus or Fumadocs for docs in your repo, plus GitCMS.'
+competitor: 'GitBook'
+cta: 'Keep your docs framework and your repository. Give writers an editor and review before publish, with AI agents that draft and a person who confirms.'
+lastReviewed: '2026-12-12'
+order: 15
+---
+
+**The short answer:** the best GitBook alternative for a developer-tools team is **Mintlify** if you still want a hosted platform: its Free plan includes a custom domain, and your pages live as MDX in your own repository. If you'd rather own the whole site, use **Starlight**, **Docusaurus** or **Fumadocs** and host it anywhere. They cost nothing to license, and **GitCMS** can be the editor on top, so writers don't need Git.
+
+Most GitBook alternatives searches start with the bill or with ownership. GitBook charges per site and per extra user, the Free plan has no custom domain, and the docs live in GitBook's spaces with your repository as a synced copy. This guide ranks six options on those problems, and says when staying put is the better call.
+
+## Why teams leave GitBook
+
+GitBook is a mature product, and none of this is a defect. These are the trade-offs that send teams looking, each checked on GitBook's own pricing and docs on December 12, 2026.
+
+### Pricing is per site, then per user
+
+Essential is $65 per site per month billed annually, or $79 billed monthly. Ultimate is $249 per site per month annually, or $299 monthly. Additional users cost $12 a month annually or $15 monthly, on both paid plans. Three docs sites on Essential is three times $65 before you add anyone, so a company with a docs site per product or per audience sees the total climb with every site.
+
+### The Free plan has no custom domain
+
+The Free plan costs $0, includes one user and can't add more, and doesn't include a custom domain. A public docs site on your own domain, such as `docs.yourcompany.com`, starts at Essential. Redirects, search analytics, user feedback and PDF export start there too.
+
+### Your repository is a mirror
+
+Git Sync is two-way with GitHub and GitLab, and it's included on every plan. But GitBook's docs describe it as syncing a repository with a GitBook space: the space is where docs are written and rendered. An admin of the space or site sets it up, credentials belong to the person who connected it, and an import is capped at 7,500 pages. If you want the repository to be the source of truth, that's a different architecture.
+
+### AI usage is metered
+
+Essential includes 2,000 AI credits a month and Ultimate 10,000. Extra credits are $0.01 each. Reader-facing AI answers, translations and agent work draw on that balance. That's fair for a hosted service. It's also a variable line on the invoice.
+
+### Git hosts stop at GitHub and GitLab
+
+Git Sync supports GitHub and GitLab. GitBook's Git Sync docs name GitHub and GitLab only. If your repository is on Bitbucket, check before you commit; Mintlify lists Bitbucket as a Git host.
+
+## How we ranked them
+
+A disclosure first: we build GitCMS, so treat the ranking as informed opinion. We ranked on four criteria, chosen for developer-tools and product teams who want out of per-site pricing or into their own repo:
+
+1. **Cost as sites and editors grow.** What you pay for a second and third docs site, and for each writer.
+2. **Docs live in your repo.** Pages are files you own, with your repository as the source, not a synced mirror.
+3. **Writers edit without Git.** Support, product and marketing people can fix a page without a Git account or a terminal.
+4. **Docs features included.** Search, translations and navigation come with the tool, so you build less yourself.
+
+Options without an editor of their own score ✗ on criterion 3 and are placed after the hosted option. GitCMS sits last because it is an editor, not a docs platform, and only helps if you pick a framework to pair it with.
+
+| | Cost as you grow | Docs live in your repo | Writers edit without Git | Docs features included |
+|---|---|---|---|---|
+| **1. Mintlify** | Free: 5 editors, custom domain; Pro $450/mo | ✓ MDX in your repo | ✓ Web editor | ✓ Hosted, with search and API playground |
+| **2. Starlight** | Free (MIT) + hosting | ✓ Markdown or MDX | ✗ Needs an editor | ✓ Search, i18n; you host |
+| **3. Docusaurus** | Free (MIT) + hosting | ✓ MDX | ✗ Needs an editor | ✓ Versioning, i18n, search; you host |
+| **4. Fumadocs** | Free (MIT) + hosting | ✓ MDX | ✗ Needs an editor | Search in core; you host |
+| **5. GitCMS** | Paid per site, Preview plan to try | ✓ Edits your files | ✓ Google sign-in | ✗ Not a docs platform |
+
+Prices and features checked December 12, 2026. Check each vendor's site before you commit.
+
+## The best GitBook alternatives, ranked
+
+<AlternativePick rank={1} name="Mintlify" bestFor="Developer-tools teams who want hosted docs with the source in their own repository" pricing="Free: $0, 5 editors, custom domain. Pro: $450/mo billed annually ($540 monthly), unlimited editors. Enterprise: contact sales" compareHref="/compare/mintlify-vs-gitbook/">
+
+Mintlify answers two of the main reasons people leave GitBook at once. Pages are Markdown or MDX files in your repository on GitHub, GitLab or Bitbucket, and the Free plan includes a custom domain, a web editor, an MCP server, search and an API playground.
+
+The catch is the jump to Pro. AI assistant, writing agent, preview deployments and analytics are Pro features, and Pro is $450 a month billed annually. Its price is flat per month and includes unlimited editors, which beats GitBook only when you have enough people or enough sites. With one site and a few writers, GitBook Essential costs less.
+
+<Strengths>
+
+- Free plan with a custom domain and 5 editors.
+- Docs are MDX files in your repository, with React components on every plan.
+- Bitbucket supported as well as GitHub and GitLab.
+- Documents a migration path from GitBook through Git Sync exports.
+
+</Strengths>
+
+<Limits>
+
+- AI assistant, preview deployments and analytics need Pro at $450 a month annually.
+- Self-hosting is an Enterprise option.
+- Still a hosted platform: your docs site isn't part of your own codebase.
+
+</Limits>
+
+**Choose it if** you want to stay hosted, keep the repository as the source and don't want to build a docs site yourself. More in [Mintlify vs GitBook](/compare/mintlify-vs-gitbook/).
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Starlight" bestFor="Teams who want an Astro docs site they host themselves, with no per-site or per-user fee" pricing="Free and open source (MIT). You pay for hosting only" >
+
+Starlight is the documentation framework built on Astro. You create a project with `npm create astro@latest -- --template starlight`, write Markdown or MDX, and deploy the built site to any host Astro supports. Its site lists search, internationalization, navigation, SEO, code highlighting and dark mode as built in, and you can add components from React, Vue, Svelte, Solid and other UI frameworks.
+
+The price is that you now run a website. Theme, hosting, redirects and upgrades are yours, and so is the editing story: writers edit files in a repository unless you give them an editor.
+
+<Strengths>
+
+- No license fee and no per-site or per-user pricing; the domain is whatever your host serves.
+- Markdown or MDX with frontmatter validation, search and i18n included.
+- Fits the rest of an Astro site, such as a marketing site or blog.
+
+</Strengths>
+
+<Limits>
+
+- Editing means files in a repository unless you add an editor.
+- You own hosting, search tuning and upgrades. Starlight's own site calls it beta software with frequent updates.
+
+</Limits>
+
+**Choose it if** your site is already Astro, or you want the lightest of the three frameworks.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Docusaurus" bestFor="Teams that need versioned docs and a React ecosystem, maintained by an established open source project" pricing="Free and open source (MIT). You pay for hosting only" >
+
+Docusaurus is a React-based static site generator for documentation. Its site describes MDX pages, document versioning that keeps docs in sync with releases, internationalization and site-wide search. It builds to static HTML and publishes to hosts such as GitHub Pages, Netlify and Vercel.
+
+Where Starlight is Astro-first, Docusaurus is React all the way down. That's the right fit if your team writes React and wants versioned documentation for released products.
+
+<Strengths>
+
+- Versioning, i18n and search documented on its own site.
+- MDX with React components embedded in Markdown.
+- MIT licensed, with no per-user cost.
+
+</Strengths>
+
+<Limits>
+
+- You run the build and hosting, and edit files unless you add an editor.
+- A React app to maintain, not a hosted service.
+
+</Limits>
+
+**Choose it if** versioned docs for released software matter more than anything else on the list.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Fumadocs" bestFor="Teams building docs inside a Next.js or other React app they already own" pricing="Free and open source (MIT). You pay for hosting only" >
+
+Fumadocs is a documentation framework that composes into your React framework. Its site lists support for Next.js, React Router, TanStack Start, Waku and Astro, with Next.js described as the default for new projects. It's split into a core for logic and search, a UI layer with a default theme, a content source such as Fumadocs MDX, and a CLI.
+
+That composition is the point. Fumadocs suits a team that wants docs inside its own application, sharing design system and routing, rather than a separate docs engine.
+
+<Strengths>
+
+- Lives inside your React app and design system.
+- MIT licensed, with search in core.
+- Works with several React frameworks, not only Next.js.
+
+</Strengths>
+
+<Limits>
+
+- More assembly than Starlight or Docusaurus: you choose and wire the layers.
+- Editing means files in a repository unless you add an editor.
+- We didn't find versioning or i18n documented on its overview page.
+
+</Limits>
+
+**Choose it if** the docs belong inside an existing Next.js app.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams who self-host docs on Fumadocs, Starlight or Docusaurus and need writers and AI agents working without Git" pricing="Monthly plans, per site; try it on your own site on the Preview plan" compareHref="/compare/gitcms-vs-gitbook/">
+
+GitCMS isn't a GitBook replacement on its own. It doesn't host docs, generate navigation or answer readers' questions. It's the editor for the framework options above: connect the repository and GitCMS edits Fumadocs, Starlight and Docusaurus pages as visual blocks, so callouts, tabs and steps stay intact and writers don't touch the syntax.
+
+That covers GitBook's strongest feature, an editor writers like, while the docs stay files in your repo. Editors sign in with Google, changes go through review before publish, and AI agents connected over MCP can draft while a person confirms publishing. It also edits the rest of a code site, such as the blog and changelog.
+
+<Strengths>
+
+- Edits Fumadocs, Starlight and Docusaurus components visually, with untouched blocks saved byte-identical.
+- No Git account needed for editors; review before publish or direct publish per site.
+- Nothing added to your site's code except a config folder.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, so a GitLab repository can't connect today.
+- Not open source, and paid per site after the Preview plan.
+- No hosting, no reader-facing AI assistant, and no docs framework of its own.
+
+</Limits>
+
+**Choose it if** you've picked a docs framework and the missing piece is a safe way for non-developers to edit it. [See pricing](/pricing/).
+
+</AlternativePick>
+
+## When to stay on GitBook
+
+Stay if writers, not engineers, own the docs. GitBook's block editor, real-time collaboration, change requests and approvals are the product. Replacing them with a Git workflow means retraining the people who do most of the writing.
+
+Stay if you have one docs site and few editors. One site on Essential is $65 a month billed annually, far below Mintlify Pro's $450. Per-site pricing only hurts once sites and people multiply.
+
+Stay if you want reader-facing AI answers and zero engineering. A self-hosted framework gives you no assistant, no hosting and no support desk, and you build or buy each one.
+
+## Migrating off GitBook
+
+Git Sync is the exit. Connect it to a repository, let GitBook push your content as Markdown, and you have files you can move. GitBook's docs describe `.gitbook.yaml` and `SUMMARY.md` for how the repository maps to pages and navigation.
+
+1. **Export through Git Sync.** Sync each space or site to a repository and review what lands, including images and page order.
+2. **Pick the destination.** For Mintlify, its migration guide recommends exporting each GitBook section through Git Sync, and `mint migrate --from <platform>` gives a coding agent instructions for the conversion. Starlight, Docusaurus and Fumadocs take Markdown and MDX, but you'll rebuild navigation in each one's own config.
+3. **Check GitBook-specific content.** Blocks that only GitBook renders, such as embeds and custom layouts, won't have an equivalent file format. Find them before you cut over.
+4. **Point your domain and add redirects.** Keep old URLs working so search traffic survives, then cancel.
+
+Large or private docs with many custom blocks take the longest. Plain Markdown pages move almost as they are.
+
+## FAQ
+
+### Is there a free GitBook alternative?
+
+Yes. Starlight, Docusaurus and Fumadocs are MIT licensed and cost only hosting, and Mintlify's Free plan includes a custom domain and five editors. GitBook's own Free plan has one user and no custom domain.
+
+### What's the best open source GitBook alternative?
+
+Docusaurus if you need versioned docs and React, Starlight if you use Astro, and Fumadocs if the docs sit inside a Next.js app. All three are MIT licensed on GitHub.
+
+### Is GitBook's Git Sync available on the Free plan?
+
+Yes, Git Sync is included on every plan, Free included. What the Free plan lacks is a custom domain and extra users.
+
+### Which GitBook alternative lets non-developers edit?
+
+Mintlify has a web editor. For Starlight, Docusaurus or Fumadocs, pair them with an editor like GitCMS, which edits those frameworks' components visually and needs no Git account.

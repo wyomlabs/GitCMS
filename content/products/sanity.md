@@ -36,7 +36,7 @@ facts:
     note: Sanity user seats
   review:
     value: partial
-    note: Drafts and releases; no approval step on Growth
+    note: Drafts on every plan; no approval step on Growth
   comments:
     value: 'yes'
     note: Growth plan and up

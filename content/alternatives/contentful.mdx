@@ -1,0 +1,238 @@
+---
+title: 'Best Contentful Alternatives (2027): Cheaper Headless Picks'
+description: 'Contentful alternatives for teams hitting its limits or its $300 plan: Sanity, Storyblok, Strapi, Payload and Directus compared on price, workflow and hosting.'
+competitor: 'Contentful'
+cta: 'If your content only feeds a code-based website, keep it as files in your repo and skip the content platform entirely.'
+lastReviewed: '2026-12-12'
+order: 18
+---
+
+**The short answer:** the best Contentful alternative for most teams is **Sanity**: hosted like Contentful, priced per seat from $15 a month, with a no-cost plan for 20 seats. If editors want a visual editor and workflow stages on a self-serve plan, pick **Storyblok**. If you'd rather own the stack, pick **Strapi** or **Payload**. GitCMS fits only teams whose content just feeds a code-based website, so it ranks last.
+
+This is a guide to Contentful alternatives that are still headless CMSs, because people leaving Contentful usually still need structured content delivered by API. It ranks the options on what typically drives the search: price at small-team scale, what review features cost, hosting, and openness.
+
+## Why teams leave Contentful
+
+Everything below comes from Contentful's pricing page, checked on December 12, 2026.
+
+### The step from Free to Lite is $300 a month
+
+The Free plan is $0 and caps hard: 10 users, 2 roles, 2 locales, 100,000 API calls a month, 50 GB of CDN bandwidth and a Starter Space of 25 content types and 10,000 records. There's no overage on Free, so you hit a wall. The next tier, Lite, is $300 a month for 20 users, 3 roles and 3 locales. There's no tier between them.
+
+### Workflows are a separate $850 add-on
+
+Workflows aren't available in the Starter Space. Contentful lists them with the Lite Space add-on at $850 a month on top of Lite, which also brings 50 content types, 4 environments and 50,000 records. A team that needs an approval step is at $1,150 a month before usage.
+
+### Limits keep scaling cost
+
+Lite includes 1 million API calls and 100 GB of bandwidth, with overage at $5 per extra million calls and $0.15 per extra GB. Locales are 2 on Free and 3 on Lite; a site in more languages is an Enterprise conversation.
+
+### Proprietary and hosted only
+
+Contentful is not open source. Only its field editors are. Content lives in Contentful spaces, in its hosted database. You can export it, but you can't run it yourself.
+
+## How we ranked them
+
+I build GitCMS, so I've ranked it where the criteria put it, not first. The five criteria:
+
+1. **Entry price.** What a small team pays for scheduling and comments.
+2. **Review without a sales call.** Workflow or approval steps on a self-serve plan.
+3. **Hosting.** Whether you operate it.
+4. **Openness.** Open source, source-available or proprietary.
+5. **Agent access.** An official MCP server or plugin.
+
+| | Entry price | Review without a sales call | Hosting | Openness | Agent access |
+|---|---|---|---|---|---|
+| **1. Sanity** | Free for 20 seats; Growth $15/seat/mo | Drafts, comments and scheduled drafts on Growth; no approval step | ✓ Hosted | Studio MIT, backend proprietary | ✓ Official MCP |
+| **2. Storyblok** | Free; Growth $99/mo | ✓ Workflow stages on all plans | ✓ Hosted | ✗ Proprietary | ✓ Official MCP |
+| **3. Strapi** | Free (MIT) + hosting; Cloud from $35/mo | ✗ Review workflows Enterprise | ✗ You host, or Cloud | ✓ MIT | ✓ MCP |
+| **4. Payload CMS** | Free (MIT) + hosting | ✗ Approvals Enterprise | ✗ You host | ✓ MIT | ✓ MCP plugin |
+| **5. Directus** | Free self-host under $5M revenue and 50 staff; Cloud from $89/mo yearly | ✓ Draft versions; approval stages from permissions | ✗ You host, or Cloud | Source-available | ✓ Built-in MCP |
+| **6. GitCMS** | Preview plan, then monthly per site | ✓ Review before publish | ✓ Hosted | ✗ Hosted service | ✓ Agents draft, a person confirms |
+
+## The best Contentful alternatives, ranked
+
+<AlternativePick rank={1} name="Sanity" bestFor="Developer teams that want a hosted structured-content platform at a per-seat price" pricing="Free for 20 seats; Growth $15 per seat per month, billed monthly" compareHref="/compare/sanity-vs-contentful/">
+
+Sanity is the closest like-for-like swap: hosted, API-first, structured content, but a price that grows by seat instead of jumping to $300. Its editing app, Sanity Studio, is open source and configured in code, and Visual Editing is on every plan, including the free one. Growth adds comments, tasks and scheduled drafts.
+
+The trade-off is its quotas. Growth includes 25,000 documents and 250,000 API requests a month, with overage, and content releases, SSO and custom roles are Enterprise only. Growth has no approval step.
+
+<Strengths>
+
+- A per-seat price instead of a flat $300 tier; 20 seats at no cost.
+- Visual Editing and an open-source, customizable Studio.
+- Official MCP server that edits and publishes documents.
+
+</Strengths>
+
+<Limits>
+
+- Backend is proprietary; rich text is Portable Text, not Markdown.
+- No approval step on Growth; releases are Enterprise.
+- Quotas on documents and API calls need watching.
+
+</Limits>
+
+**Choose it if** your developers want to shape the editor in code and your content volume fits Growth.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Storyblok" bestFor="Marketing-led teams that want visual editing and workflow stages without enterprise pricing" pricing="Starter free; Growth $99/mo ($90.75/mo billed yearly) with 5 seats; Growth Plus $349/mo" compareHref="/compare/storyblok-vs-contentful/">
+
+Storyblok answers Contentful's workflow pricing most directly: workflow stages are on all plans. It's also built around a visual editor with live preview, which suits page-centric marketing sites more than Contentful's form-based entries do.
+
+Content volume is capped as well: 20,000 stories on Starter, 25,000 on Growth. SSO, release management, custom roles and custom workflows are Premium, which is quote-based.
+
+<Strengths>
+
+- Workflow stages and a visual editor from the start.
+- Growth at $99 a month is a third of Lite.
+- Official MCP server with full create, read, update and delete.
+
+</Strengths>
+
+<Limits>
+
+- Proprietary and hosted only.
+- Starter has one seat (up to two) and no scheduling; Growth schedules single stories.
+- Growth has 2 locales included.
+
+</Limits>
+
+**Choose it if** marketers edit pages daily and you want visual editing at a lower entry price.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Strapi" bestFor="Teams that want open source and to own their data, and have people who can run it" pricing="Free (MIT) + hosting; Growth $45/mo; Cloud from $35/mo per project" compareHref="/compare/contentful-vs-strapi/">
+
+Strapi is the self-hosted answer to Contentful's lock-in. Community is MIT-licensed, includes REST and GraphQL APIs and unlimited usage, and runs on your Postgres, MySQL or MariaDB. Locales are unlimited on every plan.
+
+You take on hosting, and review workflows are Enterprise only, so the workflow gap doesn't close.
+
+<Strengths>
+
+- MIT license and your own database.
+- Unlimited locales, where Contentful gives 2 or 3.
+- MCP lets agents manage content.
+
+</Strengths>
+
+<Limits>
+
+- You run Node and a database, or pay for Cloud.
+- Review workflows and audit logs are Enterprise.
+
+</Limits>
+
+**Choose it if** ownership and locales matter more than managed hosting.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Payload CMS" bestFor="Developers who want the CMS inside a TypeScript app they already deploy" pricing="Free (MIT); you run Node.js and a database; Enterprise by quote" compareHref="/compare/gitcms-vs-payload/">
+
+Payload is open source and code-first: config in TypeScript, an admin panel generated from it, and your choice of MongoDB, Postgres or SQLite. Localization is field-level and free.
+
+Like Strapi, approvals and inline feedback are Enterprise, and you operate the stack.
+
+<Strengths>
+
+- MIT, no per-seat or per-record pricing.
+- Access control and hooks in your own code.
+- Official MCP plugin.
+
+</Strengths>
+
+<Limits>
+
+- You own hosting, upgrades and the database.
+- Scheduled publishing needs a jobs queue running.
+
+</Limits>
+
+**Choose it if** your content model is part of your application code.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Directus" bestFor="Teams with an existing SQL database that need an admin and APIs on top" pricing="Self-host free under $5M revenue and 50 staff; Cloud from $89/mo billed yearly">
+
+Directus puts an admin app and REST and GraphQL APIs on a SQL database. Draft versions, comments with mentions and permission-based approval stages are documented; scheduling is something you build with a Flow.
+
+<Strengths>
+
+- Review steps without an enterprise contract.
+- Built-in MCP server.
+
+</Strengths>
+
+<Limits>
+
+- Source-available, free only under the revenue and headcount limit.
+- Cloud Core has hard limits of 3 seats and 25 collections.
+
+</Limits>
+
+**Choose it if** your data already sits in SQL.
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="GitCMS" bestFor="Teams whose content only feeds a code-based website, edited by clients, marketers and AI agents" pricing="Preview plan at no cost; paid monthly plans per site" compareHref="/compare/gitcms-vs-contentful/">
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+
+It's an answer to Contentful's cost only if one website is the whole audience: there's no content API for apps or other channels.
+
+<Strengths>
+
+- No content database; content as files in your repo.
+- Review before publish, scheduling and a content calendar.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, not open source, paid per site after Preview.
+- Not a multi-channel content API.
+
+</Limits>
+
+**Choose it if** a single code-based site consumes the content.
+
+</AlternativePick>
+
+## When to stay on Contentful
+
+Stay if you're an enterprise buyer and need the vendor, not the product: contracts, SSO and a platform that large teams have used for years.
+
+Stay if you already sit inside the limits. If 20 users, 3 locales and 1 million API calls cover you, $300 a month is predictable and migration has its own cost.
+
+Stay if many channels depend on your content model. Moving content types, references and webhooks across systems is the biggest part of the job.
+
+## Migrating off Contentful
+
+Contentful documents a CLI export: `contentful space export` writes a JSON file with content types, entries, assets, locales, webhooks, roles and editor interfaces. Drafts and archived entries are excluded unless you add `--include-drafts` and `--include-archived`, and webhooks come out without credentials. No other CMS here ships an importer for that format, so moving means:
+
+1. **Export with drafts included**, and keep the JSON as your checklist.
+2. **Rebuild the content types** in the target.
+3. **Script the import** (or have a coding agent write it) from the entries and assets arrays, mapping references and locales.
+4. **Switch your frontend** to the new API, then recreate webhooks.
+
+If you're moving to GitCMS, that script writes Markdown or MDX files to your repo; `npx create-gitcms@latest` sets up the collections.
+
+## FAQ
+
+### Is there a free Contentful alternative?
+
+Sanity's free plan covers 20 seats, and Storyblok has a free Starter. Strapi and Payload are free to self-host, plus hosting.
+
+### What's the best open source Contentful alternative?
+
+Strapi or Payload, both MIT-licensed. Sanity's Studio is open source but its backend isn't.
+
+### What's a cheaper Contentful alternative with workflows?
+
+Storyblok, which has workflow stages on every plan, starting with Growth at $99 a month.
+
+### Does Contentful have an MCP server?
+
+Yes, an official one that reads and writes. Every alternative above has one too.

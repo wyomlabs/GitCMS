@@ -1,0 +1,86 @@
+---
+title: 'Drupal vs Joomla (2027): Two Core-Heavy PHP CMSs'
+description: 'Drupal vs Joomla: both ship workflows, user roles and multilingual sites in core. Drupal schedules with a contrib module; Joomla has publishing dates built in.'
+products:
+  - drupal
+  - joomla
+cta: 'If your site is moving to code, an editor your clients can use, review before publish, and AI agents that draft while a person confirms.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Drupal** if you have a developer who will model content types and you want module-by-module control. Pick **Joomla** if you want workflows, user groups and multilingual sites in core, plus publish and expiry dates on every article. Both are free GPL software that need PHP hosting.
+
+Drupal vs Joomla is a comparison between two PHP CMSs that put editorial features in core instead of leaving them to plugins. Both store content in a SQL database and both have user accounts and roles. Neither keeps content as files in a repository.
+
+Because they're so close on features, the decision comes down to the details: where scheduling comes from, which databases you can use, and how much of the setup is a developer's job.
+
+## Drupal vs Joomla at a glance
+
+We build GitCMS and added it as a third column for readers whose site is code. The first two columns are the comparison.
+
+<FactsTable />
+
+## How Drupal and Joomla differ
+
+### Workflow
+
+Drupal has core Workflows and Content Moderation modules: you define states and transitions, and roles get permission to move content between them.
+
+Joomla has a Workflow component with stages and transitions too. A transition can send a notification and be limited by user group. Joomla's guide says workflows are enabled in the Articles options, so turn them on before you test them.
+
+Both cover a multi-step review. The difference is setup: Drupal asks you to enable and configure its modules, Joomla to switch workflows on in one options screen.
+
+### Scheduling
+
+This is a clean split. Joomla's article form has Start Publishing and Finish Publishing dates, so publishing and expiry are in core. Drupal's scheduling comes from the contributed Scheduler module, not core, and its Content Moderation integration is an extra sub-module. That's one more module on a Drupal site to install and update.
+
+### Languages
+
+Both put multilingual support in core. Drupal does it through its Language and Content Translation modules. Joomla's pages describe it as "out of the box": installed and content languages, plus associations that link translations and show them side by side. For a three-language site, neither needs a plugin; try the translator's workflow in both before you decide.
+
+### Users and permissions
+
+Joomla's guide lists nine default groups and lets you add your own, with permissions set globally, per component or per item. Drupal's core user accounts and roles do the same job. We didn't find anything in either project's own pages that makes one clearly more granular, so test with your real editor roles.
+
+### Hosting and agents
+
+Drupal runs on MariaDB, MySQL, PostgreSQL or SQLite. Joomla 6.2 lists MySQL 8.0.13+, MariaDB 10.4+ and PostgreSQL 12+, and needs PHP 8.3 at minimum. Neither includes hosting.
+
+For AI agents, Drupal has a community MCP module. Joomla's roadmap lists an MCP server under 6.x as in progress, and we couldn't confirm that it shipped. Either way, plan the setup with a developer and decide who confirms publishing.
+
+## When Drupal is the better choice
+
+- **You model complex content** and have a developer to build and maintain it.
+- **You already have Drupal developers**, or a site built on its modules.
+- **You want SQLite** for a small or local install.
+- **An agent needs an MCP route today**, even a community one.
+
+## When Joomla is the better choice
+
+- **Articles publish and expire on dates** without adding a module.
+- **You want workflows, groups and languages in the install**, set up in an admin screen rather than module by module.
+- **Several editor groups** need permissions per component or per item, set in the admin.
+
+## Where GitCMS fits
+
+Neither is Git-based, and if your Drupal or Joomla site is working, the cost of leaving is real. Language, permissions and workflow features of both are hard to re-create from scratch.
+
+GitCMS is for teams whose site is code, often rebuilt from a PHP CMS in Astro or Next.js, who want clients, marketers and AI agents to run it after launch. It edits files in your repository, with [review before publish](/docs/features/editorial-workflow/) and agents that draft while a person confirms publishing. Trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs Drupal](/compare/gitcms-vs-drupal/).
+
+## FAQ
+
+### Is Joomla easier than Drupal?
+
+Often, because the article form and core features are packaged in one admin. Drupal asks you to configure more, and more of it is a developer's work.
+
+### Which has better built-in scheduling?
+
+Joomla. Start and Finish Publishing dates are part of the article. Drupal uses the contributed Scheduler module.
+
+### Do Drupal and Joomla support multiple languages?
+
+Yes, both in core: Drupal through its Language and Content Translation modules, Joomla through installed and content languages with associations.
+
+### Can I migrate between Drupal and Joomla?
+
+We couldn't confirm a documented path from either project's own pages. Plan it as a content rebuild, and test with a copy first.
