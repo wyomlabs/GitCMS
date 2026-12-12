@@ -14,7 +14,7 @@ description: >-
 
 In GitCMS, Git is the only source of truth: content is Markdown, MDX and data files in the repository, and `.gitcms/` says what editors can change. Editors work in the GitCMS app (https://app.gitcms.dev). You use the `gitcms` command line.
 
-**Every `gitcms …` command in this skill runs as `npx gitcms-cli@latest …`.**
+**Every `gitcms …` command in this skill runs as `npx gitcms@latest …`.**
 
 | Commands | Work on | Run them | Sign-in |
 | --- | --- | --- | --- |
