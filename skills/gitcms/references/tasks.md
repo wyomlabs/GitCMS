@@ -1,6 +1,6 @@
 # Content tasks
 
-A task is one piece of content work, from idea to published. Its number names it: `tasks/12`.
+A task is one piece of content work, from idea to published. Its number names it: `12`, or `#12` (quoted in a shell).
 
 | Stage | Meaning |
 | --- | --- |
@@ -9,22 +9,22 @@ A task is one piece of content work, from idea to published. Its number names it
 | `review` | Submitted and waiting for a person. |
 | `published` | Live. |
 
-Run these in the site's folder, where `.` is the site. From anywhere else, add `--site <key>`:
+Run these in the site's folder, which picks the site. From anywhere else, add `--site <key>`:
 
 ```bash
-gitcms --site docs task list .
-gitcms --site docs task show tasks/12
+gitcms --site docs task list
+gitcms --site docs task show 12
 ```
 
 ## Find and plan
 
 ```bash
-gitcms task list . --stage idea --json
-gitcms task list . --window all
-gitcms task show tasks/12 --json
-gitcms task new . "Pricing page FAQ"
-gitcms task plan tasks/12 2027-03-01
-gitcms task plan tasks/12 none
+gitcms task list --stage idea --json
+gitcms task list --window all
+gitcms task show 12 --json
+gitcms task new "Pricing page FAQ"
+gitcms task plan 12 2027-03-01
+gitcms task plan 12 none
 ```
 
 - A content calendar is the tasks and their planned dates: `task list --json` gives `plannedOn`.
@@ -65,28 +65,28 @@ git merge origin/main
 ## Check and submit
 
 ```bash
-gitcms task diff tasks/12
-gitcms check tasks/12/content/blog/spring-launch.md
-gitcms task submit tasks/12
+gitcms task diff 12
+gitcms task publish 12
+gitcms task submit 12
 ```
 
-- `check` reports search and sharing problems of an entry, and checks the draft preview when there is one. Fix errors and warnings that concern your change.
+- `task diff` lists each changed entry by its file. The `task publish` dry run (it changes nothing) checks them for search and sharing problems; fix errors and warnings that concern your change. `gitcms check src/content/blog/spring-launch.md` checks a published entry.
 - `submit` needs a draft: push your commits first. A task still at `idea` can't be submitted.
 - After `submit`, tell the person it is ready for review. Publish or schedule only when they agree: `task publish` and `task schedule` without `--confirm` are a dry run to show them first.
 
 ## Rename, copy or drop
 
-Rename or copy an entry within its collection, here inside task 12's draft:
+On a site without review (`direct` in `gitcms sites`), rename or copy an entry within its collection; these commit on GitCMS, so pull afterwards:
 
 ```bash
-gitcms entry mv tasks/12/content/blog/spring.md tasks/12/content/blog/spring-launch.md
-gitcms entry cp tasks/12/content/blog/spring-launch.md tasks/12/content/blog/summer-launch.md
+gitcms entry mv src/content/blog/spring.md src/content/blog/spring-launch.md
+gitcms entry cp src/content/blog/spring-launch.md src/content/blog/summer-launch.md
 ```
 
-Pull the branch afterwards: these commit on GitCMS.
+On a review site, rename or copy the file with `git mv` or `cp` on the task's draft branch instead.
 
 ```bash
-gitcms task close tasks/12
+gitcms task close 12
 ```
 
 `close` drops a task the person no longer wants. It refuses a draft with unpublished edits: pass `--force` only when they ask for that.

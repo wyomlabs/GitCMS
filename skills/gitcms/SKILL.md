@@ -42,26 +42,28 @@ Use the site's real address, or leave `--website-url` out when the framework con
 
 ## Naming sites and content
 
-GitCMS finds the site from the `origin` remote and the current folder. Where a command takes a `<site path>`, `.` is that site:
+GitCMS finds the site from the `origin` remote and the current folder, and commands that take a site use that one: leave the site out.
 
 ```bash
-gitcms task list .
+gitcms task list
 ```
 
 From anywhere else, including the root of a repository with several sites, name the site (`gitcms sites` lists the keys):
 
 ```bash
-gitcms --site docs task list .
+gitcms --site docs task list
 ```
 
 The examples below are written for the site's folder; add `--site <key>` to use them elsewhere. `--site` also works before or after `doctor` and `migrate`, which check every site without it. `init`, `login`, `logout` and `whoami` don't take it.
 
-Paths in commands that run on GitCMS are **GitCMS paths, not repository paths**:
+Paths are **the repository's files and folders, relative to the folder you run gitcms in**, as with git. The examples assume the blog's entries are in `src/content/blog/`:
 
-- `content/blog/launch.md`: the entry `launch.md` of the collection named `blog` in `.gitcms`, wherever its folder is
-- `content/blog/fr/launch.md`: in a translated collection every path starts with a locale, the default one too
-- `tasks/12`: task number 12
-- `tasks/12/content/blog/launch.md`: that entry as task 12's draft has it
+- `src/content/blog/launch.md`: an entry, the file itself (in a translated collection, the file of that language, like `src/content/blog/fr/launch.md`)
+- `src/content/blog/`: the collection whose folder it is
+- `12` or `#12`: task number 12, as `task list` and `task new` print it. In a shell, quote `#12` or write `12`: an unquoted `#` starts a comment.
+- `/pricing/` or `https://example.com/pricing/`: a live page, for `search page` and `index`, as `sitemap` prints it
+
+A file or folder GitCMS doesn't manage is refused with the collection folders it knows. Output names entries the same way, so you can pass what it prints back in.
 
 Add `--json` to parse output. For flags, run `gitcms <group> --help` (`task`, `search`, `media`, `entry`), or `gitcms doctor --help`.
 
@@ -97,13 +99,13 @@ Commit the `.gitcms/` changes with the content change. A clean `doctor` doesn't 
 Sites that review changes (`gitcms sites` shows `review`) plan and draft content in tasks.
 
 ```bash
-gitcms task list .
-gitcms task new . "Spring launch post" --brief "Announce the spring release to existing users"
-gitcms task show tasks/12
-gitcms task plan tasks/12 2027-03-01
+gitcms task list
+gitcms task new "Spring launch post" --brief "Announce the spring release to existing users"
+gitcms task show 12
+gitcms task plan 12 2027-03-01
 ```
 
-`12` stands for the number in the folder `task new` prints.
+`12` stands for the number `task new` prints (`Created task #12`).
 
 To put content you wrote into a task, push commits to its draft branch `gitcms-draft-<task number>`, created from the site's production branch (`main` here):
 
@@ -118,16 +120,17 @@ git push -u origin gitcms-draft-12
 Editors commit to that branch too. If it already exists, work on it, and merge: **never rebase or force-push it.** Then check the draft and send it for review:
 
 ```bash
-gitcms task diff tasks/12
-gitcms check tasks/12/content/blog/spring-launch.md
-gitcms task submit tasks/12
+gitcms task diff 12
+gitcms task submit 12
 ```
+
+`task diff` names each changed entry by its file, and the `task publish` dry run below checks them for search and sharing problems. `gitcms check src/content/blog/launch.md` checks an entry that is already published.
 
 **Publish or schedule only when the person agrees.** Without `--confirm`, these change nothing: they show what would go live, the review state and any check warnings, and end with the command to run.
 
 ```bash
-gitcms task publish tasks/12
-gitcms task schedule tasks/12 2027-03-15T09:00:00+01:00
+gitcms task publish 12
+gitcms task schedule 12 2027-03-15T09:00:00+01:00
 ```
 
 Show the person what it printed. Run the command it ends with (it carries `--confirm <version>`) only once they agree, or if they have already told you that you may publish without asking. If the draft changes in between, run the dry run again. Never merge the draft branch or its pull request: that publishes outside GitCMS.
@@ -143,16 +146,16 @@ When a reviewer asks for changes or leaves comments on task 12:
 1. Read the verdict and the open threads, each with its id:
 
    ```bash
-   gitcms task review tasks/12 --json
+   gitcms task review 12 --json
    ```
 
 2. Fix the content on the draft branch `gitcms-draft-12`, as in Loop 2: pull it and merge, **never rebase**.
 3. Replies open only while the task is in review. If its stage is `draft` (changes asked in GitCMS send it back), submit it again first. Then answer each thread you handled, here thread `345`, and resolve it:
 
    ```bash
-   gitcms task submit tasks/12   # only when the stage is draft
-   gitcms task reply tasks/12 345 "Shortened the intro and moved pricing up"
-   gitcms task resolve tasks/12 345
+   gitcms task submit 12   # only when the stage is draft
+   gitcms task reply 12 345 "Shortened the intro and moved pricing up"
+   gitcms task resolve 12 345
    ```
 
 4. Tell the person it's ready for review again.
@@ -162,25 +165,26 @@ When a reviewer asks for changes or leaves comments on task 12:
 Needs Google Search Console or Bing Webmaster Tools connected in GitCMS.
 
 ```bash
-gitcms search opportunities . --kind all
-gitcms search pages content/blog --sort decline
-gitcms search page content/blog/spring-launch.md
-gitcms history content/blog/spring-launch.md
-gitcms index content/blog/spring-launch.md
-gitcms task new . "Refresh the spring launch post" --brief "Clicks are falling; update the screenshots and answer the pricing question"
-gitcms task plan tasks/13 2027-03-15
+gitcms search opportunities --kind all
+gitcms search pages src/content/blog --sort decline
+gitcms search page src/content/blog/spring-launch.md
+gitcms search page /pricing/
+gitcms history src/content/blog/spring-launch.md
+gitcms index src/content/blog/spring-launch.md
+gitcms task new "Refresh the spring launch post" --brief "Clicks are falling; update the screenshots and answer the pricing question"
+gitcms task plan 13 2027-03-15
 ```
 
-Put the numbers behind the decision in the task's brief. How to read them: [references/search.md](references/search.md).
+A page no entry publishes (a landing page, a tool) is named by its path on the website or its URL, as `gitcms sitemap` lists them. Put the numbers behind the decision in the task's brief. How to read them: [references/search.md](references/search.md).
 
 ## Media
 
 Find a library and the reference an entry writes for an image:
 
 ```bash
-gitcms media list .
-gitcms media list . --library repo_media --prefix blog
-gitcms media url . /images/blog/spring-launch.png
+gitcms media list
+gitcms media list --library repo_media --prefix blog
+gitcms media url /images/blog/spring-launch.png
 ```
 
 To add an image, commit the file into the library's folder (`storage.root_path` of a `git` library in the site's `config.jsonc`) on the draft branch with the entry that uses it, and write its reference the way `media list` and `media url` show existing ones. `gitcms media upload` only prints a link where a person uploads a file; you can't upload with it.
