@@ -1,0 +1,86 @@
+---
+title: 'Keystatic vs TinaCMS (2027): In-App Forms or Live Preview'
+description: 'Keystatic puts a form editor inside your Astro, Next.js or Remix app. TinaCMS adds live visual editing but needs TinaCloud or a backend you run. Pick by that.'
+products:
+  - keystatic
+  - tinacms
+cta: 'Keep the files in your repo and skip the admin routes: a hosted editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Keystatic** if your site is Astro, Next.js or Remix and a clean form editor is enough: it runs inside your app, it's MIT-licensed, and there's no extra service to keep alive. Pick **TinaCMS** if editors need to see the page change as they type, or need review before publish, and you're fine running content through TinaCloud or a backend you host.
+
+Keystatic vs TinaCMS (or TinaCMS vs Keystatic, depending on which you found first) is a choice between two developer-first tools that look alike on paper. Both define the content schema in TypeScript, both save Markdown, MDX and JSON files to a GitHub repository, and both are open source. The split is in what sits between the editor and the repo, and how much the editor can show.
+
+## Keystatic vs TinaCMS at a glance
+
+We build GitCMS, which is why it shows up as a third column below: it's what you'd look at if you'd rather not add either one to your codebase.
+
+<FactsTable />
+
+## How Keystatic and TinaCMS differ
+
+### What runs between the editor and GitHub
+
+Keystatic has no content backend. Its admin UI is a set of routes inside your Astro, Next.js or Remix app, and it reads and writes files directly: on disk in local mode, or through the GitHub API in GitHub mode. GitHub mode needs a GitHub App you create, a few environment variables, and a host that can run Node.js for Keystatic's API routes.
+
+TinaCMS puts a data layer in the middle. In production, its editor talks to a hosted GraphQL endpoint on TinaCloud that keeps an index of your Markdown and JSON in sync with GitHub. You can self-host that backend instead, as a serverless function with an auth provider, a database adapter and a Git provider. Tina's own FAQ lists what you give up by self-hosting: Git-backed media, switching branches at runtime, and search.
+
+So with Keystatic, your app is the CMS. With TinaCMS, there's a second service to pay for or to run.
+
+### Forms against a live page
+
+Keystatic is a form editor: fields on the left, a rich text editor for the body, no preview of your actual page.
+
+TinaCMS's reason to exist is visual editing. The editor sits beside your rendered page and the page updates as you type. That works on React pages through Tina's `useTina` hook, and on Astro through its `@tinacms/astro` integration, which Tina's Astro guide says needs no React. Astro editing refetches each editable region from an on-demand route, so you wire up a server adapter or wrap each region in a `<TinaIsland>`. On other generators, such as Hugo, you get Tina's form editor instead.
+
+If your editors are clients who judge changes by how the page looks, this difference outweighs the rest.
+
+### Review before publish
+
+Keystatic can list branches and create new ones from the admin UI, but its docs describe no approval step: a save is a commit to the branch you're on.
+
+TinaCMS has an editorial workflow. An editor saves to a new branch, Tina opens a pull request automatically, and protected branches push editors onto a branch instead of straight into production. It's on the Team plan and up, not on the free tier.
+
+### Editors without GitHub accounts, and what it costs
+
+Both are free to run yourself and charge only for the hosted piece that lets non-developers sign in.
+
+- **Keystatic Cloud** lets team members edit without a GitHub account. Its free plan covers up to 3 users per team; Pro starts at $10 a month, plus $5 a month for each user beyond 3.
+- **TinaCloud** gives editors their own accounts. Its free plan covers 2 users. The Team plan is $24 per project per month billed yearly ($290 a year), or $29 month to month, with 3 users included and room for up to 10.
+
+## When Keystatic is the better choice
+
+- Your site is **Astro, Next.js or Remix**, and you want the CMS to live in the same codebase and deploy with it.
+- A **form editor is enough**: developers, writers or a small team who don't need to see the page while editing.
+- You want **nothing else in production**: no hosted index, no extra database, and it's still free with up to 3 Keystatic Cloud users.
+
+## When TinaCMS is the better choice
+
+- Your editors need **visual editing** on React or Astro pages, and seeing the change in place is what makes them confident.
+- You need **review before publish**, with branches and pull requests opened for editors, and you'll pay for the Team plan to get it.
+- You want a **GraphQL API** over your content, with filtering and pagination, rather than reading files yourself.
+
+## Where GitCMS fits
+
+Keystatic and TinaCMS both live in your codebase: Keystatic as routes in your app, TinaCMS as a schema, a build step and, for visual editing, changes to your pages. That's the right call when the developer stays close to the site. GitCMS is for when the people editing after launch are clients, marketers and AI agents. It's a hosted app that adds nothing to your site's code, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms what goes live.
+
+The trade-offs: GitCMS only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. More detail in [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) and [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
+
+## FAQ
+
+### Is Keystatic or TinaCMS easier to set up?
+
+Usually Keystatic: add it to your app and edit locally right away; GitHub mode adds a GitHub App and environment variables. TinaCMS production needs TinaCloud or a self-hosted backend, plus wiring each page you want visually editable.
+
+### Does Keystatic have visual editing like TinaCMS?
+
+No. Keystatic edits content in forms with a rich text editor and doesn't render your page beside them. TinaCMS shows your page updating live on React and Astro sites.
+
+### Do Keystatic and TinaCMS work with GitLab or Bitbucket?
+
+Neither does out of the box. Both connect to GitHub. TinaCMS's self-hosted backend ships a GitHub provider and lets you write your own for another host.
+
+### Can AI agents edit content in Keystatic or TinaCMS?
+
+A coding agent can edit the files in your repository with either. Keystatic's docs show no MCP server, and TinaCMS lists one as coming soon on its roadmap.

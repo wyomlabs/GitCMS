@@ -1,0 +1,88 @@
+---
+title: 'Keystatic vs Sveltia CMS (2027): Framework Route or Static'
+description: 'Keystatic is a TypeScript-configured CMS inside Astro, Next.js or Remix. Sveltia CMS is a free static /admin page with review and four Git hosts. How to pick.'
+products:
+  - keystatic
+  - sveltia-cms
+cta: 'Keep your files in Git and skip running a CMS: a hosted editor with review before publish, built for clients and AI agents.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** go with **Keystatic** when you build in Astro, Next.js or Remix, deploy to a host that runs Node.js, and want your content schema in TypeScript beside your code. Go with **Sveltia CMS** when the site is static or uses another generator, when you want review before publish built in, or when your repository is on GitLab, Gitea or Forgejo.
+
+Keystatic vs Sveltia CMS comes down to one architectural choice. Both are free under MIT, both write content as files in your repository, and both offer form-based editing with rich text and YAML or JSON data files. Keystatic is a package you add to your app, running at its own route. Sveltia is a single script on a static page that knows nothing about your framework.
+
+## Keystatic vs Sveltia CMS at a glance
+
+GitCMS is our product; we include it as a third column because it runs neither in your app nor on your site, which changes several rows.
+
+<FactsTable />
+
+## How Keystatic and Sveltia CMS differ
+
+### Where the editor runs
+
+Keystatic adds a `/keystatic` route to your Astro, Next.js or Remix app. Its docs say it needs server-side code, so on Astro you add an adapter, and for GitHub mode your host must run Node.js for its API routes. In exchange, the editor is part of your app and moves with it.
+
+Sveltia is an `/admin` page you deploy with your site's static files. It works with whatever generator built the site. Signing in to GitHub from a static page has its own cost: editors paste a personal access token, or you run an OAuth client, or your site is on Netlify, which handles it.
+
+### Schema in code or in config
+
+Keystatic's collections and fields are TypeScript in `keystatic.config.ts`, so a developer gets types and autocomplete and can change the schema in the same commit as the component that renders it. Its MDX field goes a step further: you declare the components content can use in the schema itself.
+
+Sveltia reads a `config.yml` in the same format as Decap CMS. That's less expressive, but anyone can read it, and a site already on Decap can switch without rewriting it.
+
+### Review and translations
+
+Sveltia has a full editorial workflow: every changed entry gets a branch and a pull request, moving through Draft, In Review and Ready labels, and nothing touches your main branch until someone publishes. It also edits translations side by side.
+
+Keystatic lets editors choose or create branches from the admin UI, limited by `branchPrefix` if you set it. Its docs describe no approval step, so reviewing a branch means opening a pull request on GitHub. We couldn't find localization in Keystatic's docs, so check before you rely on it.
+
+### Git hosts and editors without accounts
+
+Keystatic connects to GitHub only. Sveltia connects to GitHub, GitLab, Gitea and Forgejo.
+
+For editors without a GitHub account, each has a companion:
+
+- **Keystatic Cloud**, a hosted service from Keystatic's team. Free for up to 3 users per team; Pro from $10 a month, with $5 a month per extra user. It also hosts and optimizes images.
+- **Sveltia CMS Additions**, which you deploy to your own Cloudflare account on the free Workers plan. It adds username sign-in and comments on entries.
+
+One is paid past three users and run for you; the other is free and run by you.
+
+## When Keystatic is the better choice
+
+- Your site is **Astro, Next.js or Remix**, and it already runs on a Node.js host.
+- You want the **schema typed and versioned with your components**.
+- Your content is **MDX with components**, declared in the schema.
+- You'd rather a vendor runs sign-in and image hosting for a **small team of editors**.
+
+## When Sveltia CMS is the better choice
+
+- The site is **static**, or built with Hugo, Eleventy, Jekyll or another generator.
+- Changes should wait for **review before publish**, inside the CMS.
+- Your repository is on **GitLab, Gitea or Forgejo**.
+- The site is **multilingual** and editors translate entry by entry.
+
+## Where GitCMS fits
+
+Both of these suit a developer who's comfortable owning the CMS. If the editors are clients, marketers or AI agents and you'd rather own nothing, GitCMS is a hosted app that adds no code to your site. It has a document-style editor, [review before publish](/docs/features/editorial-workflow/), comments, scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+Its limits: it only connects to GitHub today, it isn't open source, and it's paid per site beyond the Preview plan. Compare in detail with [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) and [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/).
+
+## FAQ
+
+### Can Sveltia CMS run on a Next.js or Astro site?
+
+Yes. It's a static page, so it sits in your public folder next to any framework's output. It doesn't use your framework's routes or components.
+
+### Does Keystatic have an editorial workflow?
+
+It has branches you can pick and create in the admin UI, but its docs don't describe an approval step. Review happens in a pull request on GitHub.
+
+### Is Keystatic free?
+
+The CMS is free under MIT. Keystatic Cloud is free for up to 3 users per team, and Pro starts at $10 a month.
+
+### Which one works with AI agents?
+
+Neither ships an MCP server that edits content; Sveltia's MCP server searches its documentation. Coding agents can edit the content files in your repository with either.

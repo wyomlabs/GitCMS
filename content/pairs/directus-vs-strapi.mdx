@@ -1,0 +1,89 @@
+---
+title: 'Directus vs Strapi (2027): License, Database and Limits'
+description: 'Directus is source-available with seat and collection limits; Strapi is MIT with paid features. Directus vs Strapi on database, workflows, MCP and real cost.'
+products:
+  - directus
+  - strapi
+cta: 'Running a code website rather than an app? GitCMS edits the files in your repo, with review before publish and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Strapi** if you want an MIT license with no seat or model limits on the free version, and you're building the database from scratch. Pick **Directus** if you want an admin app on top of a SQL database you control, with drafts, comments and an MCP server built in, and you fit its free license or are happy to pay for one.
+
+Directus vs Strapi looks like a draw on paper: both are self-hosted Node apps with an admin panel, REST and GraphQL APIs, roles, translations and a built-in MCP server, and both sell a hosted cloud. The differences are in the license, how each treats your database, and which workflow features cost money.
+
+## Directus vs Strapi at a glance
+
+We build GitCMS and include it as a third column, as a reference point for teams whose content is a website rather than an app's data.
+
+<FactsTable />
+
+## How Directus and Strapi differ
+
+### The license is the biggest difference
+
+Strapi's community edition is MIT. You can run it for any purpose, with no seat or content-type limits.
+
+Directus is under the Monospace Sustainable Core License (MSCL), which is source-available rather than open source: you can use and modify it, but not offer it as a product that competes with Directus's own paid offerings, and you can't bypass its license key. Each release converts to GPL-3.0 four years after it ships.
+
+In practice, a self-hosted Directus with no license key runs on the core tier. Directus's pricing page puts Core at 3 user seats, 25 collections and 5 Flows. The Open Innovation Grant removes those limits for free if your organization has under $5M in annual revenue and fewer than 50 employees. For agencies, it's measured on whoever logs into the Studio: if the client logs in, the client has to qualify too.
+
+Count carefully against the 25 collections: Directus counts translation collections and many-to-many junction tables as collections.
+
+### How each one treats your database
+
+Directus maps each collection to a table in your database and supports PostgreSQL, MySQL, MariaDB, SQLite, SQL Server, CockroachDB and Oracle. Tables you create in the database yourself can be registered in Directus and appear in the Studio.
+
+Strapi supports PostgreSQL, MySQL, MariaDB and SQLite, and its docs say it isn't meant to connect to a database Strapi didn't create. If you have an existing database you want an admin for, that settles it.
+
+### Drafts, review and comments
+
+Directus includes content versioning: turn it on for a collection and the published item becomes read-only, so every edit goes through a draft that someone publishes after comparing the changes. Editors can comment on items and @mention teammates. Multi-stage approval is something you build from roles and custom permissions, following Directus's own tutorial.
+
+Strapi's Draft & Publish is free. Review Workflows, with stages and assigned reviewers, need the Enterprise plan.
+
+### Scheduling
+
+Strapi's Releases bundle entries and can be scheduled for a date, time and timezone. They need the Growth plan, $45 a month for three users.
+
+Directus documents scheduling as something you build: a Flow that runs on a timer and publishes items whose date has passed. It works, but it's yours to set up and maintain.
+
+### What it costs to have it hosted
+
+Strapi Cloud starts at $35 per project a month. Directus Cloud's Core plan is $89 a month billed yearly, or $99 monthly, and the Team plan with SSO is $588 a month billed yearly. Grant holders can run on Directus Cloud for $99 a month, which covers hosting only.
+
+## When Directus is the better choice
+
+- You have an **existing SQL database**, or one Strapi doesn't support, like SQL Server or Oracle.
+- Editors need **drafts, comments and an MCP server** without a paid plan, and 3 seats and 25 collections cover the project, or you qualify for the Open Innovation Grant.
+- You want **content versioning** that forces every edit through a draft.
+
+## When Strapi is the better choice
+
+- You want an **MIT license**: no license key, no seat or collection caps, no eligibility checks for you or your clients.
+- Your team is **larger than three editors** and doesn't qualify for Directus's grant; Strapi's free plan has no seat cap.
+- You want **scheduled releases** out of the box, and $45 a month for Growth is acceptable.
+
+## Where GitCMS fits
+
+Both are backends for structured data. If the thing your team edits is a code website, with pages and posts as Markdown or MDX in a repository, you don't need a database or an API to run it. GitCMS is the agent-first CMS for custom-coded and AI-built websites: clients and marketers edit in a hosted app, AI agents draft through MCP, a person confirms what publishes, and every change lands as a commit in your repo.
+
+When your content feeds an app, several frontends or a database other systems read, pick Directus or Strapi instead. GitCMS also connects to GitHub only today, isn't open source, and is a paid service per site after the Preview plan. See [GitCMS vs Strapi](/compare/gitcms-vs-strapi/) for that direct comparison.
+
+## FAQ
+
+### Is Directus open source?
+
+Not under an OSI-approved license. Directus uses the source-available MSCL, and each release becomes GPL-3.0 four years after it's published. Strapi's community edition is MIT.
+
+### Is Directus free for commercial use?
+
+Yes, within limits. Without a license key it runs on the core tier, and organizations under $5M in annual revenue and 50 employees can get the Open Innovation Grant, which is free and removes the limits.
+
+### Which is better for a marketing team, Directus or Strapi?
+
+Directus gives marketers drafts, comments and a visual editor that its pricing page doesn't reserve for paid plans, but its core tier stops at 3 seats. Strapi has no seat cap on its free plan, but scheduled releases need Growth and review workflows need Enterprise.
+
+### Do Directus and Strapi have MCP servers?
+
+Both do. Directus has a built-in MCP server from version 11.12, enabled in its AI settings. Strapi's is a free feature from version 5.47 that can create, update and publish entries.

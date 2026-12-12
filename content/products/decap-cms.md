@@ -8,6 +8,7 @@ sources:
   - url: https://decapcms.org/features/
   - url: https://decapcms.org/turbo/
   - url: https://decapcms.org/docs/configuration-options/
+  - url: https://decapcms.org/docs/backends-overview/
   - url: https://github.com/decaporg/decap-cms
 facts:
   storage:
@@ -18,7 +19,7 @@ facts:
     value: 'yes'
     note: MIT
   gitHosts:
-    value: GitHub, GitLab, Bitbucket, Azure DevOps, Gitea
+    value: GitHub, GitLab, Bitbucket, Azure DevOps, Gitea, Forgejo
     note: Decap Turbo covers GitHub and GitLab
   editor:
     value: Form fields with a rich text widget

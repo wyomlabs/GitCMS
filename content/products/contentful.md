@@ -34,7 +34,7 @@ facts:
     value: "yes"
   review:
     value: "partial"
-    note: "Workflows are an $850/mo add-on"
+    note: "Workflows come with an $850/mo Lite Space"
   comments:
     value: "yes"
     note: "Lite plan and up"

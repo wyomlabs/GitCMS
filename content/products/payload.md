@@ -9,9 +9,11 @@ sources:
   - url: https://payloadcms.com/docs
   - url: https://payloadcms.com/localization
   - url: https://payloadcms.com/enterprise/publishing-workflows
+  - url: https://payloadcms.com/docs/plugins/mcp
+  - url: https://payloadcms.com/docs/versions/drafts
 facts:
   storage:
-    value: "Your MongoDB or Postgres"
+    value: "Your MongoDB, Postgres or SQLite"
   hosting:
     value: "Admin inside your Next.js app"
     note: "Self-host anywhere"
@@ -42,9 +44,11 @@ facts:
     value: "partial"
     note: "Inline feedback on Enterprise"
   scheduling:
-    value: "unknown"
+    value: "yes"
+    note: "Scheduled publishing needs a jobs queue running"
   mcp:
-    value: "unknown"
+    value: "yes"
+    note: "Official MCP plugin creates and updates documents"
   searchData:
     value: "unknown"
   price:
