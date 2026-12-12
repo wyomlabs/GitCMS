@@ -1,0 +1,169 @@
+---
+title: "Best CMS for Astro in 2027"
+description: "Compare the best CMS options for Astro in 2027—GitCMS, Keystatic, CloudCannon, TinaCMS, Pages CMS, Sveltia, and Sanity—on Content Collections, MDX, and AI."
+date: "2026-12-11"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - cms
+  - content-collections
+  - git-based-cms
+  - comparison
+  - agencies
+---
+
+The best CMS for Astro is one that edits your existing **Astro Content Collections** (Markdown, MDX, and JSON/YAML data files) directly in Git—without replacing your filesystem loaders with an external database. For agencies, solo builders, and teams handing Astro sites to clients or running them with AI agents, **GitCMS** is my pick for zero-code setup, review before publish, and built-in Search Console and Bing data. **Keystatic** is strongest for developer-owned TypeScript schemas, **CloudCannon** for on-page visual editing with hosting, **Pages CMS** or **Sveltia CMS** for free lightweight Git editing, and **Sanity** or **Storyblok** when your Astro site shares deeply relational data with mobile apps.
+
+This 2027 guide reflects product capabilities documented as of December 2026.
+
+A disclosure up front: I build GitCMS and run `gitcms.dev` on Astro. I've tried to be blunt about where every tool here wins, including where another CMS beats GitCMS. Check pricing on each vendor's site before buying, because plans change often.
+
+## Why Astro sites work best with a Git-based CMS
+
+Astro was designed around local files. [Astro Content Collections](https://docs.astro.build/en/guides/content-collections/) give you typed Zod schemas, fast static builds, native MDX support, and zero runtime database overhead—whether you hand-coded the site or generated it with Claude Code, Codex, or Cursor.
+
+Bolting a traditional API-based CMS onto a standard Astro marketing site, blog, or Starlight docs site usually creates unnecessary work:
+
+1. **You duplicate your schema.** You end up maintaining field definitions in the CMS dashboard *and* matching TypeScript types in Astro.
+2. **Your coding agent loses sight of the content.** When copy moves into a remote database, Claude Code or Cursor can no longer inspect real posts or update content alongside a component refactor.
+3. **You add build and CDN dependencies.** API rate limits, webhooks, and third-party image CDN bills show up for content that could have stayed as plain files in your repo.
+
+A Git-based CMS keeps your Astro project untouched: clients and marketers edit visually, and every publish lands as a real commit that triggers your existing Cloudflare, Vercel, or Netlify build.
+
+## Best CMS options for Astro at a glance
+
+| CMS | Storage model | Astro Content Collections | Zero-code setup | Visual MDX / Starlight | Search data & calendar | AI agents (MCP) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **GitCMS** | Git (GitHub) | Native (auto-detected) | Yes | Yes (MDX + Starlight) | Yes (GSC & Bing + scheduling) | Yes (governed MCP + AI Skills) |
+| **Keystatic** | Git + local disk | Strong (TypeScript schema) | No (embedded app) | Markdoc / MDX | No | No |
+| **CloudCannon** | Git (GitHub/GitLab/Bitbucket) | Native | Mostly (build config) | Yes (on-page + Bookshop) | Basic | Via Git workflow |
+| **TinaCMS** | Git + GraphQL | Requires Tina schema | No (integration) | Yes (React live preview) | Basic | Roadmap |
+| **Pages CMS** | Git (GitHub) | Native (`.pages.yml`) | Config file | Markdown / basic MDX | No | Yes (Pro MCP, direct commit) |
+| **Sveltia CMS** | Git (GitHub/GitLab/Forgejo) | Native (`config.yml`) | `/admin` + config | Markdown / i18n | No | Docs MCP only |
+| **Sanity / Storyblok** | Hosted API database | Custom loader | No (SDK + webhooks) | Portable Text / blocks | Plugins / add-ons | Platform AI / API |
+
+## The best CMSs for Astro (reviewed for 2027)
+
+### 1. GitCMS — best for client handoff, Starlight docs, and search-guided growth
+
+**Best for:** agencies handing Astro sites to clients, solo builders who want publishing to stick, and teams coordinating marketers and AI agents in one GitHub repo.
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+
+GitCMS detects Astro automatically from `astro.config.*` (or via `npx create-gitcms@latest`), scans your `src/content/` collections and `public/` media folder, and connects without adding a single package or `/admin` route to your Astro codebase.
+
+![GitCMS setup checklist for an Astro website showing detected collections, site data, media folder, and publishing options](/images/docs/screenshots/framework-astro-setup.webp)
+
+What makes GitCMS stand out for Astro teams in 2027:
+
+- **Safe client editing without breaking Zod schemas:** clients sign in with Google, edit Markdown, MDX, and JSON/YAML site data visually, and can't accidentally break frontmatter types or Astro's build.
+- **Native Astro Starlight support:** callouts, tabs, steps, cards, and accordions open as visual blocks instead of raw JSX, saving clean MDX back to the repo.
+- **Search data beside every entry:** connect Google Search Console (including a one-link "Ask client" flow so clients don't need a seat) and Bing Webmaster Tools to spot declining or striking-distance Astro pages and turn them into planned tasks.
+- **On-page SEO checks, safe renames, and calendar:** catch title/meta issues, missing alt text, and broken internal links in the editor; rename slugs while automatically rewriting internal links and adding redirects; schedule approved tasks on a content calendar.
+- **Bring-your-own AI agents + AI Skills:** connect Claude, ChatGPT, Codex, or other MCP clients with shared editorial rules and reusable **AI Skills**. With review before publish enabled, drafts live in grouped Content Tasks with inline comments and Cloudflare or Vercel preview links—agents draft and plan, people approve and publish.
+
+**Tradeoffs:** paid monthly plan per site (Solo, Team, or Agency; the Preview plan lets you explore on your own Astro repo first), GitHub only, no hosting, no click-to-edit visual page builder, and no AI-assistant citation tracking.
+
+See the [Astro onboarding guide](/docs/getting-started/frameworks/astro/), [GitCMS for Astro](/git-based-cms-for-astro/), and [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/).
+
+### 2. Keystatic — best for developer-owned Astro sites and local editing
+
+**Best for:** developer teams building in Astro who want schema-as-code in TypeScript and zero-network local filesystem editing.
+
+Keystatic (MIT, from Thinkmill) integrates cleanly with Astro via its official integration. Developers define collections and singletons in TypeScript, query them with a typed Reader API, and run a fast local editor during development. In production, GitHub mode commits to branches, and Keystatic Cloud adds login for editors without GitHub accounts.
+
+**Tradeoffs:** you mount and maintain the admin inside your Astro project, and it's built around developer-configured schemas rather than client review tasks, Search Console/Bing data, scheduled publishing, or MCP agent workflows.
+
+Read [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) and [Keystatic alternatives](/alternatives/keystatic/).
+
+### 3. CloudCannon — best for on-page visual editing and managed Astro hosting
+
+**Best for:** agencies whose clients want to click directly on rendered Astro pages and assemble layouts visually—or teams hosting repos on GitLab or Bitbucket.
+
+CloudCannon has mature Astro support, including its Bookshop component system for visual page building on the rendered site, plus managed builds and hosting.
+
+**Tradeoffs:** it works best when it owns your build pipeline and hosting. If your Astro site already deploys on Cloudflare Pages or Vercel and you mainly want client editing, search data, scheduled publishing, and governed MCP without moving builds—or jumping to higher tiers for team review—you'll pay for infrastructure you don't need.
+
+Read [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [CloudCannon alternatives](/alternatives/cloudcannon/).
+
+### 4. TinaCMS — best for React-heavy Astro islands wanting live preview
+
+**Best for:** teams using React components inside Astro who want click-to-edit live preview backed by a GraphQL layer.
+
+TinaCMS (Apache 2.0) keeps content in Git while giving developers a TypeScript schema, GraphQL API, and contextual visual editing. TinaCloud handles hosted auth and indexing, or you can self-host the backend.
+
+**Tradeoffs:** retrofitting Tina's GraphQL data layer into an existing Astro Content Collections site is real integration work, and it doesn't include Search Console/Bing workflows, a content calendar, or live governed MCP.
+
+Read [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/) and [TinaCMS alternatives](/alternatives/tinacms/).
+
+### 5. Pages CMS — best for lightweight personal Astro repos on GitHub
+
+**Best for:** solo developers or small Astro blogs that want a free hosted or MIT self-hosted GitHub editor configured with one `.pages.yml` file.
+
+Pages CMS maps cleanly to Astro's Markdown folders and `public/` images. Its December 2026 v3 release added a hosted Pro plan ($29/repo/month) with custom roles, S3/R2 storage, AI-assisted config setup, and a hosted REST API and MCP server for direct commits.
+
+**Tradeoffs:** it's a lightweight file editor rather than a Day Two growth workspace. Grouped review tasks, Cloudflare/Vercel preview checks, scheduled publishing, and Search Console/Bing data aren't built in.
+
+Read [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/) and [Pages CMS alternatives](/alternatives/pages-cms/).
+
+### 6. Sveltia CMS (and Decap CMS) — best for free open-source editing, i18n, and GitLab
+
+**Best for:** zero-budget Astro sites with a developer willing to maintain a `/admin` route, especially on GitLab/Forgejo or heavy multi-language setups.
+
+**Sveltia CMS** is a fast, MIT-licensed drop-in successor to Decap CMS with strong i18n support and branch-based editorial workflows. Optional **Sveltia CMS Additions** adds self-hosted non-Git user accounts, entry locking, and comments.
+
+**Tradeoffs:** you host and maintain the `/admin` app, auth flow, and any Additions service yourself; form-based editing feels utilitarian to non-technical clients; and there's no built-in search data or content-editing MCP server.
+
+Read [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/) and [Sveltia CMS alternatives](/alternatives/sveltia-cms/).
+
+### 7. API-based headless CMSs (Sanity, Storyblok, Strapi)
+
+**Best for:** Astro sites that pull deeply relational data shared across mobile apps, storefronts, and multiple frontends—or enterprises already standardized on an API CMS.
+
+Astro's Content Layer API makes it straightforward to pull records from Sanity, Storyblok, or Strapi at build time or on demand. The tradeoff is operating a separate content database, managing webhooks and API quotas, and keeping your content outside Git where coding agents can't read or edit it directly.
+
+Read [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) if you're deciding between the two architectures.
+
+## Four Astro-specific gotchas to check before picking a CMS
+
+Before committing to any CMS for an Astro project, test these four details on your real repo:
+
+1. **Exact Zod field names:** If your `src/content.config.ts` schema expects `pubDate` or `updatedDate`, confirm the CMS preserves those exact frontmatter keys instead of rewriting them to `date`.
+2. **Images (`public/` vs. `src/assets/`):** Astro's `image()` helper expects relative imports from `src/assets/`, which can trip up external editors. For smooth visual uploads, either serve editable frontmatter images from `public/` (root-relative paths like `/images/hero.webp`) or use an S3/R2 media library.
+3. **MDX & Starlight components:** Make sure the editor doesn't escape or mangle JSX props inside `.mdx` files—especially if you run Astro Starlight docs.
+4. **Hardcoded copy inside `.astro` files:** No Git-based CMS can edit strings buried inside layout components. Move editable homepage, pricing, and FAQ copy into Content Collections or JSON/YAML site data first. See [how to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/).
+
+## Which CMS should you pick for your Astro site?
+
+| Your Astro setup | Best pick | Why |
+| --- | --- | --- |
+| **Client site built with Astro + Claude Code / Cursor** | **GitCMS** | Zero code changes, Google sign-in for clients, Zod-safe fields, review before publish, and Vercel/Cloudflare previews. |
+| **Astro blog, marketing site, or Starlight docs you want to grow** | **GitCMS** | Search Console & Bing data beside entries, visual Starlight components, SEO/link checks, content calendar, and MCP + AI Skills. |
+| **Developer-owned Astro site wanting TypeScript schemas** | **Keystatic** | Typed Reader API, local filesystem editing, and MIT open-source core. |
+| **Client wants to assemble Astro layouts visually on the page** | **CloudCannon** | Rendered-page visual editing with Bookshop components and managed hosting. |
+| **Personal Astro blog with zero budget (or on GitLab)** | **Sveltia CMS** or **Pages CMS** | Free, fast YAML config, and no monthly fee when you don't need review tasks or search data. |
+| **Multi-channel app sharing relational data with mobile apps** | **Sanity** or **Storyblok** | Purpose-built relational API backend beyond flat Markdown files. |
+
+## FAQ
+
+### Are there CMSs for Astro that work well with a Git workflow?
+
+Yes. **GitCMS**, **Keystatic**, **CloudCannon**, **TinaCMS**, **Pages CMS**, and **Sveltia CMS** all store Astro content directly in Git and trigger your existing deployment pipeline on publish. If you don't want to install CMS packages or `/admin` routes in your Astro repo—and want review before publish, preview links, and Search Console data—start with **GitCMS**.
+
+### Which Astro CMSs support Astro Content Collections and MDX?
+
+**GitCMS**, **Keystatic**, **CloudCannon**, **Pages CMS**, and **Sveltia CMS** all write Markdown and MDX files that Astro Content Collections read natively. For MDX with custom components or **Astro Starlight** docs (callouts, tabs, steps, cards), **GitCMS** edits those components visually while keeping your MDX syntax intact.
+
+### How do I let non-technical clients edit an Astro site without breaking the build?
+
+Move editable copy into Astro Content Collections or JSON/YAML site data, match your Zod schema fields in a hosted Git-based CMS like **GitCMS**, and enable review before publish. Clients sign in with Google, edit in a visual editor, and preview changes on Cloudflare or Vercel before anything merges to production. See [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/).
+
+### What is the best AI-native CMS for Astro?
+
+**GitCMS** is built for Astro sites where both humans and AI agents edit content. You bring your own agents (Claude, ChatGPT, Codex) over MCP with shared editorial rules and reusable AI Skills, so agents read your Search Console data and draft updates inside reviewable Content Tasks while people approve and publish. **Pages CMS Pro** also offers a hosted MCP server for direct commits on simpler repos.
+
+### Should I migrate from WordPress to Astro with a Git-based CMS?
+
+For marketing sites, blogs, docs, and agency brochure sites in 2027, yes. Coding agents make rebuilding in Astro fast, hosting on Cloudflare or Vercel costs next to nothing, and attaching a Git-based CMS like **GitCMS** gives clients a clean visual admin without PHP, MySQL, or plugin patching. Keep WordPress only if the site genuinely depends on WooCommerce, memberships, or a heavy plugin stack. See [why WordPress lost the agency content site](/blog/wordpress-is-dead-for-agency-sites/).
