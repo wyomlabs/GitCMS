@@ -129,7 +129,11 @@ export function headlineTextRows(products: ReadonlyArray<Pick<MatrixProduct, 'fa
  */
 export async function alternativeOptions(body: string) {
   const logosByName = new Map((await getCollection('products')).map((product) => [product.data.name, product.data.logo]))
-  return [...body.matchAll(/<AlternativePick\b[^>]*?\bname="([^"]+)"/g)].map(([, name]) => ({ name, logo: logosByName.get(name) }))
+  // A pick's own `logo` wins, for tools without a product entry (Docusaurus, Starlight).
+  return [...body.matchAll(/<AlternativePick\b[^>]*>/g)].flatMap(([tag]) => {
+    const name = tag.match(/\bname="([^"]+)"/)?.[1]
+    return name ? [{ name, logo: tag.match(/\blogo="([^"]+)"/)?.[1] ?? logosByName.get(name) }] : []
+  })
 }
 
 /** The hubs' "Other" group: items whose product has no entry yet, so a new guide never fails the build. */
