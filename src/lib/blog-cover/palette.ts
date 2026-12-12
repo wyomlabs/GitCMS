@@ -41,9 +41,12 @@ export const hueNames = Object.keys(hues) as [HueName, ...HueName[]]
 /** File types the sticker can show; satori draws these. */
 const LOGO_EXTENSIONS = ['svg', 'png', 'jpg', 'jpeg']
 
-/** Why `path` can't be a cover logo, or undefined when it can: a root-relative path to an image in `public/`. */
-export function coverLogoProblem(path: string): string | undefined {
-  if (!path.startsWith('/') || path.split('/').includes('..')) return `Cover logo "${path}" must be a media path such as /logos/cloudflare.svg.`
-  if (!LOGO_EXTENSIONS.includes(extname(path).slice(1).toLowerCase())) return `Cover logo "${path}" must be ${LOGO_EXTENSIONS.join(', ')}.`
+/**
+ * Why `path` can't be a logo satori draws (blog covers, OG images), or
+ * undefined when it can: a root-relative path to an image in `public/`.
+ */
+export function coverLogoProblem(path: string, label = 'Cover logo'): string | undefined {
+  if (!path.startsWith('/') || path.split('/').includes('..')) return `${label} "${path}" must be a media path such as /logos/cloudflare.svg.`
+  if (!LOGO_EXTENSIONS.includes(extname(path).slice(1).toLowerCase())) return `${label} "${path}" must be ${LOGO_EXTENSIONS.join(', ')}.`
   if (!existsSync(resolve('public', path.slice(1)))) return `No media file at "${path}".`
 }

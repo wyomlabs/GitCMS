@@ -1,0 +1,492 @@
+{
+  "label": "Products",
+  "description": "Facts about each product that comparison tables show, GitCMS included. Check every fact against the product's own docs or pricing page, update Checked, and list the pages in Sources. Every table showing a product reads this entry.",
+  "git_path": "/content/products/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "name",
+      "type": "title",
+      "label": "Name",
+      "required": true
+    },
+    {
+      "name": "logo",
+      "type": "image",
+      "label": "Logo",
+      "description": "SVG or PNG in /logos/. Used to name the product, unaltered and unlinked.",
+      "required": true
+    },
+    {
+      "name": "category",
+      "type": "select",
+      "label": "Category",
+      "required": true,
+      "options": [
+        "Git-based CMS",
+        "Headless CMS",
+        "Website builders and traditional CMS",
+        "Docs and publishing platforms"
+      ]
+    },
+    {
+      "name": "summary",
+      "type": "text",
+      "label": "Summary",
+      "description": "One neutral sentence on what the product is.",
+      "required": true
+    },
+    {
+      "name": "checked",
+      "type": "datetime",
+      "label": "Checked",
+      "description": "When the facts were last checked against the product's own pages.",
+      "required": true
+    },
+    {
+      "name": "sources",
+      "type": "list",
+      "label": "Sources",
+      "itemLabel": "{url}",
+      "required": true,
+      "fields": [
+        {
+          "name": "url",
+          "type": "url",
+          "label": "URL",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "facts",
+      "type": "object",
+      "label": "Facts",
+      "required": true,
+      "fields": [
+        {
+          "name": "storage",
+          "type": "object",
+          "label": "Where content lives",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "hosting",
+          "type": "object",
+          "label": "How the editor runs",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "openSource",
+          "type": "object",
+          "label": "Open source",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "gitHosts",
+          "type": "object",
+          "label": "Git hosts",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "editor",
+          "type": "object",
+          "label": "Editing experience",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "mdx",
+          "type": "object",
+          "label": "MDX components",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "dataFiles",
+          "type": "object",
+          "label": "JSON and YAML data files",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "i18n",
+          "type": "object",
+          "label": "Localized content",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "nonGitUsers",
+          "type": "object",
+          "label": "Editors without a Git account",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "review",
+          "type": "object",
+          "label": "Review before publish",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "comments",
+          "type": "object",
+          "label": "Comments on drafts",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "scheduling",
+          "type": "object",
+          "label": "Scheduled publishing",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "mcp",
+          "type": "object",
+          "label": "MCP server that edits content",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "searchData",
+          "type": "object",
+          "label": "Search Console data in the editor",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "price",
+          "type": "object",
+          "label": "Price",
+          "required": true,
+          "fields": [
+            {
+              "name": "value",
+              "type": "select",
+              "label": "Value",
+              "description": "yes, partial, no, unknown (not in their docs), or a short text.",
+              "required": true,
+              "options": [
+                "yes",
+                "partial",
+                "no",
+                "unknown"
+              ],
+              "allowCustom": true
+            },
+            {
+              "name": "note",
+              "type": "text",
+              "label": "Note",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

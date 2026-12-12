@@ -1,0 +1,69 @@
+---
+// A head-to-head page for two other products, with GitCMS as a third column.
+// The body places the table with <FactsTable />; its facts come from the
+// products' entries, so every table showing a product changes together.
+import { render } from 'astro:content'
+import MarketingLayout from '@/layouts/MarketingLayout.astro'
+import Section from '@/components/site/Section.astro'
+import CtaBand from '@/components/site/CtaBand.astro'
+import { formatDate } from '@/lib/format-date'
+import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
+import { ProductMatrix } from '@/components/comparison/ProductMatrix'
+import { getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, toMatrixProduct, type Pair } from '@/lib/products'
+import { relatedComparisonLinks } from '@/lib/comparison-links'
+import ComparisonHero from './ComparisonHero.astro'
+import ComparisonBody from './ComparisonBody.astro'
+import KeepComparing from './KeepComparing.astro'
+import VersusCard from './VersusCard.astro'
+import FactSources from './FactSources.astro'
+
+type Props = { pair: Pair }
+
+const { pair } = Astro.props
+const [a, b] = await pairProducts(pair)
+const matrix = [a, b, await getGitCMSProduct()].map(toMatrixProduct)
+const FactsTable = () => ProductMatrix({ products: matrix })
+const { Content } = await render(pair)
+
+const versusColumns = [...[a, b].map((product) => ({ name: product.data.name, logo: product.data.logo })), { name: 'GitCMS', gitcms: true }]
+const related = await relatedComparisonLinks({ slugs: [a.id, b.id], category: a.data.category, currentHref: Astro.url.pathname })
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: pair.data.title,
+      description: pair.data.description,
+      dateModified: pair.data.lastReviewed,
+      url: canonicalUrl,
+      mainEntityOfPage: canonicalUrl,
+      about: [a, b].map((product) => ({ '@type': 'SoftwareApplication', name: product.data.name, applicationCategory: 'Content management system' })),
+      publisher: { '@type': 'Organization', name: 'GitCMS', url: 'https://gitcms.dev' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Comparisons', item: new URL('/compare/', Astro.site).href },
+        { '@type': 'ListItem', position: 2, name: pair.data.title, item: canonicalUrl },
+      ],
+    },
+  ],
+}
+---
+<MarketingLayout title={`${pair.data.title} — GitCMS`} description={pair.data.description} structuredData={structuredData}>
+  <Section first>
+    <ComparisonHero breadcrumbs={[{ label: 'Compare', href: '/compare/' }, { label: `${a.data.name} vs ${b.data.name}` }]} title={pair.data.title} description={pair.data.description}>
+      <VersusCard slot="aside" columns={versusColumns} textRows={headlineTextRows(matrix)} rows={headlineRows(matrix)} footer={{ note: `Reviewed ${formatDate(pair.data.lastReviewed, 'long')}` }} />
+    </ComparisonHero>
+  </Section>
+  <Section>
+    <ComparisonBody>
+      <Content components={{ ...comparisonMdxComponents, FactsTable }} />
+    </ComparisonBody>
+    <FactSources products={[a, b]} />
+  </Section>
+  {related.length > 0 && <Section><KeepComparing links={related} /></Section>}
+  <CtaBand description={pair.data.cta} />
+</MarketingLayout>

@@ -1,0 +1,38 @@
+---
+// Where a reader goes after a comparison: related comparisons, head-to-heads
+// and alternatives guides, as cards with the products' marks.
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import { card } from '@/components/site/styles'
+import LogoTile from './LogoTile.astro'
+
+export type ComparisonLink = {
+  label: string
+  href: string
+  description?: string
+  marks: ReadonlyArray<{ name: string; logo?: string; gitcms?: boolean }>
+}
+
+interface Props {
+  title?: string
+  links: ReadonlyArray<ComparisonLink>
+}
+const { title = 'Keep comparing', links } = Astro.props
+---
+{links.length > 0 && (
+  <div>
+    <SectionHeading title={title} />
+    <ul class="mt-12 flex flex-wrap justify-center gap-4">
+      {links.map((link) => (
+        <li class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]">
+          <a href={link.href} class:list={['group flex h-full flex-col p-6 transition-colors hover:border-neutral-300', card]}>
+            <span class="flex -space-x-2">
+              {link.marks.map((mark) => <LogoTile {...mark} size="sm" />)}
+            </span>
+            <span class="mt-5 text-[17px] font-semibold tracking-[-0.01em] text-neutral-900 group-hover:text-neutral-600">{link.label}</span>
+            {link.description && <span class="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-[#898989]">{link.description}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
