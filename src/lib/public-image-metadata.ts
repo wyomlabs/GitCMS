@@ -26,7 +26,7 @@ export const publicImageMetadata = {
   '/images/docs/screenshots/search-data-settings.webp': { width: 1800, height: 653 },
   '/images/docs/screenshots/seo-page-panel.webp': { width: 1800, height: 1368 },
   '/images/docs/screenshots/seo-search-opportunities.webp': { width: 1800, height: 930 },
-  '/images/docs/screenshots/setup-coding-agent.webp': { width: 1336, height: 892 },
+  '/images/docs/screenshots/setup-agent-gitcms-init.webp': { width: 1336, height: 892 },
   '/images/docs/screenshots/setup-content-checklist.webp': { width: 1800, height: 1013 },
   '/images/docs/screenshots/site-data-list-editor.webp': { width: 1800, height: 791 },
   '/images/docs/screenshots/site-data-settings.webp': { width: 1550, height: 942 },
