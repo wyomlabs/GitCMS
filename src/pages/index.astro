@@ -125,9 +125,7 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
                     </span>
                   ))}
                 </span>
-              </span><span data-hero-verb="up" class={heroVerbBox} style={heroVerbMotion}><span class="shrink-0">&nbsp;{heroVerb}</span></span>
-            </span><br class="max-sm:hidden" />
-            <span data-hero-verb="down" class={heroVerbBox} style={`width: 0; opacity: 0; ${heroVerbMotion}`}><span class="shrink-0">{heroVerb}&nbsp;</span></span>{heroRest.join(' ')} <span class="text-neutral-400">{heroMuted.map(({ text, marked }) => marked ? (
+              </span><span data-hero-verb="up" class={heroVerbBox} style={heroVerbMotion}><span class="shrink-0">&nbsp;{heroVerb}</span></span></span><br class="max-sm:hidden" /><span data-hero-verb="down" class={heroVerbBox} style={`width: 0; opacity: 0; ${heroVerbMotion}`}><span class="shrink-0">{heroVerb}&nbsp;</span></span>{heroRest.join(' ')} <span class="text-neutral-400">{heroMuted.map(({ text, marked }) => marked ? (
               <span class="relative inline-block">{text}<svg data-hero-marker viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute -bottom-[0.14em] -left-[0.04em] h-[0.26em] w-[calc(100%+0.08em)] overflow-visible"><path d="M3 13 C 45 6, 110 4, 197 9" fill="none" stroke="#B5E34F" stroke-width="7" stroke-linecap="round" pathLength="1" /></svg></span>
             ) : text)}</span>
           </span>
@@ -145,7 +143,7 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
             const up = h1.querySelector('[data-hero-verb="up"]')
             const down = h1.querySelector('[data-hero-verb="down"]')
             const word = up.firstElementChild.offsetWidth
-            const crowded = getComputedStyle(slot).display === 'inline-block' && reel.firstElementChild.offsetWidth + word > h1.clientWidth * Number(h1.dataset.heroCrowded)
+            const crowded = getComputedStyle(slot).display !== 'inline-block' || reel.firstElementChild.offsetWidth + word > h1.clientWidth * Number(h1.dataset.heroCrowded)
             for (const box of [up, down]) {
               const open = (box === down) === crowded
               const transition = box.style.transition
@@ -522,7 +520,8 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
   // 0.4em gap) and ease the slot's width to the new name, so the verb beside
   // it slides. When a name and the verb would crowd the line, the verb slides
   // down to lead the next line: its line-1 box closes as its line-2 box
-  // opens, on the slot's curve. Widths are in em so they follow the
+  // opens, on the slot's curve. On small screens the name has its own line,
+  // so the verb always leads the next one. Widths are in em so they follow the
   // responsive font size. The reel's last row repeats the first; once there,
   // jump back to the top with the transition off. Reduced motion keeps the
   // first name.
@@ -537,7 +536,7 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
     const inEm = (pixels: number) => `${pixels / em()}em`
     const word = () => up.firstElementChild!.clientWidth
     const limit = Number(headline.dataset.heroCrowded)
-    const crowded = (row: HTMLElement) => getComputedStyle(slot).display === 'inline-block' && row.offsetWidth + word() > headline.clientWidth * limit
+    const crowded = (row: HTMLElement) => getComputedStyle(slot).display !== 'inline-block' || row.offsetWidth + word() > headline.clientWidth * limit
     // Open one box to the word's width and close the other. Line 1's box
     // pins the word right while opening (it slides in from the right behind a
     // shrinking name) and left while closing (the growing name carries it

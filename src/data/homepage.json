@@ -11,6 +11,8 @@
       { "name": "Bolt", "logo": "/ai-logos/bolt.svg" },
       { "name": "Emergent", "logo": "/ai-logos/emergent.png" },
       { "name": "Antigravity", "logo": "/ai-logos/antigravity.svg" },
+      { "name": "OpenCode", "logo": "/ai-logos/opencode.svg" },
+      { "name": "Pi", "logo": "/ai-logos/pi.svg" },
       { "name": "Your AI agent" }
     ],
     "headline": "built the site.",
