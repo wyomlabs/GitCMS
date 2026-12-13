@@ -14,9 +14,11 @@ export type DemoName = 'fleet' | 'editor' | 'review' | 'board' | 'calendar' | 's
 
 interface Props {
   demo: DemoName
+  /** The data file the `editor` demo edits, when the page is about a framework. */
+  dataFile?: string
   class?: string
 }
-const { demo, class: className = '' } = Astro.props
+const { demo, dataFile, class: className = '' } = Astro.props
 const site = 'app.gitcms.dev/sites/acme-roofing.com'
 const urls: Record<DemoName, string> = {
   fleet: 'app.gitcms.dev/brightside-studio',
@@ -43,7 +45,7 @@ const heights: Record<DemoName, number> = {
 <AppWindow url={urls[demo]} height={heights[demo]} fill class={className}>
   <div class="relative h-full">
     {demo === 'fleet' && <FleetMock />}
-    {demo === 'editor' && <EditorMock siteData />}
+    {demo === 'editor' && <EditorMock siteData dataFile={dataFile} />}
     {demo === 'review' && <ReviewMock />}
     {demo === 'board' && <BoardMock />}
     {demo === 'calendar' && <CalendarMock />}
