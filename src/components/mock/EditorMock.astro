@@ -16,8 +16,10 @@ interface Props {
   class?: string
   compact?: boolean
   siteData?: boolean
+  /** The data file the site data scene edits. */
+  dataFile?: string
 }
-const { panel = 'none', class: className = '', compact = false, siteData = false } = Astro.props
+const { panel = 'none', class: className = '', compact = false, siteData = false, dataFile = 'src/data/footer.json' } = Astro.props
 // Step the edit is ready to submit: right after the typing.
 const submitStep = 2
 const panelLabel = 'text-[10px] font-medium uppercase tracking-wide text-neutral-400'
@@ -101,7 +103,7 @@ const editorUntil = siteData ? footerAt : undefined
       <div class:list={['h-full overflow-hidden py-5', compact ? 'px-6' : 'px-10']} data-at={footerAt} data-fx="collapse">
         <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 class="font-logo text-[26px] leading-tight tracking-tight text-neutral-900">Footer</h3>
-          <code class="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10.5px] text-neutral-500">src/data/footer.json</code>
+          <code class="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10.5px] text-neutral-500">{dataFile}</code>
         </div>
         <div class="mt-4 flex gap-4 border-b border-black/[0.07] text-[11.5px]">
           <span class="relative pb-2 font-medium text-neutral-900">General<span class="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-neutral-900"></span></span>
@@ -131,7 +133,7 @@ const editorUntil = siteData ? footerAt : undefined
         </dl>
         <div class="mt-5 flex w-fit items-center gap-2 rounded-lg border border-black/[0.07] bg-white px-2.5 py-1.5 text-[11px] text-neutral-500 shadow-[0_1px_2px_rgb(0_0_0/0.04)]" data-at={savedAt}>
           <FileCode2 className="size-3.5 text-neutral-400" />
-          <span class="font-mono text-neutral-700">footer.json</span>
+          <span class="font-mono text-neutral-700">{dataFile.split('/').at(-1)}</span>
           <span class="font-mono text-emerald-700">+2</span><span class="font-mono text-rose-600">−2</span>
           <span class="text-neutral-400">· only the edited values, comments and order kept</span>
         </div>

@@ -1,0 +1,50 @@
+---
+// When GitCMS suits a framework's sites, and which CMS to pick when it
+// doesn't. Kept to the deciding reason: the facts behind each are on its
+// comparison page.
+import { ArrowRight, Check } from 'lucide-react'
+import { GitCMSLogo } from '@/components/gitcms-logo'
+import { card, gitcmsColumn } from '@/components/site/styles'
+import { findProduct } from '@/lib/products'
+import type { FrameworkShowcase } from '@/lib/framework-showcase'
+
+interface Props {
+  fit: FrameworkShowcase['fit']
+}
+const { fit } = Astro.props
+const others = await Promise.all(fit.others.map(async ({ product: id, when }) => {
+  const product = await findProduct(id)
+  if (!product) throw new Error(`framework-showcase: no product named ${id} in content/products/.`)
+  return { id, when, name: product.data.name, logo: product.data.logo }
+}))
+---
+<div class:list={['grid overflow-hidden text-left lg:grid-cols-2', card]}>
+  <div class:list={['p-7 sm:p-9', gitcmsColumn]}>
+    <h3 class="flex items-center gap-2.5 text-[18px] font-semibold tracking-tight text-neutral-900"><GitCMSLogo className="size-6" /> Choose GitCMS when</h3>
+    <ul class="mt-6 space-y-4">
+      {fit.gitcms.map((reason) => (
+        <li class="flex gap-3">
+          <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+          <div>
+            <p class="text-[16px] leading-snug text-neutral-800">{reason.when}</p>
+            {reason.link && <a href={reason.link.href} class="mt-1.5 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-neutral-900 underline-offset-4 hover:underline">{reason.link.label} <ArrowRight className="size-3.5" /></a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="border-t border-neutral-200 p-7 sm:p-9 lg:border-l lg:border-t-0">
+    <h3 class="text-[18px] font-semibold leading-6 tracking-tight text-neutral-900">Choose something else when</h3>
+    <ul class="mt-6 space-y-5">
+      {others.map((other) => (
+        <li class="flex gap-3">
+          <img src={other.logo} alt="" class="mt-0.5 size-5 shrink-0 object-contain" loading="lazy" />
+          <div>
+            <p class="text-[16px] leading-snug text-neutral-800">{other.when}</p>
+            <a href={`/compare/gitcms-vs-${other.id}/`} class="mt-1.5 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-neutral-900 underline-offset-4 hover:underline">GitCMS vs {other.name} <ArrowRight className="size-3.5" /></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

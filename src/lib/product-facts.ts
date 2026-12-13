@@ -1,8 +1,8 @@
 /**
  * The facts every product entry (`content/products/`) records, in the order
- * comparison tables show them. Head-to-head pages (`content/pairs/`) and
- * framework guides (`content/frameworks/`) render these rows for the products
- * they name, so one entry update fixes every table that shows the product.
+ * comparison tables show them. Head-to-head pages (`content/pairs/`) render
+ * these rows for the products they name, so one entry update fixes every table
+ * that shows the product.
  *
  * A fact's `value` is `yes`, `partial`, `no`, `unknown` (not in the product's
  * own docs when last checked), or a short text. Keep the matching GitCMS

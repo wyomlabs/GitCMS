@@ -1,0 +1,104 @@
+---
+// The middle of a framework page: the framework's own files beside the
+// editor, then search, review, where to start, and when to pick something
+// else. Copy comes from lib/framework-showcase/.
+import { Braces, GitBranch, LayoutList, Rocket, Scale, Search, SquarePen } from 'lucide-react'
+import CopyButton from '@/components/site/CopyButton.astro'
+import Section from '@/components/site/Section.astro'
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import DemoWindow from '@/components/mock/DemoWindow.astro'
+import ProductTour from '@/components/sections/ProductTour.astro'
+import { card } from '@/components/site/styles'
+import InlineCode from '@/components/feature/InlineCode.astro'
+import CollectionDemo from './CollectionDemo.astro'
+import DataDemo from './DataDemo.astro'
+import FitGuide from './FitGuide.astro'
+import MarkdownDemo from './MarkdownDemo.astro'
+import Points from './Points.astro'
+import SetupCard from './SetupCard.astro'
+import SectionIntro from './SectionIntro.astro'
+import { promptText } from '@/lib/prompt-text'
+import { getFrameworkShowcase, type FrameworkInfo } from '@/lib/framework-data'
+import { getEntry } from 'astro:content'
+
+interface Props {
+  framework: FrameworkInfo
+}
+const { framework } = Astro.props
+const showcase = getFrameworkShowcase(framework)
+const paths = await Promise.all(showcase.start.paths.map(async (path) => ({
+  ...path,
+  prompts: await Promise.all(path.prompts.map(async (slug) => {
+    const prompt = await getEntry('prompts', slug)
+    const text = promptText(prompt?.body)
+    if (!prompt || !text) throw new Error(`framework-showcase: no prompt named ${slug} in content/prompts/.`)
+    return { slug, title: prompt.data.title, text }
+  })),
+})))
+const alsoIncluded = [
+  { label: 'Content calendar', href: '/features/content-calendar/' },
+  { label: 'Scheduled publishing', href: '/docs/features/planning-and-scheduling/' },
+  { label: 'Roles and site access', href: '/docs/features/access-control/' },
+  { label: 'Media library', href: '/docs/features/media-management/' },
+  { label: 'Multilingual sites', href: '/docs/features/localization-i18n/' },
+  { label: 'Change requests', href: '/features/change-requests/' },
+]
+---
+<Section>
+  <SectionIntro eyebrow="Collections" icon={LayoutList} title={showcase.collections.title} description={showcase.collections.description} />
+  <div class="mt-16"><CollectionDemo entry={showcase.entry} collections={showcase.collections} /></div>
+  <Points points={showcase.collections.points} />
+</Section>
+
+<Section>
+  <SectionIntro eyebrow="Visual editor" icon={SquarePen} title={showcase.markdown.title} description={showcase.markdown.description} />
+  <div class="mt-16"><MarkdownDemo entry={showcase.entry} markdown={showcase.markdown} /></div>
+  <Points points={showcase.markdown.points} />
+</Section>
+
+<Section>
+  <SectionIntro eyebrow="Site data" icon={Braces} title={showcase.data.title} description={showcase.data.description} />
+  <div class="mt-16"><DataDemo data={showcase.data} /></div>
+  <Points points={showcase.data.points} />
+</Section>
+
+<Section>
+  <SectionIntro eyebrow="Search data" icon={Search} title={showcase.seo.title} description={showcase.seo.description} />
+  <DemoWindow demo="search" class="mt-16" />
+  <Points points={showcase.seo.points} />
+</Section>
+
+<Section id="product">
+  <SectionHeading eyebrow="One workflow" icon={GitBranch} title="Clients and agents draft. Someone approves." description="With review before publish, every change waits as a draft, on the preview that Cloudflare, Vercel or Netlify already builds for it. Nothing reaches the live site until a person says so." />
+  <div class="mt-16 text-left"><ProductTour tabs={['agent', 'review', 'board']} /></div>
+  <p class="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px]">
+    <span class="text-neutral-500">Also included:</span>
+    {alsoIncluded.map((link) => <a href={link.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{link.label}</a>)}
+  </p>
+</Section>
+
+<Section id="start">
+  <SectionIntro eyebrow="Get started" icon={Rocket} title={showcase.start.title} description={showcase.start.description} />
+  <ul class="mt-16 grid gap-5 text-left lg:grid-cols-3">
+    {paths.map((path) => (
+      <li class:list={['flex flex-col p-7', card]}>
+        <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-neutral-900">{path.title}</h3>
+        <p class="mb-7 mt-2 text-[15px] leading-relaxed text-neutral-500"><InlineCode text={path.body} /></p>
+        <ul class="mt-auto space-y-2">
+          {path.prompts.map((prompt) => (
+            <li class="flex items-center justify-between gap-3 border-t border-neutral-100 pt-2">
+              <a href={`/prompts/${prompt.slug}/`} class="text-[14.5px] font-medium leading-snug text-neutral-900 underline-offset-4 hover:underline">{prompt.title}</a>
+              <CopyButton size="sm" text={prompt.text} label="Copy" />
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+  <SetupCard framework={framework} class="mt-5 text-left" />
+</Section>
+
+<Section>
+  <SectionHeading eyebrow="Is it a fit?" icon={Scale} title={`Is GitCMS right for your ${framework.name} site?`} />
+  <div class="mt-16"><FitGuide fit={showcase.fit} /></div>
+</Section>

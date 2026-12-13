@@ -1,0 +1,37 @@
+---
+// The editor's side of a file-and-editor pair: a plain GitCMS page header over
+// the demo's own controls. Laid out responsively rather than scaled like the
+// `mock/` windows, so the text stays readable beside real code on a phone.
+import { Check } from 'lucide-react'
+import { GitCMSLogo } from '@/components/gitcms-logo'
+
+interface Props {
+  crumbs: ReadonlyArray<string>
+  /** The Save button's steps: when it enables and is clicked, and when it's done. */
+  save?: { readyAt: number; savedAt: number }
+  class?: string
+}
+const { crumbs, save, class: className = '' } = Astro.props
+---
+<div class:list={['flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white text-left', className]}>
+  <div class="flex items-center gap-2 border-b border-neutral-200 px-4 py-2 text-[13px] text-neutral-500">
+    <GitCMSLogo className="size-5 shrink-0" />
+    <span class="flex min-w-0 items-center gap-1.5">
+      {crumbs.map((crumb, index) => (
+        <>
+          {index > 0 && <span class="text-neutral-300">›</span>}
+          <span class:list={[index === crumbs.length - 1 ? 'truncate text-neutral-900' : 'shrink-0']}>{crumb}</span>
+        </>
+      ))}
+    </span>
+    {save && (
+      <span class="ml-auto shrink-0 [&.on>span]:!bg-emerald-600 [&.on_[data-base]]:hidden" data-at={save.savedAt} data-fx="state">
+        <span data-at={save.readyAt} data-fx="enable" data-cursor-at={save.savedAt - 1} class="inline-flex items-center rounded-md bg-neutral-900 px-3 py-1 text-[12px] font-medium text-white">
+          <span data-base>Save</span>
+          <span class="inline-flex items-center gap-1" data-at={save.savedAt} data-fx="collapse"><Check className="size-3.5" /> Saved to draft</span>
+        </span>
+      </span>
+    )}
+  </div>
+  <div class="flex-1 p-5 sm:p-7"><slot /></div>
+</div>

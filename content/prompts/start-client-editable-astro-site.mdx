@@ -1,0 +1,58 @@
+---
+title: 'Start an Astro site your client can edit'
+description: 'Have a coding agent build a new Astro site with every word your client will change in content collections and data files, not hardcoded in components.'
+category: handoff
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 3
+lastReviewed: '2026-12-13'
+---
+
+## The prompt
+
+```text
+Build a new Astro site in this repository for [CLIENT AND WHAT THEY DO].
+Pages: [HOME, SERVICES, ABOUT, BLOG, CONTACT].
+Someone who doesn't code will edit this site after launch, so keep content and
+design apart from the first commit.
+
+Content
+- Define content collections in src/content.config.ts with glob() loaders:
+  pages, blog, and one for each repeating type (services, case studies).
+- Put shared content in JSON files under src/data/: navigation, footer, contact
+  details. For lists such as team members or FAQs, use a file() collection.
+- Never hardcode copy in .astro files. Headlines, button labels, prices, opening
+  hours and alt text all come from a collection or a data file.
+- Use field names a non-developer understands (heroHeadline, not h1Text).
+- Give each entry that has images its own folder (services/roof-repair/index.mdx),
+  keep its images beside it, and use the image() schema helper.
+- Connect entries with reference(), for example a post to its author.
+
+Build
+- Give every page a title and description field, and render them in <head>.
+- Add @astrojs/sitemap, and set "site" in astro.config to [https://DOMAIN].
+- Write real draft copy for every page. Mark any fact you need from me with TODO
+  instead of inventing it.
+
+When you're done
+- Run astro build and fix every schema error.
+- Search the .astro files for leftover copy and move what you find.
+- List each collection and data file, and what the client can change in it.
+```
+
+## What it does
+
+Most agent-built sites start with the copy inside components, and someone has to dig it out before a client can touch the site. This prompt sets the boundary at the first commit: words in `src/content` and `src/data`, design in `.astro` files. The site is easier for the agent to work on later, and any Git-based editor can read it.
+
+## Before you run it
+
+- Replace the parts in square brackets. The more you say about the business, the less placeholder copy you get.
+- Give the agent the client's logo, colors and two or three sites they like.
+
+## After you run it
+
+Open `src/content.config.ts` and check that the field names would make sense to your client. Then [set up GitCMS](/prompts/set-up-gitcms/), and the collections and data files open as forms.
+
+Moving an existing site instead? Use the prompt for [WordPress](/prompts/migrate-wordpress-to-astro/), [Webflow](/prompts/migrate-webflow-to-astro/) or [Framer](/prompts/migrate-framer-to-astro/).

@@ -1,6 +1,7 @@
-import { getCollection, getEntries, type ReferenceDataEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import { agentList, getAgentLandingDescription, getAgentLandingTitle } from '@/lib/agent-data'
-import { frameworkList, getFrameworkFaqs, getFrameworkLandingDescription, getFrameworkLandingTitle } from '@/lib/framework-data'
+import { savedCode, type CodeFile, type ShowcaseSection } from '@/lib/framework-showcase'
+import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@/lib/framework-data'
 import { features } from '@/lib/features'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
 import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
@@ -326,28 +327,45 @@ function featureBody(feature: (typeof features)[number]) {
   ].join('\n')
 }
 
-function frameworkBody(framework: (typeof frameworkList)[number]) {
-  const faqs = getFrameworkFaqs(framework)
+/** A framework page as Markdown: the same files, facts and links, without the demos. */
+async function frameworkBody(framework: (typeof frameworkList)[number]) {
+  const showcase = getFrameworkShowcase(framework)
+  const others = await Promise.all(showcase.fit.others.map(async ({ product, when }) => ({ id: product, when, name: (await findProduct(product))?.data.name ?? product })))
+  const section = ({ title, description, points }: ShowcaseSection, files: ReadonlyArray<CodeFile> = []) => [
+    `## ${title}`,
+    '',
+    description,
+    '',
+    ...files.flatMap((file) => [`\`${file.path}\`:`, '', `\`\`\`${file.lang}`, file.code, '```', '']),
+    ...points.map((point) => `- **${point.title}${point.title.endsWith('?') ? '' : ':'}** ${point.body}${point.link ? ` [${point.link.label}](${point.link.href})` : ''}`),
+    '',
+  ]
   return [
-    getFrameworkLandingDescription(framework),
+    showcase.lead,
     '',
-    '## Day One: building the site',
+    ...section(showcase.collections, showcase.collections.files),
+    ...section(showcase.markdown, [{ ...showcase.markdown.file, code: savedCode(showcase.markdown.file) }]),
+    ...section(showcase.data, [{ ...showcase.data.file, code: savedCode(showcase.data.file) }]),
+    ...section(showcase.seo),
+    `## ${showcase.start.title}`,
     '',
-    framework.dayOne,
+    ...showcase.start.paths.map((path) => `- **${path.title}:** ${path.body} Prompts: ${path.prompts.map((slug) => `/prompts/${slug}/`).join(', ')}`),
     '',
-    '## Day Two: handing it off',
+    'Then run `npx gitcms@latest init` in the repository, or paste the prompt at /prompts/set-up-gitcms/ into a coding agent.',
     '',
-    framework.handoff,
+    `## Is GitCMS right for your ${framework.name} site?`,
     '',
-    `- Content path: \`${framework.contentPath}\``,
-    `- Example entry: \`${framework.exampleFile}\``,
-    `- Framework config: \`${framework.configFile}\``,
+    'Choose GitCMS when:',
     '',
-    `> **Handoff tip:** ${framework.handoffTip}`,
+    ...showcase.fit.gitcms.map(({ when, link }) => `- ${when}${link ? ` [${link.label}](${link.href})` : ''}`),
+    '',
+    'Choose something else when:',
+    '',
+    ...others.map(({ id, when, name }) => `- **${name}:** ${when} [GitCMS vs ${name}](/compare/gitcms-vs-${id}/)`),
     '',
     '## FAQ',
     '',
-    ...faqs.flatMap((faq) => [`### ${faq.question}`, '', faq.answer, '']),
+    ...showcase.faqs.flatMap((faq) => [`### ${faq.question}`, '', faq.answer, '']),
   ].join('\n')
 }
 
@@ -371,7 +389,7 @@ function builderBody(builder: (typeof siteBuilders)[number]) {
 }
 
 export async function getPublicResources(): Promise<Array<PublicResource>> {
-  const [blog, changelog, comparisons, alternatives, docs, glossary, prompts, tools, pages, pairs, frameworkGuides] = await Promise.all([
+  const [blog, changelog, comparisons, alternatives, docs, glossary, prompts, tools, pages, pairs] = await Promise.all([
     getCollection('blog'),
     getCollection('changelog'),
     getCollection('comparisons'),
@@ -382,7 +400,6 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     getCollection('tools'),
     getCollection('pages'),
     getCollection('pairs'),
-    getCollection('frameworks'),
   ])
   const now = new Date()
   const gitcms = await getGitCMSProduct()
@@ -642,16 +659,13 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
   }
 
   for (const framework of frameworkList) {
-    // A framework guide leads the page, so it leads the page's Markdown copy too.
-    const guide = frameworkGuides.find((entry) => slugFromEntryId(entry.id) === framework.slug)
-    const guideOptions = guide ? (await getEntries(guide.data.options as Array<ReferenceDataEntry<'products'>>)).map(toMatrixProduct) : []
     resources.push(resource({
       id: `framework:${framework.slug}`,
       kind: 'framework',
-      title: `${guide?.data.title ?? getFrameworkLandingTitle(framework)} — GitCMS`,
-      description: guide?.data.description ?? getFrameworkLandingDescription(framework),
+      title: `${getFrameworkLandingTitle(framework)} — GitCMS`,
+      description: getFrameworkShowcase(framework).seoDescription,
       htmlPath: `/git-based-cms-for-${framework.slug}`,
-      body: guide ? `${withFactsTable(guide.body ?? '', guideOptions)}\n\n${frameworkBody(framework)}` : frameworkBody(framework),
+      body: await frameworkBody(framework),
       og: { type: 'files', logo: framework.logo, name: framework.name, files: 'markdown' },
       ogCopy: {
         eyebrow: `${framework.name} CMS`,
