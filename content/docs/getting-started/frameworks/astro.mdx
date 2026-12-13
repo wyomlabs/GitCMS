@@ -14,7 +14,7 @@ If copy is hardcoded inside `.astro` components, ask your coding agent to move e
 
 Open GitCMS, choose **Add site**, connect GitHub if prompted, and select your repository. GitCMS detects Astro from `astro.config.*` and scans your content folders and `public/` media root.
 
-![GitCMS setup checklist for an Astro website showing detected collections, site data, media folder, and publishing options](/images/docs/screenshots/framework-astro-setup.webp)
+![The GitCMS setup checklist: website address, the collections and site data it found, and where each lives in the repository](/images/docs/screenshots/setup-content-checklist.webp)
 
 ## Step 2: Match your Astro content collections
 
@@ -41,15 +41,15 @@ Run `astro build` (or check your hosting preview) to verify your Zod schema vali
 
 ## Set up with a coding agent
 
-From your repository root, run `npx create-gitcms@latest` or ask your coding agent:
+From your repository root, run `npx gitcms@latest init` or ask your coding agent:
 
 ```text
 Set up GitCMS for this Astro website. Inspect src/content.config.ts and
 astro.config.* first. Preserve URLs, Zod schema field names, and build
-behavior. Run npx create-gitcms@latest --yes and verify the setup.
+behavior. Run npx gitcms@latest init --yes and verify the setup.
 ```
 
-See [CLI onboarding](/docs/getting-started/cli-onboarding/).
+See [GitCMS CLI](/docs/getting-started/cli-onboarding/).
 
 ## Next steps
 

@@ -1,0 +1,19 @@
+{
+  "ink": "#141414",
+  "fills": {
+    "yellow": "#FFD24A",
+    "pink": "#FF8FB4",
+    "teal": "#3CCFC1",
+    "blue": "#6F8BFF",
+    "orange": "#F6821F",
+    "violet": "#B07CF7",
+    "lime": "#DCF986",
+    "white": "#FFFFFF",
+    "stone": "#EFECE3"
+  },
+  "soft": {
+    "blush": "#F8D9D4",
+    "sand": "#F4D6A8",
+    "dust": "#E9E6DC"
+  }
+}

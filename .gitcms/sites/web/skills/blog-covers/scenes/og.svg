@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>A link preview card on a phone.</title>
+  <rect x="110" y="10" width="220" height="340" rx="32" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 32 h60" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="72" width="176" height="200" rx="14" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="132" y="72" width="176" height="110" rx="14" fill="#6F8BFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 180 l46 -50 l34 34 l22 -20 l58 36" fill="#DCF986" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="270" cy="106" r="14" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 208 h130" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 232 h96" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 68 L40.96 91.04 L64 100 L40.96 108.96 L32 132 L23.04 108.96 L0 100 L23.04 91.04 Z" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 186 L406.72 203.28 L424 210 L406.72 216.72 L400 234 L393.28 216.72 L376 210 L393.28 203.28 Z" fill="#FF8FB4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

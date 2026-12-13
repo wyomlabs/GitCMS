@@ -1,59 +1,143 @@
 ---
-// Reviewing a draft: field changes old → new with a comment thread, then
-// Approve & publish. Editorial words only (DESIGN.md vocabulary).
-import { Check, MessageSquare } from 'lucide-react'
+// Reviewing a task the way apps/web shows it: the changed page in the editor
+// with its new values highlighted, and the task docked in the side panel
+// (stage chip, Publish, title, Summary / Comments / SEO / Activity, the
+// task's pages and its checks). The cursor reads the comment on the
+// Comments tab, then publishes; the chip turns Published. Editorial words
+// only (DESIGN.md vocabulary).
+import { Check, CheckCircle2, ChevronDown, Clock, FileText, GitPullRequestArrow, Pencil, Tag, X } from 'lucide-react'
+import AppShell from './AppShell.astro'
 import Cursor from './Cursor.astro'
 
 interface Props {
   class?: string
 }
 const { class: className = '' } = Astro.props
+
+// Steps: 0 summary, 1 comments open, 2 cursor on Publish, 3 published.
+const commentsAt = 1
+const publishedAt = 3
+const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
+const removed = 'rounded-sm bg-rose-50 px-0.5 text-rose-700 line-through'
+const label = 'text-[10px] font-medium uppercase tracking-wide text-neutral-400'
+// The panel switches from Summary to Comments with one `state` wrapper, so
+// Summary shows before the demo starts and as a loop restarts.
+const tab = 'relative flex h-full items-center'
+const selected = 'font-medium text-neutral-900'
+const underline = 'absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-neutral-900'
+const pages = [
+  { collection: 'Pages', title: 'Pricing', current: true },
+  { collection: 'Services', title: 'Emergency roof repair' },
+  { collection: 'Services', title: 'Storm damage' },
+] as const
 ---
-<div data-seq="4" data-ms="850" data-hold="1:1200 4:1800" class:list={['relative flex h-full flex-col bg-white text-[12px]', className]}>
-  <div class="flex items-center gap-2 border-b border-black/[0.07] px-4 py-2.5">
-    <span class="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700">#57 · Review</span>
-    <span class="font-medium text-neutral-900">Q4 pricing update</span>
-    <span class="ml-auto flex items-center gap-1 text-[11px] text-neutral-500"><img src="/ai-logos/claude-orange.svg" alt="" class="size-3" /> Drafted by Claude</span>
-  </div>
-  <div class="flex-1 space-y-3 overflow-hidden p-4">
-    <div class="text-[10.5px] font-medium uppercase tracking-wide text-neutral-400">Pages › Pricing · 3 changes</div>
-    <div class="grid grid-cols-[92px_1fr] items-start gap-x-3 gap-y-2.5">
-      <span class="pt-1 text-neutral-500">Starting price</span>
-      <div class="flex items-center gap-2">
-        <span class="rounded bg-rose-50 px-1.5 py-0.5 text-rose-700 line-through">$219</span> →
-        <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-800">$249</span>
-      </div>
-      <span class="pt-1 text-neutral-500">Headline</span>
-      <div class="font-logo text-[14px] leading-snug text-neutral-800">
-        Roof repair, <span class="rounded-sm bg-rose-50 text-rose-700 line-through">weekdays</span>
-        <span class="rounded-sm bg-emerald-50 text-emerald-800">24/7</span>, across Austin
-      </div>
-      <span class="pt-1 text-neutral-500">Body</span>
-      <div class="relative font-logo text-[13px] leading-relaxed text-neutral-700">
-        Crews are on site <span data-cursor-at="0" class="rounded-sm bg-emerald-50 text-emerald-800 underline decoration-violet-400 decoration-2 underline-offset-2">within 90 minutes</span>, and every repair is photographed for your insurer.
-      </div>
-    </div>
-    <div class="ml-[104px] max-w-[290px] rounded-lg border border-black/[0.07] bg-white p-2.5" data-at="1">
-      <div class="flex items-center gap-1.5 text-[11px]">
-        <span class="grid size-4 place-items-center rounded-full bg-amber-500 text-[9px] font-semibold text-white">J</span>
-        <span class="font-medium">Jess</span><span class="text-neutral-400">client · 2m</span>
-      </div>
-      <p class="mt-1 text-[11.5px] leading-snug text-neutral-700">Can we promise 60 minutes in central Austin?</p>
-      <div class="mt-2 flex items-center gap-1.5 border-t border-neutral-100 pt-2 text-[11px]" data-at="2">
-        <img src="/ai-logos/claude-orange.svg" alt="" class="size-3.5" />
-        <span class="font-medium">Claude</span><span class="text-neutral-500" data-type data-at="2" data-fx="fade" data-speed="14" data-text="Updated: “within 60 minutes in central Austin”"></span>
+<div data-seq={publishedAt} data-final={publishedAt} data-ms="1000" data-hold={`${commentsAt}:1700 ${publishedAt}:2000`} class:list={['relative h-full', className]}>
+  <AppShell active="Pages">
+    <Fragment slot="crumbs">
+      <span class="text-neutral-300">›</span><span>Pages</span><span class="text-neutral-300">›</span><span class="text-neutral-900">Pricing</span>
+      <span class="rounded border border-black/[0.07] bg-neutral-100 px-1 text-[9.5px] text-neutral-500">Edited</span>
+    </Fragment>
+    <Fragment slot="actions">
+      <span class="inline-flex items-center gap-1 rounded-md border border-black/[0.08] bg-white px-2 py-1 text-[11px] font-medium text-neutral-800"><Pencil className="size-3" /> Edit</span>
+    </Fragment>
+
+    <div class="h-full overflow-hidden px-8 py-5">
+      <h3 class="font-logo text-[26px] leading-tight tracking-tight text-neutral-900">Pricing</h3>
+      <dl class="mt-4 grid grid-cols-[118px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
+        <dt class="flex items-center gap-1.5 text-neutral-500"><FileText className="size-3.5" /> Description</dt>
+        <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">Flat prices for repairs, inspections and gutters in Austin.</dd>
+        <dt class="flex items-center gap-1.5 text-neutral-500"><Tag className="size-3.5" /> Starting price</dt>
+        <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700"><span class={changed}>$249</span></dd>
+        <dt class="flex items-center gap-1.5 text-neutral-500"><Clock className="size-3.5" /> Emergency service</dt>
+        <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700"><span class={changed}>24/7, holidays included</span></dd>
+      </dl>
+      <div class="mt-4 border-t border-black/[0.07] pt-4 font-logo text-[13.5px] leading-relaxed text-neutral-700">
+        <p class="font-sans text-[13px] font-semibold text-neutral-900">What a repair costs</p>
+        <p class="mt-1.5">Every repair starts with a free inspection and a written quote. <span class={removed}>Call us on weekdays.</span>
+          <span class:list={[changed, 'underline decoration-amber-400 decoration-2 underline-offset-2']}>Storm damage? Crews answer 24/7, across Austin.</span>
+        </p>
+        <p class="mt-2 text-neutral-400">Insurance claims, photos for your adjuster, and a five-year warranty…</p>
       </div>
     </div>
-  </div>
-  <div class="flex items-center gap-2 border-t border-black/[0.07] px-4 py-2.5">
-    <span class="flex items-center gap-1 text-[11px] text-neutral-500"><MessageSquare className="size-3.5" /> 1 thread</span>
-    <!-- One button: disabled, then Approve and publish, then Published (green). -->
-    <span class="ml-auto [&.on>span]:!bg-emerald-600 [&.on_[data-base]]:hidden" data-at="4" data-fx="state">
-      <span data-at="3" data-fx="enable" data-cursor-at="3" class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white">
-        <span data-base>Approve and publish</span>
-        <span class="inline-flex items-center gap-1" data-at="4" data-fx="collapse"><Check className="size-3" /> Published</span>
-      </span>
-    </span>
-  </div>
+
+    <!-- The task, docked: full height beside the header (DESIGN.md "Side panel"). -->
+    <aside slot="panel" class="flex w-[300px] shrink-0 flex-col overflow-hidden border-l border-black/[0.07] bg-white text-[11.5px]">
+      <div class="flex h-10 shrink-0 items-center gap-2 border-b border-black/[0.07] px-3">
+        <!-- Stage chip: violet in review, green once published. -->
+        <span class="group/chip inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700 [&.on]:border-emerald-200 [&.on]:bg-emerald-50 [&.on]:text-emerald-700" data-at={publishedAt} data-fx="state">
+          <span class="size-1.5 rounded-full bg-violet-500 group-[.on]/chip:bg-emerald-500"></span>#57 <ChevronDown className="size-3" />
+        </span>
+        <!-- One button: Publish, then Published (green). -->
+        <span class="ml-auto [&.on>span]:!bg-emerald-600 [&.on_[data-base]]:hidden" data-at={publishedAt} data-fx="state">
+          <span data-cursor-at="2" class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2 py-1 text-[11px] font-medium text-white">
+            <span data-base class="inline-flex items-center gap-1"><GitPullRequestArrow className="size-3" /> Publish <span class="ml-0.5 border-l border-white/20 pl-1"><ChevronDown className="size-3" /></span></span>
+            <span class="inline-flex items-center gap-1" data-at={publishedAt} data-fx="collapse"><Check className="size-3" /> Published</span>
+          </span>
+        </span>
+        <X className="size-3.5 text-neutral-400" />
+      </div>
+      <div class="px-3 pt-3">
+        <div class="text-[14px] font-semibold tracking-tight text-neutral-900">Q4 pricing update</div>
+        <div class="mt-1 flex items-center gap-1 text-[10.5px] text-neutral-500"><img src="/ai-logos/claude-orange.svg" alt="" class="size-3" /> Claude · 4m ago</div>
+      </div>
+      <div class="group/panel flex min-h-0 flex-1 flex-col" data-at={commentsAt} data-fx="state">
+      <div class="mt-2 flex h-8 shrink-0 gap-4 border-b border-black/[0.07] px-3 text-neutral-500">
+        <span class:list={[tab, 'group-[.on]/panel:font-normal group-[.on]/panel:text-neutral-500', selected]}>Summary<i class:list={[underline, 'group-[.on]/panel:hidden']}></i></span>
+        <span class:list={[tab, 'group-[.on]/panel:font-medium group-[.on]/panel:text-neutral-900']} data-cursor-at="0">Comments <span class="ml-1 text-[9.5px] text-neutral-400">1</span><i class:list={[underline, 'hidden group-[.on]/panel:block']}></i></span>
+        <span class={tab}>SEO</span>
+        <span class={tab}>Activity</span>
+      </div>
+
+      <div class="space-y-3 p-3 group-[.on]/panel:hidden">
+        <p class="rounded-md bg-neutral-50 px-2.5 py-2 text-[11px] leading-snug text-neutral-600">Q4 rates from the pricing sheet. Mention 24/7 emergency service wherever we talk about repairs.</p>
+        <section>
+          <div class={label}>Pages</div>
+          <div class="mt-1.5 space-y-0.5">
+            {pages.map((page) => (
+              <div class:list={['flex items-center gap-1.5 rounded-md px-1.5 py-1', 'current' in page && 'bg-neutral-100']}>
+                <FileText className="size-3.5 shrink-0 text-neutral-400" />
+                <span class="text-neutral-500">{page.collection}</span><span class="text-neutral-300">›</span>
+                <span class="truncate text-neutral-900">{page.title}</span>
+                <span class="ml-auto shrink-0 text-[10px] text-neutral-400">Edited</span>
+              </div>
+            ))}
+            <div class="px-1.5 py-0.5 text-[10.5px] text-neutral-400">+3 more services</div>
+          </div>
+        </section>
+        <section>
+          <div class={label}>Checks</div>
+          <div class="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-neutral-700">
+            {['Preview ready', 'CI 2/2', 'SEO'].map((check, index) => (
+              <>
+                {index > 0 && <span class="text-neutral-300">·</span>}
+                <span class="inline-flex items-center gap-1"><CheckCircle2 className="size-3.5 text-emerald-600" />{check}</span>
+              </>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div class="hidden space-y-2 p-3 group-[.on]/panel:block">
+        <div class="flex gap-1 rounded-md bg-neutral-100 p-0.5 text-[10.5px]">
+          <span class="rounded bg-white px-1.5 py-0.5 font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.08)]">Open 1</span>
+          <span class="px-1.5 py-0.5 text-neutral-500">Resolved 0</span>
+        </div>
+        <div class="rounded-lg border border-black/[0.07] p-2.5">
+          <div class="border-l-2 border-amber-400 pl-2 font-logo text-[11.5px] leading-snug text-neutral-500">Storm damage? Crews answer 24/7, across Austin.</div>
+          <div class="mt-2 flex items-center gap-1.5 text-[10.5px]">
+            <span class="grid size-4 place-items-center rounded-full bg-amber-500 text-[8.5px] font-semibold text-white">J</span>
+            <span class="font-medium text-neutral-900">Jess</span><span class="text-neutral-400">client · 2m</span>
+          </div>
+          <p class="mt-1 text-[11px] leading-snug text-neutral-700">Matches the ad. Good to go once the prices are right.</p>
+          <div class="mt-2 flex items-center gap-1.5 border-t border-black/[0.06] pt-2 text-[10.5px]">
+            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" />
+            <span class="font-medium text-neutral-900">Claude</span><span class="text-neutral-400">1m</span>
+          </div>
+          <p class="mt-1 text-[11px] leading-snug text-neutral-700">Prices match the Q4 sheet: $249 starting, inspections free.</p>
+        </div>
+      </div>
+      </div>
+    </aside>
+  </AppShell>
   <Cursor />
 </div>

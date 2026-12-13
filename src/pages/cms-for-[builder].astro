@@ -90,7 +90,7 @@ const faqs = builder.faqs
       {steps.map(({ icon: Icon, title, body }, index) => (
         <li class:list={['flex flex-col p-6 sm:p-7', card]}>
           <span class="flex items-center gap-2 font-mono text-[12px] text-neutral-400"><Icon className="size-4 text-neutral-900" /> 0{index + 1}</span>
-          <h2 class="mt-4 text-[18px] font-semibold tracking-[-0.02em] text-neutral-900">{title}</h2>
+          <h2 class="mt-4 text-[20px] font-semibold tracking-[-0.02em] text-neutral-900">{title}</h2>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{body}</p>
         </li>
       ))}
@@ -101,16 +101,16 @@ const faqs = builder.faqs
     <SectionHeading eyebrow="Two jobs, two tools" icon={UserRound} title={`${builder.name} for building. GitCMS for running.`} description={`${builder.name} is great at building ${builder.stack}. It isn’t made for the hundredth copy change: every edit costs a prompt, can move the layout, and needs your login. GitCMS takes that part.`} />
     <div class="mt-16 grid gap-5 lg:grid-cols-2">
       <div class:list={['p-6 sm:p-8', card]}>
-        <span class="flex items-center gap-2 text-[13px] font-medium text-neutral-900"><img src={builder.logo} alt="" class="size-4" /> You, in {builder.name}</span>
-        <ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-neutral-600">
+        <span class="flex items-center gap-2 text-[14px] font-medium text-neutral-900"><img src={builder.logo} alt="" class="size-4" /> You, in {builder.name}</span>
+        <ul class="mt-4 space-y-2.5 text-[16px] leading-relaxed text-neutral-600">
           <li>New pages, sections and layout</li>
           <li>Design changes and features</li>
           <li>Anything that changes code</li>
         </ul>
       </div>
       <div class="rounded-2xl border border-[#B5D74E]/50 bg-[#DCF986]/25 p-6 sm:p-8">
-        <span class="flex items-center gap-2 text-[13px] font-medium text-neutral-900"><UserRound className="size-4" /> Your client, in GitCMS</span>
-        <ul class="mt-4 space-y-2.5 text-[15px] leading-relaxed text-neutral-700">
+        <span class="flex items-center gap-2 text-[14px] font-medium text-neutral-900"><UserRound className="size-4" /> Your client, in GitCMS</span>
+        <ul class="mt-4 space-y-2.5 text-[16px] leading-relaxed text-neutral-700">
           <li>Headlines, prices, opening hours and FAQs</li>
           <li>Blog posts and photos</li>
           <li>The footer, menu and contact details</li>
@@ -123,7 +123,7 @@ const faqs = builder.faqs
     <SectionHeading eyebrow="What the prompt changes" icon={FileText} title="Copy in files, design in code" description={`The prompt tells ${builder.name} to keep every component as it is and only swap hardcoded text for values from content files. GitCMS reads those files and shows each page as a form.`} />
     <div class="mt-16 grid gap-5 lg:grid-cols-2">
       <div class:list={['p-6 sm:p-8', card]}>
-        <ul class="space-y-2 font-mono text-[13px]">
+        <ul class="space-y-2 font-mono text-[14px]">
           {tree.map(({ icon: Icon, path, note }) => (
             <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5">
               <Icon className="size-4 shrink-0 text-neutral-400" />
@@ -132,12 +132,12 @@ const faqs = builder.faqs
             </li>
           ))}
         </ul>
-        <p class="mt-5 text-[14px] leading-relaxed text-[#898989]">No database and no API. The files are bundled when the site builds, the same way the copy was before.</p>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#898989]">No database and no API. The files are bundled when the site builds, the same way the copy was before.</p>
       </div>
       <div class:list={['overflow-hidden', card]}>
         <div class="border-b border-neutral-200 px-5 py-3 font-mono text-[12px] text-neutral-500">content/pages/home.md</div>
         <pre class="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-relaxed text-neutral-700">{frontmatter}</pre>
-        <p class="border-t border-neutral-200 px-5 py-3 text-[13px] text-[#898989]">In GitCMS: a headline field, a list of plans and a list of FAQs.</p>
+        <p class="border-t border-neutral-200 px-5 py-3 text-[14px] text-[#898989]">In GitCMS: a headline field, a list of plans and a list of FAQs.</p>
       </div>
     </div>
   </Section>
@@ -150,7 +150,7 @@ const faqs = builder.faqs
   <Section>
     <SectionHeading eyebrow="FAQ" icon={Quote} title={`${builder.name} and GitCMS, answered`} />
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={faqs} /></div>
-    <p class="mt-8 text-center text-[14px] text-[#898989]">Setting it up? Follow the <a href="/docs/getting-started/ai-site-builders/" class="text-neutral-900 underline underline-offset-2">AI site builders guide</a>.</p>
+    <p class="mt-8 text-center text-[15px] text-[#898989]">Setting it up? Follow the <a href="/docs/getting-started/ai-site-builders/" class="text-neutral-900 underline underline-offset-2">AI site builders guide</a>.</p>
   </Section>
 
   <Section>

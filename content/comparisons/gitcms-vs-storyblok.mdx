@@ -8,7 +8,7 @@ lastReviewed: '2026-12-10'
 order: 7
 ---
 
-**The short verdict:** pick **Storyblok** if marketing needs a drag-and-drop visual page builder for component-heavy layouts with real-time visual preview and multi-language enterprise workflows. Pick **GitCMS** if your site is built in code (or with coding agents) and you want queryable Git collections, Cloudflare/Vercel draft previews, built-in GSC/Bing SEO workflows, and governed MCP—without $99–$349/mo per-space fees or API/traffic overages.
+**The short verdict:** pick **Storyblok** if marketing needs a drag-and-drop visual page builder for component-heavy layouts with real-time visual preview and multi-language enterprise workflows. Pick **GitCMS** if your site is built in code (or with coding agents) and you want queryable Git collections, Cloudflare/Vercel/Netlify draft previews, built-in GSC/Bing SEO workflows, and governed MCP—without $99–$349/mo per-space fees or API/traffic overages.
 
 Storyblok is built around a visual editing experience. If your team wants to build pages from components, preview changes in real time, and manage content through a drag-and-drop interface, Storyblok does that well.
 
@@ -90,7 +90,7 @@ GitCMS takes the other route: content stays in files, and the **MCP app** gives 
 
 Storyblok puts SEO meta tags on Growth ($99/mo) and reserves AI SEO, Custom Roles & Workflows, and Release Management for custom-priced Premium/Elite tiers.
 
-GitCMS brings **Google Search Console and Bing data** directly into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** on every task alongside Cloudflare/Vercel draft previews, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), keeping your site visible to search engines and AI answer engines is built into the weekly workflow.
+GitCMS brings **Google Search Console and Bing data** directly into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** on every task alongside Cloudflare/Vercel/Netlify draft previews, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), keeping your site visible to search engines and AI answer engines is built into the weekly workflow.
 
 ## The shift: why visual builders matter less than they used to
 
@@ -133,7 +133,7 @@ For non-technical teams, the path is no longer "learn a visual builder platform.
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Single-story scheduling on Growth ($99/mo); Release Management & Custom Workflows on Premium/Elite',
     },
     {
@@ -160,7 +160,7 @@ For non-technical teams, the path is no longer "learn a visual builder platform.
     },
     {
       category: 'Visual preview',
-      gitcms: 'Automatic Cloudflare Pages and Vercel draft previews',
+      gitcms: 'Automatic Cloudflare Pages, Vercel and Netlify draft previews',
       competitor: 'Real-time visual editor',
       note: 'Storyblok has stronger visual preview for component pages',
     },
@@ -270,8 +270,8 @@ Then a visual component CMS adds complexity without adding value. GitCMS gives y
 
 1. **Export stories from the Storyblok API (1–2 hours).** Use a short script (or a coding agent) to fetch all stories via Storyblok's Management/Content Delivery API and convert text/rich-text blocks into Markdown/MDX files with frontmatter, saving assets to your repo or media bucket.
 2. **Swap API fetches for local content loaders (1–3 hours).** Move your Astro Content Collections or Next.js routes from Storyblok API calls to local file reads—cutting build-time network I/O and removing Storyblok SDK packages.
-3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and turn on review before publish.
-4. **Connect GSC and invite your team (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews, and invite editors via Google sign-in.
+3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx gitcms@latest init`, verify collections and Reference fields, and turn on review before publish.
+4. **Connect GSC and invite your team (10 minutes).** Link Google Search Console, verify Cloudflare/Vercel/Netlify draft previews, and invite editors via Google sign-in.
 
 ## FAQ
 
@@ -281,7 +281,7 @@ Storyblok Starter ($0) is capped at 1 seat (2nd seat is $15/mo), 1 day of versio
 
 ### Can GitCMS preview drafts before publishing like Storyblok?
 
-GitCMS doesn't do drag-and-drop canvas editing, but it automatically surfaces Cloudflare Pages and Vercel draft preview URLs—alongside build and SEO checks—inside every content task so reviewers inspect changes on the real site before approving.
+GitCMS doesn't do drag-and-drop canvas editing, but it automatically surfaces Cloudflare Pages, Vercel and Netlify draft preview URLs—alongside build and SEO checks—inside every content task so reviewers inspect changes on the real site before approving.
 
 ### Can GitCMS handle structured collections without Storyblok's API?
 

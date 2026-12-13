@@ -343,7 +343,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       {
         title: 'Set up GitCMS on the repository',
         body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Claude Code. It runs the setup CLI, writes the .gitcms configuration, and pushes it.',
-        code: 'npx create-gitcms@latest --yes',
+        code: 'npx gitcms@latest init --yes',
       },
       {
         title: 'Connect Claude Code to GitCMS',
@@ -414,7 +414,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       {
         title: 'Set up GitCMS on the repository',
         body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Codex. It runs the setup CLI and pushes the .gitcms configuration.',
-        code: 'npx create-gitcms@latest --yes',
+        code: 'npx gitcms@latest init --yes',
       },
       {
         title: 'Connect Codex to GitCMS',
@@ -479,7 +479,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       {
         title: 'Set up GitCMS on the repository',
         body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Cursor’s agent. It runs the setup CLI and pushes the .gitcms configuration.',
-        code: 'npx create-gitcms@latest --yes',
+        code: 'npx gitcms@latest init --yes',
       },
       {
         title: 'Add the GitCMS MCP server',
@@ -539,7 +539,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       {
         title: 'Set up GitCMS on the repository',
         body: 'Add the site in GitCMS, choose Set up with your coding agent, and paste the prompt into Antigravity. It runs the setup CLI and pushes the .gitcms configuration.',
-        code: 'npx create-gitcms@latest --yes',
+        code: 'npx gitcms@latest init --yes',
       },
       {
         title: 'Add GitCMS as an MCP server',

@@ -85,7 +85,7 @@ GitCMS builds that growth loop into the CMS itself:
 
 - **Google Search Console and Bing inside the editor**, with a one-link **"Ask client"** GSC invite so clients connect their property without needing a seat.
 - **Opportunity detection** (*near page one*, *losing clicks*) that turns search signals into **Ideas** on your content board.
-- **Automated SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, plus **safe page renames** that automatically rewrite internal links and create redirects.
+- **Automated SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, plus **safe page renames** that automatically rewrite internal links and create redirects.
 - **Queryable collections without MySQL:** filter, sort, group, inline-edit, and full-text search across titles, paths, fields, and live URLs—and link entries with Reference fields—right on top of Astro Content Collections or Git folders.
 
 ## The plugin and theme ecosystem matters less than it used to
@@ -122,7 +122,7 @@ Moving an existing site? Start with the [WordPress to Astro migration prompt](/p
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Draft, pending, and scheduled statuses; staging/previews via host or plugins',
     },
     {
@@ -232,7 +232,7 @@ If the real job is publishing pages, posts, docs, and changelogs, and the site i
 
 - Content as files in your repository, with every save a Git commit
 - A visual editor and site data forms clients can use without training
-- Review before publish, Content Calendar, scheduled publishing, and automatic Cloudflare/Vercel draft previews
+- Review before publish, Content Calendar, scheduled publishing, and automatic Cloudflare/Vercel/Netlify draft previews
 - Built-in GSC/Bing data, SEO and broken-link checks, safe link-rewriting renames with redirects, and 11 starter SEO AI Skills via MCP
 
 No PHP. No MySQL. No plugin updates.
@@ -252,7 +252,7 @@ No PHP. No MySQL. No plugin updates.
 
 1. **Export WordPress content (15 minutes).** Go to Tools → Export in wp-admin to download your WXR XML file, and grab your media library.
 2. **Convert posts and rebuild in code (2–6 hours).** Use the [convert WordPress posts to Markdown prompt](/prompts/convert-wordpress-posts-to-markdown/) and [migrate WordPress to Astro prompt](/prompts/migrate-wordpress-to-astro/) with Claude Code, Codex, or Cursor—preserving every URL and generating redirects for changed paths.
-3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify collections and [site data](/docs/features/site-data/) forms.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, and verify collections and [site data](/docs/features/site-data/) forms.
 4. **Connect GSC and invite your client (10 minutes).** Send the one-link "Ask client" GSC invite, enable review before publish, and invite the client via Google sign-in.
 
 ## FAQ
@@ -263,7 +263,7 @@ For day-to-day SEO maintenance, yes. GitCMS surfaces Google Search Console and B
 
 ### Can clients schedule posts and preview drafts without WordPress?
 
-Yes. GitCMS includes a Content Calendar, timezone-aware scheduled publishing (with approval enforced on review sites), and automatic Cloudflare Pages and Vercel draft previews inside every content task.
+Yes. GitCMS includes a Content Calendar, timezone-aware scheduled publishing (with approval enforced on review sites), and automatic Cloudflare Pages, Vercel and Netlify draft previews inside every content task.
 
 ### When should I stay on WordPress instead of moving to code + GitCMS?
 

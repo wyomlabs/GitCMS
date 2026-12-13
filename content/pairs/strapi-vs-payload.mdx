@@ -1,0 +1,88 @@
+---
+title: 'Strapi vs Payload (2027): Its Own App or Inside Next.js'
+description: 'Strapi runs as its own Node app, with a hosted Cloud. Payload installs into your Next.js app. Both are MIT; here is where paid plans and features differ.'
+products:
+  - strapi
+  - payload
+cta: 'If your site is code and your editors are clients, marketers and AI agents, GitCMS edits the files in your repo with review before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Payload** if your site or app is already Next.js and your developers want the content model in TypeScript, next to the code that renders it. Pick **Strapi** if you want the CMS as a separate service, with a hosted Strapi Cloud option and a paid plan in the middle that adds scheduled releases.
+
+Strapi vs Payload is a choice between two MIT-licensed, self-hostable headless CMSs that both keep content in a database you run. Both give editors an admin panel with roles, both localize content for free, and both have an MCP server for AI agents. The real differences are where the admin lives, how you define the content model, and which features sit behind a paid plan.
+
+## Strapi vs Payload at a glance
+
+The table compares the two from their own docs and pricing pages. GitCMS, which we build, is the third column, because it takes the other route: files in your repository instead of a database.
+
+<FactsTable />
+
+## How Strapi and Payload differ
+
+### A separate service, or part of your app
+
+Strapi is its own Node.js application. Your website calls its REST or GraphQL API, and you deploy and update it on its own schedule. That separation suits teams with several frontends, or with a frontend that isn't JavaScript.
+
+Payload installs into a Next.js app. The admin panel and the API run inside the same project as your site, and Payload's own templates deploy to Vercel or Cloudflare. One codebase means one deploy and shared types, but it also ties the CMS to your Next.js version.
+
+### Clicking the model together, or writing it
+
+Strapi has a Content-type Builder in the admin panel for designing content types and components. Its docs mark it as available in the development environment only, so model changes still ship as code.
+
+Payload defines every collection as a TypeScript config object. There's no schema builder to click through; developers own the model and code review covers every change to it.
+
+### The database you run
+
+Strapi supports PostgreSQL, MySQL, MariaDB and SQLite, and its docs say not to point it at a database Strapi didn't create. Payload's official adapters cover MongoDB, Postgres and SQLite. If your team runs on MongoDB, only Payload fits.
+
+### What the paid plans gate
+
+This is where product and marketing teams feel the difference.
+
+- **Strapi** has a free Community plan. The Growth plan is $45 a month for three users ($15 a month per extra user) and adds Releases, which can be scheduled for a date and time, and 14 days of content history. Review Workflows, with stages and assigned reviewers, are Enterprise only.
+- **Payload** ships drafts and scheduled publish in the open-source core. Scheduled publish needs Payload's jobs queue running, or the jobs never execute. Approval workflows, inline feedback, SSO and visual editing are Enterprise features, priced by quote.
+
+So scheduling costs money on Strapi and setup work on Payload, and a formal approval step needs an Enterprise contract on either.
+
+### Hosting and AI agents
+
+Strapi Cloud starts at $35 per project a month and runs the database for you. Payload's get-started page offers self-hosting and one-click templates, with no hosted plan of its own listed.
+
+Both have MCP servers that edit content. Strapi's is a free feature from version 5.47 that can create, update, publish and unpublish entries within an admin token's permissions. Payload's is the `@payloadcms/plugin-mcp` plugin, where you allow find, create, update and delete per collection, and Payload's access rules still apply.
+
+## When Strapi is the better choice
+
+- The CMS has to serve **more than one frontend**, or a frontend that isn't Next.js.
+- You want a **hosted option** from the same company, starting at $35 a month per project.
+- Editors need **scheduled releases** without anyone setting up a job runner, and $45 a month is cheaper than the engineering time.
+
+## When Payload is the better choice
+
+- Your site is **already Next.js**, and one codebase with shared types beats running a second service.
+- Your developers want the **content model in TypeScript**, reviewed like any other code.
+- You run **MongoDB**, or you want scheduled publish without a paid plan and can run the jobs queue.
+
+## Where GitCMS fits
+
+Strapi and Payload make sense when your content needs a database and an API: an app, several frontends, structured data that isn't a website page. If what you actually have is a code website, with Markdown or MDX in the repository and clients, marketers or AI agents who need to change it after launch, GitCMS is the simpler fit. There's no server or database to run, agents draft through MCP, and a person confirms what gets published, with [review before publish](/docs/features/editorial-workflow/) when you turn it on.
+
+The trade-offs: GitCMS connects to GitHub only today, it isn't open source, and it's a paid service per site once you leave the Preview plan. If you need an API for an app, use one of the two above. See [GitCMS vs Strapi](/compare/gitcms-vs-strapi/) and [GitCMS vs Payload](/compare/gitcms-vs-payload/) for the direct comparisons.
+
+## FAQ
+
+### Is Payload easier than Strapi?
+
+For a Next.js developer, usually yes: Payload is one more package in a project they already know. For a team that wants the CMS as its own service, or a model built in an admin screen during development, Strapi is the easier start.
+
+### Are Strapi and Payload free?
+
+Both are MIT-licensed and free to self-host; you pay for the server and database. Strapi sells a Growth plan at $45 a month and Strapi Cloud from $35 a month per project. Payload sells Enterprise by quote.
+
+### Which one has review workflows?
+
+Strapi's Review Workflows need the Enterprise plan. Payload's approval workflows are an Enterprise feature too. Both let you save drafts before publishing on their free tiers.
+
+### Can AI agents edit content in Strapi or Payload?
+
+Yes. Strapi has a built-in MCP server from version 5.47, and Payload has an MCP plugin. In both, the agent can only do what its token or access rules allow.

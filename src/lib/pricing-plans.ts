@@ -25,7 +25,7 @@ export const PLANS: ReadonlyArray<Plan> = [
     name: 'Preview',
     monthlyPrice: 0,
     priceLabel: '$0',
-    tagline: 'See your own site in GitCMS before you choose a plan',
+    tagline: 'Try GitCMS on your own site',
   },
   {
     key: 'solo',

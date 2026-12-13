@@ -10,6 +10,9 @@ tags:
   - custom-coded-websites
   - git-based-cms
   - client-handoff
+cover:
+  hook: "Add a *CMS* to custom code"
+  scene: editor
 ---
 
 You built a website with Astro, Next.js, or plain HTML. Maybe Claude Code wrote most of it. It looks great, deploys from GitHub, and costs little to host. Then someone asks to change the pricing page, publish a blog post, or replace a team photo. Suddenly, every content update needs a developer.
@@ -129,12 +132,12 @@ To set it up:
 If you prefer a coding agent, run the setup flow with its onboarding prompt, or use the CLI from your repository root:
 
 ```bash
-npx create-gitcms@latest
+npx gitcms@latest init
 ```
 
 Review the generated configuration before committing and pushing it. The CLI detects existing content and suggests configuration; it does not magically extract every string from your components.
 
-See the [quick start](/docs/getting-started/quick-start/), [CLI onboarding](/docs/getting-started/cli-onboarding/) and [site data guide](/docs/features/site-data/) for the actual setup options.
+See the [quick start](/docs/getting-started/quick-start/), [GitCMS CLI](/docs/getting-started/cli-onboarding/) and [site data guide](/docs/features/site-data/) for the actual setup options.
 
 ## Step 4: Verify the editing and publishing workflow
 

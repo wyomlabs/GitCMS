@@ -7,6 +7,7 @@
 // Steps 0–6 select and comment, 7–9 hand off, 10–12 verify (the homepage's
 // chapter cards jump to these).
 import { Check, Copy, LoaderCircle, MousePointerClick, RotateCw } from 'lucide-react'
+import { siteSurface } from '@/components/site/styles'
 import Cursor from './Cursor.astro'
 
 const feedback = [
@@ -39,7 +40,7 @@ const composer = 'absolute z-20 w-64 rounded-xl border border-black/[0.07] bg-wh
       <span data-cursor-at="0" data-at="1" data-until="7" data-fx="state" class="inline-flex items-center gap-1 rounded-md border border-black/[0.07] bg-white px-1.5 py-0.5 [&.on]:border-violet-300 [&.on]:bg-violet-50 [&.on]:text-violet-700"><MousePointerClick className="size-3.5" /> Select element</span>
     </div>
     <!-- The site under review -->
-    <div class="relative flex-1 rounded-b-lg border border-t-0 border-black/[0.07] bg-[#f7f4ee] p-6">
+    <div class:list={['relative flex-1 rounded-b-lg border border-t-0 border-black/[0.07] p-6', siteSurface]}>
       <div class="flex items-center justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
       <div class="mt-8 max-w-[62%]">
         <h4 data-cursor-at="5" class="relative inline-block font-logo text-[28px] leading-tight text-neutral-900">

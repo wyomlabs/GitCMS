@@ -8,8 +8,12 @@ import type { OgOrbitOut, OgScene, PublicResource } from '@/lib/public-resources
 
 const WIDTH = 1200
 const HEIGHT = 630
-const CACHE_DIR = resolve('.cache/og/astro-endpoints')
-const FONT_CACHE_DIR = resolve('.cache/og/fonts')
+// Inside Astro's cache folder because Workers Builds keeps only that one between
+// builds for Astro sites (with build caching on); anywhere else, every deploy
+// renders every image again.
+export const OG_CACHE_DIR = resolve('node_modules/.astro/og')
+const CACHE_DIR = resolve(OG_CACHE_DIR, 'astro-endpoints')
+const FONT_CACHE_DIR = resolve(OG_CACHE_DIR, 'fonts')
 
 const FONT_SOURCES = [
   {
@@ -54,6 +58,8 @@ const FAINT = '#8a8a84'
 const BORDER = '#e2e2dc'
 const LIME = '#DCF986'
 const LIME_STROKE = '#B5D74E'
+/** GitCMS's column, the site's `gitcmsColumn` wash (#E1EDFD at 70%) on white. */
+const GITCMS_TINT = '#EAF2FE'
 
 const assetCache = new Map<string, string>()
 
@@ -67,7 +73,8 @@ function truncate(text: string, max: number) {
 /** Prefer a complete first sentence for OG sublines so cards never trail off mid-thought. */
 function cleanSubtitle(text: string, max: number) {
   if (text.length <= max) return text
-  const firstSentence = text.match(/^[^.!?]+[.!?]/)?.[0]?.trim()
+  // A sentence ends at punctuation before a space, so `config.yml` and `Next.js` stay whole.
+  const firstSentence = text.match(/^.+?[.!?](?=\s|$)/)?.[0]?.trim()
   if (firstSentence && firstSentence.length >= 28 && firstSentence.length <= max) return firstSentence
   return truncate(text, max)
 }
@@ -141,7 +148,7 @@ async function loadFonts() {
   }))
 }
 
-function asset(path: string) {
+export function asset(path: string) {
   const cached = assetCache.get(path)
   if (cached) return cached
   const extension = extname(path).slice(1)
@@ -158,7 +165,7 @@ function sceneFor(resource: PublicResource): OgScene {
   return { type: 'orbit', out: [{ label: 'WordPress', logo: '/logos/wordpress.svg' }, { label: 'Webflow', logo: '/logos/webflow.svg' }, { label: 'Framer', logo: '/logos/framer.svg' }] }
 }
 
-function LogoSvg({ size = 40 }: { size?: number }) {
+export function LogoSvg({ size = 40 }: { size?: number }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none">
       <rect x="0.5" y="0.5" width="23" height="23" rx="3.5" fill={LIME} stroke={LIME_STROKE} />
@@ -167,7 +174,7 @@ function LogoSvg({ size = 40 }: { size?: number }) {
   )
 }
 
-function Brand({ size = 38 }: { size?: number }) {
+export function Brand({ size = 38 }: { size?: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <LogoSvg size={size} />
@@ -232,6 +239,14 @@ function Tile({ src, size = 38, radius = 10, padding, bg = '#ffffff', border = '
     <div style={{ width: size, height: size, borderRadius: radius, backgroundColor: bg, border: `1px solid ${border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
       {src ? <img src={asset(src)} width={iconSize} height={iconSize} style={{ objectFit: 'contain' }} /> : <LogoSvg size={Math.round(size * 0.62)} />}
     </div>
+  )
+}
+
+/** A product's mark: its logo, the GitCMS mark for GitCMS, or its initial when it has no logo. */
+function MarkTile({ name, logo, gitcms = false, size, radius }: { name: string; logo?: string; gitcms?: boolean; size: number; radius: number }) {
+  if (gitcms || logo) return <Tile src={gitcms ? null : logo ?? null} size={size} radius={radius} />
+  return (
+    <div style={{ width: size, height: size, borderRadius: radius, backgroundColor: '#ffffff', border: '1px solid #e5e5df', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Geist', fontSize: Math.round(size * 0.38), fontWeight: 600, color: MUTED }}>{name.charAt(0)}</div>
   )
 }
 
@@ -629,6 +644,94 @@ function Scene({ scene }: { scene: Exclude<OgScene, { type: 'text' | 'orbit' }> 
       )
     }
 
+    case 'matchup': {
+      // The page hero's card at share size: the first two columns head it, and
+      // each row gives every column a text fact or a mark. GitCMS's column is tinted.
+      const mark = (value: string) => value === 'yes'
+        ? { text: '✓', color: '#059669' }
+        : value === 'partial' ? { text: '~', color: '#b45309' } : value === 'unknown' ? { text: '?', color: '#c8c8c2' } : { text: '–', color: '#b4b4ae' }
+      const [left, right] = scene.columns
+      const cellWidth = scene.columns.length === 2 ? 134 : 62
+      const tint = (index: number) => (scene.columns[index]?.gitcms ? GITCMS_TINT : 'transparent')
+      const textRows = scene.textRows ?? []
+      const rowCount = textRows.length + scene.rows.length
+      const row = (index: number) => ({ display: 'flex', alignItems: 'stretch', borderBottom: index < rowCount - 1 ? '1px solid #f0f0ec' : 'none' })
+      const label = { flex: 1, display: 'flex', alignItems: 'center', padding: '10px 10px 10px 0', fontFamily: 'Geist', fontSize: 16, color: TEXT }
+      const cell = (index: number) => ({ width: cellWidth, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px 8px', backgroundColor: tint(index) })
+      const header = (column: (typeof scene.columns)[number], align: 'left' | 'right') => (
+        <div style={{ display: 'flex', flexDirection: align === 'left' ? 'row' : 'row-reverse', alignItems: 'center', gap: 10 }}>
+          <MarkTile {...column} size={36} radius={9} />
+          <span style={{ fontFamily: 'Geist', fontSize: 18, fontWeight: 600, color: '#404040' }}>{column.name}</span>
+        </div>
+      )
+      return (
+        <FloatingCard width={540}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 26px', backgroundColor: '#fafaf8', borderBottom: '1px solid #ededeb' }}>
+            {header(left, 'left')}
+            <div style={{ display: 'flex', padding: '4px 11px', borderRadius: 999, backgroundColor: '#efefea', fontFamily: 'Geist', fontSize: 14, fontWeight: 600, color: FAINT }}>vs</div>
+            {header(right, 'right')}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', padding: '0 26px 10px 26px' }}>
+            <div style={{ display: 'flex' }}>
+              <div style={{ flex: 1, display: 'flex' }} />
+              {scene.columns.map((column, index) => (
+                <div key={column.name} style={{ ...cell(index), padding: '10px 8px 6px 8px' }}><MarkTile {...column} size={26} radius={7} /></div>
+              ))}
+            </div>
+            {textRows.map((textRow, index) => (
+              <div key={textRow.label} style={row(index)}>
+                <span style={label}>{textRow.label}</span>
+                {textRow.values.map((value, column) => (
+                  <span key={column} style={{ ...cell(column), fontFamily: 'Geist', fontSize: 13, fontWeight: 600, lineHeight: 1.3, textAlign: 'center', color: value ? '#262626' : '#a3a3a3' }}>{value ?? 'Not documented'}</span>
+                ))}
+              </div>
+            ))}
+            {scene.rows.map((markRow, index) => (
+              <div key={markRow.label} style={row(textRows.length + index)}>
+                <span style={label}>{markRow.label}</span>
+                {markRow.marks.map((value, column) => (
+                  <span key={column} style={{ ...cell(column), fontFamily: 'Geist', fontSize: 19, fontWeight: 600, color: mark(value).color }}>{mark(value).text}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </FloatingCard>
+      )
+    }
+
+    case 'alternatives': {
+      // The page hero's orbit: the tool being left in the middle, ringed by the
+      // options the page covers, alphabetical and unranked.
+      const size = 470
+      const radius = 168
+      const options = [...scene.options].sort((a, b) => a.name.localeCompare(b.name))
+      return (
+        <FloatingCard width={size}>
+          <div style={{ width: size, height: size, display: 'flex', position: 'relative' }}>
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: 'absolute', top: 0, left: 0 }}>
+              <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#e5e5e1" strokeWidth="1.5" strokeDasharray="5 6" />
+              <circle cx={size / 2} cy={size / 2} r="88" fill="none" stroke="#ededea" strokeWidth="1.5" />
+            </svg>
+            <div style={{ position: 'absolute', left: size / 2 - 60, top: size / 2 - 62, width: 120, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <MarkTile {...scene.center} size={84} radius={20} />
+              <span style={{ marginTop: 10, fontFamily: 'Geist', fontSize: 19, fontWeight: 600, color: INK }}>{scene.center.name}</span>
+            </div>
+            {options.map((option, index) => {
+              const angle = -Math.PI / 2 + (index * 2 * Math.PI) / options.length
+              const x = size / 2 + radius * Math.cos(angle)
+              const y = size / 2 + radius * Math.sin(angle)
+              return (
+                <div key={option.name} style={{ position: 'absolute', left: x - 60, top: y - 26, width: 120, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <MarkTile {...option} gitcms={option.name === 'GitCMS' && !option.logo} size={52} radius={13} />
+                  <span style={{ marginTop: 6, fontFamily: 'Geist', fontSize: 14, fontWeight: 500, color: '#404040', textAlign: 'center' }}>{option.name}</span>
+                </div>
+              )
+            })}
+          </div>
+        </FloatingCard>
+      )
+    }
+
     case 'tool':
       return (
         <FloatingCard>
@@ -763,7 +866,7 @@ function OgTemplate({ resource }: { resource: PublicResource }) {
           ) : null}
         </div>
 
-        <span style={{ fontFamily: 'Geist', fontSize: 17, color: FAINT }}>{pathLabel(resource.htmlPath, 44)}</span>
+        <span style={{ fontFamily: 'Geist', fontSize: 17, color: FAINT }}>{pathLabel(resource.htmlPath, 56)}</span>
       </div>
 
       {scene.type === 'orbit' ? (
@@ -786,9 +889,14 @@ function getCachePath(resource: PublicResource, fontBytes: Awaited<ReturnType<ty
   return resolve(CACHE_DIR, `${hash.digest('hex')}.png`)
 }
 
-export async function renderOgImage(resource: PublicResource) {
+/** Fonts shared by every satori image the site renders (OG images and blog covers). */
+export function ogFonts() {
   fontsPromise ??= Promise.resolve(loadFonts())
-  const fonts = await fontsPromise
+  return fontsPromise
+}
+
+export async function renderOgImage(resource: PublicResource) {
+  const fonts = await ogFonts()
   const cachePath = getCachePath(resource, fonts)
   if (existsSync(cachePath)) return readFileSync(cachePath)
 

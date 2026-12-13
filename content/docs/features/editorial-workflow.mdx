@@ -1,21 +1,21 @@
 ---
 title: Editorial Workflow
-description: A structured content path from idea to publish — content board, review, and roles — without managing Git concepts in the day-to-day UI.
+description: A structured content path from idea to publish — content tasks, review, and roles — without managing Git concepts in the day-to-day UI.
 ---
 
-Keep website changes private while your team writes and reviews them. Use the **Content Board** to move work from **Ideas → Draft → Review → Published**.
+Keep website changes private while your team writes and reviews them. Open **Content tasks** to move work from **Ideas → Draft → Review → Published**.
 
 ## Enabling the editorial workflow
 
-Open your site’s **Configure** → **Publishing** and set **How changes go live** to **Review first**.
+Open your site’s **Site settings** → **Publishing** and set **How changes go live** to **Review first**.
 
-Once enabled, the sidebar includes **Content Board** — a single place to see work moving across all collections.
+Once enabled, the sidebar includes **Content tasks**: a board, and a [calendar](/docs/features/planning-and-scheduling/), of work moving across all collections.
 
 ## How it works
 
 ### 1. Ideas
 
-Start with an **idea** when you only have a title, brief, or rough notes. Ideas live in the first column on the content board so the team can see what might be written next without opening the editor yet.
+Start with an **idea** when you only have a title, brief, or rough notes. Ideas live in the first column on the board so the team can see what might be written next without opening the editor yet.
 
 You can add ideas from the board, then move a card into **Draft** when someone is ready to write.
 
@@ -30,6 +30,8 @@ You can edit several pages in the same task without affecting the live website.
 When the copy is ready for feedback, choose **Submit for review**. On any page inside a task, the task's number in the header (for example **#113 ▾**) holds its actions: open the arrow for **Submit for review**, **Approve**, **Publish** and the rest, with your next step first. Click the number to open the task beside the page.
 
 In the task panel, the top row has the task's stage, one button for your next step, and **⋯**:
+
+![The task panel for #116 in Review: Publish, its planned date, the brief, the new and edited pages, and passing preview, CI, and SEO checks](/images/docs/screenshots/task-panel.webp)
 
 - **The stage** (for example **Review · Approved**) is also how you move the task: open it for the moves allowed from there, such as **Submit for review** or **Send back to draft**.
 - **The button** is your next step: **Submit for review** in a draft, **Approve** if you review and haven't yet, otherwise **Publish**. Its arrow holds the other decisions, such as **Request changes**.
@@ -47,9 +49,9 @@ The title and notes save as you type; each says **Saving…** and then **Saved**
 - **See the whole task.** Open the task from the board, or from the **Part of “…”** line at the top of the editor's side panel: its entries list shows every changed entry with how many comments are still open, so you can move between entries without leaving the editor.
 - **Edit while reviewing.** People who can edit always get the editable view; updates stay attached to the same task.
 
-Owners, admins, editors, and reviewers can comment and resolve threads while a task is in Review. Developers can also follow the discussion on GitHub.
+Everyone who can edit or review the site (owners, admins, publishers, editors, and reviewers) can comment and resolve threads while a task is in Review. Developers can also follow the discussion on GitHub.
 
-**Approving** — Reviewers, admins, and owners decide on a task in Review:
+**Approving** — Reviewers, publishers, admins, and owners decide on a task in Review:
 
 - **Approve** marks the latest version as approved. If you signed in with GitHub, it's also a real approval on GitHub, so it counts for your repository's branch rules.
 - **Request changes** sends the task back to **Draft** with an optional summary. The writer sees **Ready for re-review** when it's ready again.
@@ -59,25 +61,21 @@ Owners, admins, editors, and reviewers can comment and resolve threads while a t
 
 Every approval and request for changes shows in the task's **Activity**, including ones from people who can't review the site, marked **Doesn't count**.
 
-**Require approval before publishing** — Turn this on in the site's **Configure** → **Publishing** to block publishing until someone approves the latest version. It's off by default. Owners and admins can still choose **Publish without approval**; the task's activity notes that it was published without approval.
+**Require approval before publishing** — Turn this on in the site's **Site settings** → **Publishing** to block publishing until someone approves the latest version. It's off by default. Publishers, admins, and owners can still choose **Publish without approval**; the task's activity notes that it was published without approval.
 
 ### 4. Published
 
-When someone with **publish access** publishes, GitCMS sends the approved changes to your site's publishing branch. Your hosting provider then deploys them. The task moves to **Published** on the board.
+When someone who can publish (a publisher, admin, or owner) publishes, GitCMS sends the approved changes to your site's publishing branch. Your hosting provider then deploys them. The task moves to **Published** on the board.
 
-Check the live page after your hosting provider finishes deploying.
+To publish later instead, [schedule it](/docs/features/planning-and-scheduling/#schedule-a-publish). Check the live page after your hosting provider finishes deploying.
 
-![Review view showing inline edits, open comments, and the approval action](/images/docs/screenshots/review-inline-comments-approval.webp)
+![Review view showing inline edits, open comments, and the task menu with Publish, Approve, and Request changes](/images/docs/screenshots/review-comments-approval.webp)
 
-## The content board
+## The board
 
-The content board is a **kanban-style** view of every editorial task:
+**Content tasks** opens on a **Board**: a kanban view of every editorial task. Switch to **Calendar** to [plan by date](/docs/features/planning-and-scheduling/).
 
-A quick speed-run of the board shows work moving across the editorial stages:
-
-<video src="/videos/docs/editorial-workflow-board-trimmed.mp4" controls muted playsInline preload="none" style={{ width: '100%', borderRadius: '0.5rem' }} poster="/images/video-posters/docs/editorial-workflow-board-trimmed.webp">
-  Your browser does not support the content board demo video.
-</video>
+![The gitcms.dev content board sorted by planned date: three ideas, two drafts, one task in Review, and published tasks](/images/docs/screenshots/content-tasks-board.webp)
 
 | Column | Description |
 |--------|-------------|
@@ -114,12 +112,12 @@ The editorial workflow fits:
 
 Workspace roles map to that model:
 
-- **Editors** — create and update drafts and move tasks forward.
-- **Reviewers** — comment on entries in review and approve the work.
-- **Publish access** — publish approved work to the live site.
-- **Admins** and **Owners** — manage members, sites, and workspace settings.
+- **Editors** — write drafts and send them for review.
+- **Reviewers** — approve drafts or ask for changes.
+- **Publishers** — edit, approve, publish, and schedule.
+- **Admins** and **Owners** — everything a publisher does, plus members, sites, and workspace settings.
 
-One person can hold multiple capabilities. See [Roles & Site Access](/docs/features/access-control/).
+See [Roles & Site Access](/docs/features/access-control/).
 
 ### Staying in the loop
 
@@ -138,14 +136,14 @@ When tasks move to **Review** or **Published**, participants usually get updates
 
 - You’re the only editor and want every save to go live immediately (see [Configuration](/docs/getting-started/configuration/#publishing-modes)).
 
-You can change publishing mode in Settings; existing files are not rewritten.
+You can change the publishing mode in **Site settings → Publishing**; existing files are not rewritten.
 
 ## Tips
 
 - **One task, one thread of work.** Keeps review focused and publishing predictable.
 - **Review on a steady cadence.** Stale review columns lose context — agree on turnaround inside your team.
-- **Check the board daily.** Faster than hunting through folders for “where did that post go?”
-- **Use previews.** Open a deployment preview when one is available to check how the change looks. Owners and admins can configure preview sources in **Configure → Publishing → Previews**. Protected previews may need to be opened on the hosting provider's site.
+- **Start from Home.** Each site's [Home](/docs/features/site-home/) shows what's due this week and what needs attention.
+- **Use previews.** Open a deployment preview from a task's **Checks** when one is available. Owners and admins can configure preview sources in **Site settings → Publishing → Previews**. Protected previews may need to be opened on the hosting provider's site.
 
 **Change Requests is in alpha.** All authorized members can explore visual feedback without enrollment. Point to an element on your website, describe the change, and prepare a draft. Submitting, discussing, and resolving requests requires the site to be on a paid plan and the appropriate workspace permissions. Previews are optional and may be unavailable on protected deployments.
 

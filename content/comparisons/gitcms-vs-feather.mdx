@@ -8,7 +8,7 @@ lastReviewed: '2026-12-10'
 order: 20
 ---
 
-**The short verdict:** pick **Feather** if your team already lives in Notion and wants a standalone blog with built-in analytics and email capture live in minutes without touching code. Pick **GitCMS** if you want to own your blog, docs, changelog, and marketing pages in one Git repository—with predictable non-pageview pricing, Cloudflare/Vercel previews, review before publish, and built-in GSC/Bing SEO workflows.
+**The short verdict:** pick **Feather** if your team already lives in Notion and wants a standalone blog with built-in analytics and email capture live in minutes without touching code. Pick **GitCMS** if you want to own your blog, docs, changelog, and marketing pages in one Git repository—with predictable non-pageview pricing, Cloudflare/Vercel/Netlify previews, review before publish, and built-in GSC/Bing SEO workflows.
 
 Feather has a clean pitch: write in Notion, publish a blog. Connect a Notion database, map your fields, pick a domain or a subfolder like `example.com/blog`, and you have an SEO-friendly blog with built-in analytics, email collection, and edge delivery.
 
@@ -115,7 +115,7 @@ GitCMS's AI story is **governed MCP plus reusable AI Skills**. ChatGPT, Claude, 
 
 Feather generates clean blog meta tags, canonicals, and schema markup out of the box, which gets posts indexed quickly. Keeping traffic growing from search engines and AI answer engines over months, however, requires acting on real search data every week.
 
-GitCMS brings **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), your blog and marketing site stay easy to maintain as they grow.
+GitCMS brings **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), your blog and marketing site stay easy to maintain as they grow.
 
 ## Feature comparison
 
@@ -154,7 +154,7 @@ GitCMS brings **Google Search Console and Bing data** directly beside every post
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Draft status in Notion',
     },
     {
@@ -232,7 +232,7 @@ Feather is a bridge between Notion and a blog. GitCMS is the admin for your whol
 - **Own your design.** Build the site with any framework and match your brand exactly.
 - **Own your hosting.** Deploy on Vercel, Netlify, Cloudflare, or anywhere.
 - **Broader scope.** Blog, changelog, docs, marketing pages, and site data in one admin.
-- **Review before publish.** Content Calendar, scheduled publishing, inline review comments, and automatic Cloudflare/Vercel draft previews.
+- **Review before publish.** Content Calendar, scheduled publishing, inline review comments, and automatic Cloudflare/Vercel/Netlify draft previews.
 - **Agents through MCP.** AI assistants draft changes; people approve them.
 
 <Tradeoffs>
@@ -250,7 +250,7 @@ Feather is a bridge between Notion and a blog. GitCMS is the admin for your whol
 
 1. **Export your Notion blog database (15 minutes).** Export the Notion database as Markdown & CSV so every post, slug, metadata field, and image is saved locally.
 2. **Add a blog collection to your site (1–2 hours).** Have a coding agent wire up an Astro or Next.js blog collection matching your main site's brand and preserving every `/blog/...` URL (plus redirects for any changed slugs).
-3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify your blog collection, reusable Snippets, and [site data](/docs/features/site-data/) navigation.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, and verify your blog collection, reusable Snippets, and [site data](/docs/features/site-data/) navigation.
 4. **Connect GSC and invite writers (10 minutes).** Link Google Search Console, turn on review before publish, and invite writers via Google sign-in.
 
 ## FAQ

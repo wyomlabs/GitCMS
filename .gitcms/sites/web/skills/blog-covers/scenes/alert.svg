@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>A security warning.</title>
+  <path d="M170 40 C210 58 240 64 260 64 V160 C260 234 216 276 170 300 C124 276 80 234 80 160 V64 C100 64 130 58 170 40 Z" fill="#6F8BFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 102 v80" stroke="#141414" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="170" cy="226" r="11" fill="#141414"/>
+  <ellipse cx="380" cy="250" rx="46" ry="58" fill="#FF8FB4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="380" cy="180" r="22" fill="#FF8FB4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M380 194 v112 M334 230 h-24 M334 270 h-24 M426 230 h24 M426 270 h24 M368 160 l-14 -24 M392 160 l14 -24" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 70 L315.6 84.4 L330 90 L315.6 95.6 L310 110 L304.4 95.6 L290 90 L304.4 84.4 Z" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

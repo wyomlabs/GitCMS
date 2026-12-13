@@ -1,0 +1,225 @@
+---
+title: 'Best Directus Alternatives (2027): Open, Hosted, Code-First'
+description: 'The best Directus alternatives, compared on license, seat caps, built-in review and hosting burden: Strapi, Payload, Sanity, Storyblok, and where GitCMS fits.'
+competitor: 'Directus'
+cta: 'If your content only feeds a code-based website, keep it in the site repo as files, with review before publish and no database to run.'
+lastReviewed: '2026-12-12'
+order: 20
+---
+
+**The short answer:** most Directus alternatives are other headless CMSs, and the best one depends on why you're leaving. If it's the license, take **Strapi** (MIT, self-hosted Node admin on your own SQL database) or **Payload** (MIT, lives inside your Next.js app). If it's running servers, take **Sanity**, a hosted platform with a no-cost plan for up to 20 seats. If the content only feeds a code-based website, **GitCMS** removes the database entirely.
+
+People search for Directus alternatives for a few checkable reasons: the Monospace Sustainable Core License replaced the old open source terms, the free tier is tied to your company's size and who logs in, and the Core plan has hard caps on seats and collections. Directus is still a strong product. This guide is for the cases where those terms, or running the server, stop fitting.
+
+## Why teams leave Directus
+
+Facts below come from Directus's own license, pricing and docs pages, checked on December 12, 2026.
+
+### The license is no longer open source
+
+Directus is licensed under the Monospace Sustainable Core License (MSCL-1.0-GPL). It's source-available: each version converts to GPL-3.0 on the fourth anniversary of the date it's made available, and until then the license restricts "Competing Use", meaning offering the software to parties that compete with Monospace's paid commercial products. It also forbids altering the license-key functionality to get around protected features.
+
+Per the licensing docs, the Open Innovation Grant applies to Directus 12.0.0 and later. Earlier versions stay under the license they were released with and need no license key. If your policy says "OSI-approved licenses only", Directus 12 doesn't pass.
+
+### The free grant depends on who logs in
+
+The Open Innovation Grant covers individuals and organizations with under $5M in annual revenue and fewer than 50 employees; government organizations aren't eligible. Eligibility is measured on the people who log into the Directus Studio, not who uses the apps you build. If you only log in to a client's project, your own size counts. If the client also logs in, the client has to meet the thresholds too. Past the thresholds, you're asked to contact sales within 90 days.
+
+For an agency with larger clients, or a startup that outgrows 50 people, that's a licensing conversation you didn't plan for.
+
+### The Core plan has hard caps
+
+Core is $89 a month billed yearly ($99 monthly) and includes 3 user seats, 25 collections and 5 flows, with community support and no SSO. The pricing page calls the 3-seat limit hard, and a seat is anyone who logs into Studio. Team is the next step up, with 10 SSO seats, 50 collections and 20 flows; extra seats are $50 a month each. The page lists Team's price inconsistently between its plan card and its FAQ, so confirm it before you budget.
+
+Directus also says existing monthly plans are grandfathered for six months and annual plans are honored until renewal, so there's no rush, but the renewal decision is coming.
+
+### Review and scheduling are things you assemble
+
+Directus has draft versions and comments, but its approval stages are built from custom permissions, and scheduled publishing is a Flow you build yourself, per Directus's own tutorials. That works, and it's flexible, but it's configuration you maintain instead of a switch you flip.
+
+### You still run Node and a database
+
+Self-hosting means a Node app (Docker is the supported route) plus a SQL database such as Postgres, MySQL or SQLite. Directus Cloud removes that, at the Core plan's prices above.
+
+## How we ranked them
+
+I build GitCMS, so weigh the ranking accordingly. Readers leaving Directus mostly still need a headless CMS, so I ranked on what the reasons above point to:
+
+1. **License and cost of staying open.** OSI-licensed (MIT) or free for a small team, with no revenue or login-based eligibility.
+2. **No seat or collection cap on the entry plan.** You shouldn't hit a wall at 3 people.
+3. **Review and scheduling.** What ships without building it yourself.
+4. **Hosting burden.** Whether you run servers, or can choose not to.
+5. **Fit for a code-based website.** How little the site depends on the CMS.
+
+| | License / cost | Seat caps on entry plan | Review & scheduling | Hosting burden | Fits code-first site |
+|---|---|---|---|---|---|
+| **1. Strapi** | ✓ MIT | ✓ Unlimited users (Community) | Scheduled releases on Growth; review workflows Enterprise only | You run Node + SQL, or Cloud | ✓ API |
+| **2. Payload** | ✓ MIT | ✓ No seat pricing listed | ✓ Scheduling; approval workflows Enterprise | You run Next.js + a database | ✓ Local API in your app |
+| **3. Sanity** | ✗ Hosted; Studio is MIT | 20 seats free | Scheduling on Growth; no approval step | ✓ None | ✓ API |
+| **4. Storyblok** | ✗ Proprietary | Free Starter: 1-2 seats | Default workflow all plans; 2 scheduled stories on Growth | ✓ None | ✓ API |
+| **5. GitCMS** | ✗ Not open source | Per-site plans | ✓ Review before publish, scheduling | ✓ None (hosted) | ✓ Files in your repo |
+
+## The best Directus alternatives, ranked
+
+<AlternativePick rank={1} name="Strapi" bestFor="Teams that want Directus's shape (self-hosted Node admin on SQL) with an MIT license" pricing="Free (MIT) + hosting; self-hosted Growth $45/mo with 3 users; Strapi Cloud from $35/project/mo" compareHref="/compare/directus-vs-strapi/">
+
+Strapi is the nearest swap. It's a self-hosted Node admin on Postgres, MySQL or MariaDB, with REST and GraphQL APIs, and the Community edition is MIT with unlimited users. If the license was the only problem, this removes it.
+
+The catch: Strapi defines its own schema instead of wrapping an existing database the way Directus does, so you'll model content again. Review workflows and audit logs are Enterprise-only.
+
+<Strengths>
+
+- MIT, unlimited users and entries on Community.
+- Self-hosted Growth ($45/mo, 3 users included, $15 per extra) adds Live Preview, Releases and 14-day content history.
+- Cloud plans start at $35 per project per month if you'd rather not host.
+
+</Strengths>
+
+<Limits>
+
+- Review workflows and audit logs need Enterprise.
+- Live Preview, Releases and content history aren't on the free Community edition.
+- Not a wrapper over an existing database; you rebuild the content model.
+
+</Limits>
+
+**Choose it if** you want the same operating model as Directus with an open license.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Payload CMS" bestFor="TypeScript teams building on Next.js who want the CMS inside their app" pricing="Free (MIT) + hosting; Enterprise by quote" compareHref="/compare/directus-vs-payload/">
+
+Payload is an MIT-licensed framework: one config gives you an admin panel, APIs, auth and access control inside your Next.js app, on MongoDB, Postgres or SQLite. Content and schema are code, which developers tend to like and editors can't change on their own.
+
+<Strengths>
+
+- MIT, free to self-host anywhere you can run Node.js 20.9 or later.
+- Drafts, versions and scheduled publishing are in the core; field-level localization is free.
+- One-click Vercel and Cloudflare templates.
+
+</Strengths>
+
+<Limits>
+
+- Approval workflows, inline feedback, SSO and the visual editor are Enterprise features, with no published price.
+- Scheduled publishing only runs if your app processes the Jobs queue.
+- You host the app and the database.
+
+</Limits>
+
+**Choose it if** your site is already Next.js and developers own the schema.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Sanity" bestFor="Teams that want to stop hosting a CMS and keep a flexible schema" pricing="Free for up to 20 seats; Growth $15/seat/month, billed monthly" compareHref="/compare/gitcms-vs-sanity/">
+
+Sanity is hosted: content lives in its Content Lake, and the editor, Sanity Studio, is an MIT React app you customize in code. There's no server for you to run and no license threshold to watch.
+
+<Strengths>
+
+- Free plan with up to 20 seats and unlimited locales.
+- Growth adds comments, tasks, scheduled drafts, visual editing and live preview.
+- Official MCP server.
+
+</Strengths>
+
+<Limits>
+
+- The backend is proprietary, and content lives in Sanity, not your repo.
+- Growth is 25,000 documents and 2 datasets, with extras billed; content releases are Enterprise only.
+- Custom roles, audit trail and SSO are Enterprise.
+
+</Limits>
+
+**Choose it if** hosting is the problem and you're comfortable with a hosted, proprietary backend.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Storyblok" bestFor="Marketers who need a visual editor with live preview" pricing="Free Starter; Growth $99/mo ($90.75/mo billed yearly); Growth Plus $349/mo" compareHref="/compare/gitcms-vs-storyblok/">
+
+Storyblok is a hosted headless CMS built around a visual editor, included on every plan. It suits teams where marketers, not developers, compose pages from components.
+
+<Strengths>
+
+- Visual editor and a default workflow on all plans, including free.
+- Official MCP server with full CRUD.
+- Nothing to host.
+
+</Strengths>
+
+<Limits>
+
+- Starter allows 2 locales and 1 day of version history; Growth schedules 2 stories.
+- Custom roles, custom workflows and releases are on Premium, priced by sales.
+- Proprietary, with content as JSON in Storyblok.
+
+</Limits>
+
+**Choose it if** page-building by non-developers matters more than owning the stack.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams whose content only feeds a code-based website, edited by clients, marketers and AI agents" pricing="Monthly plans, per site; preview on your own site first">
+
+GitCMS isn't a headless CMS. It's the agent-first CMS for custom-coded and AI-built websites, and it edits the Markdown, MDX and data files in your site's repository. If your Directus instance exists only to feed a marketing site, blog or docs, GitCMS replaces the database, the API and the server with files and a hosted editor.
+
+It's the wrong choice if several apps read your content over an API, or if content is records rather than pages.
+
+<Strengths>
+
+- No database or API to run; editors sign in with Google, not GitHub.
+- Review before publish, scheduled publishing, and agents that draft while a person confirms publishing.
+- Google Search Console and Bing data beside each page.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, and not open source.
+- No content API for multiple apps; content is files.
+- Paid per site after the Preview plan.
+
+</Limits>
+
+**Choose it if** your site is code and content is pages. [See pricing](/pricing/).
+
+</AlternativePick>
+
+## When to stay on Directus
+
+Stay if you want a database-first admin over an existing SQL schema. Few alternatives wrap tables you already have; most want you to remodel.
+
+Stay if you fit the Open Innovation Grant comfortably: a small company, and only your own team logging in. The license cost you nothing, and rewriting for principle alone is rarely worth it.
+
+Stay on an 11.x or earlier release if you depend on its current license. Directus says earlier versions keep the license they shipped with.
+
+And stay if flows, permissions and the built-in MCP server already automate what you'd otherwise rebuild.
+
+## Migrating off Directus
+
+I found no official export-to-another-CMS tool in the docs, so plan for a data move rather than an import.
+
+1. **Inventory your collections.** Each Directus collection maps to a database table, so your data is already in SQL you control.
+2. **Export through the API or the database.** Directus exposes REST and GraphQL, and the tables are yours to dump directly.
+3. **Remodel in the target.** Strapi and Payload need a schema for each collection; Sanity and Storyblok need document or component types.
+4. **Re-point your frontend.** Swap the API calls, then retire Directus last.
+
+For a code-based site, GitCMS reads Markdown and MDX files rather than an API, so export entries to files in your repo, then run `npx gitcms@latest init`.
+
+## FAQ
+
+### Is Directus still open source?
+
+Directus is source-available under the Monospace Sustainable Core License, and each version converts to GPL-3.0 on its fourth anniversary. Earlier versions keep the license they shipped with.
+
+### What's the best open source Directus alternative?
+
+Strapi and Payload, both MIT. Strapi is closer to Directus's self-hosted admin; Payload runs inside your Next.js app.
+
+### Is there a free Directus alternative?
+
+Sanity's free plan covers up to 20 seats. Strapi and Payload are free to self-host, plus the cost of servers and a database.
+
+### Can I use Directus free for client work?
+
+Only if the client doesn't log into Studio, or also qualifies: under $5M revenue and fewer than 50 employees.

@@ -1,85 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content'
-import MarketingLayout from '@/layouts/MarketingLayout.astro'
-import Section from '@/components/site/Section.astro'
-import ArticleHeader from '@/components/site/ArticleHeader.astro'
-import CtaBand from '@/components/site/CtaBand.astro'
-import { card, prose } from '@/components/site/styles'
-import { formatDate } from '@/lib/format-date'
-import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
-import CostComparator from '@/components/sections/CostComparator.astro'
+import { getCollection } from 'astro:content'
+import ComparisonPage from '@/components/comparison/ComparisonPage.astro'
+import PairPage from '@/components/comparison/PairPage.astro'
+import { getPairs, pairSlug, slugFromEntryId } from '@/lib/products'
 
+// `/compare/` holds two kinds of page: GitCMS vs one competitor
+// (`content/comparisons/`) and two other products head to head, with GitCMS
+// as a third column (`content/pairs/`).
 export async function getStaticPaths() {
-  const alternativeSlugs = new Set((await getCollection('alternatives')).map((entry) => entry.id.replace(/\.mdx?$/, '')))
-  return (await getCollection('comparisons')).map((comparison) => {
-    const slug = comparison.id.replace(/\.mdx?$/, '')
+  const alternativeSlugs = new Set((await getCollection('alternatives')).map((entry) => slugFromEntryId(entry.id)))
+  const comparisons = (await getCollection('comparisons')).map((comparison) => {
+    const slug = slugFromEntryId(comparison.id)
     const alternativeSlug = slug.replace(/^gitcms-vs-/, '')
     return {
       params: { slug },
-      props: { comparison, alternativeSlug: alternativeSlugs.has(alternativeSlug) ? alternativeSlug : null },
+      props: { kind: 'comparison' as const, comparison, alternativeSlug: alternativeSlugs.has(alternativeSlug) ? alternativeSlug : null },
     }
   })
+  const pairs = (await getPairs()).map((pair) => ({ params: { slug: pairSlug(pair) }, props: { kind: 'pair' as const, pair } }))
+  return [...comparisons, ...pairs]
 }
-const { comparison, alternativeSlug } = Astro.props
-const { Content } = await render(comparison)
-const slug = comparison.id.replace(/\.mdx?$/, '')
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Article',
-      headline: comparison.data.title,
-      description: comparison.data.description,
-      dateModified: comparison.data.lastReviewed,
-      url: canonicalUrl,
-      mainEntityOfPage: canonicalUrl,
-      publisher: {
-        '@type': 'Organization',
-        name: 'GitCMS',
-        url: 'https://gitcms.dev',
-      },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Comparisons',
-          item: new URL('/compare/', Astro.site).href,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: comparison.data.title,
-          item: canonicalUrl,
-        },
-      ],
-    },
-  ],
-}
+
+const props = Astro.props
 ---
-<MarketingLayout
-  title={`${comparison.data.title} — GitCMS`}
-  description={comparison.data.description}
-  structuredData={structuredData}
->
-  <Section first>
-    <ArticleHeader breadcrumbs={[{ label: 'Compare', href: '/compare/' }, { label: `vs ${comparison.data.competitor}` }]} title={comparison.data.title} description={comparison.data.description}>
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[13px] text-[#898989]">
-        <span class="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-neutral-700 ring-1 ring-neutral-200">{comparison.data.category}</span>
-        <span>Last reviewed {formatDate(comparison.data.lastReviewed, 'long')}</span>
-        {alternativeSlug && (
-          <a href={`/alternatives/${alternativeSlug}/`} class="font-medium text-neutral-900 underline underline-offset-2">All {comparison.data.competitor} alternatives</a>
-        )}
-      </div>
-    </ArticleHeader>
-    <article class:list={['mx-auto mt-12 max-w-4xl px-6 py-10 sm:px-12 sm:py-14', card]}>
-      <div class={prose}>
-        <Content components={{ ...comparisonMdxComponents, CostComparator }} />
-      </div>
-    </article>
-  </Section>
-  <CtaBand description={comparison.data.cta} />
-</MarketingLayout>
+{props.kind === 'pair' ? <PairPage pair={props.pair} /> : <ComparisonPage comparison={props.comparison} alternativeSlug={props.alternativeSlug} />}

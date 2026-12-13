@@ -1,27 +1,35 @@
 ---
 import { getCollection, render } from 'astro:content'
+import type { ComponentProps } from 'react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
-import ArticleHeader from '@/components/site/ArticleHeader.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import { card, prose } from '@/components/site/styles'
 import { formatDate } from '@/lib/format-date'
-import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
+import { AlternativePick, comparisonMdxComponents } from '@/components/comparison/mdx-components'
 import CostComparator from '@/components/sections/CostComparator.astro'
+import ComparisonHero from '@/components/comparison/ComparisonHero.astro'
+import ComparisonBody from '@/components/comparison/ComparisonBody.astro'
+import KeepComparing from '@/components/comparison/KeepComparing.astro'
+import AlternativesOrbit from '@/components/comparison/AlternativesOrbit.astro'
+import { alternativeOptions, competitorLogo, findProduct, slugFromEntryId } from '@/lib/products'
+import { relatedComparisonLinks } from '@/lib/comparison-links'
 
 export async function getStaticPaths() {
-  const comparisonSlugs = new Set((await getCollection('comparisons')).map((entry) => entry.id.replace(/\.mdx?$/, '')))
-  return (await getCollection('alternatives')).map((alternative) => {
-    const slug = alternative.id.replace(/\.mdx?$/, '')
-    const comparisonSlug = `gitcms-vs-${slug}`
-    return {
-      params: { slug },
-      props: { alternative, comparisonSlug: comparisonSlugs.has(comparisonSlug) ? comparisonSlug : null },
-    }
-  })
+  return (await getCollection('alternatives')).map((alternative) => ({
+    params: { slug: slugFromEntryId(alternative.id) },
+    props: { alternative },
+  }))
 }
-const { alternative, comparisonSlug } = Astro.props
+const { alternative } = Astro.props
 const { Content } = await render(alternative)
+const slug = slugFromEntryId(alternative.id)
+const competitorProduct = await findProduct(slug)
+// A ranked pick without a `logo` takes its product entry's, matched by name.
+const logosByName = new Map((await getCollection('products')).map((product) => [product.data.name, product.data.logo]))
+// The hero rings the tool being left with the options this guide covers.
+const coveredOptions = await alternativeOptions(alternative.body ?? '')
+const Pick = (props: ComponentProps<typeof AlternativePick>) => AlternativePick({ ...props, logo: props.logo ?? logosByName.get(props.name) })
+const related = await relatedComparisonLinks({ slugs: [slug], category: competitorProduct?.data.category, currentHref: Astro.url.pathname })
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
 const structuredData = {
   '@context': 'https://schema.org',
@@ -65,19 +73,20 @@ const structuredData = {
   structuredData={structuredData}
 >
   <Section first>
-    <ArticleHeader breadcrumbs={[{ label: 'Alternatives', href: '/alternatives/' }, { label: alternative.data.competitor }]} title={alternative.data.title} description={alternative.data.description}>
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-[13px] text-[#898989]">
-        <span>Last reviewed {formatDate(alternative.data.lastReviewed, 'long')}</span>
-        {comparisonSlug && (
-          <a href={`/compare/${comparisonSlug}/`} class="font-medium text-neutral-900 underline underline-offset-2">GitCMS vs {alternative.data.competitor}, head to head</a>
-        )}
-      </div>
-    </ArticleHeader>
-    <article class:list={['mx-auto mt-12 max-w-4xl px-6 py-10 sm:px-12 sm:py-14', card]}>
-      <div class={prose}>
-        <Content components={{ ...comparisonMdxComponents, CostComparator }} />
-      </div>
-    </article>
+    <ComparisonHero breadcrumbs={[{ label: 'Alternatives', href: '/alternatives/' }, { label: alternative.data.competitor }]} title={alternative.data.title} description={alternative.data.description}>
+      <AlternativesOrbit
+        slot="aside"
+        center={{ name: alternative.data.competitor, logo: await competitorLogo(slug) }}
+        options={coveredOptions}
+        note={`${coveredOptions.length} options compared · Reviewed ${formatDate(alternative.data.lastReviewed, 'long')}`}
+      />
+    </ComparisonHero>
   </Section>
+  <Section>
+    <ComparisonBody>
+      <Content components={{ ...comparisonMdxComponents, AlternativePick: Pick, CostComparator }} />
+    </ComparisonBody>
+  </Section>
+  {related.length > 0 && <Section><KeepComparing links={related} /></Section>}
   <CtaBand description={alternative.data.cta} />
 </MarketingLayout>

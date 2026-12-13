@@ -20,13 +20,13 @@ const shortcuts = [
   <Section first>
     <SectionHeading level={1} eyebrow="Browser companion" title="From GitHub to GitCMS in a click" description="Open GitHub repositories, Markdown files, and folders in GitCMS, the visual CMS for custom-coded and AI-built websites. Keep the editor, review, and publishing experience on the web, right where your team needs it.">
       <StoreBadges class="mt-8" />
-      <p class="mt-4 text-[14px] text-[#898989]">Free to install. <a href="/docs/features/chrome-extension/" class="inline-flex items-center gap-1 font-medium text-neutral-900 underline underline-offset-2">How it works <ArrowRight className="size-3.5" /></a></p>
+      <p class="mt-4 text-[15px] text-[#898989]">Free to install. <a href="/docs/features/chrome-extension/" class="inline-flex items-center gap-1 font-medium text-neutral-900 underline underline-offset-2">How it works <ArrowRight className="size-3.5" /></a></p>
     </SectionHeading>
     <div class="mt-16 grid gap-5 sm:grid-cols-3">
       {shortcuts.map(({ icon: Icon, title, description }) => (
         <div class:list={['p-7', card]}>
           <Icon className="size-5 text-neutral-900" />
-          <h2 class="mt-5 text-[16px] font-semibold">{title}</h2>
+          <h2 class="mt-5 text-[17px] font-semibold">{title}</h2>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{description}</p>
         </div>
       ))}

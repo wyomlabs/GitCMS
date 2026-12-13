@@ -1,0 +1,85 @@
+---
+title: 'CloudCannon vs Decap CMS (2027): Paid Visual or Free Forms'
+description: 'CloudCannon is a paid hosted CMS with on-page visual editing and optional hosting. Decap CMS is a free /admin form editor you host. Which one your site needs.'
+products:
+  - cloudcannon
+  - decap-cms
+cta: 'Keep the files in your repo and skip both the /admin page and the hosting bundle: an editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **CloudCannon** if your editors are clients or marketers who need to click on the page itself and change it, and you're happy to pay a vendor that can also build and host the site. Pick **Decap CMS** if form fields with a preview pane are enough, you want it free under MIT, and you're comfortable hosting the site and its `/admin` page yourself.
+
+CloudCannon vs Decap CMS looks like a close call on paper: both save content as plain files in your Git repository, both have a review step, both edit YAML and JSON data files. The split is in everything around those files. CloudCannon is a hosted app with a paid subscription, on-page editing and its own build and hosting. Decap is a static page you deploy with your site, and it costs nothing but your time.
+
+## CloudCannon vs Decap CMS at a glance
+
+GitCMS is our product, so it sits in the third column for anyone who wants neither a subscription bundle nor an `/admin` page to maintain.
+
+<FactsTable />
+
+## How CloudCannon and Decap CMS differ
+
+### Editing on the page versus editing in a form
+
+CloudCannon's Visual Editor shows a preview of the built page, and editors change text, images and lists in place inside "editable regions" a developer marks up. Data that isn't visible on the page opens in a side panel. CloudCannon also has form-based content and data editors for everything else.
+
+Decap gives editors form fields and a rich text widget, with a live preview next to the form. For a blog post or a docs page, that's usually enough. For a landing page built from sections, editors working in a form have to map fields to what they see, and that's the gap CloudCannon charges for.
+
+The visual editing isn't free on the developer side either. Editable regions have to be added to your templates, and CloudCannon has to build your site to show the preview.
+
+### Who builds and hosts the site
+
+CloudCannon can build your site and serve it, with custom domains and bandwidth included in each plan. You don't have to use that: its docs describe keeping Netlify, Vercel or another host and letting CloudCannon only commit edits. It still builds a copy for the Visual Editor unless you switch to Headless Mode.
+
+Decap doesn't build or host anything. You deploy the `/admin` page with your site, on whatever host you already use, and the host rebuilds when Decap commits.
+
+### Price and seats
+
+CloudCannon has no free plan, only a 21-day trial. Standard is $49 a month billed yearly ($55 monthly) for three users, with extra users at $10 each. Branching workflows sit on Team, at $300 a month billed yearly ($350 monthly) for 15 users.
+
+Decap CMS is free. Signing editors in without Git accounts is where money can come in: Decap Turbo has a free tier with one seat and paid plans from €6.90 a month.
+
+### Review before publish
+
+Decap's editorial workflow moves a draft through draft, in review and ready before it merges, at no cost. CloudCannon's review runs through branches: editors work on a branched site and publishing opens a pull request, which is reviewed on your Git host. Its pricing page lists branching workflows on Team, not Standard.
+
+### Git hosts
+
+CloudCannon connects to GitHub, GitLab and Bitbucket, including GitHub Enterprise Server and self-hosted GitLab. Decap covers GitHub, GitLab, Bitbucket, Azure DevOps and Gitea. Azure DevOps and Gitea teams only have the one option here.
+
+## When CloudCannon is the better choice
+
+- Your editors are **clients or marketers** who build and change pages from sections, and a form beside a preview keeps generating support requests.
+- You want **one vendor** for editing, builds, hosting, domains and visitor password protection, so nobody on your side maintains the pipeline.
+- You hand off many sites: **every plan includes unlimited sites**, and the cost is per user and bandwidth rather than per site.
+
+## When Decap CMS is the better choice
+
+- The content is **posts, docs and data files**, and a form editor with a preview is all the editors need.
+- You want **review before publish without a paid tier**: Decap's editorial workflow is free.
+- Your repository is on **Azure DevOps or Gitea**, or you want an open-source tool you can fork and keep running whatever the vendor does.
+
+## Where GitCMS fits
+
+If your editors are clients, marketers and AI agents running a code site after launch, there's a third option. GitCMS is a hosted app that edits the files in your repository without adding an `/admin` page or a build pipeline to your site. Editors get a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing and Search Console data beside each page, and agents draft through an MCP server while a person confirms publishing.
+
+It doesn't edit on the rendered page the way CloudCannon does, it only connects to GitHub today, it isn't open source, and it's a paid service per site after the Preview plan. If those trade-offs work for you, compare it directly in [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/).
+
+## FAQ
+
+### Is CloudCannon free?
+
+No. CloudCannon has no free plan. Standard and Team both start with a 21-day trial, and Standard is $49 a month billed yearly.
+
+### Does Decap CMS have visual editing?
+
+Decap shows a live preview next to the editing form, but editors type into form fields rather than on the page itself. On-page editing is what CloudCannon's Visual Editor does.
+
+### Can I use CloudCannon without hosting my site on CloudCannon?
+
+Yes. CloudCannon's docs cover external hosting, where Netlify, Vercel or another provider builds and serves the site and CloudCannon commits the edits. CloudCannon still builds a copy for its Visual Editor unless you turn on Headless Mode.
+
+### Can AI agents edit content in CloudCannon or Decap CMS?
+
+A coding agent can edit the files in your repository with either one. Neither has an MCP server for agents to draft content through the CMS: CloudCannon offers skills for coding agents, and a Decap Turbo MCP server is on Decap's roadmap.

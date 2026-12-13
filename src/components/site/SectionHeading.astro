@@ -26,7 +26,7 @@ const centered = align === 'center'
       {eyebrow}
     </span>
   )}
-  <Heading class:list={[eyebrow && 'mt-5', level === 1 ? h1 : h2, 'max-w-3xl', centered && 'mx-auto']}>{title}</Heading>
+  <Heading class:list={[eyebrow && 'mt-5', level === 1 ? h1 : h2, 'max-w-4xl', centered && 'mx-auto']}>{title}</Heading>
   {description && <p class:list={['mt-5 max-w-2xl', sub, centered && 'mx-auto']}>{description}</p>}
   <slot />
 </div>

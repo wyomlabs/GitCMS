@@ -11,3 +11,23 @@ export function faqStructuredData(
     })),
   }
 }
+
+/** A hub's directory as an ItemList: each tool's page, in the order shown. */
+export function itemListStructuredData(
+  name: string,
+  items: ReadonlyArray<{ name: string; url: string; description: string }>,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+      description: item.description,
+    })),
+  }
+}

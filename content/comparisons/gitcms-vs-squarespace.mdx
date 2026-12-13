@@ -89,7 +89,7 @@ GitCMS takes the opposite bet: **bring your own agent**. The coding agent you al
 
 A local business or agency client site only pays for itself if people keep finding it through Google, Bing, and AI answer engines. Squarespace gives you basic SEO fields, while search performance lives in external tools.
 
-GitCMS brings **Google Search Console and Bing data** directly beside every page—with a one-link **"Ask client"** GSC invite so clients connect their own Google account without needing a seat—flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), it keeps client sites growing week after week.
+GitCMS brings **Google Search Console and Bing data** directly beside every page—with a one-link **"Ask client"** GSC invite so clients connect their own Google account without needing a seat—flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), it keeps client sites growing week after week.
 
 ## Feature comparison
 
@@ -125,7 +125,7 @@ GitCMS brings **Google Search Console and Bing data** directly beside every page
     },
     {
       category: 'Review, previews & scheduling',
-      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews',
       competitor: 'Needs Review status for blog posts; page edits publish on save',
     },
     {
@@ -216,7 +216,7 @@ GitCMS is better when the site is **already code**, or when you'd rather build i
 1. **Export what Squarespace allows (20 minutes).** Export basic pages and the main blog as a WordPress XML file, and save images and any store/portfolio pages Squarespace excludes.
 2. **Rebuild in code with a coding agent (2–5 hours).** Give Claude Code, Codex, or Cursor live screenshots and the XML export to build an Astro or Next.js site—converting posts with the [convert WordPress posts to Markdown prompt](/prompts/convert-wordpress-posts-to-markdown/) and preserving every URL.
 3. **Make copy client-editable (20 minutes).** Move headlines, hours, and contact info into content files using the [make a site client-editable prompt](/prompts/make-site-client-editable/).
-4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite the client via Google sign-in.
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx gitcms@latest init`, send the one-link "Ask client" GSC invite, enable review before publish, and invite the client via Google sign-in.
 
 ## FAQ
 

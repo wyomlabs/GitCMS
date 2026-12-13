@@ -1,0 +1,94 @@
+---
+title: 'WordPress vs Drupal (2027): Plugins or Core Workflow'
+description: 'WordPress vs Drupal: WordPress is quicker to run and has the larger plugin ecosystem. Drupal ships workflow states and translation in core. Both need hosting.'
+products:
+  - wordpress
+  - drupal
+cta: 'If your site is moving to code, an editor your clients can use, review before publish, and AI agents that draft while a person confirms.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **WordPress** if you want the quickest route to a working site, a familiar admin for clients, and a plugin for most things. Pick **Drupal** if the site needs editorial states, permissions per transition or several languages, and you have a developer who will build it. Both are free to download and both need PHP hosting and a database.
+
+WordPress vs Drupal is a choice between two open-source PHP apps that store content in a SQL database and run on a server you or your host maintain. Neither keeps content as files in your repository, and both have user accounts and roles for editors.
+
+The real differences are where features come from, core in Drupal and plugins in WordPress, and how much work it takes to get a site into the shape you want.
+
+## WordPress vs Drupal at a glance
+
+We build GitCMS and added it as a third column for readers whose site is already code. Read the first two columns for this choice.
+
+<FactsTable />
+
+## How WordPress and Drupal differ
+
+### Where features come from
+
+Drupal puts editorial features in core modules you switch on: Workflows, Content Moderation and Content Translation. WordPress keeps core small and expects plugins and themes for much of the rest, including analytics through Google's Site Kit plugin.
+
+That makes Drupal more consistent once configured, and WordPress faster to start. It also means a WordPress site's behavior depends more on which plugins you chose and keep updated.
+
+### Review before publish
+
+WordPress has a built-in Pending status. A user with `edit_posts` but not `publish_posts`, typically a Contributor, sees "Submit for Review", and an Editor publishes. That's a single hand-off, and custom statuses need code.
+
+Drupal's Workflows module lets you define your own states and transitions, and Content Moderation attaches roles and permissions to those transitions. If you need Draft, Legal review and Published as separate steps with different people allowed to move content between them, Drupal does that without a plugin.
+
+### Multiple languages
+
+WordPress's own documentation says it does not support a multilingual site out of the box and points to community plugins, with core support planned for a later phase of the Gutenberg project. Drupal's documentation describes a core Content Translation module for translating content.
+
+For a three-language marketing site, that is the clearest gap between them. WordPress will work, with a plugin choice you then have to live with.
+
+### Scheduling
+
+WordPress schedules a post for a future date with its Future status. In Drupal, scheduling comes from the contributed Scheduler module, not core, and it asks for a Scheduler Content Moderation Integration sub-module if you use Content Moderation. Plan on one more module to maintain.
+
+### Hosting and maintenance
+
+WordPress's recommended setup is PHP 8.3 or newer with MariaDB 10.11 or MySQL 8.4 or newer, on Apache or Nginx. Drupal runs on Apache, Nginx and other servers with MariaDB, MySQL, PostgreSQL or SQLite, and recommends Linux for production. Neither includes hosting, so budget for a host and for whoever applies updates.
+
+### AI agents and MCP
+
+WordPress has an official MCP Adapter that exposes WordPress abilities as MCP tools. Abilities are private until a developer marks them public, so it's off by default. Drupal has a community MCP module; its page says it is merging into the MCP Server module and the 1.x release remains usable. Either way, set it up with a developer, and decide who confirms what goes live.
+
+## When WordPress is the better choice
+
+- **You need a site this week** and the client already knows the admin.
+- **Plugins cover your requirements**, from SEO to forms, and you'd rather install than build.
+- **Editing is simple**: writers submit, one editor publishes.
+- **You have one language**, or you're happy to pick a translation plugin.
+- **Scheduling matters** and you want it without adding a module.
+
+## When Drupal is the better choice
+
+- **You need several approval states** and permissions per transition.
+- **You run several languages** and want translation in core.
+- **You have a developer** who will model content types and keep Drupal updated.
+- **You want a choice of database**, including PostgreSQL.
+
+## Where GitCMS fits
+
+Neither of these is Git-based, and GitCMS isn't a replacement for either. If your site is a WordPress or Drupal install that works, keep it. Moving costs more than a CMS fee, and both have deeper plugin or module ecosystems than anything built for a code site.
+
+GitCMS is for teams whose site is code, often rebuilt from WordPress in Astro or Next.js, who still want clients, marketers and AI agents to run it after launch. It edits files in your repository, with [review before publish](/docs/features/editorial-workflow/) and agents that draft while a person confirms publishing.
+
+Trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/) and [GitCMS vs Drupal](/compare/gitcms-vs-drupal/).
+
+## FAQ
+
+### Is Drupal harder than WordPress?
+
+Usually, yes. Drupal's core modules ask you to configure states, roles and translation yourself. WordPress works sooner, then asks you to manage plugins.
+
+### Which has better built-in workflow, WordPress or Drupal?
+
+Drupal. Its Workflows and Content Moderation modules let you define states and transitions. WordPress core has a Pending status for submit-for-review.
+
+### Do WordPress and Drupal both cost money?
+
+Both are free to download, under GPL licences. You pay for PHP hosting, a database, and development, plus any paid themes or plugins.
+
+### Can AI agents edit WordPress and Drupal?
+
+Both have MCP routes: WordPress's official MCP Adapter and Drupal's community MCP module. Both need setup, so decide who reviews the agent's changes first.

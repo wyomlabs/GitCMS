@@ -1,0 +1,29 @@
+---
+// Every blog list page after /blog/ itself: later pages of all posts, and the
+// category lists.
+import MarketingLayout from '@/layouts/MarketingLayout.astro'
+import Section from '@/components/site/Section.astro'
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import CtaBand from '@/components/site/CtaBand.astro'
+import BlogList from '@/components/blog/BlogList.astro'
+import { blogCategoryLabels } from '@/lib/blog'
+import { BLOG_DESCRIPTION, type BlogListPage } from '@/lib/blog-index'
+
+interface Props {
+  list: BlogListPage
+}
+const { list } = Astro.props
+const name = list.category ? blogCategoryLabels[list.category] : 'All posts'
+const pageLabel = list.page > 1 ? `, page ${list.page}` : ''
+---
+<MarketingLayout
+  title={`${name}${pageLabel} — GitCMS Blog`}
+  description={BLOG_DESCRIPTION}
+  ogImage="/blog/og.png"
+>
+  <Section first>
+    <SectionHeading level={1} eyebrow="Blog" title={name} description={list.page > 1 ? `Page ${list.page} of ${list.pages}` : undefined} />
+    <div class="mt-14"><BlogList list={list} /></div>
+  </Section>
+  <CtaBand />
+</MarketingLayout>

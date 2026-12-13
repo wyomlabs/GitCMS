@@ -18,8 +18,8 @@ const tabs = [
   { key: 'board', label: 'Track the work', blurb: 'Every request is a content task moving from idea to published.', url: 'app.gitcms.dev/sites/acme-roofing.com/board' },
 ] as const
 ---
-<div data-tour class="mx-auto max-w-5xl">
-  <AppWindow url={tabs[0].url} height={460} progress={false}>
+<div data-tour>
+  <AppWindow url={tabs[0].url} height={460} progress={false} fill>
     <div class="relative h-full">
       {tabs.map((tab, index) => (
         <div data-tour-panel={tab.key} data-url={tab.url} data-active={index === 0 ? 'true' : 'false'} data-seq-paused={index === 0 ? undefined : ''} class="tour-panel absolute inset-0 bg-white">
@@ -37,10 +37,10 @@ const tabs = [
         <span class="block h-0.5 overflow-hidden rounded-full bg-neutral-200 transition-colors group-hover:bg-neutral-300">
           <span data-tour-bar class="block h-full w-0 bg-neutral-900"></span>
         </span>
-        <span class="mt-3 flex items-baseline gap-2 text-sm font-medium text-neutral-400 transition-colors group-hover:text-neutral-700 group-aria-selected:text-neutral-900">
+        <span class="mt-3 flex items-baseline gap-2 text-[15px] font-medium text-neutral-400 transition-colors group-hover:text-neutral-700 group-aria-selected:text-neutral-900">
           <span class="font-mono text-[11px]">0{index + 1}</span>{tab.label}
         </span>
-        <span class="mt-1 block text-[13px] leading-snug text-neutral-400 transition-colors group-hover:text-neutral-500 group-aria-selected:text-neutral-600">{tab.blurb}</span>
+        <span class="mt-1 block text-[14px] leading-snug text-neutral-400 transition-colors group-hover:text-neutral-500 group-aria-selected:text-neutral-600">{tab.blurb}</span>
       </button>
     ))}
   </div>

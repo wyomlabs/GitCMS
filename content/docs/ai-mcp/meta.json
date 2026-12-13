@@ -2,10 +2,9 @@
   "title": "AI & MCP",
   "pages": [
     "ai-overview",
-    "content-instructions",
+    "connect-an-agent",
+    "ai-skills",
     "task-first-workflows",
-    "chatgpt-setup",
-    "claude-setup",
     "coding-agents-setup",
     "personal-access-tokens"
   ]

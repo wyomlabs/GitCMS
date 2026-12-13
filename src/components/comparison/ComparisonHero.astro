@@ -1,0 +1,30 @@
+---
+// Header for comparison, head-to-head and alternatives pages: the answer on
+// the left, the products side by side on the right (the `aside` slot, which
+// also carries the review date).
+import { ArrowRight } from 'lucide-react'
+import Breadcrumbs from '@/components/site/Breadcrumbs.astro'
+import CopyButton from '@/components/site/CopyButton.astro'
+import { heading, primaryButton, sub } from '@/components/site/styles'
+import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
+import { loginUrl } from '@/lib/start-login'
+
+interface Props {
+  breadcrumbs: ReadonlyArray<{ label: string; href?: string }>
+  title: string
+  description: string
+}
+const { breadcrumbs, title, description } = Astro.props
+---
+<header class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+  <div>
+    <Breadcrumbs items={breadcrumbs} />
+    <h1 class:list={['mt-6 text-balance text-[38px] leading-[1.08] text-[#242424] sm:text-[52px]', heading]}>{title}</h1>
+    <p class:list={['mt-5 max-w-2xl', sub]}>{description}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
+      <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
+    </div>
+  </div>
+  <div class="min-w-0"><slot name="aside" /></div>
+</header>

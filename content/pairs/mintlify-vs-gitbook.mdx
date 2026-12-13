@@ -1,0 +1,100 @@
+---
+title: 'Mintlify vs GitBook (2027): Docs in Your Repo or Theirs'
+description: 'Mintlify vs GitBook: Mintlify keeps MDX docs in your repo with a flat Pro price. GitBook edits in its own app, syncs to Git, and charges per site and per user.'
+products:
+  - mintlify
+  - gitbook
+cta: 'If the docs sit inside a code site your agent built: an editor for the whole site, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Mintlify** if your engineers want docs as MDX files in your own repository, reviewed as pull requests, and you'd rather pay one flat price for unlimited editors. Pick **GitBook** if writers, support and product people do most of the writing in a block editor, you want approvals inside the tool, and a per-site price fits a smaller team better.
+
+Mintlify vs GitBook comes down to where the docs live first. Both are hosted docs platforms with a web editor, Git integration, comments, an AI assistant for readers on paid plans, and an MCP server. In Mintlify, the repository is the source and the editor writes to it. In GitBook, the GitBook space is the source, and Git Sync mirrors it to a repository in both directions.
+
+## Mintlify vs GitBook at a glance
+
+We build GitCMS and show it as a third column, mostly to mark where a docs platform ends and a CMS for a whole code site begins.
+
+<FactsTable />
+
+## How Mintlify and GitBook differ
+
+### Repo first or editor first
+
+Mintlify keeps pages as Markdown or MDX in your repository on GitHub, GitLab or Bitbucket, with React components available on every plan. Its web editor saves as you type, but saving isn't committing: publishing commits to Git. On the deployment branch that updates the live site; on a feature branch, edits commit to the branch and open a pull request.
+
+GitBook's Git Sync is two-way with GitHub or GitLab: edits in GitBook commit to the repository, and commits sync back into GitBook. It's configured per space or per site by an admin, the connection's credentials belong to the member who set it up, and an import can bring in up to 7,500 pages.
+
+If your docs live next to your code and change in the same pull requests, Mintlify fits that habit. If most writers never open the repository, GitBook's editor is where they'll actually work.
+
+### How the bill grows
+
+Mintlify's Free plan includes 5 editors and a custom domain. Pro is $450 a month billed annually, or $540 monthly, with unlimited editors, preview deployments and the AI assistant.
+
+GitBook prices per site and then per user. Essential is $65 per site a month billed annually ($79 monthly), Ultimate is $249 ($299 monthly), and extra users are $12 a month annually ($15 monthly). The Free plan has no custom domain.
+
+A small team on one docs site pays less on GitBook Essential. A large team, or one that wants every engineer able to edit, gets more predictable bills from Mintlify's flat Pro price.
+
+### Review before publish
+
+Mintlify reviews through Git: feature-branch edits become pull requests, and its roles separate editors, who request review, from publishers, who can merge and publish.
+
+GitBook has change requests on every plan, a branch-like draft inside GitBook. Review and approval of edits, and merge rules, start on Essential.
+
+### Translations
+
+GitBook offers site variants on all plans, and from Essential it can keep translations updated automatically, paid in AI credits (30 credits per 1,000 words). Mintlify gives you a language switcher, and you maintain each translation yourself.
+
+### AI agents
+
+Both run an MCP server. Mintlify's can edit pages, update settings, open pull requests and publish, once the agent signs in with OAuth. GitBook lists its MCP server on every plan, editing content through GitBook's API.
+
+## When Mintlify is the better choice
+
+- **Engineers write most of the docs** and want them in the same repository and pull requests as the code.
+- **You need MDX and React components**, including an API playground, on the free plan.
+- **Your repository is on Bitbucket**, which GitBook's Git Sync doesn't list.
+- **The team is large**, and unlimited editors on Pro beat paying per user.
+
+## When GitBook is the better choice
+
+- **Writers, support and product teams** edit more than engineers do.
+- **You want approvals and merge rules inside the tool**, with no GitHub account needed for reviewers.
+- **The docs need several languages**, and you'd pay credits for translations kept up to date.
+- **You're a small team on one site**, where Essential costs a fraction of Mintlify Pro.
+
+## Switching from GitBook to Mintlify
+
+1. **Export with Git Sync.** Mintlify's migration guide recommends exporting each GitBook section through Git Sync for the most complete result, or scraping a public site.
+2. **Convert to MDX.** Run `mint migrate --from gitbook` to get instructions for a coding agent, which converts pages to MDX and builds the navigation, or use the `@mintlify/scraping` package on a public site.
+3. **Check every page.** Scrapers can't reach private pages, so export those, and re-scrape single pages that came through wrong.
+4. **Rebuild review and translations.** Change requests become pull requests, and GitBook's automatic translations become files you maintain.
+
+Small public sites move quickly. Private docs, custom blocks and several languages are where the time goes.
+
+## Where GitCMS fits
+
+If you're choosing a docs platform, choose between these two. GitCMS doesn't host docs, generate API reference pages or answer readers' questions with an AI assistant.
+
+GitCMS fits when the docs are part of a site that's code, often built with a coding agent, and the same people also run its blog, changelog and landing pages. It edits the files in your repository with a document-style editor, [review before publish](/docs/features/editorial-workflow/) and an MCP server where agents draft and a person confirms what goes live.
+
+It only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. See [GitCMS vs Mintlify](/compare/gitcms-vs-mintlify/) and [GitCMS vs GitBook](/compare/gitcms-vs-gitbook/).
+
+## FAQ
+
+### Is Mintlify or GitBook cheaper?
+
+For one site and a few editors, GitBook Essential ($65 a month billed annually, plus $12 per extra user) costs less than Mintlify Pro ($450 a month billed annually). Mintlify's Free plan includes 5 editors and a custom domain, which GitBook's Free plan doesn't.
+
+### Does GitBook store docs in Git?
+
+GitBook stores them in its own spaces and syncs them both ways with a GitHub or GitLab repository through Git Sync. Mintlify reads and writes the repository directly.
+
+### Can I move from GitBook to Mintlify?
+
+Yes. Mintlify documents a GitBook migration through Git Sync exports, its `mint migrate` command for coding agents, or a scraper for public sites.
+
+### Do Mintlify and GitBook have MCP servers?
+
+Both do. Mintlify's can edit, open pull requests and publish after an OAuth sign-in, and GitBook lists its MCP server on every plan.

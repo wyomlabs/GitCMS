@@ -7,6 +7,7 @@
 // headline in GitCMS, the commit comes back into the session, and the
 // preview updates. Chat assistants use AgentChatMock instead.
 import { ArrowUp, Check, CornerDownLeft, LoaderCircle, RotateCw } from 'lucide-react'
+import { siteSurface } from '@/components/site/styles'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 
@@ -85,7 +86,7 @@ const edited = 'Same-day roof repair, 24/7'
       <span class="min-w-0 flex-1 truncate rounded-md border border-neutral-200 bg-white px-2 py-0.5">{previewUrl}</span>
       <span class="inline-flex items-center gap-1 whitespace-nowrap text-emerald-700" data-at={reloadAt + 1} data-until={dayTwo} data-fx="fade"><Check className="size-3" /> Looks the same</span>
     </div>
-    <div class="relative min-h-0 flex-1 overflow-hidden rounded-b-lg border border-t-0 border-neutral-200 bg-[#f7f4ee] p-6">
+    <div class:list={['relative min-h-0 flex-1 overflow-hidden rounded-b-lg border border-t-0 border-neutral-200 p-6', siteSurface]}>
       <div class="flex items-center justify-between text-[11px] text-neutral-500"><span class="font-semibold text-neutral-900">Acme Roofing</span><span>Services · Areas · Contact</span></div>
       <div class="absolute right-6 top-16 h-32 w-48 overflow-hidden rounded-lg bg-gradient-to-br from-sky-200 to-slate-300"></div>
       <div class="mt-6 max-w-[62%]">
@@ -111,7 +112,7 @@ const edited = 'Same-day roof repair, 24/7'
         ))}
       </div>
       <!-- Reload veil while the agent edits components. -->
-      <div class="absolute inset-0 grid place-items-center bg-[#f7f4ee]/70" data-at={reloadAt} data-until={reloadAt + 1} data-fx="fade">
+      <div class="absolute inset-0 grid place-items-center bg-[#E1EDFD]/70" data-at={reloadAt} data-until={reloadAt + 1} data-fx="fade">
         <LoaderCircle className="rd-spin size-5 text-neutral-400" />
       </div>
     </div>

@@ -1,0 +1,245 @@
+---
+title: 'Best Payload CMS Alternatives (2027): Hosted & Open Picks'
+description: 'Payload CMS alternatives compared on hosting burden, included visual editing and approvals, and content ownership: Sanity, Storyblok, Strapi, Directus.'
+competitor: 'Payload CMS'
+cta: 'If your content only feeds a code-based website, keep it as files in the site repo, with review before publish and no database to run.'
+lastReviewed: '2026-12-12'
+order: 22
+---
+
+**The short answer:** Payload CMS alternatives depend on what you're escaping. To stop running servers, take **Sanity**: hosted, free for up to 20 seats, with visual editing on its $15-per-seat plan. If editors need a visual page editor at a listed price, **Storyblok** includes one on every plan. For another self-hosted, open source option, **Strapi** is MIT. And if Payload only feeds a code-based marketing site, **GitCMS** replaces the database with files, but it ranks last because it solves a narrower problem.
+
+People look for Payload alternatives because Payload is a framework you operate: your Next.js app, your database, your jobs queue. The editorial features that non-developers ask for, approvals and a visual editor, are on its Enterprise plan with no published price.
+
+## Why teams leave Payload
+
+Payload is MIT-licensed and well documented. These are the checkable reasons it stops fitting. Facts come from Payload's own pages, checked on December 12, 2026.
+
+### You host the app and the database
+
+Payload needs Node.js 20.9.0 or later and a MongoDB, Postgres or SQLite database, and it installs into a new or existing Next.js app. It's free to self-host anywhere that runs Node. There are one-click templates for Vercel (with Vercel Blob and a Neon database) and Cloudflare (with R2 and D1), but the get-started page lists no hosted CMS price. Backups, upgrades and uptime are yours.
+
+### Approvals, visual editing and SSO are Enterprise
+
+The publishing-workflows page lists approval workflows (multi-step, down to field level), notifications including Slack, inline feedback, SSO and the visual editor under Enterprise. The get-started page says Enterprise is priced through sales, with no number published. Drafts, versions and scheduled publishing are in the core.
+
+### Scheduled publishing needs your queue running
+
+Payload's docs say scheduled publish and unpublish events run as background jobs, so your app must process the Jobs queue or they never execute. On serverless hosting that's something you set up.
+
+### The schema is code
+
+The admin panel is generated from your config. Adding a field or changing a collection is a developer change that goes through your deploy, which is fine for engineering teams and a bottleneck for editors and agencies handing a site to a client.
+
+### Content lives in a database
+
+Content is in your MongoDB, Postgres or SQLite, not files in your repository. You own the database, but it isn't something clients, marketers or AI coding agents can read in a pull request.
+
+## How we ranked them
+
+I build GitCMS, so check my work. Readers leaving Payload mostly still need a headless CMS, so I ranked on what the reasons point to:
+
+1. **Hosting burden**: what you operate yourself.
+2. **Visual editing or live preview** below an enterprise quote.
+3. **Review and approval** included, and at what plan.
+4. **Content ownership**: where content lives.
+5. **Published price**: whether you can budget without a sales call.
+
+| | Hosting burden | Visual editing / preview | Review & approval | Content ownership | Published price |
+|---|---|---|---|---|---|
+| **1. Sanity** | ✓ None | ✓ Growth | Scheduling, comments; no approval step | Hosted; Studio is MIT | ✓ $15/seat/mo |
+| **2. Storyblok** | ✓ None | ✓ Every plan | Default workflow all plans; custom is Premium | Hosted, JSON | ✓ Free, $99, $349 |
+| **3. Strapi** | Node + SQL, or Cloud | Live Preview on Growth | Review workflows Enterprise only | ✓ Your database | ✓ Free, $45 self-hosted, Cloud from $35 |
+| **4. Directus** | Node + SQL, or Cloud | ✓ Visual editor | ✓ Approval stages via permissions | ✓ Your SQL database | $89/mo Core; free grant by size |
+| **5. Contentful** | ✓ None | Not stated per plan | Workflows via $850/mo add-on | Hosted | ✓ Free; $300 Lite |
+| **6. GitCMS** | ✓ None | ✗ Document editor | ✓ Review before publish | ✓ Files in your repo | Per-site plans |
+
+## The best Payload CMS alternatives, ranked
+
+<AlternativePick rank={1} name="Sanity" bestFor="Teams that want to stop operating a CMS but keep a code-defined schema" pricing="Free for up to 20 seats; Growth $15/seat/month, billed monthly" compareHref="/compare/sanity-vs-payload/">
+
+Sanity is the closest hosted equivalent to Payload's developer feel: the schema is code, and Sanity Studio is an MIT React app you can extend. The difference is that Sanity runs the backend, so there's no database, no queue and no host to patch.
+
+The catch: content lives in Sanity's Content Lake, the backend is proprietary, and Growth has no approval step.
+
+<Strengths>
+
+- Free plan with up to 20 seats and unlimited locales.
+- Visual editing, live preview, comments and scheduled drafts on Growth.
+- Official MCP server.
+
+</Strengths>
+
+<Limits>
+
+- Growth is capped at 25,000 documents and 2 datasets.
+- Custom roles, audit trail and SSO are Enterprise.
+- Content releases are Enterprise only.
+
+</Limits>
+
+**Choose it if** hosting is your reason for leaving.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Storyblok" bestFor="Marketing teams that need a visual editor without an Enterprise contract" pricing="Free Starter; Growth $99/mo ($90.75/mo billed yearly); Growth Plus $349/mo" compareHref="/compare/gitcms-vs-storyblok/">
+
+Storyblok includes the visual editor and a default workflow on every plan, including free, so the first thing Payload gates is the first thing Storyblok gives away. It's hosted and delivers JSON over an API.
+
+<Strengths>
+
+- Visual editor and default workflow on all plans.
+- Official MCP server with full CRUD.
+- Listed prices up to Growth Plus.
+
+</Strengths>
+
+<Limits>
+
+- Custom roles, workflows, releases and GraphQL are on custom-priced Premium.
+- Growth schedules 2 stories; Starter allows 2 locales.
+- Proprietary, with content in Storyblok.
+
+</Limits>
+
+**Choose it if** editors compose pages visually and price transparency matters.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Strapi" bestFor="Teams that want to stay self-hosted and open source but not framework-embedded" pricing="Free (MIT) + hosting; self-hosted Growth $45/mo, 3 users; Strapi Cloud from $35/project/mo" compareHref="/compare/strapi-vs-payload/">
+
+Strapi is a standalone Node admin over Postgres, MySQL or MariaDB, MIT-licensed. Unlike Payload, it doesn't live inside your Next.js app, so the CMS and the site deploy separately. Strapi Cloud is the way out of hosting.
+
+<Strengths>
+
+- MIT with unlimited users on Community.
+- Growth adds Live Preview, Releases and content history at a listed price.
+- Unlimited locales on all plans.
+
+</Strengths>
+
+<Limits>
+
+- Review workflows and audit logs are Enterprise only, same as Payload's approvals.
+- Live Preview is not in Community.
+- You run a server unless you pay for Cloud.
+
+</Limits>
+
+**Choose it if** you want a separate CMS service instead of a framework.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Directus" bestFor="Teams that want an admin over their SQL database with permission-based approvals" pricing="Free grant under $5M revenue and 50 staff; Core $89/mo billed yearly ($99 monthly); self-hosted" compareHref="/compare/directus-vs-payload/">
+
+Directus wraps your SQL database with an admin, APIs, a visual editor and an MCP server. Approval stages are built from permissions, so you get review without an enterprise plan.
+
+The catch is the license: Monospace Sustainable Core License, source-available, converting to GPL-3.0 after four years, so it's a step back from MIT.
+
+<Strengths>
+
+- Review through permissions and comments with @mentions.
+- Works over existing SQL.
+- Built-in MCP server.
+
+</Strengths>
+
+<Limits>
+
+- Core caps at 3 seats and 25 collections.
+- Scheduling is a Flow you build.
+- You run Node and a database.
+
+</Limits>
+
+**Choose it if** you need approvals now and your team qualifies for the grant.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Contentful" bestFor="Larger teams that want a mature hosted platform" pricing="Free; Lite $300/month; Enterprise by quote" compareHref="/compare/gitcms-vs-contentful/">
+
+Contentful is hosted and proprietary. Lite adds comments, tasks and scheduled publishing, while workflows need a $850-a-month Lite Space.
+
+<Strengths>
+
+- Official MCP server that reads and writes.
+- Free plan with hard caps, no overages.
+- Nothing to host.
+
+</Strengths>
+
+<Limits>
+
+- Free allows 2 locales; Lite 3.
+- Costs climb quickly once you need workflows.
+
+</Limits>
+
+**Choose it if** you want a hosted platform and have budget.
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="GitCMS" logo="/brand/gitcms-logo.svg" bestFor="Teams whose Payload content only feeds a custom-coded website" pricing="Monthly plans, per site; preview on your own site first">
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites, not a headless CMS: it edits the Markdown, MDX and data files in your repository. If Payload exists only to run a marketing site, blog or docs, GitCMS gives clients and marketers a document-style editor with review before publish, and drops the database, the jobs queue and the admin deploy.
+
+It's the wrong move for apps that need auth, relationships and an API.
+
+<Strengths>
+
+- No database or server; editors sign in with Google.
+- Review before publish and scheduling that publishes the reviewed version.
+- Agents draft; a person confirms publishing.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, not open source, paid per site after Preview.
+- No visual page editing.
+- Not a content API.
+
+</Limits>
+
+**Choose it if** your site is code and content is pages. [See pricing](/pricing/).
+
+</AlternativePick>
+
+## When to stay on Payload
+
+Stay if your product is the app: auth, access control, relationships and APIs. Payload is a framework for that, and most alternatives here are content tools.
+
+Stay if developers own content and don't mind being the editors. MIT, no seat price and a Local API in your code beat a hosted bill.
+
+Stay if you're comfortable with Enterprise by quote. Approvals and the visual editor exist there, and the get-started page says Figma will keep investing in the open source core.
+
+Stay if you already run Next.js hosting well. The cost of Payload is mostly the ops work you're already doing.
+
+## Migrating off Payload
+
+I found no official exporter to other CMSs in the docs I checked, so this is a data move.
+
+1. **Dump your collections.** Content is in your own MongoDB, Postgres or SQLite, and the Local API reads it from inside your app.
+2. **Model it in the target.** Payload's config lists every collection and field; that's your checklist.
+3. **Move media**, then rewrite references.
+4. **Switch the front end's queries**, then remove Payload last.
+
+For a Next.js or Astro site that just publishes pages, export entries as Markdown or MDX into the repo and run `npx gitcms@latest init`.
+
+## FAQ
+
+### Is Payload CMS free?
+
+Yes, it's MIT and free to self-host on Node.js 20.9+ with MongoDB, Postgres or SQLite; you pay for hosting. Enterprise is by quote.
+
+### What's the best hosted Payload alternative?
+
+Sanity, with a free plan up to 20 seats, or Storyblok for a visual editor on every plan.
+
+### Is there an open source Payload alternative?
+
+Strapi is MIT and self-hosted. Directus is source-available, not open source in the OSI sense.
+
+### Is Payload still open source?
+
+Yes. Payload is MIT-licensed, and its get-started page says Figma will keep investing in the open source core.

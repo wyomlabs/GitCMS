@@ -1,0 +1,82 @@
+---
+title: 'Sanity vs Strapi (2027): Hosted Content Lake or Your Own DB'
+description: 'Sanity hosts your content and bills per seat. Strapi is MIT software you run on your own database, or on Strapi Cloud. How to choose between Sanity and Strapi.'
+products:
+  - sanity
+  - strapi
+cta: 'If the content is for one coded website, skip the database: files in your repo, an editor for clients, and review before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Sanity** if you don't want to run a server or a database and are happy paying per editor for a hosted service. Pick **Strapi** if you want the content in a Postgres, MySQL or MariaDB database you control, under an MIT license, and you have someone to run the Node.js app that serves it.
+
+Sanity vs Strapi is really a question about who runs the backend. Both are headless CMSs: editors fill in structured fields, and your website or app fetches the content over an API. Both are developer-friendly, with content types defined in code or a builder, and both now let AI agents edit through official MCP servers. But Sanity's content sits in its hosted Content Lake, while Strapi's sits in a database you host, and that one fact drives cost, upkeep and data ownership.
+
+## Sanity vs Strapi at a glance
+
+GitCMS is our product; we added it as a third column because it answers the same questions with content kept as files in your repo.
+
+<FactsTable />
+
+## How Sanity and Strapi differ
+
+### Hosted service against software you run
+
+With Sanity, there's nothing to deploy for the backend. The Studio editor is open source and can run on Sanity's hosting or yours, but the content always lives with Sanity.
+
+Strapi is a Node.js application you install. You pick the database (Postgres, MySQL or MariaDB), host it, back it up and upgrade it. If you'd rather not, Strapi Cloud runs it for you from $35 per project a month, with yearly billing available at a discount.
+
+### What you actually pay
+
+Sanity's Free plan has 20 seats, 10,000 documents and 250,000 API requests a month. Growth is $15 per seat a month and adds scheduled drafts, comments and tasks. Your bill grows with editors and usage.
+
+Strapi's Community edition is free with unlimited admin users; your cost is the server and database. Its self-hosted Growth plan is $45 a month with 3 users included and $15 for each extra user, and it adds Releases, Live Preview and content history. Review workflows are Enterprise only, priced on request.
+
+For a team of five editors that's already running servers, Strapi Community costs only hosting. For a team that runs no infrastructure at all, Sanity's Free plan is hard to beat.
+
+### Rich text and the editing experience
+
+Sanity stores rich text as Portable Text, a JSON array of typed blocks, and has renderers for React, Vue, Svelte, Astro and other frameworks. Strapi offers two rich text fields: Blocks, an editor with live rendering and a React renderer, and plain Markdown. If your writers think in Markdown, Strapi's Markdown field is the simpler path.
+
+For previews, Sanity's visual editing shows drafts on your live frontend with click-to-edit overlays, on every plan. Strapi's basic Preview is free; Live Preview, which lets editors double-click content in the preview to change it, needs Growth or Enterprise and is marked experimental.
+
+### AI agents
+
+Both ship MCP servers that edit content. Sanity's is hosted at Sanity and saves changes to drafts or releases, with a separate tool to publish. Strapi's is built into Strapi 5.47 and later, free on every plan: you enable it in your server config, and the admin token's permissions decide which create, update and publish tools an agent sees.
+
+## When Sanity is the better choice
+
+- **Nobody on the team wants to run a server**, patch Node.js or manage database backups.
+- **You need visual editing on a free or low plan**, with click-to-edit on your own site.
+- **You have fewer than 20 editors** and want to start at no cost, without hosting bills.
+
+## When Strapi is the better choice
+
+- **The content must live in a database you own**, for compliance, data residency or integration with other systems.
+- **You already run Node.js and Postgres** in production, so self-hosting adds little.
+- **You want MIT-licensed software end to end**, including the backend, with the option to move to Strapi Cloud later.
+- **Your editors write Markdown** and you'd rather store it as Markdown.
+
+## Where GitCMS fits
+
+If your content feeds an app, a website and other channels through one API, pick Sanity or Strapi: that's what a headless CMS is for, and GitCMS isn't one.
+
+GitCMS fits when the content belongs to one coded website and you'd rather it stayed in that site's repository as files: no database to host, no content API to call. It gives clients, marketers and AI agents a hosted editor with [review before publish](/docs/features/editorial-workflow/), scheduling, Search Console and Bing data beside each page, and an MCP server where agents draft and a person confirms publishing. The trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs Sanity](/compare/gitcms-vs-sanity/) and [GitCMS vs Strapi](/compare/gitcms-vs-strapi/).
+
+## FAQ
+
+### Is Strapi free?
+
+Strapi Community is free under MIT with unlimited users, but you pay to host the Node.js app and its database. The self-hosted Growth plan is $45 a month, and Strapi Cloud starts at $35 per project a month.
+
+### Is Sanity or Strapi better for marketing teams?
+
+Sanity, if nobody wants to run infrastructure and visual editing matters, since Sanity includes it on every plan. Strapi works well for marketers too, but click-to-edit Live Preview needs a paid plan.
+
+### Can I self-host Sanity like Strapi?
+
+Only partly. You can host Sanity Studio yourself, but the content stays in Sanity's hosted Content Lake. With Strapi, both the admin and the database run on your infrastructure.
+
+### Do Sanity and Strapi support MCP?
+
+Yes. Sanity runs a hosted MCP server, and Strapi 5.47 and later include one you enable in your server config. In both, agents can create, edit and publish content within the permissions you grant.

@@ -11,7 +11,7 @@ interface Props {
 }
 const { breadcrumbs, title, description } = Astro.props
 ---
-<header class="mx-auto max-w-3xl text-center">
+<header class="mx-auto max-w-4xl text-center">
   <div class="flex justify-center"><Breadcrumbs items={breadcrumbs} /></div>
   <h1 class:list={['mt-6', h1]}>{title}</h1>
   {description && <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>{description}</p>}

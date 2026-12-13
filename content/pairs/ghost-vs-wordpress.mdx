@@ -1,0 +1,98 @@
+---
+title: 'Ghost vs WordPress (2027): Newsletter Built In, or Plugins'
+description: 'Ghost vs WordPress: Ghost builds newsletters and paid memberships into one publishing app. WordPress runs any kind of site but you assemble it from plugins.'
+products:
+  - ghost
+  - wordpress
+cta: 'If your site is code an agent built, not a blog platform: an editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Ghost** if you're a writer or publication whose business is posts, a newsletter and paid members, and you want all three in one app with no cut of your revenue. Pick **WordPress** if the site is more than a publication, with shops, forms, directories or custom post types, or if your team already knows its plugins and hosting.
+
+Ghost vs WordPress is a choice between two open-source publishing systems that both store content in a database and both run on your own server or someone else's. Both have a visual editor, staff roles where contributors can't publish, and scheduled posts.
+
+The difference is scope. Ghost is a focused publishing app with email and memberships built in. WordPress is a general platform that becomes a newsletter tool, a shop or a membership site through plugins you choose and maintain.
+
+## Ghost vs WordPress at a glance
+
+We build GitCMS and gave it a third column below. It's a different kind of tool, and the table makes that plain.
+
+<FactsTable />
+
+## How Ghost and WordPress differ
+
+### Newsletters and memberships
+
+In Ghost, members, newsletters and paid subscriptions are part of the core product. On Ghost(Pro), the Publisher plan and up take 0% of paid-subscription revenue; payment processor fees still apply. A post can go to the web and to subscribers' inboxes from the same editor.
+
+WordPress gets there with plugins. Jetpack, for example, turns posts into a newsletter and offers paid subscriptions, paid content and paywall blocks. That works, but you pick the plugin, check its pricing and fees, and keep it updated with the rest of the site.
+
+### What hosting really costs
+
+Ghost(Pro) is managed hosting from the Ghost team. Starter is $18 a month billed yearly, with 1,000 members, 1 staff user, 1 newsletter, the default theme and no paid subscriptions. Publisher is $29 a month billed yearly and adds paid subscriptions, custom themes, 3 staff users and 3 newsletters. Business is $199 a month billed yearly with 15 staff users and 10 newsletters.
+
+Self-hosting Ghost means a server with at least 1 GB of memory, running Ubuntu, Node.js, MySQL 8 and NGINX, with updates, SSL and hardening on you. Sending newsletters needs a bulk email service: Ghost's config docs say Mailgun is required for bulk mail. Ghost's own hosting guide prices self-hosting from $10 a month for a server, before a CDN, email delivery, backups and analytics.
+
+WordPress is free software, so the cost is hosting. Its recommended setup is PHP 8.3 or newer, MariaDB 10.11 or MySQL 8.4, and HTTPS. Commercial themes and plugins come on top, as does whoever keeps them updated.
+
+### Editorial roles and review
+
+The two are closer here than people expect. In Ghost, Contributors write drafts but can't publish, Authors publish their own posts, and Editors edit and publish anyone's. WordPress has the same idea: Contributors submit posts for review, and Editors publish them. Both schedule posts for a future date.
+
+### Openness and themes
+
+Ghost is MIT-licensed; WordPress is GPLv2 or later. WordPress has the far larger ecosystem of themes, plugins and hosts. Ghost's smaller surface means fewer moving parts to update.
+
+### AI agents
+
+WordPress has an official MCP adapter, maintained in the WordPress GitHub organization. It exposes WordPress "abilities" to agents, and they're private until a site turns them on. Ghost's docs don't mention an MCP server; its Admin API, available from Publisher on Ghost(Pro), is the route for automation.
+
+## When Ghost is the better choice
+
+- **You publish a newsletter** and want posts, email and paid members in one app.
+- **You want managed hosting** without choosing plugins: Ghost(Pro) runs updates for you.
+- **Your revenue comes from subscriptions**, and 0% to the platform matters on Publisher and above.
+- **The site is a publication**, not a shop or a web app.
+
+## When WordPress is the better choice
+
+- **The site does more than publish**: e-commerce, forms, bookings, directories or custom post types.
+- **Your team or agency already runs WordPress** and has a host, a theme and a plugin stack it trusts.
+- **You want the widest choice** of hosts, themes and developers.
+- **You need several staff users on a tight budget**, without Ghost(Pro)'s per-plan staff limits.
+
+## Moving from WordPress to Ghost
+
+1. **Export from WordPress.** Create a WordPress XML export file.
+2. **Import into Ghost.** Ghost Admin has a built-in WordPress migrator under Settings, Advanced, Import/Export. It takes up to 2,500 posts and files up to 100 MB.
+3. **Check what didn't come across.** Categories become tags, custom post types aren't supported, only common shortcodes convert, and page-builder shortcodes convert only partly.
+4. **Move subscribers separately.** The migrator covers content, not subscribers. Ghost(Pro) customers can ask Ghost's migrations team; self-hosters use Ghost's open-source migration tools.
+
+A plain blog is mostly a matter of checking the import. A site built on page builders, custom post types or membership plugins takes much longer, and some of it may need rebuilding.
+
+## Where GitCMS fits
+
+For a publication that lives on its newsletter, GitCMS isn't the answer. It doesn't send email, manage members or take payments. Ghost does all three.
+
+GitCMS fits when the site is code, often built with a coding agent, and you want clients, marketers and AI agents to edit it after launch without going back to WordPress. It edits the files in your repository, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing and an MCP server where agents draft and a person confirms what goes live.
+
+It only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. See [GitCMS vs Ghost](/compare/gitcms-vs-ghost/), [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/) and [WordPress alternatives](/alternatives/wordpress/).
+
+## FAQ
+
+### Is Ghost better than WordPress for a newsletter?
+
+For most newsletters, yes: Ghost has members, email newsletters and paid subscriptions built in, and takes 0% of subscription revenue from Publisher up. WordPress can do the same with plugins such as Jetpack.
+
+### Is Ghost free?
+
+Ghost is MIT-licensed, so self-hosting it is free apart from the server, a bulk email service such as Mailgun, and your time. Ghost(Pro) starts at $18 a month billed yearly.
+
+### Can I move from WordPress to Ghost?
+
+Yes. Ghost Admin's WordPress migrator imports a WordPress XML export, up to 2,500 posts. Custom post types and many shortcodes don't carry over, and subscribers move separately.
+
+### Do Ghost and WordPress have an MCP server?
+
+WordPress has an official MCP adapter that exposes the abilities a site enables. Ghost's docs don't mention one; automation goes through its Admin API.

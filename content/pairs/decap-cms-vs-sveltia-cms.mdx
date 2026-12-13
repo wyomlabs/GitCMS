@@ -1,0 +1,91 @@
+---
+title: 'Decap CMS vs Sveltia CMS (2027): Which One to Run'
+description: 'Sveltia CMS reads your Decap config.yml and is free under MIT. Decap still covers Bitbucket and Azure DevOps and sells hosted sign-in. How to pick between them.'
+products:
+  - decap-cms
+  - sveltia-cms
+cta: 'Same files in Git, without an /admin page to maintain: an editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** if your repository is on GitHub, GitLab, Gitea or Forgejo, try **Sveltia CMS** first. It reads the `config.yml` you already wrote for Decap, it's free under MIT, and it edits translations side by side. Stay on **Decap CMS** if your repository lives on Bitbucket or Azure DevOps, or if you'd rather pay for Decap Turbo's hosted sign-in than run Sveltia's Additions service yourself.
+
+Decap CMS vs Sveltia CMS is closer than most comparisons: both keep content as plain files in your Git repository, and both run as a static `/admin` page you deploy with your site. The differences are which Git hosts they reach, how editors without a Git account sign in, and who runs that sign-in.
+
+## Decap CMS vs Sveltia CMS at a glance
+
+We build GitCMS, so we added it as a third column: it answers a different question, which is what happens when you don't want to run `/admin` at all.
+
+<FactsTable />
+
+## How Sveltia CMS and Decap CMS differ
+
+### Same config, different codebase
+
+Sveltia CMS isn't a fork. It's a rewrite in Svelte that reads Decap's configuration format, so most sites switch by swapping the script tag on their `/admin` page and keeping `config.yml` as it is. Its pitch is a faster, cleaner editor on the config you already have.
+
+That also means a different codebase underneath. Anything you built on Decap's extension points, like custom widgets or preview templates, needs testing again rather than assuming it carries over.
+
+### Git hosts decide it for some teams
+
+Decap CMS connects to GitHub, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo. Sveltia CMS connects to GitHub, GitLab, Gitea and Forgejo, and not to Bitbucket or Azure DevOps. If your repository is on one of those two, the choice is made.
+
+### Editors without a Git account
+
+Out of the box, both ask editors to sign in with an account on your Git host. That's fine for developers and awkward for a client.
+
+- **Decap** answers with **Decap Turbo**, a hosted layer for sign-in and caching. It has a free tier with one seat, and paid plans from €6.90 a month.
+- **Sveltia** answers with **Sveltia CMS Additions**, a free service you deploy to your own Cloudflare Workers account. It adds username sign-in and a comments panel on entries.
+
+So the trade is money against upkeep: Decap's vendor runs the sign-in, and with Sveltia you run it.
+
+### Review, translations and what neither does
+
+Both have an editorial workflow, where a draft goes through review before it merges. Both list localization; Sveltia edits locales side by side in one view.
+
+Neither schedules publishing (Sveltia lists it as planned), neither shows search data, and neither ships an MCP server that lets an AI agent edit content: Decap's is on the Turbo roadmap, and Sveltia's MCP server searches its documentation.
+
+## When Decap CMS is the better choice
+
+- Your repository is on **Bitbucket or Azure DevOps**.
+- You want editors to sign in **without Git accounts, run by a vendor**, rather than deploying and maintaining a Worker yourself.
+- You've built **custom widgets or previews** on Decap and don't want to retest them on a new codebase this quarter.
+
+## When Sveltia CMS is the better choice
+
+- Your repository is on **GitHub, GitLab, Gitea or Forgejo**, and you're starting fresh or tired of Decap's editor.
+- The site is **multilingual**, and editors translate entry by entry.
+- You want **everything free and self-hosted**, including username sign-in and comments through Additions.
+
+## Switching from Decap CMS to Sveltia CMS
+
+1. **Check your Git host.** Bitbucket and Azure DevOps aren't supported, so stop here if you're on either.
+2. **Swap the script.** On your `/admin` page, replace Decap's script tag with Sveltia's, as Sveltia's docs describe. Keep `config.yml`.
+3. **Save a test entry in every collection.** Run the site locally, open each collection, save, and read the commit diff. Frontmatter formatting is where surprises show up, and custom widgets are where they take longest.
+4. **Plan sign-in before launch day.** If your editors sign in some other way than with a Git account today, check how Sveltia handles that method first. For username sign-in it uses Additions, which you deploy separately.
+
+Most of the time goes into step 3, and it grows with the number of collections that use custom widgets.
+
+## Where GitCMS fits
+
+Decap and Sveltia are both good answers when the people editing are comfortable with an `/admin` page and someone on the team is happy to keep it running. GitCMS is for when the editors are clients, marketers and AI agents: it's a hosted app, so nothing gets added to your site's code. It has a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms what goes live.
+
+The trade-offs are real: GitCMS only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. If those rule it out, pick between the two above. If not, see [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/) and [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/).
+
+## FAQ
+
+### Is Sveltia CMS a fork of Decap CMS?
+
+No. Sveltia CMS is written from scratch in Svelte. It reads Decap's `config.yml` format so existing sites can switch, but it shares no code with Decap.
+
+### Is Decap CMS still maintained?
+
+Yes. Decap still ships releases, and it now sells Decap Turbo, a hosted layer for sign-in and caching, alongside the free MIT-licensed CMS.
+
+### Are Decap CMS and Sveltia CMS free?
+
+Both are free and MIT-licensed. Decap Turbo has a free tier and paid plans from €6.90 a month. Sveltia CMS Additions is free software that runs on Cloudflare's free Workers plan, in your own Cloudflare account.
+
+### Can AI agents edit content in Decap CMS or Sveltia CMS?
+
+A coding agent can edit the Markdown files in your repository directly, with either one. Neither ships an MCP server that lets ChatGPT, Claude or another agent draft content through the CMS.

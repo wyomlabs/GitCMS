@@ -8,13 +8,21 @@ A collection is a group of content such as Blog, Docs, Pages or Authors. Each co
 
 Each collection points to a folder of Markdown or MDX files. Fields describe details such as title, date, tags and cover image. GitCMS turns those details into editable controls.
 
-![Frontmatter fields rendered in the editor — title, description, date, image, authors, and tags](/images/docs/screenshots/fields-in-editor.webp)
+![A blog post in the editor with its fields above the body: description, category, date, authors, and tags](/images/docs/screenshots/editor-entry.webp)
+
+## Browse a collection
+
+Select a collection in the sidebar to see every entry in one table. Search covers titles, paths, every field, and the live address. Filter by stage, date, author, or any field, then **Sort**, **Group**, and choose columns under **View**, including **Clicks**, **Impressions**, and **Issues** when [search data](/docs/features/seo/) is connected. The view is kept for next time in your browser, and its link opens the same view for a teammate.
+
+![The Blogs collection for gitcms.dev, grouped by stage and sorted by date, with filters for stage, date, and last edited by](/images/docs/screenshots/collection-list-view.webp)
+
+Text, numbers, dates, and yes/no fields can be edited right in the table and saved together. Rows show which draft or review is changing an entry.
 
 ## Managing collections
 
-Open **Configure → Collections**. Select an existing collection or choose **Add collection**. Give it a recognizable label, select its content folder and file extension, and review the fields. Use one collection per content type.
+Open **Site settings → Collections**. Select an existing collection or choose **Add collection**. Give it a recognizable label, select its content folder and file extension, and review the fields. Use one collection per content type.
 
-![Collection settings with name, path, type, and frontmatter schema](/images/docs/screenshots/collection-settings.webp)
+![Site settings for the Blogs collection: name, folder, entry URL, how entries are stored, format, and its fields](/images/docs/screenshots/collection-settings-blogs.webp)
 
 ### Filename patterns
 
@@ -102,7 +110,7 @@ GitCMS suggests each collection's fields from its existing entries during setup.
 - Paths to downloads (`.pdf`, `.gpx`, `.kml`, `.zip`, `.csv`, `.docx`, `.xlsx`, `.mp3`, `.mp4`) become a **File** field limited to the extensions found. Template names like `layout: post.html` stay text.
 - When entries disagree, the field takes the type every value fits: a date in some entries and plain text in others is **Text**.
 
-The suggested fields accept every existing entry. Check them against what your website expects. **Find fields** in **Configure → Collections** reads the entries the same way.
+The suggested fields accept every existing entry. Check them against what your website expects. **Find fields** in **Site settings → Collections** reads the entries the same way.
 
 ## Files that aren't content
 
