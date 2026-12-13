@@ -18,11 +18,19 @@ export function readingTimeFromStructuredData(data: StructuredData) {
   return Math.max(1, Math.round(wordCount / WORDS_PER_MINUTE))
 }
 
+/**
+ * Whether a post's day has begun anywhere (UTC+14 is first).
+ * Its date has no time zone, and an early-morning publish in Asia builds while
+ * it's still the day before in UTC; comparing in UTC would leave the page out.
+ */
+export function isDue(date: string | Date) {
+  return new Date(date).getTime() <= Date.now() + 14 * 60 * 60 * 1000
+}
+
 /** Published posts, newest first. `astro dev` also lists drafts so they can be previewed. */
 export async function getPublishedPosts() {
-  const now = new Date()
   return (await getCollection('blog'))
-    .filter((post) => (import.meta.env.DEV || !post.data.draft) && new Date(post.data.date) <= now)
+    .filter((post) => (import.meta.env.DEV || !post.data.draft) && isDue(post.data.date))
     .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
 }
 
