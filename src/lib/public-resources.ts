@@ -7,7 +7,6 @@ import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/
 import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
 import { getUseCase, useCases } from '@/lib/use-cases'
-import { isDue } from '@/lib/content'
 import {
   DEFAULT_SEO_DESCRIPTION,
   DEFAULT_SEO_TITLE,
@@ -402,6 +401,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     getCollection('pages'),
     getCollection('pairs'),
   ])
+  const now = new Date()
   const gitcms = await getGitCMSProduct()
   const resources: Array<PublicResource> = []
 
@@ -434,7 +434,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
   }))
 
   const publishedBlog = blog
-    .filter((entry) => !entry.data.draft && isDue(entry.data.date))
+    .filter((entry) => !entry.data.draft && new Date(entry.data.date) <= now)
     .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   for (const entry of publishedBlog) {
     const slug = slugFromId(entry.id)
