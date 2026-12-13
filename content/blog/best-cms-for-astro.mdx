@@ -1,0 +1,242 @@
+---
+title: "Best CMS for Astro in 2027, by Who Edits the Site"
+description: "Ten CMSs for Astro compared on what they add to your project, how clients sign in, review, MDX support and real cost, with a clear pick for each situation."
+date: "2026-12-13"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - cms
+  - content-collections
+  - git-based-cms
+  - comparison
+  - agencies
+cover:
+  hook: "Which CMS for *Astro*?"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: orange
+  scene: plugin
+---
+
+The best CMS for Astro depends on who edits the site after launch and how much you're willing to add to your project. For clients, marketers and AI agents editing files in your repository, I'd pick **GitCMS**. For developers who want a typed schema, **Keystatic**. For a free editor with nothing to host, **Pages CMS**. For editing on the page itself, **CloudCannon** or **TinaCMS**. For content that also feeds an app, **Sanity**.
+
+I build GitCMS, so read my pick with that in mind. I've kept its section about as long as the others and listed [when not to choose it](#when-gitcms-is-the-wrong-choice). Every fact about another product comes from its own docs or pricing page, checked on 12 and 13 December 2026.
+
+## The short answer, by situation
+
+| Your situation | Pick | Why |
+| --- | --- | --- |
+| Clients or marketers edit, and someone approves | **GitCMS** | Hosted editor, review before publish, search data beside each page |
+| Developers edit, and want types | **Keystatic** | Schema in TypeScript, admin inside your app |
+| One small site, no budget | **Pages CMS** | Free hosted editor, email invites |
+| Free, and you don't mind hosting an admin page | **Sveltia CMS** | Open source, strong at translations |
+| Editors must click the page itself | **CloudCannon** or **TinaCMS** | Visual editing on rendered Astro pages |
+| You want the CMS inside Astro, with a database | **EmDash** | Built for Astro, runs as part of your site |
+| Content also feeds an app or other sites | **Sanity** | Structured content over an API |
+| Marketers build landing pages from blocks | **Storyblok** | Visual editor with live preview |
+| Only you edit, in a code editor | **No CMS** | Content collections already do the job |
+
+## What each CMS adds to your Astro project
+
+This is the question most comparisons skip, and the one you live with longest. Some CMSs sit outside your project and edit its files. Others become part of it, with packages to upgrade, a server to run or a database to back up.
+
+| CMS | Where content lives | What it adds to your project | Does an editor need a GitHub account? |
+| --- | --- | --- | --- |
+| **GitCMS** | Files in your repo | A `.gitcms` config folder | No, they sign in with Google |
+| **Pages CMS** | Files in your repo | A `.pages.yml` file | No, they're invited by email |
+| **CloudCannon** | Files in your repo | A config file, plus editable regions in your templates for visual editing | No |
+| **Sveltia CMS** | Files in your repo | An `/admin` page, a config file and an OAuth client | Yes, with write access, unless you host its Additions service |
+| **Decap CMS** | Files in your repo | An `/admin` page, a config file and an OAuth client | Yes, unless you use Decap Turbo |
+| **Keystatic** | Files in your repo | React and Markdoc integrations, a server adapter, admin routes and a schema | Yes, unless you use Keystatic Cloud |
+| **TinaCMS** | Files in your repo | A package, a server adapter, an `/admin` route and a schema | No, with TinaCloud |
+| **Sanity** | Sanity's hosted database | An integration, plus React if you embed its Studio | No |
+| **Storyblok** | Storyblok's hosted database | An integration, an API token and a component for each block | No |
+| **EmDash** | Your own SQL database | React, a server adapter, server output, a database and media storage | No, they use a passkey |
+
+None of this makes a tool bad. If your Astro site already runs on a server, an adapter costs you nothing. If it's a static site you hand to a client and hope not to think about again, a short entry in that column is worth a lot.
+
+## Do you need a CMS for Astro at all?
+
+Not if everyone who edits the site is happy in a code editor. [Content collections](https://docs.astro.build/en/guides/content-collections/) give you typed Markdown, MDX and JSON with no extra software, and a coding agent can edit those files well.
+
+You need one when somebody who doesn't use Git has to change the site. That's usually a client, a marketer or a support team. From then on the choice is mostly about them, not about Astro.
+
+## Are there CMSs for Astro that work well with a Git workflow?
+
+Yes. GitCMS, Pages CMS, CloudCannon, Keystatic, TinaCMS, Sveltia CMS and Decap CMS all edit the files in your repository, and publishing is a commit your host builds as usual. Your content collections, schema and Git history stay where they are, and your coding agent can still read every page.
+
+The seven differ most in what happens between an edit and the live site:
+
+| CMS | Review before publish | Scheduled publishing | AI agents can edit through MCP |
+| --- | --- | --- | --- |
+| **GitCMS** | Yes | Yes | Yes, as drafts a person approves |
+| **Sveltia CMS** | Yes | Planned | No |
+| **Decap CMS** | Yes | No | No, on its roadmap |
+| **TinaCMS** | On the Team plan and up | Not documented | No, on its roadmap |
+| **CloudCannon** | Publish branches, on Standard and up | Schedules builds, not single entries | No |
+| **Keystatic** | Branches, with no approval step documented | Not documented | No |
+| **Pages CMS** | No, saves commit directly | Planned | Yes, commits directly |
+
+If you're still deciding between files and an API, read [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) first.
+
+## The best CMSs for Astro that keep content in your repo
+
+### GitCMS: for clients, marketers and agents
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. Setup reads your content config and existing entries, then turns each collection into a list with a form and a document editor. JSON and YAML files, such as a footer or price list, get forms too.
+
+What sets it apart is the work after launch. Edits can wait for review, with inline comments and the preview your host already builds. Google Search Console and Bing data sit beside each page, so you can see what to fix next.
+
+![The GitCMS Home for gitcms.dev, an Astro site: the week ahead, a task waiting for review, drafts and ideas, and search clicks, impressions and pages worth updating](/images/docs/screenshots/site-home.webp)
+
+- **Choose it when** people who don't use Git run the site week to week.
+- **Trade-offs:** GitHub only, not open source, no editing on the rendered page, and a paid plan for each site after the Preview plan. See [pricing](/pricing/).
+- **More:** [GitCMS for Astro](/git-based-cms-for-astro/)
+
+### Keystatic: for developers who want types
+
+Keystatic is an MIT-licensed CMS that runs inside your app. You describe collections in TypeScript and read them back with a typed API. It can save to your disk while you work and to GitHub in production. Keystatic Cloud lets editors in without a GitHub account and is free for up to three users on a team.
+
+- **Choose it when** the people editing are developers, or sit next to one.
+- **Trade-offs:** it's code you maintain in the project, and MDX components have to be declared in its schema.
+- **More:** [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/), [Keystatic vs TinaCMS](/compare/keystatic-vs-tinacms/)
+
+### TinaCMS: for live editing on your pages
+
+Tina edits Markdown, MDX and JSON in your repo and shows changes on the page as you type. That used to mean React. Its current Astro integration doesn't need React in your pages, and it works with static output if you wrap each editable region in its island component.
+
+- **Choose it when** editors need to see the real page while they write.
+- **Trade-offs:** you write a schema, add a server adapter, and rely on TinaCloud or your own backend. Review needs the Team plan.
+- **More:** [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/), [CloudCannon vs TinaCMS](/compare/cloudcannon-vs-tinacms/)
+
+### CloudCannon: for visual editing with hosting
+
+CloudCannon is a hosted editor that can also build and host the site. It works with GitHub, GitLab and Bitbucket, and editors can change text and components on a preview of the real page once you've marked the editable regions. It's also Astro's featured CMS partner.
+
+- **Choose it when** you want visual editing and hosting from one vendor, or your repo isn't on GitHub.
+- **Trade-offs:** no free plan, and visual editing takes template work.
+- **More:** [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/)
+
+### Pages CMS: for a free editor with nothing to host
+
+Pages CMS is the quickest to set up. Add one `.pages.yml` file, sign in, and invite people by email. It's open source, with a free hosted plan and a paid Pro plan for custom roles and branch permissions.
+
+- **Choose it when** it's a small site, and you trust everyone who can edit it.
+- **Trade-offs:** saves go straight to your branch with no review step, and it edits Markdown, not MDX components.
+- **More:** [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/), [Keystatic vs Pages CMS](/compare/keystatic-vs-pages-cms/)
+
+### Sveltia CMS and Decap CMS: for a free admin page you host
+
+Both are a static `/admin` page with a config file, and both are free under MIT. Decap is the older project, formerly Netlify CMS, and supports the most Git hosts. Sveltia was written from scratch as a replacement for it, and edits translations side by side.
+
+- **Choose Sveltia when** you're starting fresh on GitHub, GitLab, Gitea or Forgejo.
+- **Choose Decap when** you're on Bitbucket or Azure DevOps, or already have a Decap config that works.
+- **Trade-offs:** you look after the page and its sign-in, and editors fill in form fields.
+- **More:** [Decap CMS vs Sveltia CMS](/compare/decap-cms-vs-sveltia-cms/)
+
+## The best CMSs for Astro that store content in a database
+
+### EmDash: for a CMS that lives inside Astro
+
+EmDash is an open-source CMS from Cloudflare, built only for Astro. It adds an admin, a media library, menus and scheduling to your project, and stores content in SQLite, D1 or PostgreSQL. It's the closest thing Astro has to WordPress.
+
+- **Choose it when** you want pages to update without a rebuild, and you're happy running a server.
+- **Trade-offs:** the site is no longer static files, and content leaves your repository.
+- **More:** [GitCMS vs EmDash](/compare/gitcms-vs-emdash/), [EmDash alternatives](/alternatives/emdash/)
+
+### Sanity: for content that feeds more than the website
+
+Sanity is the API-based CMS I'd look at first for Astro. It has an official integration, an editor you can customize, and a free plan with up to 20 seats. It's common in practice, too: one agency [checked 209 B2B Astro sites](https://webyansh.com/post/best-cms-for-astro) in November 2026 and found Sanity on 17 of the 30 where it could detect a CMS.
+
+- **Choose it when** an app, a store or several sites share the same content.
+- **Trade-offs:** your schema lives in two places, a static site needs a webhook to rebuild, and your Git history no longer holds your words.
+- **More:** [GitCMS vs Sanity](/compare/gitcms-vs-sanity/)
+
+### Storyblok: for marketers who build pages from blocks
+
+In Storyblok, developers turn Astro components into blocks, and marketers arrange them in a visual editor with a live preview. A review workflow is included on every plan.
+
+- **Choose it when** marketing ships new landing pages often, without a developer.
+- **Trade-offs:** every block has to be mapped to a component first, and the price climbs quickly past the free Starter plan.
+- **More:** [GitCMS vs Storyblok](/compare/gitcms-vs-storyblok/), [Storyblok vs Sanity](/compare/storyblok-vs-sanity/)
+
+Two more come up often in Astro discussions. [Payload](/compare/gitcms-vs-payload/) and [Directus](/alternatives/directus/) are both worth a look if you want to run your own backend, with users, permissions and an API.
+
+## What does an Astro CMS cost?
+
+For one small site, often nothing. The bill depends on how a vendor counts: by site, by person or by project. Here are two common cases at list price.
+
+| CMS | One site, three editors | Five client sites: you, plus one editor for each |
+| --- | --- | --- |
+| **Pages CMS** | $0 | $0 |
+| **Sveltia CMS**, or Decap you host | $0 | $0 |
+| **Keystatic Cloud** | $0 | $0, with a team for each client |
+| **Decap Turbo** | €24 a month | €50 a month |
+| **TinaCMS Team** | $290 a year | $1,450 a year |
+| **CloudCannon Standard** | $49 a month, billed yearly | $79 a month |
+| **Sanity** | $0, with public datasets | $0, with a project for each client |
+| **GitCMS** | [A plan for the site](/pricing/) | [One Agency plan](/pricing/) |
+
+If price decides it, GitCMS isn't your answer, and Pages CMS probably is. Sveltia and Decap even include review for free. What you pay the others for is mostly hosted sign-in, scheduling, visual editing and support. EmDash, Payload and Directus have no license to buy at this size in most cases, but you pay for the server and the time to run it.
+
+## I build Astro sites for clients. What should I use?
+
+Use a CMS the client can sign in to without a GitHub account, and one where a change can wait for your approval. Among the CMSs that keep files in your repo, that's GitCMS, CloudCannon on Standard, TinaCMS on its Team plan, or Decap with Turbo. Sveltia CMS gets there too if you host its Additions service. Pages CMS has the easy sign-in but no review.
+
+Then do three things before you hand the site over:
+
+1. **Move copy out of your components.** No CMS can edit a headline typed into an `.astro` file. [This prompt](/prompts/make-site-client-editable/) has a coding agent move it into content files without changing the design.
+2. **Make the limits real.** Use required fields and fixed options where a wrong value would break the layout. Your Zod schema still checks every entry when the site builds.
+3. **Watch the client make one edit.** If they hesitate at sign-in, you'll be doing their edits for them.
+
+The full walkthrough is in [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/).
+
+## Four things to test on your own Astro repo
+
+Spend half an hour on these before you commit to any of the ten.
+
+1. **Field names.** If your schema expects `pubDate`, check that the CMS writes `pubDate`, not `date`.
+2. **Images.** Astro's `image()` helper wants a relative path to a file beside the entry. GitCMS and Sveltia CMS can both save uploads that way when each entry has its own folder. Otherwise, use a string path to `public/`.
+3. **MDX components.** Open a post with a component in it, change a sentence, save, and read the diff. The component should be untouched.
+4. **The commit itself.** One changed sentence should be one changed line. If the whole file is reformatted, every future review gets harder.
+
+## When GitCMS is the wrong choice
+
+- Your repository is on GitLab or Bitbucket. Use CloudCannon, Sveltia CMS or Decap CMS.
+- Editors need to click on the page and drag sections around. Use CloudCannon or Storyblok.
+- The same content feeds a mobile app. Use Sanity.
+- You need open source, or can't pay for a CMS. Use Pages CMS, Sveltia CMS or Keystatic.
+
+## FAQ
+
+### What are the best Git-based CMSs for Astro?
+
+GitCMS for clients and teams that want review and search data, Keystatic for developers, Pages CMS for a free hosted editor, CloudCannon and TinaCMS for editing on the page, and Sveltia CMS for a free admin page you host. All of them edit the files your content collections already read. Our [Git-based CMS comparison](/blog/best-git-based-cms/) covers them beyond Astro.
+
+### Are there Astro CMSs that support MDX?
+
+Yes. GitCMS keeps your components intact and can turn their props into form fields. Keystatic, TinaCMS and CloudCannon support MDX once you've declared each component in their config. Pages CMS saves Markdown or HTML. Sveltia and Decap don't document support for MDX components, so test yours first.
+
+### Which Astro CMSs support content collections?
+
+Any CMS that edits Markdown, MDX, JSON or YAML files in your repository works with content collections, because Astro only sees the files. API-based CMSs can feed a collection too, through a content loader, but the content then lives on their servers.
+
+### What is the best free CMS for Astro?
+
+Pages CMS if you want nothing to host, Sveltia CMS if you want open source on your own site, and Keystatic if you want a typed schema. Sanity's free plan is the most generous of the hosted databases, with up to 20 seats.
+
+### Does Astro have its own CMS?
+
+No. Astro includes content collections, which read and validate content, but no editor. Its [CMS guide](https://docs.astro.build/en/guides/cms/) lists the options with setup instructions, and GitCMS is one of them.
+
+### Can AI agents edit an Astro site through a CMS?
+
+Yes, with a CMS that has an MCP server for content. GitCMS, Pages CMS, EmDash, Sanity and Storyblok all have one. They differ in who has the last word: in GitCMS an agent's change can wait as a draft until a person approves it, while Pages CMS commits it directly.
+
+## How I checked this
+
+Prices, sign-in methods and setup steps come from each vendor's own pages: <a href="https://docs.astro.build/en/guides/cms/keystatic/" rel="nofollow">Keystatic with Astro</a>, <a href="https://keystatic.com/docs/cloud" rel="nofollow">Keystatic Cloud</a>, <a href="https://tina.io/docs/frameworks/astro" rel="nofollow">TinaCMS with Astro</a>, <a href="https://tina.io/pricing" rel="nofollow">TinaCMS pricing</a>, <a href="https://cloudcannon.com/pricing/" rel="nofollow">CloudCannon pricing</a>, <a href="https://pagescms.org/pricing/" rel="nofollow">Pages CMS pricing</a>, <a href="https://sveltiacms.app/en/docs/backends/github" rel="nofollow">Sveltia CMS on GitHub</a>, <a href="https://decapcms.org/turbo/" rel="nofollow">Decap Turbo</a>, <a href="https://docs.astro.build/en/guides/cms/emdash/" rel="nofollow">EmDash with Astro</a>, <a href="https://www.sanity.io/pricing" rel="nofollow">Sanity pricing</a> and <a href="https://www.storyblok.com/pricing" rel="nofollow">Storyblok pricing</a>. "Not documented" means I couldn't find it in their docs, not that it's impossible. Our [comparison method](/how-we-compare/) is public, and prices change, so check before you buy.
+
+Shortlist two, connect both to a copy of your real repository, and ask the person who'll use it every week to change one sentence. Pick the one they didn't need you for.
