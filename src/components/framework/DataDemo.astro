@@ -1,0 +1,52 @@
+---
+// Someone changes a few values in a data file's form; the file beside it
+// shows that only those values changed.
+import Cursor from '@/components/mock/Cursor.astro'
+import EditorPane from './EditorPane.astro'
+import SourceFile from './SourceFile.astro'
+import { diffOf } from '@/lib/framework-showcase/source'
+import type { FrameworkShowcase } from '@/lib/framework-showcase'
+
+interface Props {
+  data: FrameworkShowcase['data']
+}
+const { data } = Astro.props
+const { file, crumbs } = data
+// The first change lands here; each follows the click of the step before it.
+const firstAt = 2
+let next = firstAt
+const fields = data.fields.map((field) => ({ ...field, at: 'toggle' in field || field.edit !== undefined ? next++ : null }))
+const savedAt = next
+if (savedAt - firstAt !== file.edits.length) throw new Error(`framework-showcase: ${file.path} has ${file.edits.length} edits, but its form changes ${savedAt - firstAt} fields.`)
+const { code, marks } = diffOf(file, savedAt)
+const label = 'text-[13.5px] font-medium text-neutral-700'
+const control = 'mt-2 flex min-h-10 items-center rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-[14px] text-neutral-900'
+---
+<div data-seq={savedAt} data-ms="1000" data-hold={`${savedAt}:4200`} class="relative grid gap-5 text-left lg:grid-cols-2">
+  <SourceFile file={{ ...file, code }} marks={marks} class="order-last lg:order-first" />
+  <EditorPane crumbs={crumbs} save={{ readyAt: firstAt, savedAt }}>
+    <dl class="grid gap-5">
+      {fields.map((field) => (
+        <div>
+          <dt class={label}>{field.label}</dt>
+          {'toggle' in field ? (
+            <dd class="mt-2 flex items-center gap-2.5 text-[14px] text-neutral-600">
+              <span class="group/toggle relative inline-flex h-5 w-9 shrink-0 rounded-full bg-neutral-200 [&.on]:bg-neutral-900" data-at={field.at} data-fx="state" data-cursor-at={(field.at ?? 0) - 1}>
+                <span class="absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow-sm transition-transform duration-200 group-[.on]/toggle:translate-x-4"></span>
+              </span>
+              {field.toggle}
+            </dd>
+          ) : field.at === null ? (
+            <dd class={control}>{field.value}</dd>
+          ) : (
+            <dd class={control} data-cursor-at={field.at - 1}>
+              <span data-at="0" data-until={field.at} data-fx="collapse">{field.value}</span>
+              <span class="rounded-sm bg-[#DCF986]/50" data-type data-at={field.at} data-fx="fade" data-text={field.edit}></span>
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
+  </EditorPane>
+  <Cursor />
+</div>

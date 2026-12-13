@@ -1,0 +1,68 @@
+---
+// A framework's config and one entry, beside the form GitCMS makes of them.
+// Each step lights up one setting and the control it became.
+import { ArrowDown, CalendarDays, ChevronDown, Hash, Image, List, ListChecks, ToggleRight, Type, UserRound } from 'lucide-react'
+import EditorPane from './EditorPane.astro'
+import SourceFile from './SourceFile.astro'
+import { linkedLines } from '@/lib/framework-showcase/source'
+import type { FrameworkShowcase } from '@/lib/framework-showcase'
+
+interface Props {
+  entry: FrameworkShowcase['entry']
+  collections: FrameworkShowcase['collections']
+}
+const { entry, collections } = Astro.props
+const { files, fields, folder, names } = collections
+const icons = { text: Type, number: Hash, date: CalendarDays, select: List, chips: ListChecks, toggle: ToggleRight, image: Image, reference: UserRound }
+const lit = 'transition-colors [&.on]:border-[#B5D74E] [&.on]:bg-[#DCF986]/40'
+const marked = files.map((file) => ({ file, marks: linkedLines(file, collections), linkPath: 'path' in folder && file.path.startsWith(folder.path) }))
+
+// Every step has to light something up in the files, or the demo explains nothing.
+if (!names.includes(entry.collection)) throw new Error(`framework-showcase: ${entry.collection} isn't one of the demo's collections.`)
+const steps = new Set(marked.flatMap(({ marks, linkPath }) => [...marks.map((mark) => mark.at), ...(linkPath ? [0] : [])]))
+for (let step = 0; step <= fields.length; step += 1) {
+  if (!steps.has(step)) throw new Error(`framework-showcase: nothing in ${files.map((file) => file.path).join(' or ')} shows ${step === 0 ? 'the folder' : fields[step - 1].key}.`)
+}
+---
+<div data-seq={fields.length} data-ms="1900" class="grid gap-5 text-left lg:grid-cols-2">
+  <div class="flex min-w-0 flex-col gap-5">
+    {marked.map(({ file, marks, linkPath }, index) => <SourceFile file={file} marks={marks} linkPath={linkPath} class={index === marked.length - 1 ? 'flex-1' : ''} />)}
+  </div>
+  <div class="flex min-w-0 flex-col">
+    <p class="flex items-center justify-center gap-1.5 pb-4 text-[13px] text-neutral-500 lg:hidden"><ArrowDown className="size-3.5" /> What your editors see</p>
+    <EditorPane crumbs={[entry.collection, entry.title]} class="flex-1">
+      <div class="flex flex-wrap items-center gap-2 text-[13px]">
+        <span class="mr-1 text-neutral-400">Collections</span>
+        {names.map((name) => (
+          <span
+            class:list={['rounded-md border border-neutral-200 px-2.5 py-1 text-neutral-600', name === entry.collection && lit]}
+            {...(name === entry.collection ? { 'data-at': 0, 'data-until': 1, 'data-fx': 'state' } : {})}
+          >{name}</span>
+        ))}
+      </div>
+      <p class="mt-7 font-logo text-[30px] leading-tight tracking-tight text-neutral-900">{entry.title}</p>
+      <dl class="mt-5 space-y-1.5">
+        {fields.map((field, index) => {
+          const Icon = icons[field.kind]
+          return (
+            <div class:list={['-mx-3 rounded-lg border border-transparent p-3', lit]} data-at={index + 1} data-until={index + 2} data-fx="state">
+              <dt class="flex flex-wrap items-baseline justify-between gap-x-3 text-[13.5px]">
+                <span class="flex items-center gap-1.5 font-medium text-neutral-700"><Icon className="size-3.5 self-center text-neutral-400" /> {field.label}</span>
+                <span class="text-[12.5px] text-neutral-500">{field.hint}</span>
+              </dt>
+              <dd class="mt-2 flex min-h-10 flex-wrap items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-[14px] text-neutral-900">
+                {field.kind === 'chips' && field.value.split(', ').map((chip) => <span class="rounded bg-sky-100 px-2 py-0.5 text-[13px] font-medium text-sky-800">{chip}</span>)}
+                {field.kind === 'image' && <span class="h-6 w-10 rounded-sm bg-gradient-to-br from-amber-200 via-orange-300 to-rose-300"></span>}
+                {field.kind === 'reference' && <span class="grid size-6 place-items-center rounded-full bg-sky-500 text-[11px] font-semibold text-white">{field.value[0]}</span>}
+                {field.kind === 'toggle' && <span class:list={['relative inline-flex h-5 w-9 rounded-full', field.value === 'Yes' ? 'bg-neutral-900' : 'bg-neutral-200']}><span class:list={['absolute top-0.5 size-4 rounded-full bg-white shadow-sm', field.value === 'Yes' ? 'right-0.5' : 'left-0.5']}></span></span>}
+                {field.kind !== 'chips' && field.value}
+                {field.kind === 'select' && <ChevronDown className="ml-auto size-4 text-neutral-400" />}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+      <p class="mt-6 border-t border-neutral-100 pt-4 text-[13.5px] leading-relaxed text-neutral-500">{collections.note}</p>
+    </EditorPane>
+  </div>
+</div>

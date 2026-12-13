@@ -1,0 +1,92 @@
+---
+// One file from the demo site's repository, highlighted at build time. Marked
+// lines follow the surrounding demo's steps (`site/Sequencer.astro`): `link`
+// lines light up with the field they feed, `add` and `del` lines show what a
+// save changed.
+import { FileCode2 } from 'lucide-react'
+import { Code } from 'astro:components'
+import type { ComponentProps } from 'astro/types'
+import type { LineMark } from '@/lib/framework-showcase/source'
+import type { CodeFile } from '@/lib/framework-showcase'
+
+interface Props {
+  file: CodeFile
+  marks: ReadonlyArray<LineMark>
+  /** Light up the path itself at the first step, when the folder is the point. */
+  linkPath?: boolean
+  /** Wrap long lines, for prose. */
+  wrap?: boolean
+  class?: string
+}
+const { file, marks, linkPath = false, wrap = false, class: className = '' } = Astro.props
+const lineCount = file.code.split('\n').length
+const byLine = new Map(marks.map((mark) => [mark.line, mark]))
+
+const fx = { link: 'state', del: 'state', add: 'collapse' } as const
+const transformers: NonNullable<ComponentProps<typeof Code>['transformers']> = [{
+  line(node, line) {
+    const mark = byLine.get(line)
+    if (!mark) return
+    node.properties['data-mark'] = mark.kind
+    node.properties['data-at'] = String(mark.at)
+    node.properties['data-fx'] = fx[mark.kind]
+    if (mark.kind === 'link') node.properties['data-until'] = String(mark.at + 1)
+  },
+}]
+---
+<!-- Room for every line up front, so the page doesn’t move when a save adds one.
+     Wrapped prose takes a few more lines on a phone. -->
+<figure style={`--lines: ${lineCount + (wrap ? 1 : 0)}; --lines-phone: ${lineCount + (wrap ? 6 : 0)};`} class:list={['source-file min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white', className]}>
+  <figcaption
+    class="flex items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-2.5 font-mono text-[12px] text-neutral-500 transition-colors [&.on]:bg-[#DCF986]/40 [&.on]:text-neutral-900"
+    {...(linkPath ? { 'data-at': 0, 'data-until': 1, 'data-fx': 'state' } : {})}
+  >
+    <FileCode2 className="size-3.5 shrink-0" />
+    <!-- Cut from the left: the file name matters more than its folders. -->
+    <span class="truncate [direction:rtl]"><bdi>{file.path}</bdi></span>
+  </figcaption>
+  <Code code={file.code} lang={file.lang} theme="github-light" wrap={wrap} transformers={transformers} />
+</figure>
+
+<style is:global>
+  .source-file .astro-code {
+    margin: 0;
+    padding: 14px 0;
+    background: transparent !important;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .source-file code {
+    display: grid;
+    align-content: start;
+    min-width: max-content;
+    min-height: calc(var(--lines-phone) * 1.7em);
+  }
+  .source-file .astro-code[style*='pre-wrap'] code {
+    min-width: 0;
+  }
+  @media (min-width: 1024px) {
+    .source-file code {
+      min-height: calc(var(--lines) * 1.7em);
+    }
+  }
+  .source-file .line {
+    min-height: 1.7em;
+    padding: 0 16px;
+    border-left: 2px solid transparent;
+  }
+  .source-file .line[data-mark='link'].on {
+    border-left-color: #B5D74E;
+    background: rgb(220 249 134 / 0.4);
+  }
+  .source-file .line[data-mark='add'] {
+    border-left-color: #10b981;
+    background: #ecfdf5;
+  }
+  .source-file .line[data-mark='del'].on {
+    border-left-color: #f43f5e;
+    background: #fff1f2;
+    text-decoration: line-through;
+    text-decoration-color: rgb(244 63 94 / 0.5);
+  }
+</style>

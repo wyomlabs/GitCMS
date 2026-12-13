@@ -102,18 +102,6 @@ const pairs = defineCollection({
   }),
 })
 
-// "Best CMS for <framework>" guides, shown on `/git-based-cms-for-<framework>/`.
-// The file name is the framework's slug in `framework-data.ts`.
-const frameworks = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './content/frameworks' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    options: z.array(reference('products')).min(2),
-    lastReviewed: dateSchema,
-  }),
-})
-
 const glossaryCategories = [
   'building',
   'rendering',
@@ -207,7 +195,6 @@ export const collections = {
   alternatives,
   products,
   pairs,
-  frameworks,
   glossary,
   prompts,
   tools,
