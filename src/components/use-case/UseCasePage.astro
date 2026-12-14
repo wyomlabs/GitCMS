@@ -41,7 +41,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </SectionHeading>
-    <DemoWindow demo={useCase.heroDemo} class="mx-auto mt-16 max-w-5xl" />
+    <DemoWindow demo={useCase.heroDemo} class="mt-16" />
   </Section>
 
   <Section>
@@ -50,8 +50,8 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
       {useCase.pains.map((pain, index) => (
         <div class:list={['p-8', card]}>
           <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">0{index + 1}</span>
-          <h3 class="mt-4 text-lg font-semibold tracking-tight">{pain.title}</h3>
-          <p class="mt-2 text-[15px] leading-relaxed text-[#898989]">{pain.body}</p>
+          <h3 class="mt-4 text-[20px] font-semibold tracking-tight">{pain.title}</h3>
+          <p class="mt-2 text-[16px] leading-relaxed text-[#898989]">{pain.body}</p>
         </div>
       ))}
     </div>
@@ -66,8 +66,8 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
             <span class="grid size-6 place-items-center rounded-full bg-neutral-900 text-[11px] font-semibold text-white">{index + 1}</span>
             {step.soon && <span class={badge}>Soon</span>}
           </div>
-          <h3 class="mt-4 text-[16px] font-semibold tracking-tight">{step.title}</h3>
-          <p class="mt-2 text-[14px] leading-relaxed text-[#898989]">{step.body}</p>
+          <h3 class="mt-4 text-[17px] font-semibold tracking-tight">{step.title}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-[#898989]">{step.body}</p>
         </li>
       ))}
     </ol>
@@ -79,7 +79,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
     <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {useCase.features.map((feature) => (
         <div class:list={['p-7', card]}>
-          <h3 class="flex items-center gap-2 text-[16px] font-semibold tracking-tight">{feature.title} {feature.soon && <span class={badge}>Soon</span>}</h3>
+          <h3 class="flex items-center gap-2 text-[17px] font-semibold tracking-tight">{feature.title} {feature.soon && <span class={badge}>Soon</span>}</h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{feature.body}</p>
         </div>
       ))}
@@ -90,7 +90,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
     <Section>
       <SectionHeading eyebrow="Prompt library" icon={Terminal} title={useCase.promptsTitle} description="Copy one into Claude Code, Codex, ChatGPT or Claude. On sites with review before publish, the result waits for a person." />
       <div class="mt-16 grid gap-5 md:grid-cols-2">{prompts.map((prompt) => <PromptCard prompt={prompt} />)}</div>
-      <div class="mt-8 text-center"><a href="/prompts/" class="inline-flex items-center gap-1.5 text-sm font-medium">Browse the prompt library <ArrowRight className="size-4" /></a></div>
+      <div class="mt-8 text-center"><a href="/prompts/" class="inline-flex items-center gap-1.5 text-[15px] font-medium">Browse the prompt library <ArrowRight className="size-4" /></a></div>
     </Section>
   )}
 
@@ -113,7 +113,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
   <Section>
     <SectionHeading eyebrow="FAQ" icon={Quote} title="Questions, answered" />
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={useCase.faqs} /></div>
-    <div class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-[14px]">
+    <div class="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
       <span class="text-[#898989]">Read next:</span>
       {useCase.related.map((link) => <a href={link.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{link.label}</a>)}
     </div>

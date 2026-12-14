@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>A choice between two options, e.g. Pages or Workers.</title>
+  <path d="M80 120 a46 46 0 0 1 22 -86 a68 68 0 0 1 128 -26 a56 56 0 0 1 96 52 a42 42 0 0 1 -6 60 z" fill="#F6821F" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 122 C140 160 100 170 90 208" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76 192 l14 18 l12 -20" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 122 C280 160 320 170 330 208" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M316 192 l14 18 l14 -18" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="10" y="222" width="160" height="104" rx="14" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 255 h90" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 277 h116" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 299 h70" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="250" y="222" width="160" height="104" rx="14" fill="#3CCFC1" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 252 q-14 0 -14 14 v6 q0 8 -10 8 q10 0 10 8 v6 q0 14 14 14 M348 252 q14 0 14 14 v6 q0 8 10 8 q-10 0 -10 8 v6 q0 14 -14 14" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

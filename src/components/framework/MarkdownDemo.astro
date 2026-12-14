@@ -1,0 +1,55 @@
+---
+// Someone adds a sentence in the document editor; the file beside it shows
+// the one line the save changed, with the framework's own syntax below it
+// untouched.
+import { Code2 } from 'lucide-react'
+import Cursor from '@/components/mock/Cursor.astro'
+import EditorPane from './EditorPane.astro'
+import SourceFile from './SourceFile.astro'
+import { diffOf } from '@/lib/framework-showcase/source'
+import type { FrameworkShowcase } from '@/lib/framework-showcase'
+
+interface Props {
+  entry: FrameworkShowcase['entry']
+  markdown: FrameworkShowcase['markdown']
+}
+const { entry, markdown } = Astro.props
+const { file, heading, text, added, block, list } = markdown
+const typeAt = 1
+const savedAt = 3
+const { code, marks } = diffOf(file, savedAt)
+if (!code.includes(text + added)) throw new Error(`framework-showcase: ${file.path}'s edit isn't the sentence the demo types.`)
+if (block.kind === 'source' && !file.code.includes(block.code)) throw new Error(`framework-showcase: ${file.path} doesn't hold the block the demo shows.`)
+---
+<div data-seq={savedAt} data-ms="900" data-hold={`${savedAt}:4200`} class="relative grid gap-5 text-left lg:grid-cols-2">
+  <EditorPane crumbs={[entry.collection, entry.title]} save={{ readyAt: typeAt + 1, savedAt }}>
+    <div class="font-logo text-[16.5px] leading-[1.7] text-neutral-700">
+      <p class="font-sans text-[20px] font-semibold tracking-tight text-neutral-900">{heading}</p>
+      <p class="mt-3 min-h-[6.8em] sm:min-h-[5.1em]" data-cursor-at={typeAt - 1}>{text}<span class="rounded-sm bg-[#DCF986]/50 text-neutral-900" data-type data-at={typeAt} data-fx="fade" data-speed="24" data-text={added}></span></p>
+      {block.kind === 'component' ? (
+        <div class="mt-4 rounded-lg border border-neutral-200 bg-neutral-50 p-4 font-sans">
+          <span class="rounded bg-white px-1.5 py-0.5 text-[12px] font-medium text-neutral-700 shadow-[0_0_0_1px_rgb(0_0_0/0.08)]">{block.name}</span>
+          <dl class="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 text-[13.5px]">
+            {block.props.map(([name, value]) => (
+              <>
+                <dt class="text-neutral-500">{name}</dt>
+                <dd class="rounded-md border border-neutral-200 bg-white px-2.5 py-1.5 text-neutral-900">{value}</dd>
+              </>
+            ))}
+          </dl>
+          {block.body && <p class="mt-3 text-[14.5px] leading-relaxed text-neutral-700">{block.body}</p>}
+        </div>
+      ) : (
+        <div class="mt-4 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 font-sans">
+          <p class="flex items-center gap-1.5 border-b border-neutral-200 px-3 py-1.5 text-[12px] font-medium text-neutral-500"><Code2 className="size-3.5" /> {block.label}</p>
+          <pre class="overflow-x-auto p-3 font-mono text-[12.5px] leading-[1.6] text-neutral-800">{block.code}</pre>
+        </div>
+      )}
+      <ul class="mt-4 list-disc pl-5">
+        {list.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </EditorPane>
+  <SourceFile file={{ ...file, code }} marks={marks} wrap />
+  <Cursor />
+</div>

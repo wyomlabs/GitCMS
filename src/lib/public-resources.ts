@@ -1,8 +1,11 @@
 import { getCollection } from 'astro:content'
 import { agentList, getAgentLandingDescription, getAgentLandingTitle } from '@/lib/agent-data'
-import { frameworkList, getFrameworkFaqs, getFrameworkLandingDescription, getFrameworkLandingTitle } from '@/lib/framework-data'
+import { savedCode, type CodeFile, type ShowcaseSection } from '@/lib/framework-showcase'
+import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@/lib/framework-data'
 import { features } from '@/lib/features'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
+import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
+import { formatDate } from '@/lib/format-date'
 import { getUseCase, useCases } from '@/lib/use-cases'
 import {
   DEFAULT_SEO_DESCRIPTION,
@@ -48,9 +51,20 @@ export type OgScene =
   | { type: 'agent'; logo: string; name: string }
   | { type: 'files'; logo: string; name: string; files: 'data' | 'markdown' }
   | { type: 'versus'; competitor: string; logo?: string }
+  | { type: 'matchup'; columns: ReadonlyArray<OgMatchupColumn>; textRows?: ReadonlyArray<OgMatchupTextRow>; rows: ReadonlyArray<OgMatchupRow> }
+  | { type: 'alternatives'; center: { name: string; logo?: string }; options: ReadonlyArray<{ name: string; logo?: string }> }
   | { type: 'tool'; filename: string; badge: string }
   | { type: 'extension' }
   | { type: 'audiences' }
+
+/** A product column on a comparison OG image; GitCMS's column is tinted. The first two head the card. */
+export type OgMatchupColumn = { name: string; logo?: string; gitcms?: boolean }
+
+/** A short text fact per column, such as where content lives; null when the product's docs don't say. */
+export type OgMatchupTextRow = { label: string; values: ReadonlyArray<string | null> }
+
+/** A yes/partial/no fact per column, drawn as marks. */
+export type OgMatchupRow = { label: string; marks: ReadonlyArray<FactMark> }
 
 export type OgCopy = {
   eyebrow?: string
@@ -70,17 +84,10 @@ export type PublicResource = {
   body: string
   listed?: boolean
   noIndex?: boolean
+  /** Last change to the page's main content (`YYYY-MM-DD`); the sitemap's `<lastmod>`. */
   updatedAt?: string
   og?: OgScene
   ogCopy?: OgCopy
-}
-
-const COMPETITOR_LOGOS: Record<string, string> = {
-  WordPress: '/logos/wordpress.svg',
-  Webflow: '/logos/webflow.svg',
-  Framer: '/logos/framer.svg',
-  Sanity: '/logos/sanity.svg',
-  TinaCMS: '/logos/tina.svg',
 }
 
 const DEFAULT_ORBIT_OUT: ReadonlyArray<OgOrbitOut> = [
@@ -187,8 +194,22 @@ function resource(input: Omit<PublicResource, 'markdownPath' | 'ogPath'>): Publi
     ...input,
     htmlPath,
     markdownPath: markdownPathForHtmlPath(htmlPath),
-    ogPath: ogPathForHtmlPath(htmlPath),
+    ogPath: input.kind === 'blog' ? `${htmlPath}/cover.png` : ogPathForHtmlPath(htmlPath),
   }
+}
+
+
+/**
+ * A page's last real change: its own review date, or the newest check of the
+ * product facts its table shows. Dates are `YYYY-MM-DD`, so they sort as text.
+ */
+function latestDate(...dates: ReadonlyArray<string | undefined>) {
+  return dates.filter((date): date is string => Boolean(date)).sort().at(-1)
+}
+
+/** "Reviewed Dec 1, 2026" as one unbreakable unit, so a wrapping OG subline never splits the date. */
+function reviewedOn(date: string) {
+  return `Reviewed ${formatDate(date)}`.replaceAll(' ', '\u00a0')
 }
 
 function slugFromId(id: string) {
@@ -306,28 +327,45 @@ function featureBody(feature: (typeof features)[number]) {
   ].join('\n')
 }
 
-function frameworkBody(framework: (typeof frameworkList)[number]) {
-  const faqs = getFrameworkFaqs(framework)
+/** A framework page as Markdown: the same files, facts and links, without the demos. */
+async function frameworkBody(framework: (typeof frameworkList)[number]) {
+  const showcase = getFrameworkShowcase(framework)
+  const others = await Promise.all(showcase.fit.others.map(async ({ product, when }) => ({ id: product, when, name: (await findProduct(product))?.data.name ?? product })))
+  const section = ({ title, description, points }: ShowcaseSection, files: ReadonlyArray<CodeFile> = []) => [
+    `## ${title}`,
+    '',
+    description,
+    '',
+    ...files.flatMap((file) => [`\`${file.path}\`:`, '', `\`\`\`${file.lang}`, file.code, '```', '']),
+    ...points.map((point) => `- **${point.title}${point.title.endsWith('?') ? '' : ':'}** ${point.body}${point.link ? ` [${point.link.label}](${point.link.href})` : ''}`),
+    '',
+  ]
   return [
-    getFrameworkLandingDescription(framework),
+    showcase.lead,
     '',
-    '## Day One: building the site',
+    ...section(showcase.collections, showcase.collections.files),
+    ...section(showcase.markdown, [{ ...showcase.markdown.file, code: savedCode(showcase.markdown.file) }]),
+    ...section(showcase.data, [{ ...showcase.data.file, code: savedCode(showcase.data.file) }]),
+    ...section(showcase.seo),
+    `## ${showcase.start.title}`,
     '',
-    framework.dayOne,
+    ...showcase.start.paths.map((path) => `- **${path.title}:** ${path.body} Prompts: ${path.prompts.map((slug) => `/prompts/${slug}/`).join(', ')}`),
     '',
-    '## Day Two: handing it off',
+    'Then run `npx gitcms@latest init` in the repository, or paste the prompt at /prompts/set-up-gitcms/ into a coding agent.',
     '',
-    framework.handoff,
+    `## Is GitCMS right for your ${framework.name} site?`,
     '',
-    `- Content path: \`${framework.contentPath}\``,
-    `- Example entry: \`${framework.exampleFile}\``,
-    `- Framework config: \`${framework.configFile}\``,
+    'Choose GitCMS when:',
     '',
-    `> **Handoff tip:** ${framework.handoffTip}`,
+    ...showcase.fit.gitcms.map(({ when, link }) => `- ${when}${link ? ` [${link.label}](${link.href})` : ''}`),
+    '',
+    'Choose something else when:',
+    '',
+    ...others.map(({ id, when, name }) => `- **${name}:** ${when} [GitCMS vs ${name}](/compare/gitcms-vs-${id}/)`),
     '',
     '## FAQ',
     '',
-    ...faqs.flatMap((faq) => [`### ${faq.question}`, '', faq.answer, '']),
+    ...showcase.faqs.flatMap((faq) => [`### ${faq.question}`, '', faq.answer, '']),
   ].join('\n')
 }
 
@@ -351,7 +389,7 @@ function builderBody(builder: (typeof siteBuilders)[number]) {
 }
 
 export async function getPublicResources(): Promise<Array<PublicResource>> {
-  const [blog, changelog, comparisons, alternatives, docs, glossary, prompts, tools, pages] = await Promise.all([
+  const [blog, changelog, comparisons, alternatives, docs, glossary, prompts, tools, pages, pairs] = await Promise.all([
     getCollection('blog'),
     getCollection('changelog'),
     getCollection('comparisons'),
@@ -361,8 +399,10 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     getCollection('prompts'),
     getCollection('tools'),
     getCollection('pages'),
+    getCollection('pairs'),
   ])
   const now = new Date()
+  const gitcms = await getGitCMSProduct()
   const resources: Array<PublicResource> = []
 
   resources.push(resource({
@@ -427,8 +467,13 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     const order = (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER)
     return order || a.data.competitor.localeCompare(b.data.competitor)
   })
+  // OG images mirror each page's hero: the same facts, columns and subject, and
+  // a factual subline (category or count, and the review date) instead of a pitch.
   for (const entry of sortedComparisons) {
     const slug = slugFromId(entry.id)
+    const competitorSlug = slug.replace(/^gitcms-vs-/, '')
+    const competitorProduct = await findProduct(competitorSlug)
+    const matrix = competitorProduct ? [gitcms, competitorProduct].map(toMatrixProduct) : []
     resources.push(resource({
       id: `comparison:${slug}`,
       kind: 'comparison',
@@ -436,19 +481,50 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       description: entry.data.description,
       htmlPath: `/compare/${slug}`,
       body: entry.body ?? '',
-      og: { type: 'versus', competitor: entry.data.competitor, logo: COMPETITOR_LOGOS[entry.data.competitor] },
-      ogCopy: {
-        eyebrow: 'Honest comparison',
-        title: `GitCMS vs ${entry.data.competitor}`,
-        subtitle: entry.data.description,
+      og: {
+        type: 'matchup',
+        columns: [{ name: 'GitCMS', gitcms: true }, { name: entry.data.competitor, logo: await competitorLogo(competitorSlug) }],
+        textRows: headlineTextRows(matrix),
+        rows: headlineRows(matrix),
       },
-      updatedAt: entry.data.lastReviewed,
+      ogCopy: {
+        eyebrow: 'Comparison',
+        title: `GitCMS vs ${entry.data.competitor}`,
+        subtitle: `${entry.data.category} · ${reviewedOn(entry.data.lastReviewed)}`,
+      },
+      updatedAt: latestDate(entry.data.lastReviewed, gitcms.data.checked, competitorProduct?.data.checked),
+    }))
+  }
+
+  for (const entry of pairs) {
+    const slug = slugFromEntryId(entry.id)
+    const [a, b] = await pairProducts(entry)
+    const matrix = [a, b, gitcms].map(toMatrixProduct)
+    resources.push(resource({
+      id: `pair:${slug}`,
+      kind: 'comparison',
+      title: entry.data.title,
+      description: entry.data.description,
+      htmlPath: `/compare/${slug}`,
+      body: withFactsTable(entry.body ?? '', matrix),
+      og: {
+        type: 'matchup',
+        columns: [...[a, b].map((product) => ({ name: product.data.name, logo: product.data.logo })), { name: 'GitCMS', gitcms: true }],
+        rows: headlineRows(matrix),
+      },
+      ogCopy: {
+        eyebrow: 'Head to head',
+        title: `${a.data.name} vs ${b.data.name}`,
+        subtitle: `${a.data.category} · ${reviewedOn(entry.data.lastReviewed)}`,
+      },
+      updatedAt: latestDate(entry.data.lastReviewed, ...[a, b, gitcms].map((product) => product.data.checked)),
     }))
   }
 
   for (const entry of alternatives) {
     const slug = slugFromId(entry.id)
     const competitor = entry.data.competitor
+    const options = await alternativeOptions(entry.body ?? '')
     resources.push(resource({
       id: `alternative:${slug}`,
       kind: 'alternative',
@@ -456,10 +532,11 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       description: entry.data.description,
       htmlPath: `/alternatives/${slug}`,
       body: entry.body ?? '',
-      og: { type: 'orbit', out: [{ label: competitor, logo: COMPETITOR_LOGOS[competitor] }] },
+      og: { type: 'alternatives', center: { name: competitor, logo: await competitorLogo(slug) }, options },
       ogCopy: {
-        eyebrow: `${competitor} alternatives`,
-        subtitle: entry.data.cta ?? entry.data.description,
+        eyebrow: 'Alternatives',
+        title: `Best ${competitor} alternatives`,
+        subtitle: `${options.length} options compared · ${reviewedOn(entry.data.lastReviewed)}`,
       },
       updatedAt: entry.data.lastReviewed,
     }))
@@ -586,9 +663,9 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       id: `framework:${framework.slug}`,
       kind: 'framework',
       title: `${getFrameworkLandingTitle(framework)} — GitCMS`,
-      description: getFrameworkLandingDescription(framework),
+      description: getFrameworkShowcase(framework).seoDescription,
       htmlPath: `/git-based-cms-for-${framework.slug}`,
-      body: frameworkBody(framework),
+      body: await frameworkBody(framework),
       og: { type: 'files', logo: framework.logo, name: framework.name, files: 'markdown' },
       ogCopy: {
         eyebrow: `${framework.name} CMS`,

@@ -8,9 +8,10 @@
 // Source: Markdown/MDX/JSON content and hardcoded `href`s in src/. Code blocks
 // and inline code in Markdown are left alone.
 // Built site (dist/): every internal link in HTML pages, `.md` copies and
-// llms.txt resolves to a page or file without a redirect; every indexable
-// page has a self-referencing canonical and is in the sitemap; robots.txt
-// blocks none of them.
+// llms.txt resolves to a page or file without a redirect; every page's share
+// image (og:image, twitter:image) is a built file; every indexable page has a
+// self-referencing canonical and is in the sitemap; robots.txt blocks none of
+// them.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, relative, sep } from 'node:path'
 import { withTrailingSlash } from '../src/lib/trailing-slash.ts'
@@ -188,6 +189,10 @@ function checkBuild() {
 
     if (!pageFiles.includes(file)) continue
     const route = routeOf(file)
+    for (const match of html.matchAll(/<meta\s+(?:property|name)="(?:og|twitter):image"\s+content="([^"]*)"/g)) {
+      const image = match[1]!
+      if (image.startsWith(`${ORIGIN}/`) && !files.has(decodeURI(image.slice(ORIGIN.length)))) report('share-image', where, image)
+    }
     if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
       noindex.add(route)
       continue

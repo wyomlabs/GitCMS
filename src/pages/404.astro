@@ -27,8 +27,8 @@ const links = [
     <div class="mx-auto mt-16 grid max-w-4xl gap-5 sm:grid-cols-2">
       {links.map((link) => (
         <a href={link.href} class:list={['group p-6 transition-colors hover:border-neutral-300', card]}>
-          <span class="flex items-center gap-1.5 text-[16px] font-semibold tracking-tight text-neutral-900">{link.label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
-          <span class="mt-2 block text-[14px] leading-relaxed text-[#898989]">{link.body}</span>
+          <span class="flex items-center gap-1.5 text-[17px] font-semibold tracking-tight text-neutral-900">{link.label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+          <span class="mt-2 block text-[15px] leading-relaxed text-[#898989]">{link.body}</span>
         </a>
       ))}
     </div>

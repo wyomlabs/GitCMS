@@ -1,0 +1,87 @@
+---
+title: 'Sveltia CMS vs Pages CMS (2027): Review Step or Direct Save'
+description: 'Pages CMS is a hosted app where clients sign in by email and every save commits. Sveltia CMS is a free /admin page with review before publish. How to choose.'
+products:
+  - sveltia-cms
+  - pages-cms
+cta: 'Clients edit in a hosted app, changes wait for review, and AI agents draft while a person confirms what goes live.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Pages CMS** if you want editors working today with nothing to deploy: you sign in with GitHub, invite clients by email, and every save is a commit. Pick **Sveltia CMS** if changes should be reviewed before they reach your main branch, if your repository isn't on GitHub, or if you want the whole stack free and under your control.
+
+Sveltia CMS vs Pages CMS looks closer than it is. Both keep content as plain files in your repository, both are MIT-licensed, both give editors form fields with rich text, and both handle YAML, JSON and TOML data files and multilingual content. What separates them is where the editor runs and what happens when someone clicks save.
+
+## Sveltia CMS vs Pages CMS at a glance
+
+GitCMS is ours, and it sits in the third column as a reference point: a hosted editor, like Pages CMS, that reviews changes before they go live, like Sveltia.
+
+<FactsTable />
+
+## How Sveltia CMS and Pages CMS differ
+
+### Inside your site, or beside it
+
+Sveltia CMS is a script on an `/admin` page that you deploy with your site, configured by a `config.yml` in the same folder. Pages CMS is a separate app. You use the hosted version, or self-host it on Node.js or Cloudflare Workers. It reads a `.pages.yml` file at the root of your repository and only touches content files, so your build and hosting don't change.
+
+Sveltia's cost is sign-in. On GitHub, editors either paste a personal access token, or you register an OAuth app and run a small auth server for it (Sveltia's own Authenticator, or Netlify if your site is there). Pages CMS handles sign-in itself.
+
+### Review before publish, or straight to the branch
+
+This decides it for most teams. With Sveltia's editorial workflow on, each changed entry gets its own branch and pull request and moves through Draft, In Review and Ready. Nothing touches your configured branch until someone publishes. Sveltia also has a simple mode where editors commit straight to the main branch, if that's what you want.
+
+In Pages CMS, each save is a commit to the branch you're editing, usually `main`. Its docs describe no review or approval step; unsaved changes wait in the editor's browser, not in a draft anyone else can see. If your site deploys on every push, a client's save is live after the next build.
+
+### Clients without GitHub accounts
+
+Pages CMS lets you invite collaborators by email on its Free plan, and they need neither a GitHub account nor access to the repository. Pro adds custom roles and permissions per collection, file and media folder.
+
+Sveltia gets there with **Additions**, a service you deploy to your own Cloudflare account. Editors sign in with a username and password and receive a GitHub token limited to your repository. Additions also adds comments on entries. It's free, but it's one more thing you run.
+
+### Git hosts and AI agents
+
+Pages CMS connects to GitHub only, with GitLab and Forgejo listed as coming. Sveltia connects to GitHub, GitLab, Gitea and Forgejo.
+
+Hosted Pages CMS has an MCP server: Claude, ChatGPT or Cursor can find entries, create and update posts and upload images. Its docs say writes become commits on the selected branch as soon as they succeed, and the self-hosted edition doesn't include it. Sveltia's MCP server searches its documentation; it doesn't edit content.
+
+### What you pay
+
+Sveltia CMS costs nothing beyond your hosting, and Additions runs on Cloudflare's free Workers plan. Pages CMS has a Free hosted plan; Pro is $24 per project a month billed yearly, or $29 billed monthly, where a project is one GitHub repository. Pro buys roles, branch permissions, cloud storage for media and higher API and MCP allowances. Self-hosting Pages CMS is free, but those Pro features and the MCP server are hosted only.
+
+## When Sveltia CMS is the better choice
+
+- Changes must be **reviewed before they publish**, and you want the CMS to enforce that rather than trusting everyone to be careful.
+- Your repository is on **GitLab, Gitea or Forgejo**.
+- The site is **multilingual** and editors translate entry by entry, side by side.
+- You want **no vendor account at all**, and you're comfortable running sign-in yourself.
+
+## When Pages CMS is the better choice
+
+- You want **nothing to deploy**: no `/admin` page, no auth server, no Worker.
+- Clients need to **sign in by email, without a GitHub account**, on a plan that costs nothing.
+- You want an **AI assistant editing through MCP**, and direct commits are acceptable.
+- Your repository is on **GitHub** and you'd rather not add any CMS code to it.
+
+## Where GitCMS fits
+
+If you like that Pages CMS is hosted but need Sveltia's review step, that gap is what GitCMS is built for. It's a hosted app for clients, marketers and AI agents running a code site after launch: a document-style editor, [review before publish](/docs/features/editorial-workflow/) or direct publish set per site, comments, scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+It has trade-offs: GitCMS connects only to GitHub today, it isn't open source, and it's paid per site once you leave the Preview plan. For the details, see [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/) and [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+## FAQ
+
+### Does Pages CMS have an editorial workflow?
+
+Not in its docs. Each save is a commit to the branch being edited. Pro's branch permissions limit which branches collaborators can reach, which controls access but isn't a review step.
+
+### Can I self-host Pages CMS?
+
+Yes. The core is MIT-licensed and runs on Node.js or Cloudflare Workers, reading the same `.pages.yml`. Pro roles, cloud storage, the AI assistant and the MCP server are available only on the hosted service.
+
+### Can I move from Pages CMS to Sveltia CMS?
+
+Your content files stay where they are, since both edit plain files in the repository. The configuration doesn't carry over: Sveltia reads Decap's `config.yml` format, so you describe your collections again.
+
+### Is Sveltia CMS really free?
+
+Yes, under MIT. You pay for your own hosting, and Additions, if you use it, runs on Cloudflare's free Workers plan in your account.

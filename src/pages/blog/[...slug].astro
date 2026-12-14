@@ -11,11 +11,12 @@ import Section from '@/components/site/Section.astro'
 import Breadcrumbs from '@/components/site/Breadcrumbs.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import PostCard from '@/components/blog/PostCard.astro'
-import { BlogTOCSidebar } from '@/components/blog/blog-toc'
+import BlogCta from '@/components/blog/BlogCta.astro'
+import BlogTOCSidebar from '@/components/blog/BlogTOCSidebar.astro'
 import { card, h1, heading, prose, sub } from '@/components/site/styles'
 import { blogCategoryLabels } from '@/lib/blog'
 import { formatDate } from '@/lib/format-date'
-import { ogPathForHtmlPath } from '@/lib/public-resources'
+import { coverPath } from '@/lib/blog-cover/variants'
 import ImageZoom from '@/components/docs/image-zoom.astro'
 import { getPublishedPosts, getRelatedPosts, readingTimeFromStructuredData } from '@/lib/content'
 import { structure } from 'fumadocs-core/mdx-plugins'
@@ -39,7 +40,8 @@ const toc = headings
 const readingTime = readingTimeFromStructuredData(structure(post.body ?? ''))
 const relatedPosts = await getRelatedPosts(slug, post.data.tags, post.data.category, 3)
 const postPath = `/blog/${slug}/`
-const ogImage = ogPathForHtmlPath(postPath)
+// The post's cover doubles as its OG image.
+const ogImage = coverPath(slug)
 // Search results cut titles past ~70 characters; drop the brand suffix before the post's own words.
 const pageTitle = [`${post.data.title} — GitCMS Blog`, `${post.data.title} — GitCMS`, post.data.title]
   .find((title) => title.length <= 70) ?? post.data.title
@@ -56,7 +58,7 @@ const structuredData = {
   image: `https://gitcms.dev${ogImage}`,
   mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(postPath, Astro.site).href },
 }
-const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Cards, img: ImageZoom }
+const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Cards, BlogCta, img: ImageZoom }
 ---
 <MarketingLayout
   title={pageTitle}
@@ -74,7 +76,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>{post.data.description}</p>
       <div class="mt-8 flex items-center justify-center gap-3 text-left">
         <img src="/images/founder-waishnav.jpg" alt={post.data.authors[0]} class="size-10 rounded-full bg-neutral-100 object-cover" />
-        <div class="text-[13px]">
+        <div class="text-[14px]">
           <div class="font-medium text-neutral-900">{post.data.authors[0]}</div>
           <div class="flex flex-wrap items-center gap-x-2 text-[#898989]">
             <time datetime={post.data.date}>{formatDate(post.data.date, 'long')}</time>
@@ -92,7 +94,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       </div>
     )}
 
-    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_256px]">
       <article class:list={['min-w-0 px-6 py-10 sm:px-12 sm:py-14', card]}>
         <div class={prose}>
           <Content components={mdxComponents} />
@@ -105,7 +107,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       </article>
       {toc.length > 0 && (
         <aside class="hidden lg:block">
-          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} client:load />
+          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} cta={post.data.cta} />
         </aside>
       )}
     </div>
@@ -113,7 +115,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
 
   {relatedPosts.length > 0 && (
     <Section>
-      <h2 class:list={['text-[26px]', heading]}>Related posts</h2>
+      <h2 class:list={['text-[28px]', heading]}>Related posts</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-3">{relatedPosts.map((related) => <PostCard post={related} compact />)}</div>
     </Section>
   )}

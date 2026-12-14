@@ -86,7 +86,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     workflowTitle: 'A month of running a client site',
     workflowDescription: 'Setup is one prompt and one invite. After that the same loop runs on every site you look after.',
     steps: [
-      { title: 'Set up once', body: 'Your coding agent runs create-gitcms in the client’s repository, and you invite the client to that one site. They sign in with Google; they don’t need a GitHub account.' },
+      { title: 'Set up once', body: 'Your coding agent runs the GitCMS CLI in the client’s repository, and you invite the client to that one site. They sign in with Google; they don’t need a GitHub account.' },
       { title: 'Clients handle the routine', body: 'Copy, photos, prices and posts are edited visually. With review before publish, their changes wait for your approval before they go live.' },
       { title: 'Bring them what to publish next', body: 'The client connects Search Console with a link. Their SEO page shows the pages near page one and the questions people ask; add the good ones to Ideas and give each a day on the calendar.' },
       { title: 'Bigger asks arrive pinned', body: 'Clients pin feedback on the page. Your agent picks it up with a copied prompt, and GitCMS checks the fix on the preview deployment.' },
@@ -142,7 +142,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     workflowTitle: 'From launch to a site the client runs',
     workflowDescription: 'No rebuild and no migration. GitCMS works on the repository you already shipped.',
     steps: [
-      { title: 'Set up with one prompt', body: 'Paste the setup prompt into your coding agent. It runs create-gitcms, checks the content folders and commits the setup.' },
+      { title: 'Set up with one prompt', body: 'Paste the setup prompt into your coding agent. It runs the GitCMS CLI, checks the content folders and commits the setup.' },
       { title: 'Invite your client', body: 'They sign in with Google and see only their site, in fields that match the pages they know.' },
       { title: 'They make the routine changes', body: 'Text, images and posts. Every save is a commit, so anything can be rolled back.' },
       { title: 'You approve, and plan what’s next', body: 'With review before publish you check their changes, or schedule them for the client’s launch day. Their search data shows which page to suggest next.' },
@@ -223,7 +223,7 @@ export const useCases: ReadonlyArray<UseCase> = [
       { question: 'Can AI agents publish to our live site?', answer: 'Not on sites that use review before publish. Agents can draft, edit and submit for review; publishing is a human action in GitCMS.' },
       { question: 'Do we have to change our build or hosting?', answer: 'No. GitCMS commits to your repository and your existing CI and hosting deploy those commits as usual. There is no content database or API to add.' },
       { question: 'What can marketing change without engineering?', answer: 'Anything that lives in content: pages, posts, docs, changelog entries, and site data like menus, footers and pricing tables. Components and layout stay with engineering.' },
-      { question: 'Our marketing site, docs and blog share one repository. Does that work?', answer: 'Yes. GitCMS treats each one as its own site, with its own content folders, settings, board and access, even inside one repository. create-gitcms finds all of them in one run.' },
+      { question: 'Our marketing site, docs and blog share one repository. Does that work?', answer: 'Yes. GitCMS treats each one as its own site, with its own content folders, settings, board and access, even inside one repository. The GitCMS CLI finds all of them in one run.' },
     ],
     related: [
       { label: 'Content calendar', href: '/features/content-calendar/' },

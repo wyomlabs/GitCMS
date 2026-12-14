@@ -1,0 +1,30 @@
+---
+// Quiet inline call to action for long blog guides (use at most once per post).
+import { ArrowRight } from 'lucide-react'
+import { loginUrl } from '@/lib/start-login'
+import { primaryButton } from '@/components/site/styles'
+
+interface Props {
+  title?: string
+  description?: string
+  label?: string
+  href?: string
+}
+
+const {
+  title = 'Keep your content in Git, give everyone else a clean editor',
+  description = 'Connect your repository in two minutes. No migration, no lock-in, and your stack stays untouched.',
+  label = 'Connect your repo',
+  href = loginUrl('/'),
+} = Astro.props
+---
+<div class="not-prose my-10 rounded-2xl border border-neutral-200 bg-neutral-50/80 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+  <div class="min-w-0">
+    <p class="text-[16px] font-semibold text-neutral-900">{title}</p>
+    <p class="mt-1 text-[14px] leading-relaxed text-neutral-600">{description}</p>
+  </div>
+  <a href={href} class:list={[primaryButton, 'mt-4 shrink-0 sm:mt-0']}>
+    {label}
+    <ArrowRight className="size-4" />
+  </a>
+</div>

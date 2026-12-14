@@ -1,0 +1,103 @@
+---
+title: 'EmDash vs WordPress (2027): Astro-Native or Ecosystem'
+description: 'EmDash vs WordPress: EmDash puts an admin, MCP server and WordPress importer inside an Astro app. WordPress has the plugins, themes and the editors who know it.'
+products:
+  - emdash
+  - wordpress
+cta: 'If your site is already code, an editor your clients can use, review before publish, and AI agents that draft while a person confirms.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **EmDash** if you want the site in Astro and a CMS admin inside the same app, with an MCP server built in and a WordPress importer to bring content over. Pick **WordPress** if the site needs its plugin and theme ecosystem, or your editors already know the admin and nobody wants to rebuild the front end.
+
+EmDash vs WordPress compares two open-source CMSs that keep content in a SQL database, not as files in your repository. Both have user accounts, scheduled publishing and an MCP route for AI agents. EmDash describes itself as the spiritual successor to WordPress and is made by Cloudflare.
+
+The real differences are what runs the site, how mature each ecosystem is, and how a migration works. EmDash is a TypeScript app; WordPress is a PHP app.
+
+## EmDash vs WordPress at a glance
+
+We build GitCMS and put it in a third column for readers whose site is code. The first two columns are the comparison.
+
+<FactsTable />
+
+## How EmDash and WordPress differ
+
+### What you run
+
+WordPress is a PHP app. Its recommended setup is PHP 8.3 or newer with MariaDB 10.11 or MySQL 8.4 or newer, on Apache or Nginx.
+
+EmDash runs as part of your Astro project. Its README lists SQLite, Cloudflare D1, Turso/libSQL and PostgreSQL for the database, and R2, S3-compatible storage or the local filesystem for media. It runs best on Cloudflare but isn't tied to it. You host a Node or Cloudflare app, not a PHP stack.
+
+### Content model
+
+WordPress stores posts in its `wp_posts` table and edits them in the block editor. EmDash stores content as Portable Text, structured JSON, with a visual schema builder for custom types and inline editing.
+
+Neither stores MDX or data files. If that is what you want, both are the wrong shape.
+
+### Plugins
+
+EmDash plugins are written in TypeScript with a `definePlugin()` API and run sandboxed, with a capability manifest of the permissions they ask for. The README notes first-party plugins and plugin tooling are still on 0.x and may change between minor releases.
+
+WordPress plugins are far more numerous. Its ecosystem is the reason many sites stay. EmDash's catalogue is young by comparison.
+
+### Review and agents
+
+WordPress has a Pending status: contributors submit, editors publish. EmDash has drafts, revisions and editorial comment threads on entries, but we found no approval step in its documentation.
+
+EmDash ships an MCP server at `/_emdash/api/mcp` that needs a Bearer token and respects the user's role. Updating a published item stages a draft, but its `content_publish` and `content_schedule` tools can make content live. WordPress's MCP Adapter is an official package that exposes abilities, private until a developer marks them public.
+
+### Moving from WordPress to EmDash
+
+EmDash documents an importer for WordPress: WXR exports, the WordPress REST API or WordPress.com, bringing posts, pages, media and taxonomies, with an import wizard in the admin. Plugins and themes don't come across; EmDash offers agent skills to help port them.
+
+## When EmDash is the better choice
+
+- **The front end is Astro** or you're ready to rebuild it there.
+- **You'd rather run TypeScript** on Cloudflare or Node than a PHP stack.
+- **You want MCP built in**, with scopes and personal access tokens.
+- **You want editorial comments** on entries in the admin.
+- **You need sandboxed plugins** that declare their permissions.
+
+## When WordPress is the better choice
+
+- **You rely on plugins or themes** with no EmDash equivalent.
+- **Editors already know the admin** and you don't want to retrain them.
+- **You want the approval step** WordPress's Pending status gives you.
+- **You don't want to rebuild the front end** to change CMS.
+- **A host runs it for you**, and you want the long-established path.
+
+## Moving from WordPress to EmDash
+
+1. Export or connect: use a WXR export, the REST API or WordPress.com as the source.
+2. Run the import wizard and check posts, pages, media and taxonomies.
+3. Rebuild the theme as Astro components. This is the large part.
+4. Port or replace plugins. Budget time per plugin.
+5. Redirect old URLs and re-check metadata.
+
+The content import is quick for a small site; the front end and plugins decide the effort.
+
+## Where GitCMS fits
+
+If you're staying on WordPress or moving to EmDash, GitCMS isn't needed. WordPress's ecosystem and EmDash's built-in admin cover those cases.
+
+GitCMS is for teams whose site is code, often rebuilt from WordPress in Astro or Next.js, who want a CMS for it without a content database. Content stays as files in your repository; clients and marketers get a document-style editor, [review before publish](/docs/features/editorial-workflow/), and agents draft while a person confirms.
+
+Trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/) and [GitCMS vs EmDash](/compare/gitcms-vs-emdash/).
+
+## FAQ
+
+### Is EmDash a WordPress replacement?
+
+It positions itself as one, with an importer for posts, pages, media and taxonomies. Plugins and themes need porting, so it replaces the CMS, not your existing front end.
+
+### Does EmDash need Cloudflare?
+
+No. It runs best on Cloudflare but isn't tied to it: Node works, with SQLite, libSQL or PostgreSQL.
+
+### Can I import WordPress content into EmDash?
+
+Yes, from a WXR export, the WordPress REST API or WordPress.com, through an import wizard.
+
+### Which has MCP, EmDash or WordPress?
+
+Both. EmDash has it built in; WordPress uses its official MCP Adapter, which exposes only abilities a developer makes public.

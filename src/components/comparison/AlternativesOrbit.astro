@@ -1,0 +1,45 @@
+---
+// The hero's right side on an alternatives guide: the tool being left in the
+// middle, ringed by the options the guide covers. The ring is alphabetical
+// and unnumbered on purpose: the ranking comes with its reasoning in the body,
+// not as a verdict in the hero. On phones the names hide; the marks carry them.
+import { card } from '@/components/site/styles'
+import LogoTile from './LogoTile.astro'
+
+interface Props {
+  center: { name: string; logo?: string }
+  options: ReadonlyArray<{ name: string; logo?: string }>
+  note: string
+}
+const { center, options, note } = Astro.props
+// Positions on a circle as percentages of the square, first option at the top.
+const radius = 37
+const placed = [...options].sort((a, b) => a.name.localeCompare(b.name)).map((option, index) => {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / options.length
+  return { ...option, left: 50 + radius * Math.cos(angle), top: 50 + radius * Math.sin(angle) }
+})
+---
+<div class:list={['overflow-hidden shadow-xl shadow-neutral-900/[0.04]', card]}>
+  <div class="relative mx-auto aspect-square w-full max-w-[460px]">
+    <svg class="absolute inset-0 size-full" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r={radius} fill="none" stroke="#e5e5e5" stroke-width="0.25" stroke-dasharray="1 1.2" />
+      <circle cx="50" cy="50" r="20" fill="none" stroke="#ededed" stroke-width="0.25" />
+    </svg>
+    <div class="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center">
+      <span class="grid size-20 place-items-center rounded-2xl border border-neutral-200 bg-white shadow-sm">
+        {center.logo ? <img src={center.logo} alt="" class="size-11 object-contain" /> : <span class="text-[24px] font-semibold text-neutral-500">{center.name.charAt(0)}</span>}
+      </span>
+      <span class="mt-2 text-[15px] font-semibold text-neutral-900">{center.name}</span>
+    </div>
+    <ul>
+      {placed.map((option) => (
+        <li class="absolute flex w-24 -translate-x-1/2 -translate-y-[1.5rem] flex-col items-center text-center" style={`left: ${option.left}%; top: ${option.top}%`}>
+          <LogoTile name={option.name} logo={option.logo} />
+          <span class="mt-1.5 hidden text-[12px] font-medium leading-tight text-neutral-700 sm:block">{option.name}</span>
+          <span class="sr-only sm:hidden">{option.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="border-t border-neutral-100 bg-neutral-50/70 px-6 py-3.5 text-[13.5px] text-[#898989]">{note}</div>
+</div>

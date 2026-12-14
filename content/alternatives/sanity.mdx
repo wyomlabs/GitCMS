@@ -1,0 +1,233 @@
+---
+title: 'Best Sanity Alternatives (2027): Headless CMS Picks'
+description: 'Sanity alternatives for teams hitting its caps or Enterprise-only features: Payload, Storyblok, Strapi, Contentful and Directus compared on cost and control.'
+competitor: 'Sanity'
+cta: 'If your content only feeds a code-based website, keep it as files in your repo and let clients, marketers and agents edit with review.'
+lastReviewed: '2026-12-12'
+order: 19
+---
+
+**The short answer:** the best Sanity alternative depends on why you're leaving. If you want to own the backend and keep a code-first schema, pick **Payload**. If marketers need a visual editor and workflow stages on a self-serve plan, pick **Storyblok**. If you want open source with a mature admin, pick **Strapi**. GitCMS fits only teams whose content just feeds a code-based website, so it ranks last.
+
+These Sanity alternatives are other headless CMSs, because most people searching still need structured content served to an app or several channels. This guide ranks them on what usually triggers the search: where Sanity's Growth plan runs out, which features sit behind Enterprise, and how much of the stack you own.
+
+## Why teams leave Sanity
+
+Each reason below comes from Sanity's pricing page, checked on December 12, 2026.
+
+### Growth has quotas that overage meters
+
+Growth is $15 per seat a month, with up to 50 seats. It includes 25,000 documents, 2 datasets, 250,000 API requests and 1 million API CDN requests a month. Overage is pay-as-you-go: $1 per 250,000 CDN requests, $1 per 25,000 API requests, $0.50 per GB of assets and $0.30 per GB of bandwidth. The Increased quota add-on, at $299 a month, raises documents to 50,000.
+
+### Extra datasets cost $999 a month
+
+Teams that model staging or per-market content with separate datasets pay for it: extra datasets are $999 per dataset a month on Growth, up to two. Private datasets also aren't on the free plan.
+
+### Review and governance features are Enterprise
+
+Content releases, rollback releases, SSO (SAML), custom access control and 365-day history are Enterprise. Growth has comments, tasks and scheduled drafts, five roles and 90 days of review history, but no custom roles or SSO. The free plan lacks comments, tasks and scheduled drafts, and keeps review history three days.
+
+### The backend isn't yours
+
+Sanity Studio is MIT, but content lives in Sanity's hosted Content Lake and the backend is proprietary. Rich text is stored as Portable Text rather than Markdown, so content isn't portable files.
+
+## How we ranked them
+
+I build GitCMS, and I've ranked it where the criteria put it. The five criteria:
+
+1. **Who owns the backend.** Whether you can run it yourself.
+2. **Cost shape.** Whether price scales with seats, projects, records or nothing.
+3. **Review without a sales call.** Workflow or approval steps on a self-serve plan.
+4. **Editing experience.** Visual editing for non-developers.
+5. **Agent access.** An official MCP server or plugin.
+
+| | Backend ownership | Cost shape | Review without a sales call | Editing | Agent access |
+|---|---|---|---|---|---|
+| **1. Payload CMS** | ✓ MIT, your database | Hosting only | ✗ Approvals Enterprise | Generated admin forms | ✓ MCP plugin |
+| **2. Storyblok** | ✗ Hosted | Free; Growth $99/mo | ✓ Workflow stages | ✓ Visual editor | ✓ Official MCP |
+| **3. Strapi** | ✓ MIT, your database | Free + hosting; Cloud from $35/mo | ✗ Enterprise | Forms with blocks editor | ✓ MCP |
+| **4. Contentful** | ✗ Hosted | Free; Lite $300/mo | ✗ Needs $850/mo Lite Space | Forms with rich text | ✓ Official MCP |
+| **5. Directus** | ~ Source-available, your SQL | Free under $5M revenue and 50 staff; Cloud $89/mo yearly | ✓ Draft versions and approval stages | Forms and visual editor | ✓ Built-in MCP |
+| **6. GitCMS** | ✗ Hosted; content in your repo | Preview, then monthly per site | ✓ Review before publish | Document-style editor | ✓ Agents draft, a person confirms |
+
+## The best Sanity alternatives, ranked
+
+<AlternativePick rank={1} name="Payload CMS" bestFor="Developers who liked Sanity's schema-in-code but want to own the backend and the data" pricing="Free (MIT); you run Node.js and a database; Enterprise by quote" compareHref="/compare/sanity-vs-payload/">
+
+Payload is the nearest to Sanity's developer experience that you can host yourself. Config is TypeScript, access control and hooks live in code, and the admin is generated from your schema. It runs on any Node.js 20.9+ host with MongoDB, Postgres or SQLite, and its docs offer templates for Vercel and Cloudflare. There are no seat, document or request caps because there's no vendor meter.
+
+You trade the meter for operations. Approval workflows and inline feedback are Enterprise, and scheduled publishing needs a jobs queue.
+
+<Strengths>
+
+- MIT license; your database, your data.
+- No per-seat, per-document or per-request pricing.
+- Field-level localization included, and an official MCP plugin.
+
+</Strengths>
+
+<Limits>
+
+- You operate hosting, upgrades and the database.
+- No visual editor comparable to Sanity's Visual Editing in the base admin.
+
+</Limits>
+
+**Choose it if** you're leaving over cost caps or ownership and your team can run a Node app.
+
+</AlternativePick>
+
+<AlternativePick rank={2} name="Storyblok" bestFor="Marketing teams that want visual editing and review steps on a self-serve plan" pricing="Starter free; Growth $99/mo ($90.75/mo billed yearly), 5 seats; Growth Plus $349/mo" compareHref="/compare/storyblok-vs-sanity/">
+
+Storyblok keeps what teams like about hosted Sanity, no servers, and puts the visual editor first. Workflow stages are on all plans, which Sanity Growth doesn't match, and Growth includes single-story scheduling and content locking.
+
+Pricing is per plan rather than per seat, and seats are limited: Starter includes one (up to two), Growth five (up to ten), extra seats $15. Stories cap at 20,000 on Starter and 25,000 on Growth. Release management, SSO and custom workflows are Premium, quote-based.
+
+<Strengths>
+
+- Visual editor with live preview.
+- Workflow stages on every plan.
+- Official MCP server with full create, read, update and delete.
+
+</Strengths>
+
+<Limits>
+
+- Proprietary and hosted only.
+- Growth lists 2 locales and 25,000 stories.
+
+</Limits>
+
+**Choose it if** editors, not developers, will spend the most time in the tool.
+
+</AlternativePick>
+
+<AlternativePick rank={3} name="Strapi" bestFor="Teams that want open source and a mature admin, and can run it" pricing="Free (MIT) + hosting; Growth $45/mo; Cloud from $35/mo per project" compareHref="/compare/sanity-vs-strapi/">
+
+Strapi is MIT-licensed, self-hosted on Postgres, MySQL or MariaDB, and ships an admin editors can use on day one. Unlimited locales are on every plan.
+
+Review workflows and audit logs are Enterprise, and Strapi Cloud meters API requests and bandwidth.
+
+<Strengths>
+
+- Open source with REST and GraphQL APIs.
+- Unlimited locales and roles-based admin users.
+- MCP lets agents manage content.
+
+</Strengths>
+
+<Limits>
+
+- You run Node and a database, or pay for Cloud.
+- No visual editing comparable to Storyblok's.
+
+</Limits>
+
+**Choose it if** you want a conventional admin and open source more than a code-shaped Studio.
+
+</AlternativePick>
+
+<AlternativePick rank={4} name="Contentful" bestFor="Large organizations that want a managed enterprise platform" pricing="Free; Lite $300/mo; Enterprise by quote" compareHref="/compare/sanity-vs-contentful/">
+
+Contentful is Sanity's hosted competitor with a flatter, higher price: Free is capped at 10 users and 100,000 API calls, Lite is $300 a month, and workflows come with an $850 a month Lite Space add-on.
+
+<Strengths>
+
+- Comments and scheduled publishing on Lite and up.
+- Official MCP server that reads and writes.
+
+</Strengths>
+
+<Limits>
+
+- Costs more than Sanity at small team sizes.
+- Proprietary and hosted only.
+
+</Limits>
+
+**Choose it if** your organization requires a large vendor.
+
+</AlternativePick>
+
+<AlternativePick rank={5} name="Directus" bestFor="Teams with an existing SQL database that need an admin and APIs on it" pricing="Self-host free under $5M revenue and 50 staff; Cloud from $89/mo billed yearly">
+
+Directus sits on your SQL database and adds an admin, REST and GraphQL APIs, draft versions and permission-built approval stages. Its license is source-available, and an MCP server is built in.
+
+<Strengths>
+
+- Review steps without Enterprise.
+- Comments with @mentions on items.
+
+</Strengths>
+
+<Limits>
+
+- Free only under the revenue and headcount limit.
+- Scheduling is something you build with a Flow.
+
+</Limits>
+
+**Choose it if** the database already exists.
+
+</AlternativePick>
+
+<AlternativePick rank={6} name="GitCMS" bestFor="Teams whose content only feeds a code-based website, edited by clients, marketers and AI agents" pricing="Preview plan at no cost; paid monthly plans per site" compareHref="/compare/gitcms-vs-sanity/">
+
+GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+
+It addresses Sanity's ownership and cost-cap complaints only when one website is the whole audience: content becomes files in your repo, with no documents quota. There's no content API for apps.
+
+<Strengths>
+
+- Content stays as files you own.
+- Review before publish, scheduling and a content calendar.
+
+</Strengths>
+
+<Limits>
+
+- GitHub only, not open source, paid per site after Preview.
+- Not a multi-channel content API.
+
+</Limits>
+
+**Choose it if** a single code-based site consumes the content.
+
+</AlternativePick>
+
+## When to stay on Sanity
+
+Stay if you built a custom Studio. That investment, plus GROQ queries and Portable Text, doesn't move for free.
+
+Stay if you fit Growth. 25 seats at $15 a month is $375 a month, and the free plan covers 20 seats; neither is expensive for a small team under the document limits.
+
+Stay if you need Visual Editing and a hosted API with no ops. Few options give both without a server or a sales call.
+
+## Migrating off Sanity
+
+Sanity documents a dataset export: `npx sanity@latest datasets export <dataset> <output-file>` produces a tarball with `data.ndjson`, an `assets.json` map and downloaded images and files. Flags skip drafts or assets, and `--types` limits document types. Portable Text won't map one-to-one to another CMS's rich text. The steps:
+
+1. **Export** with the assets included.
+2. **Rebuild the schema** in the target from your Studio code.
+3. **Transform and import**: convert Portable Text to the target's format (Markdown for file-based systems) with a script or coding agent.
+4. **Replace your GROQ queries** with the new API, then retire the Studio.
+
+For GitCMS, step 3 writes Markdown or MDX files to your repo, and `npx gitcms@latest init` sets up collections.
+
+## FAQ
+
+### Is there a free Sanity alternative?
+
+Payload and Strapi are free to self-host plus hosting costs. Storyblok has a free Starter and Directus is free to self-host under $5M revenue and 50 staff.
+
+### What's the best open source Sanity alternative?
+
+Payload or Strapi, both MIT-licensed. Sanity's Studio is MIT, but its backend is proprietary.
+
+### What's a Sanity alternative with a visual editor?
+
+Storyblok, built around a visual editor with live preview. Sanity itself offers Visual Editing on every plan, so check you're not already paying for it.
+
+### Can I move from Sanity to plain Markdown files?
+
+Yes, if one site uses the content: export the dataset and convert Portable Text to Markdown. See [GitCMS vs Sanity](/compare/gitcms-vs-sanity/).

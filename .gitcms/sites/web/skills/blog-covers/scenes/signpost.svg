@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>A multi-way signpost: choosing the right tool for your situation.</title>
+  <rect x="218" y="34" width="32" height="298" rx="10" fill="#EFECE3" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M180 332 q54 -22 108 0 z" fill="#E9E6DC" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M162 66 H372 L408 98 L372 130 H162 Q152 130 152 120 V76 Q152 66 162 66 Z" fill="#DCF986" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 90 h122" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M182 108 h84" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M306 146 H96 L60 178 L96 210 H306 Q316 210 316 200 V156 Q316 146 306 146 Z" fill="#3CCFC1" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 170 h126" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 188 h88" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M170 226 H364 L398 256 L364 286 H170 Q160 286 160 276 V236 Q160 226 170 226 Z" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 248 h114" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 266 h78" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -38,7 +38,7 @@ const steps = [
           <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{AGENT_FAMILY_DESCRIPTIONS[family]}</p>
           <div class="mt-6 flex flex-wrap gap-2">
             {getAgentsByFamily(family).map((agent) => (
-              <a href={`/agents/${agent.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1.5 text-[13px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950">
+              <a href={`/agents/${agent.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950">
                 <img src={agent.logoPath} alt="" class="size-4 object-contain" /> {agent.name}
               </a>
             ))}
@@ -54,7 +54,7 @@ const steps = [
       {steps.map((step, index) => (
         <li class:list={['p-7', card]}>
           <span class="grid size-6 place-items-center rounded-full bg-neutral-900 text-[11px] font-semibold text-white">{index + 1}</span>
-          <h3 class="mt-4 text-[16px] font-semibold tracking-tight">{step.title}</h3>
+          <h3 class="mt-4 text-[17px] font-semibold tracking-tight">{step.title}</h3>
           <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{step.body}</p>
         </li>
       ))}

@@ -64,7 +64,7 @@ GitBook focuses on in-docs analytics and its embedded reader Assistant, but it d
 GitCMS builds the search-to-edit loop directly into the CMS:
 
 - **Google Search Console and Bing inside the editor.** See clicks, trends, and opportunities (*near page one*, *losing clicks*) beside every doc and marketing page, and send them straight to **Ideas** on your content board. Agencies can connect a client's GSC with a one-link **"Ask client"** invite—no GitCMS seat required.
-- **SEO checks, backlinks, and safe renames.** Every task runs checks for title/description length, duplicates, missing alt text, heading order, and broken internal links alongside Cloudflare Pages and Vercel draft previews. Renaming or moving a doc automatically rewrites internal links and creates redirects so you don't drop search equity.
+- **SEO checks, backlinks, and safe renames.** Every task runs checks for title/description length, duplicates, missing alt text, heading order, and broken internal links alongside Cloudflare Pages, Vercel and Netlify draft previews. Renaming or moving a doc automatically rewrites internal links and creates redirects so you don't drop search equity.
 - **Built for an agent-first workflow.** GitCMS ships with **AI Skills** (define a workflow once, plus **11 starter SEO workflows** like title rewrites, content refreshers, and internal linking) that run in ChatGPT, Claude, or any MCP client. Agents draft inside content tasks, and **with review before publish, approval is always enforced**—an agent can never bypass review, schedule, or publish on its own.
 
 ## AI and MCP compared
@@ -105,7 +105,7 @@ GitCMS takes a **bring-your-own-agent** approach across your entire website. Con
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews',
       competitor: 'Change requests with reviews and merge rules',
     },
     {
@@ -186,7 +186,7 @@ Because GitBook supports Git Sync, moving off it is straightforward:
 
 1. **Export or sync your Markdown (15–30 minutes).** Enable GitBook Git Sync to a GitHub repo (or export your space as Markdown) so every page and asset is in plain files.
 2. **Scaffold your docs frontend (1–3 hours).** Use a coding agent with Fumadocs, Astro Starlight, or Docusaurus to match your main site's design system and preserve every doc URL (or add redirects for moved paths).
-3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx create-gitcms@latest`, and verify your docs collection, MDX components, and [site data](/docs/features/site-data/) navigation.
+3. **Connect GitCMS (10 minutes).** Connect the repo, run `npx gitcms@latest init`, and verify your docs collection, MDX components, and [site data](/docs/features/site-data/) navigation.
 4. **Connect GSC and invite your team (10 minutes).** Link Google Search Console, turn on review before publish, and invite writers via Google sign-in.
 
 ## FAQ

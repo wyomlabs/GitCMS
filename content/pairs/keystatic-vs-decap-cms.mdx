@@ -1,0 +1,88 @@
+---
+title: 'Keystatic vs Decap CMS (2027): Inside Your App or /admin'
+description: 'Keystatic runs inside your Astro, Next.js or Remix app with a TypeScript schema. Decap CMS is a static /admin page with pull request review. Which to choose.'
+products:
+  - keystatic
+  - decap-cms
+cta: 'An editor that lives outside your app, with review before publish for clients, marketers and AI agents.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Keystatic** if your site is Astro, Next.js or Remix, your host can run server code, and you want the content schema typed in TypeScript next to your components. Pick **Decap CMS** if your site is static or built with something else, if edits must pass a pull request before they publish, or if your repository isn't on GitHub.
+
+Keystatic vs Decap CMS is really a choice about where the CMS lives. Both are MIT-licensed, both store content as files in your Git repository, and both give editors forms with a rich text editor plus YAML and JSON data files. Keystatic becomes part of your application. Decap sits beside it as a folder of static files.
+
+## Keystatic vs Decap CMS at a glance
+
+We build GitCMS and put it in a third column. It takes a third route: an editor that runs outside your codebase entirely.
+
+<FactsTable />
+
+## How Keystatic and Decap CMS differ
+
+### TypeScript schema or YAML config
+
+Keystatic's schema is a `keystatic.config.ts` file at the root of your project, built from `config`, `collection` and `fields` imported from `@keystatic/core`. You get types and editor autocomplete, and the schema lives in the same codebase as the pages that render the content.
+
+Decap's schema is a `config.yml` in your `/admin` folder. It's plain YAML, works with any static site generator, and needs no build step, but it isn't typed against your code.
+
+### A server, or a static page
+
+This decides it for many sites. Keystatic's admin UI is a `/keystatic` route in your app, and its docs say it needs to run server-side code: on Astro you add an adapter, and in GitHub mode the host must run Node.js for Keystatic's API routes. A purely static deploy can't serve it in production.
+
+Decap is static HTML and JavaScript, so it deploys anywhere your site does. It still needs a server for GitHub sign-in, though: Netlify's, an OAuth client you run, or Decap Turbo's hosted one.
+
+### Git hosts
+
+Keystatic's GitHub mode works with GitHub only. Decap supports GitHub, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo. On anything other than GitHub, Keystatic is out.
+
+### Review before publish
+
+Decap's editorial workflow saves each draft on its own branch with a pull request, marked Draft, In review or Ready, and publishing merges it. That's a real approval step inside the CMS.
+
+Keystatic lets editors pick a branch from a dropdown in the admin UI and create new ones, which you can restrict with `branchPrefix`. Its docs don't describe an approval step, so review happens on GitHub, outside the editor.
+
+### Editors without Git accounts
+
+Both default to editors signing in with an account on your Git host, with write access to the repository.
+
+- **Keystatic Cloud** handles GitHub sign-in for you, lets team members edit without a GitHub account, and adds image hosting. It's free for up to 3 users per team; Pro starts at $10 a month, plus $5 a month for each user beyond 3.
+- **Decap Turbo** adds hosted sign-in and caching, with a free tier of one seat and paid plans from €6.90 a month.
+
+## When Keystatic is the better choice
+
+- Your site is **Astro, Next.js or Remix**, deployed where Node.js runs.
+- You want the content model **typed in TypeScript** and reviewed in the same pull requests as your components.
+- You want **MDX with components**: Keystatic's MDX field takes components you declare in the schema.
+- A few editors without GitHub accounts is enough, and **Keystatic Cloud's free tier** covers them.
+
+## When Decap CMS is the better choice
+
+- Your site is **fully static**, or built with a generator Keystatic has no guide for.
+- Edits must go through a **pull request with review** before they publish.
+- Your repository is on **GitLab, Bitbucket, Azure DevOps, Gitea or Forgejo**.
+- You want the CMS to be **one folder you can delete**, with no change to how your app is built.
+
+## Where GitCMS fits
+
+When the people editing are clients, marketers or AI agents rather than developers, both options ask a lot: Keystatic adds code to your app, and Decap adds an `/admin` page and a sign-in server. GitCMS is a hosted app instead, so nothing goes into your site's code. It adds [review before publish](/docs/features/editorial-workflow/), comments, scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+The trade-offs: GitHub is the only Git host it connects to today, it isn't open source, and it's a paid service per site after the Preview plan. See [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/) and [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/) for the detail.
+
+## FAQ
+
+### Does Keystatic work with a static site?
+
+Locally, you can run it in your dev server and save to the filesystem. To use the admin UI on a deployed site, Keystatic needs server-side code, so your host has to run Node.js.
+
+### Can Keystatic edit MDX?
+
+Yes, with a caveat: components must be declared in the schema before editors can use them. We couldn't confirm MDX component support in Decap's docs, so test your own files in it first.
+
+### Which is cheaper, Keystatic or Decap CMS?
+
+Both are free and MIT-licensed. The costs come from sign-in for non-Git editors: Keystatic Cloud is free for up to 3 users per team, and Decap Turbo is free for one seat.
+
+### Do Keystatic and Decap CMS support AI agents?
+
+Neither has an MCP server that edits content; Decap lists one for Turbo on its roadmap. A coding agent can still edit the files in your repository directly with either.

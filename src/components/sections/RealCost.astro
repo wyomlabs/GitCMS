@@ -1,0 +1,12 @@
+---
+// "What a marketing site costs to run": the cost comparator under its
+// heading, shared by the homepage and /pricing.
+import { Sparkles } from 'lucide-react'
+import Section from '@/components/site/Section.astro'
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import CostComparator from '@/components/sections/CostComparator.astro'
+---
+<Section>
+  <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
+  <div class="mt-16"><CostComparator /></div>
+</Section>

@@ -32,7 +32,7 @@ Decap is actively maintained (3.19.0 shipped December 3, 2026), and in late 2026
   <VerdictGitCMS>
     - You want zero `/admin` bundle, OAuth proxy, or `config.yml` to maintain
     - You want Google Search Console and Bing data, a content calendar, and scheduled publishing
-    - Clients and marketers need a document-style editor, visual docs components, grouped review, and Cloudflare/Vercel draft previews
+    - Clients and marketers need a document-style editor, visual docs components, grouped review, and Cloudflare/Vercel/Netlify draft previews
     - You want ChatGPT, Claude, or other MCP agents running reusable AI Skills inside reviewable tasks
   </VerdictGitCMS>
 </Verdict>
@@ -50,7 +50,7 @@ Even with Turbo, Decap's core boundaries stay the same:
 
 ### GitCMS: zero `/admin` maintenance + the full Day Two loop
 
-GitCMS connects straight to your existing GitHub repository via `npx create-gitcms@latest` (run by you or by Claude Code, Codex, or Cursor)—nothing is installed in your site's code, and one repository can hold multiple sites.
+GitCMS connects straight to your existing GitHub repository via `npx gitcms@latest init` (run by you or by Claude Code, Codex, or Cursor)—nothing is installed in your site's code, and one repository can hold multiple sites.
 
 Around your files, GitCMS runs the full weekly workflow:
 
@@ -67,7 +67,7 @@ If you're serious about keeping organic traffic coming from search engines and A
 Teams searching for the best headless CMS for Git branching compare Decap's pull-request workflow against GitCMS's content tasks:
 
 - **Decap CMS** creates one branch and pull request per entry (`Draft → In Review → Ready`). That works well for single-entry edits on any supported Git host, though multi-file launches stay split across separate PRs and review comments live in your Git provider.
-- **GitCMS** groups multi-file content and site data changes into one branch-backed content task with inline comments, diff highlights, Cloudflare/Vercel preview links, and build/SEO checks right in the editor—so clients and marketers never have to open GitHub to review a launch.
+- **GitCMS** groups multi-file content and site data changes into one branch-backed content task with inline comments, diff highlights, Cloudflare/Vercel/Netlify preview links, and build/SEO checks right in the editor—so clients and marketers never have to open GitHub to review a launch.
 
 ## Feature comparison
 
@@ -156,8 +156,8 @@ How Decap Turbo pricing scales across typical setups:
 Your Markdown and data files stay right where they are—switching takes **25 to 45 minutes**:
 
 1. **Review your `config.yml` (5–10 min).** Note your collections, file entries, media paths, and any custom widgets.
-2. **Connect your GitHub repo and run `npx create-gitcms@latest` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
-3. **Test one complex entry and preview (10 min).** Edit a post in a draft task, check the Cloudflare/Vercel preview, and verify the Git diff matches your existing format.
+2. **Connect your GitHub repo and run `npx gitcms@latest init` (5–10 min).** Generate `.gitcms/` config on a branch and verify detected collections and site data.
+3. **Test one complex entry and preview (10 min).** Edit a post in a draft task, check the Cloudflare/Vercel/Netlify preview, and verify the Git diff matches your existing format.
 4. **Invite editors and connect search data (10 min).** Add clients or teammates via Google sign-in and connect Google Search Console (or send the "Ask client" link).
 5. **Remove `/admin`, `config.yml`, and Git Gateway/OAuth last (5 min).** Delete the old admin route only after your team publishes live updates cleanly through GitCMS.
 

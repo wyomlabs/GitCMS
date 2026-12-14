@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>Search performance going up.</title>
+  <rect x="10" y="60" width="330" height="250" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="230" width="44" height="56" rx="6" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="100" y="200" width="44" height="86" rx="6" fill="#3CCFC1" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="160" y="160" width="44" height="126" rx="6" fill="#FF8FB4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="220" y="110" width="44" height="176" rx="6" fill="#6F8BFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36 200 L110 165 L170 130 L280 82" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 76 l28 4 l-10 26" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="380" cy="180" r="66" fill="#DCF986" fill-opacity="0.55" stroke="#141414" stroke-width="8"/>
+  <path d="M428 228 L470 270" stroke="#141414" stroke-width="18" stroke-linecap="round"/>
+</svg>

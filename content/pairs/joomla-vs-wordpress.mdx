@@ -1,0 +1,93 @@
+---
+title: 'Joomla vs WordPress (2027): Built-in Features or Plugins'
+description: 'Joomla vs WordPress: Joomla ships multilingual sites, user groups and workflows in core. WordPress has more plugins and a simpler admin. Both need hosting.'
+products:
+  - joomla
+  - wordpress
+cta: 'If your site is moving to code, an editor your clients can use, review before publish, and AI agents that draft while a person confirms.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Joomla** if the site is multilingual or has several kinds of editors, and you want those features without choosing plugins. Pick **WordPress** if you want the simplest admin for a client, one review step and a plugin for everything else. Both are free GPL software, and both need PHP hosting and a database.
+
+Joomla vs WordPress compares two PHP CMSs that store content in a SQL database, run on a server you or a host maintain, and have user accounts for editors. Neither keeps content as files in your repository.
+
+The real difference is how much each puts in the box. Joomla's pitch is that languages, access control and workflows are part of the install. WordPress's pitch is a small core you extend.
+
+## Joomla vs WordPress at a glance
+
+We built GitCMS and added it as a third column for readers whose site is already code. The first two columns are the ones to compare.
+
+<FactsTable />
+
+## How Joomla and WordPress differ
+
+### Languages
+
+Joomla's own Joomla 4 page says it's "multilingual out of the box": you install languages, publish them, mark content with a language and link translations together with associations, which you can view side by side. WordPress's documentation says it doesn't support a multilingual site out of the box and points to community plugins.
+
+If the site has three languages and an editor who translates, this alone can decide it. On WordPress you pick a plugin and live with it.
+
+### Workflow and approval
+
+WordPress has the Pending status: contributors submit, editors publish. That is the whole built-in review, and anything more is a plugin or code.
+
+Joomla's Workflow component defines stages and transitions on top of the usual published, unpublished, archived and trashed states. A transition can set an item as featured, send a notification and be limited to a user group. Workflows are switched on in the Articles options, under Integration, and the guide doesn't say they are on by default. Joomla's Joomla 4 page introduces workflows; we didn't find a point release.
+
+### Users and permissions
+
+Joomla's guide lists nine default user groups, from Public and Registered through Author, Editor and Publisher to Manager, Administrator and Super Users. You can add groups, and set permissions globally, per component or per item. That's more granular than the contributor-and-editor split we could confirm for WordPress, and it's more to configure.
+
+### Scheduling
+
+Both schedule in core. A WordPress post takes the Future status. A Joomla article has Start Publishing and Finish Publishing dates in its Publishing panel, so it can also expire, and the article's status must be Published for the dates to apply. Joomla's separate Scheduled Tasks feature, in 4.1, runs jobs like session cleanup; it isn't how you schedule an article.
+
+### Extensions and upkeep
+
+WordPress is the bigger ecosystem, and Google's Site Kit plugin shows Search Console data in the admin. Joomla says most of the thousands of extensions in its directory are also GPL. We didn't find a Search Console integration on Joomla's pages, so treat that as unconfirmed.
+
+Hosting is close to a tie. Joomla 6.2 needs PHP 8.3 at minimum (8.4 recommended) and runs on MySQL 8.0.13 or newer, MariaDB 10.4 or newer, or PostgreSQL 12 or newer. WordPress recommends PHP 8.3 or greater with MariaDB 10.11 or MySQL 8.4. Either way, someone applies updates: Joomla's homepage was announcing a 6.2.2 security release when we read it.
+
+### AI agents
+
+WordPress has an official MCP adapter on GitHub; abilities stay private until a developer opts them in. Joomla's roadmap lists building MCP servers under 6.x as in progress, and its community magazine describes a proof of concept to be built into core. We couldn't confirm a shipped core server, so on Joomla an agent route means something you assemble.
+
+## When Joomla is the better choice
+
+- **The site has several languages** and translations should be linked in core.
+- **You have many kinds of editors** and need custom user groups with per-component permissions.
+- **Content moves through stages** with notifications and group-restricted transitions.
+- **Articles must expire** on a set date as well as publish on one.
+- **You prefer PostgreSQL** as the database.
+
+## When WordPress is the better choice
+
+- **The client already knows the admin**, or the next developer will.
+- **Editing is simple**: writers submit, one editor publishes.
+- **You need a plugin** for a specific job and want the largest pool to choose from.
+- **You want Search Console data** inside the admin through Site Kit.
+- **An agent will edit content** through an official, documented MCP adapter.
+
+## Where GitCMS fits
+
+Neither is Git-based, and GitCMS doesn't replace either. If your Joomla or WordPress site works and the editors are comfortable, keep it: a rebuild costs more than a CMS fee, and Joomla's language and access control features are not trivial to re-create in code.
+
+GitCMS is for teams whose site is code, often rebuilt from a PHP CMS in Astro or Next.js, who want clients, marketers and AI agents to run it after launch. It edits files in your repository, with [review before publish](/docs/features/editorial-workflow/) and agents that draft while a person confirms publishing. Trade-offs: GitHub only, not open source, and paid per site after the Preview plan. See [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/) or [WordPress alternatives](/alternatives/wordpress/).
+
+## FAQ
+
+### Is Joomla harder than WordPress?
+
+Usually, because its core has more to configure: groups, workflows, languages. WordPress is quicker to start; Joomla asks more up front and puts more in core.
+
+### Does Joomla have multilingual support without plugins?
+
+Yes. Joomla's pages describe multilingual sites as built in, with installed languages, content languages and associations between translations.
+
+### Can I migrate from Joomla to WordPress?
+
+We couldn't confirm a documented path. WordPress's Import screen lists Blogger, LiveJournal, Movable Type and TypePad, RSS, Tumblr and WordPress, with no Joomla importer. Check the migration tools before you commit.
+
+### Do Joomla and WordPress both cost money?
+
+Both are free to download under GPL licences. You pay for hosting, a database and development, plus any paid extensions or plugins.

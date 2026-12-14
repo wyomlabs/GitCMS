@@ -1,0 +1,81 @@
+---
+title: 'CloudCannon vs Sveltia CMS (2027): Pay for Visual Editing?'
+description: 'CloudCannon sells on-page visual editing, builds and hosting in one paid plan. Sveltia CMS is a free MIT /admin editor you deploy yourself. When each one wins.'
+products:
+  - cloudcannon
+  - sveltia-cms
+cta: 'Your files stay in your repo with no /admin page or hosting bundle: clients edit, agents draft, and a person reviews before publish.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Sveltia CMS** if a fast form editor with live preview covers what your editors do, the site is multilingual, or the budget is zero. It's free under MIT. Pick **CloudCannon** if editors need to change pages by clicking on them, your repo is on Bitbucket, or you want one paid vendor for editing, builds and hosting.
+
+CloudCannon vs Sveltia CMS comes down to whether visual page editing and an all-in-one vendor are worth a monthly bill. The common ground is real: both commit content as plain files in your Git repository, both edit YAML and JSON data files, and both have a way to review changes before they merge. What differs is who runs things. With CloudCannon, the vendor runs the editor and can build and serve the site. With Sveltia, you deploy a static `/admin` page next to your site, and optionally a small Cloudflare Worker for extras.
+
+## CloudCannon vs Sveltia CMS at a glance
+
+GitCMS is ours; it's the third column because it's a hosted editor that leaves building and hosting to you.
+
+<FactsTable />
+
+## How CloudCannon and Sveltia CMS differ
+
+### Page-level editing or a two-pane form
+
+CloudCannon's Visual Editor renders your built site and lets editors change text, images and repeating sections where they appear. Your developer sets that up by adding editable regions to the templates, and CloudCannon builds the site to produce the preview.
+
+Sveltia gives editors form fields and a rich text editor in one pane and a live preview in the other. It's quick, and for posts, docs and product data it's all most teams use. For a marketing page assembled from blocks, editing on the page is the easier mental model, and it's the main thing CloudCannon's price buys.
+
+### Translation work
+
+Sveltia's localization edits locales side by side in one view, so a translator works through an entry without switching files. CloudCannon's facts list translation workflows on higher plans only. If the site is multilingual and the budget is tight, Sveltia is the stronger fit.
+
+### Signing in, and who runs it
+
+CloudCannon is a hosted app with its own user accounts. Editors don't need a Git account. Standard includes three users, with more at $10 each.
+
+Sveltia asks editors to sign in with an account on your Git host. Username sign-in and a comments panel come from Sveltia CMS Additions, a free service you deploy to your own Cloudflare Workers account. That's no bill, but it's one more thing your team maintains.
+
+### Git hosts
+
+CloudCannon supports GitHub, GitLab and Bitbucket, including GitHub Enterprise Server and self-hosted GitLab. Sveltia supports GitHub, GitLab, Gitea and Forgejo. Bitbucket means CloudCannon; Gitea or Forgejo means Sveltia.
+
+### Cost and hosting
+
+Sveltia CMS costs nothing; you pay for whatever already hosts your site. CloudCannon has no free plan, only a 21-day trial. Standard is $49 a month billed yearly ($55 monthly) and includes hosting with 110GB of bandwidth and unlimited sites. Branching workflows, where publishing opens a pull request for review, are on Team at $300 a month billed yearly. Sveltia's editorial workflow, with review before merge, is free.
+
+## When CloudCannon is the better choice
+
+- Clients or marketers edit **pages built from sections**, and they need to see the page while they change it.
+- Your repository is on **Bitbucket**, GitHub Enterprise Server or self-hosted GitLab.
+- You'd rather pay one vendor to **edit, build and host** than keep an `/admin` page, a Worker and a separate host running.
+
+## When Sveltia CMS is the better choice
+
+- The content is **posts, docs or data**, and a form with live preview is enough.
+- The site is **multilingual** and editors translate entry by entry.
+- You want **review before publish for free**, or your repo is on **Gitea or Forgejo**.
+
+## Where GitCMS fits
+
+GitCMS is for code sites that clients, marketers and AI agents keep running after launch. It's a hosted app, so you don't deploy an `/admin` page or a Worker, and it doesn't touch your hosting. It has a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+The trade-offs: it doesn't edit on the rendered page like CloudCannon, it only connects to GitHub today, it isn't open source, and it's a paid service per site after the Preview plan. If that still fits, see [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/) and [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/).
+
+## FAQ
+
+### Is Sveltia CMS really free?
+
+Yes. Sveltia CMS is MIT-licensed, and Sveltia CMS Additions runs on Cloudflare's free Workers plan in your own account. You still pay for hosting your site.
+
+### Does Sveltia CMS have visual editing like CloudCannon?
+
+Sveltia shows a live preview beside the editing form. Editing directly on the rendered page, inside editable regions, is a CloudCannon feature.
+
+### Does CloudCannon have a free plan?
+
+No. Standard and Team start with a 21-day trial, and Standard costs $49 a month billed yearly.
+
+### Can AI agents edit content in CloudCannon or Sveltia CMS?
+
+Neither has an MCP server that edits content. CloudCannon offers skills for coding agents, and Sveltia's MCP server searches its documentation. A coding agent can still edit the files in your repository directly.

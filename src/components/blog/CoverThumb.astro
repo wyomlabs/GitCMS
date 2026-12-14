@@ -1,0 +1,12 @@
+---
+// A post's cover on blog cards: the same image it shares as its OG image.
+import { coverPath } from '@/lib/blog-cover/variants'
+
+interface Props {
+  slug: string
+  loading?: 'lazy' | 'eager'
+  class?: string
+}
+const { slug, loading = 'lazy', class: className } = Astro.props
+---
+<img src={coverPath(slug)} alt="" width="1200" height="630" loading={loading} class:list={['aspect-[1200/630] w-full', className]} />

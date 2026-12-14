@@ -1,0 +1,15 @@
+---
+// The article under a comparison hero, on the page background. Prose keeps a
+// reading width; blocks marked `wide-block` (tables, paired cards), ranked
+// alternatives and Markdown tables use the whole column, and a lone image sits
+// in between. Markdown tables are styled in site.css (`.comparison-body`).
+import { prose } from '@/components/site/styles'
+import { cn } from '@/lib/utils'
+
+const body = cn(
+  prose,
+  'prose-h2:mt-24 prose-h2:text-[32px] prose-h2:leading-tight sm:prose-h2:text-[40px] prose-h3:mt-10',
+  '[&>*]:mx-auto [&>*]:max-w-[52rem] [&>.wide-block]:my-14 [&>.wide-block]:max-w-none [&>.alternative-pick]:my-5 [&>.alternative-pick]:max-w-none [&>p:has(>img:only-child)]:max-w-[60rem]',
+)
+---
+<div class:list={['comparison-body', body]}><slot /></div>

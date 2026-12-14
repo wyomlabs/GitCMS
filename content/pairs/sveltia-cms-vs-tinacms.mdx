@@ -1,0 +1,80 @@
+---
+title: 'Sveltia CMS vs TinaCMS (2027): Free and Static or Visual'
+description: 'Sveltia CMS is a free static /admin page with review and translations built in. TinaCMS edits on your live React or Astro page, through TinaCloud or a backend.'
+products:
+  - sveltia-cms
+  - tinacms
+cta: 'Files stay in Git, with no admin page or backend to wire in: a hosted editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Sveltia CMS** if you want everything free and self-run: a static `/admin` page, review before publish, side-by-side translation, and support for GitHub, GitLab, Gitea and Forgejo. Pick **TinaCMS** if your editors need to edit on the rendered page of a React or Astro site, and you'll run its backend or pay for TinaCloud to get that.
+
+Sveltia CMS vs TinaCMS is really a question about how much machinery you want behind your editor. Both are open source and both commit plain files to your repository. Sveltia is one script on one page. TinaCMS is a schema in your codebase, an indexed content backend, and editing hooks in your pages, which is what lets it show the real page while you type.
+
+## Sveltia CMS vs TinaCMS at a glance
+
+We make GitCMS and included it as the third column, for readers who want an editor that adds nothing to the site's code.
+
+<FactsTable />
+
+## How Sveltia CMS and TinaCMS differ
+
+### How much runs in production
+
+Sveltia CMS is a static `/admin` page you deploy with your site, configured with a `config.yml` in Decap's format. Editors sign in with their Git host account, and the browser commits through the host's API. If you want username sign-in or comments on entries, you deploy **Sveltia CMS Additions** to your own Cloudflare Workers account; it runs on Cloudflare's free Workers plan.
+
+TinaCMS keeps a content index between the editor and GitHub. On TinaCloud that's a hosted GraphQL endpoint with user accounts and the editorial workflow. Self-hosted, it's a serverless function you run with an auth provider, a database adapter and a Git provider, and Tina's FAQ notes that self-hosted setups lose Git-backed media, runtime branch switching and search.
+
+### Preview pane, or the real page
+
+Sveltia edits in two panes: fields on one side and a live preview of the entry on the other.
+
+TinaCMS's visual editing puts your rendered page beside the fields and updates it as you type. It's built for React pages (through the `useTina` hook) and for Astro (through `@tinacms/astro`, which Tina's guide says needs no React in your pages). You wire up each page or region you want editable. On Hugo and other generators, Tina has its form editor only, so the visual advantage disappears.
+
+### Review and translation
+
+Both have review before publish. Sveltia's editorial workflow is part of the free CMS. TinaCMS's opens a branch and a pull request for editors automatically, and it's on the Team plan and up: $24 per project per month billed yearly ($290 a year), or $29 month to month.
+
+For multilingual sites, Sveltia edits locales side by side in one view. TinaCMS's docs we checked don't document localized content either way, so test it before committing a multilingual site to it.
+
+### Git hosts
+
+Sveltia connects to GitHub, GitLab, Gitea and Forgejo. TinaCloud connects to GitHub (including GitHub Enterprise on-premise). Tina's self-hosted backend comes with a GitHub provider and leaves other hosts to a provider you write yourself.
+
+## When Sveltia CMS is the better choice
+
+- You want **no paid tier anywhere**: review before publish, username sign-in and comments are all free to run.
+- Your repository is on **GitLab, Gitea or Forgejo**.
+- The site is **multilingual**, or built with Hugo, Jekyll or Eleventy, where Tina's visual editing doesn't apply.
+- You're **leaving Decap CMS** and want to keep your existing `config.yml`.
+
+## When TinaCMS is the better choice
+
+- Your site is **React or Astro**, and editors need to see the finished page while they edit.
+- You want a **GraphQL API** with filtering and pagination over your content, generated from a TypeScript schema.
+- You'd rather **pay for a hosted backend** with user accounts than deploy and maintain a Worker for sign-in.
+
+## Where GitCMS fits
+
+Sveltia gives you a free editor that you host and keep updated. TinaCMS gives you visual editing that you wire into your pages and back with a service. If the people editing after launch are clients, marketers and AI agents, you may want neither job. GitCMS is a hosted app that adds nothing to your site's code, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms what goes live.
+
+It has real limits: it only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. Compare in detail: [GitCMS vs Sveltia CMS](/compare/gitcms-vs-sveltia-cms/) and [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
+
+## FAQ
+
+### Is Sveltia CMS a TinaCMS alternative?
+
+For a team that mainly needs a form editor with review, yes, and it's free. It isn't a replacement for TinaCMS's visual editing on the rendered page.
+
+### Which is cheaper, Sveltia CMS or TinaCMS?
+
+Sveltia CMS is free under MIT, and its Additions service runs on Cloudflare's free Workers plan. TinaCMS is free for 2 users on TinaCloud; its editorial workflow needs the Team plan at $290 a year per project, or you self-host the backend and pay for its hosting.
+
+### Can I move from TinaCMS to Sveltia CMS?
+
+Your content is already Markdown, MDX and JSON files in Git, so it stays put. You'd describe your collections again in a `config.yml` for Sveltia. Test MDX files before you switch: the Sveltia pages we checked don't document MDX components.
+
+### Do Sveltia CMS or TinaCMS have an MCP server for AI agents?
+
+Neither edits content over MCP. Sveltia's MCP server searches its documentation, and TinaCMS lists an MCP server as coming soon on its roadmap.

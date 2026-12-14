@@ -8,7 +8,7 @@ lastReviewed: '2026-12-10'
 order: 10
 ---
 
-**The short verdict:** pick **Drupal** if you run a large enterprise, government, or university web platform that needs granular multi-step moderation, complex relational content types, and enterprise multisite governance. Pick **GitCMS** if your content powers a marketing site, blog, or docs hub and you want queryable Git collections, review before publish, Cloudflare/Vercel previews, and built-in GSC/Bing SEO workflows—without PHP, databases, or major-version Drupal upgrade projects.
+**The short verdict:** pick **Drupal** if you run a large enterprise, government, or university web platform that needs granular multi-step moderation, complex relational content types, and enterprise multisite governance. Pick **GitCMS** if your content powers a marketing site, blog, or docs hub and you want queryable Git collections, review before publish, Cloudflare/Vercel/Netlify previews, and built-in GSC/Bing SEO workflows—without PHP, databases, or major-version Drupal upgrade projects.
 
 Drupal is a serious content management system. It runs government sites, universities, media organizations, and large enterprise web properties. It is open source, highly configurable, and battle-tested across two decades. In January 2026 it shipped Drupal CMS 2.0, with the Canvas visual page builder as the default editing experience and optional AI tools built in.
 
@@ -81,7 +81,7 @@ For content workflows, GitCMS has an **MCP app** plus reusable **AI Skills** (in
 
 Keeping a marketing or documentation site visible to Google, Bing, and AI answer engines requires weekly upkeep—not just one-off metatag modules.
 
-GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), teams get database-like organization without maintaining PHP or SQL.
+GitCMS connects **Google Search Console and Bing data** directly beside every page (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with filterable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (zero database), teams get database-like organization without maintaining PHP or SQL.
 
 ## Feature comparison
 
@@ -101,7 +101,7 @@ GitCMS connects **Google Search Console and Bing data** directly beside every pa
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Content moderation workflows and scheduler modules',
       note: 'Drupal moderation states are highly configurable',
     },
@@ -231,8 +231,8 @@ If your Drupal 10 site needs an upgrade project anyway, it's a natural moment to
 
 1. **Export content via JSON:API or Views Data Export (1–2 hours).** Export nodes, taxonomy terms, URL aliases, and media files from Drupal so a coding agent can turn them into clean Markdown/MDX files with frontmatter.
 2. **Rebuild templates in Astro or Next.js (3–8 hours).** Have Claude Code, Codex, or Cursor recreate your design in code—preserving every URL alias and generating redirect rules for any changed paths.
-3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx create-gitcms@latest`, verify collections and Reference fields, and enable review before publish.
-4. **Connect GSC and retire the Drupal server (15 minutes).** Link Google Search Console, verify Cloudflare/Vercel draft previews and redirects, then decommission your PHP/database stack.
+3. **Connect GitCMS (10 minutes).** Connect your GitHub repo, run `npx gitcms@latest init`, verify collections and Reference fields, and enable review before publish.
+4. **Connect GSC and retire the Drupal server (15 minutes).** Link Google Search Console, verify Cloudflare/Vercel/Netlify draft previews and redirects, then decommission your PHP/database stack.
 
 ## FAQ
 
@@ -246,7 +246,7 @@ For editorial management of website collections, yes. GitCMS displays your Astro
 
 ### Does GitCMS support scheduled publishing and editorial review?
 
-Yes. GitCMS includes review before publish (with approval enforced), inline comments, Content Calendar, timezone-aware scheduled publishing, and automatic Cloudflare/Vercel draft previews.
+Yes. GitCMS includes review before publish (with approval enforced), inline comments, Content Calendar, timezone-aware scheduled publishing, and automatic Cloudflare/Vercel/Netlify draft previews.
 
 ---
 

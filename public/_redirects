@@ -2,6 +2,17 @@
 /blog/git-based-cms-vs-db-based-cms /blog/content-is-just-code/ 301
 /blog/git-based-cms-vs-db-based-cms/ /blog/content-is-just-code/ 301
 
+# Docs merged into one page per job. The .md copies follow their pages.
+/docs/ai-mcp/chatgpt-setup /docs/ai-mcp/connect-an-agent/ 301
+/docs/ai-mcp/chatgpt-setup/ /docs/ai-mcp/connect-an-agent/ 301
+/docs/ai-mcp/chatgpt-setup.md /docs/ai-mcp/connect-an-agent.md 301
+/docs/ai-mcp/claude-setup /docs/ai-mcp/connect-an-agent/ 301
+/docs/ai-mcp/claude-setup/ /docs/ai-mcp/connect-an-agent/ 301
+/docs/ai-mcp/claude-setup.md /docs/ai-mcp/connect-an-agent.md 301
+/docs/ai-mcp/content-instructions /docs/ai-mcp/ai-skills/ 301
+/docs/ai-mcp/content-instructions/ /docs/ai-mcp/ai-skills/ 301
+/docs/ai-mcp/content-instructions.md /docs/ai-mcp/ai-skills.md 301
+
 # TanStack Start served /sitemap.xml; Astro's sitemap integration writes an index.
 /sitemap.xml /sitemap-index.xml 301
 # One sitemap per page type replaced the single sitemap-0.xml.

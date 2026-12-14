@@ -1,13 +1,16 @@
 {
   "title": "Features",
   "pages": [
+    "site-home",
+    "editorial-workflow",
+    "planning-and-scheduling",
+    "seo",
     "markdown-editor",
     "editor-compatibility",
     "collections",
     "field-reference",
     "site-data",
     "media-management",
-    "editorial-workflow",
     "access-control",
     "localization-i18n",
     "sitemaps-internal-links",

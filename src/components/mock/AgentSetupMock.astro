@@ -1,7 +1,7 @@
 ---
 // Agentic onboarding: the setup prompt is pasted into a coding agent, which
-// runs create-gitcms, commits `.gitcms`, and hands back the link that adds
-// the site in GitCMS. CLI lines mirror packages/create-gitcms output for a
+// runs `gitcms init`, commits `.gitcms`, and hands back the link that adds
+// the site in GitCMS. CLI lines mirror the gitcms CLI's init output (packages/cli) for a
 // single site at the repository root. The agent tabs only change the
 // terminal's chrome; the prompt is the same for every agent.
 import { GitCMSLogo } from '@/components/gitcms-logo'
@@ -14,10 +14,10 @@ const agents = [
   { key: 'codex', label: 'Codex', logo: '/ai-logos/openai-bw.svg', invert: true },
   { key: 'cursor', label: 'Cursor', logo: '/ai-logos/cursor.svg', invert: true },
   { key: 'opencode', label: 'OpenCode', logo: '/ai-logos/opencode.svg', invert: true },
-  { key: 'pi', label: 'Pi', logo: '/ai-logos/pi.svg', invert: true },
+  { key: 'pi', label: 'Pi', logo: '/ai-logos/pi.svg', invert: false },
 ] as const
 interface Props {
-  /** The framework id create-gitcms reports (gitcms-config's ssg list), or 'undetected'. */
+  /** The framework id `gitcms init` reports (gitcms-config's ssg list), or 'undetected'. */
   framework?: string
 }
 const { framework = 'astro' } = Astro.props
@@ -34,9 +34,10 @@ const dim = 'text-neutral-500'
     ))}
   </div>
 
-  <!-- Laid out at its desktop size and scaled down whole on narrow screens,
-       so the terminal reads the same on a phone as on a laptop. -->
-  <ScaleFrame width={492} height={480}>
+  <!-- Laid out at its desktop size and scaled to its column: down whole on
+       narrow screens, so the terminal reads the same on a phone, and up to
+       the column's edge on wide ones. -->
+  <ScaleFrame width={492} height={480} fill>
   <div data-seq="8" data-final="8" data-ms="1100" data-hold="8:2600" class="relative flex h-full flex-col overflow-hidden rounded-xl bg-[#121212] font-mono text-[11.5px] leading-[1.6] text-neutral-200">
     <div class="flex h-9 shrink-0 items-center gap-2 border-b border-white/10 px-3 text-[11px] text-neutral-400">
       <span class="flex gap-1.5"><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span></span>

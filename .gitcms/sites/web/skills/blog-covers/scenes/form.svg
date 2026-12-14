@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <title>A form that sends without a backend.</title>
+  <rect x="20" y="70" width="260" height="250" rx="18" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="100" width="208" height="40" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="156" width="208" height="40" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="46" y="212" width="208" height="40" rx="10" fill="#FFFFFF" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="266" width="128" height="38" rx="12" fill="#FFD24A" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 180 l150 -70 l-56 150 l-30 -52 z" fill="#3CCFC1" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M364 208 l86 -98" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 230 c-26 30 -16 60 14 80" fill="none" stroke="#141414" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round"/>
+  <rect x="320" y="250" width="130" height="86" rx="10" fill="#FF8FB4" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 256 l65 44 l65 -44" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

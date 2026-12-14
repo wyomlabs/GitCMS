@@ -59,7 +59,7 @@ GitCMS takes the opposite bet: **bring your own agent**. Coding agents you alrea
 
 Shipping a great-looking marketing site is only Day One. Keeping traffic coming from Google, Bing, and AI answer engines means updating pages every week based on real search performance.
 
-GitCMS brings **Google Search Console and Bing data** right into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with no collection or item caps), your site stays fast to edit and easy to grow.
+GitCMS brings **Google Search Console and Bing data** right into the editor (with one-link **"Ask client"** GSC onboarding), flags pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with no collection or item caps), your site stays fast to edit and easy to grow.
 
 ## Feature comparison
 
@@ -89,7 +89,7 @@ GitCMS brings **Google Search Console and Bing data** right into the editor (wit
     },
     {
       category: 'Review, previews & scheduling',
-      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews',
       competitor: 'Staging and branches with previews on Pro ($30/mo)',
     },
     {
@@ -174,7 +174,7 @@ If your team never wants to touch code or review a pull request, Framer is a gre
 1. **Export CMS data and capture visual references (30 minutes).** Export Framer CMS collections as CSV/JSON via plugin and save desktop/mobile screenshots of each template.
 2. **Rebuild in code with a coding agent (2–5 hours).** Give Claude Code, Codex, or Cursor the screenshots and copy to build an Astro or Next.js site in Git—matching every URL and adding redirects where needed.
 3. **Move editable copy into content collections (30 minutes).** Convert exported CSV/JSON into Markdown/MDX files and use the [make a site client-editable prompt](/prompts/make-site-client-editable/) for site-wide data.
-4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx gitcms@latest init`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
 
 ## FAQ
 

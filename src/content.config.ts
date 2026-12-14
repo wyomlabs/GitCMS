@@ -1,5 +1,8 @@
 import { glob } from 'astro/loaders'
-import { defineCollection, z } from 'astro:content'
+import { defineCollection, reference, z } from 'astro:content'
+import { coverLogoProblem, hueNames } from './lib/blog-cover/palette'
+import { coverSceneNames } from './lib/blog-cover/scene-library'
+import { factKeys, productCategories } from './lib/product-facts'
 
 const dateSchema = z.preprocess(
   (value) => value instanceof Date ? value.toISOString().split('T')[0] : value,
@@ -18,7 +21,20 @@ const blog = defineCollection({
     category: z.enum(blogCategories),
     authors: z.array(z.string()),
     tags: z.array(z.string()).optional(),
-    cover: z.string().optional(),
+    // Blog cover: a short hook (not the title; *stars* mark the subject word),
+    // up to three logos on stickers, its color, and the scene drawn beside it.
+    cover: z.object({
+      hook: z.string().optional(),
+      logos: z.array(z.object({ src: z.string().superRefine((path, context) => { const problem = coverLogoProblem(path); if (problem) context.addIssue({ code: 'custom', message: problem }) }) })).max(3, 'A cover shows at most 3 logos.').optional(),
+      hue: z.enum(hueNames).optional(),
+      scene: z.string().refine((name) => coverSceneNames().includes(name), (name) => ({ message: `No cover scene "${name}". Scenes: ${coverSceneNames().join(', ')}` })).optional(),
+    }).optional(),
+    cta: z.object({
+      title: z.string(),
+      description: z.string(),
+      label: z.string().optional(),
+      href: z.string().optional(),
+    }).optional(),
     draft: z.boolean().optional(),
   }),
 })
@@ -58,6 +74,37 @@ const alternatives = defineCollection({
     cta: z.string().optional(),
     lastReviewed: dateSchema,
     order: z.number().int().optional(),
+  }),
+})
+
+// One entry per product that comparison tables show, GitCMS included. Facts
+// are checked against the product's own docs and pricing; `checked` dates
+// them and `sources` says where. Tables render every row in `factRows`.
+const factSchema = z.object({ value: z.string().min(1), note: z.string().optional() })
+
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './content/products' }),
+  schema: z.object({
+    name: z.string(),
+    logo: z.string().superRefine((path, context) => { const problem = coverLogoProblem(path, 'Product logo'); if (problem) context.addIssue({ code: 'custom', message: problem }) }),
+    category: z.enum(productCategories),
+    summary: z.string(),
+    checked: dateSchema,
+    sources: z.array(z.object({ url: z.string().url() })).min(1),
+    facts: z.object(Object.fromEntries(factKeys.map((key) => [key, factSchema])) as Record<(typeof factKeys)[number], typeof factSchema>),
+  }),
+})
+
+// Head-to-head pages for two other products, at `/compare/<a>-vs-<b>/`, with
+// GitCMS as a third table column. The file name must be `<a>-vs-<b>`.
+const pairs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './content/pairs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    products: z.array(reference('products')).length(2),
+    cta: z.string().optional(),
+    lastReviewed: dateSchema,
   }),
 })
 
@@ -152,6 +199,8 @@ export const collections = {
   changelog,
   comparisons,
   alternatives,
+  products,
+  pairs,
   glossary,
   prompts,
   tools,

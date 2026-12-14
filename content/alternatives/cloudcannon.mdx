@@ -39,14 +39,14 @@ CloudCannon describes itself as visual editing "on the stack AI already knows," 
 
 A disclosure first: I build GitCMS, so treat the ranking as an informed opinion. Every option here keeps your content as files in Git. The ranking rewards what decides whether a CloudCannon replacement works for client sites:
 
-1. **Clients edit without Git accounts.** Editors shouldn't need a GitHub login.
+1. **Edit without Git accounts.** Editors shouldn't need a GitHub login.
 2. **Review before publish.** Client edits and AI drafts should be able to wait for approval, without a plan jump.
 3. **Your hosting stays yours.** The CMS works with the host and pipeline you already have.
 4. **It works with agents.** Content agents can draft, and coding agents can change the site.
 
 Facts and prices were checked on December 10, 2026. Check each vendor's site before you commit.
 
-| | Clients edit without Git accounts | Review before publish | Keeps your hosting | Agents |
+| | Edit without Git accounts | Review before publish | Keeps your hosting | Agents |
 |---|---|---|---|---|
 | **1. GitCMS** | ✓ Google sign-in | ✓ Built in + scheduled publishing | ✓ Builds and hosts nothing | ✓ Governed MCP + AI Skills |
 | **2. TinaCMS** | ✓ Invited editors | Team plan ($29/project/mo) and up | ✓ Tina code in your app | MCP & AI Assist coming soon |
@@ -61,13 +61,13 @@ Facts and prices were checked on December 10, 2026. Check each vendor's site bef
 
 GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-It's the opposite trade from CloudCannon. GitCMS doesn't build or host anything—your existing Vercel, Netlify, or Cloudflare deployment keeps running, and GitCMS pulls Cloudflare and Vercel draft previews automatically. Editors get a document-style editor with visual Fumadocs/Starlight/Docusaurus components, Google Search Console (with one-link "Ask client" onboarding) and Bing data beside every entry, a content calendar, scheduled publishing, and grouped review before publish without jumping to a $350/mo plan.
+It's the opposite trade from CloudCannon. GitCMS doesn't build or host anything—your existing Vercel, Netlify, or Cloudflare deployment keeps running, and GitCMS pulls Cloudflare, Vercel and Netlify draft previews automatically. Editors get a document-style editor with visual Fumadocs/Starlight/Docusaurus components, Google Search Console (with one-link "Ask client" onboarding) and Bing data beside every entry, a content calendar, scheduled publishing, and grouped review before publish without jumping to a $350/mo plan.
 
-![The GitCMS content board: ideas, drafts, reviews, and published changes for a site](/images/docs/screenshots/content-board-1280.webp)
+![The GitCMS content board: ideas, drafts, reviews, and published changes for a site](/images/docs/screenshots/content-tasks-board-1280.webp)
 
 <Strengths>
 
-- No second build pipeline: keeps your existing host with automatic Cloudflare and Vercel draft previews.
+- No second build pipeline: keeps your existing host with automatic Cloudflare, Vercel and Netlify draft previews.
 - Review before publish, content calendar, and timezone-aware scheduled publishing without a jump to a $350/mo plan.
 - Search Console & Bing data beside every page, broken-link checks, safe renames, and Google sign-in for clients.
 - Hosted MCP and 11 starter AI Skills let ChatGPT, Claude, and other agents draft inside reviewable tasks while a person publishes.
@@ -88,7 +88,7 @@ It's the opposite trade from CloudCannon. GitCMS doesn't build or host anything�
 
 <AlternativePick rank={2} name="TinaCMS" logo="/logos/tina.svg" bestFor="Next.js sites where click-to-edit on the live page is non-negotiable" pricing="Free for 2 users; Team $29 per project per month; Business $299 per project per month" compareHref="/compare/gitcms-vs-tinacms/">
 
-TinaCMS is Apache-2.0 open source with a hosted backend, TinaCloud. Its contextual editing is documented through the `useTina` React hook, and it works with the host you already use.
+TinaCMS is Apache-2.0 open source with a hosted backend, TinaCloud. Its live editing is documented for React pages (the `useTina` hook) and for Astro pages (Tina's Astro integration), and it works with the host you already use.
 
 <Strengths>
 
@@ -221,7 +221,7 @@ CloudCannon commits content to your repository, so your Markdown and data files 
 2. **Decide what to do with visual editing markup.** Editable Regions are CloudCannon-specific and can go once nobody uses them. Bookshop is an MIT-licensed component workflow, so if your pages are built from Bookshop components, you can keep them as part of your site rather than rewriting them.
 3. **Use `cloudcannon.config.yml` as your checklist.** Its collections and inputs describe the fields each content type needs, and its data files map to what your new CMS should expose as site data.
 
-To move to GitCMS, connect the repository and run `npx create-gitcms@latest`, or ask Claude Code, Codex, or Cursor to run it. The CLI scans the repository, infers collections and content paths, and writes them to `.gitcms/`. Compare the result with your CloudCannon config, then invite editors. The [quick start](/docs/getting-started/quick-start/) walks through it, and the [site data docs](/docs/features/site-data/) cover menus, footers, and other data files. If the site came from a coding agent, [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the wider field.
+To move to GitCMS, connect the repository and run `npx gitcms@latest init`, or ask Claude Code, Codex, or Cursor to run it. The CLI scans the repository, infers collections and content paths, and writes them to `.gitcms/`. Compare the result with your CloudCannon config, then invite editors. The [quick start](/docs/getting-started/quick-start/) walks through it, and the [site data docs](/docs/features/site-data/) cover menus, footers, and other data files. If the site came from a coding agent, [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the wider field.
 
 ## FAQ
 

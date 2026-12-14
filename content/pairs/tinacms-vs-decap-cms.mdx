@@ -1,0 +1,84 @@
+---
+title: 'TinaCMS vs Decap CMS (2027): Visual Editing or No Backend'
+description: 'TinaCMS edits beside your live React or Astro page and needs TinaCloud or its own backend. Decap CMS is a free, static /admin page for five Git hosts.'
+products:
+  - tinacms
+  - decap-cms
+cta: 'Same files in Git, without wiring an editor into your site: a hosted editor for clients, review before publish, and agents that draft.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **TinaCMS** if your site renders with React or Astro and your editors need to watch the real page change as they type. Pick **Decap CMS** if you want a free, static `/admin` page with no backend to run, if your repository is on GitLab, Bitbucket, Azure DevOps or Gitea, or if you want review before publish without paying for it.
+
+TinaCMS vs Decap CMS looks like a close call because both are open source and both save Markdown and data files back to your repository. Underneath they're built differently. Decap is a single-page app you drop into your site that talks straight to your Git host's API. TinaCMS is a schema, a GraphQL data layer and a hosted or self-run backend, wired into your pages so the editor can drive them.
+
+## TinaCMS vs Decap CMS at a glance
+
+GitCMS is ours, so we put it in the table as a third column: it's the option for teams that want neither an `/admin` page nor a CMS package in the codebase.
+
+<FactsTable />
+
+## How TinaCMS and Decap CMS differ
+
+### A static page, or a backend
+
+Decap CMS is a static `/admin` page and a `config.yml`. It ships with your site, editors sign in with their Git host account, and saves go straight to the repository through that host's API. Nothing else runs in production.
+
+TinaCMS needs a backend in production. TinaCloud provides a hosted GraphQL endpoint, the Git connection, user accounts and the editorial workflow, and keeps an index of your content in sync with GitHub. You can self-host instead, as a Node.js serverless function with an auth provider, a database adapter and a Git provider. Tina's FAQ says self-hosted setups don't get Git-backed media, runtime branch switching or search.
+
+That backend is what buys Tina its query API and visual editing. It's also one more service in your stack.
+
+### What the editor sees
+
+Decap shows a form with a rich text widget and a preview pane beside it. The pane renders your entry through preview templates, which are React components you register, so it shows your site only as closely as you rebuild it there.
+
+TinaCMS shows your actual page. With visual editing, the page sits beside the form and updates as you type, and editors click an element to jump to its field. It works on React pages through the `useTina` hook, and on Astro through Tina's `@tinacms/astro` integration, which needs no React in your pages. Each page you want editable has to be wired up. On Hugo and other generators, Tina gives you its form editor only.
+
+### Git hosts
+
+Decap CMS connects to GitHub, GitLab, Bitbucket, Azure DevOps and Gitea. TinaCloud connects to GitHub, including GitHub Enterprise on-premise installations. Tina's self-hosted backend ships a GitHub provider and lets you write your own. If your repository isn't on GitHub, Decap is the one that works out of the box.
+
+### Review before publish, and what it costs
+
+Both have an editorial workflow, and the price is where they part.
+
+- **Decap** turns it on with one line in `config.yml`: entries move through draft, in review and ready before they merge. It's part of the free, MIT-licensed CMS.
+- **TinaCMS** puts editor changes on a new branch and opens a pull request automatically, with protected branches to keep editors off production. That's on the Team plan and up: $24 per project per month billed yearly ($290 a year), or $29 month to month. The free plan covers 2 users without it.
+
+For editors without Git accounts, Decap sells **Decap Turbo**, a hosted sign-in layer with a one-seat free tier and paid plans from €6.90 a month. TinaCloud includes user accounts on every plan.
+
+## When TinaCMS is the better choice
+
+- Your site is **React or Astro**, and editors are clients or marketers who need to see the page, not a form, before they trust a change.
+- You want a **typed GraphQL API** over your content for filtering and pagination in your own code.
+- You're on **GitHub** and happy to pay for the Team plan to get branches and pull requests opened for editors.
+
+## When Decap CMS is the better choice
+
+- Your repository is on **GitLab, Bitbucket, Azure DevOps or Gitea**.
+- You want **no backend at all**: a static page you deploy with the site and never think about.
+- You need **review before publish for free**, or your generator is Hugo, Jekyll or Eleventy, where Tina's visual editing doesn't apply.
+
+## Where GitCMS fits
+
+Decap asks you to host an `/admin` page and maintain its config. TinaCMS asks you to wire a schema, a backend and visual editing into your site. Both are reasonable when a developer stays on the project. GitCMS is for when the people running the site after launch are clients, marketers and AI agents: a hosted app that adds nothing to your site's code, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms publishing.
+
+The trade-offs: GitCMS only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. See [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/) and [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/).
+
+## FAQ
+
+### Is TinaCMS free?
+
+The CMS is open source under Apache-2.0, and TinaCloud's free plan covers 2 users. The editorial workflow starts on the Team plan, $290 a year per project. Self-hosting the backend is free in licence terms, but you pay for the hosting and database it runs on.
+
+### Does Decap CMS have visual editing like TinaCMS?
+
+Decap has a live preview pane beside the form, rendered by templates you write. It doesn't edit on your real page the way TinaCMS visual editing does.
+
+### Can I use TinaCMS without GitHub?
+
+TinaCloud connects to GitHub only. Self-hosted TinaCMS ships a GitHub provider, and its docs say you can write your own Git provider for another host.
+
+### Can AI agents edit content in TinaCMS or Decap CMS?
+
+Not through the CMS yet. TinaCMS lists an MCP server as coming soon on its roadmap, and Decap's is on the Turbo roadmap. A coding agent can still edit the files in your repository directly.

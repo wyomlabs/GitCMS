@@ -63,7 +63,7 @@ GitCMS assumes agents already **build the site in code** and keep working on it.
 
 Webflow added AI-driven SEO and AEO site audits powered by workspace AI credits, which is a welcome step for teams staying on Webflow.
 
-GitCMS pairs your actual **Google Search Console and Bing performance data** directly with every page in the editor (with one-link **"Ask client"** GSC onboarding so clients connect without a seat), highlights pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and performs **safe page renames** that automatically rewrite internal links and create redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with zero CMS item caps), it gives custom-coded sites a repeatable weekly growth engine.
+GitCMS pairs your actual **Google Search Console and Bing performance data** directly with every page in the editor (with one-link **"Ask client"** GSC onboarding so clients connect without a seat), highlights pages that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and performs **safe page renames** that automatically rewrite internal links and create redirects. Combined with queryable, sortable, full-text-searchable collections and Reference fields on top of Astro/Git (with zero CMS item caps), it gives custom-coded sites a repeatable weekly growth engine.
 
 ## Feature comparison
 
@@ -94,7 +94,7 @@ GitCMS pairs your actual **Google Search Console and Bing performance data** dir
     },
     {
       category: 'Review, previews & scheduling',
-      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel previews',
+      gitcms: 'Review before publish (approval enforced), Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews',
       competitor: 'Scheduled CMS publishing on Premium ($25/mo); publishing governance on Team ($2,500/mo)',
     },
     {
@@ -188,7 +188,7 @@ GitCMS is better when the site is **already code**, or when you'd rather it be.
 1. **Export code and CMS collections (30 minutes).** Export your static HTML/CSS from Webflow as a visual reference and export every CMS collection as CSV.
 2. **Rebuild in code with a coding agent (3–6 hours).** Give Claude Code, Codex, or Cursor the exported reference and live screenshots to build an Astro or Next.js project—preserving every URL and adding redirects for moved paths.
 3. **Convert CSVs to Markdown collections (30 minutes).** Turn each CMS collection into Markdown/MDX files with frontmatter and move editable page copy out of components with the [make a site client-editable prompt](/prompts/make-site-client-editable/).
-4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx create-gitcms@latest`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
+4. **Connect GitCMS and hand off (15 minutes).** Connect the repo, run `npx gitcms@latest init`, send the one-link "Ask client" GSC invite, enable review before publish, and invite editors via Google sign-in.
 
 ## FAQ
 

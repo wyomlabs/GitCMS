@@ -4,9 +4,10 @@
 // scrolls. Each menu opens a full-width panel on hover or keyboard focus:
 // two link columns and a highlight card. On small screens the links collapse
 // into a native <details> menu, so no menu script is needed.
-import { ArrowRight, ChevronDown, ChevronRight, Menu, Newspaper, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
-import { badge } from '@/components/site/styles'
+import { badge, frame } from '@/components/site/styles'
+import { coverArtPath } from '@/lib/blog-cover/variants'
 import { getPublishedPosts } from '@/lib/content'
 import { formatDate } from '@/lib/format-date'
 import { loginUrl } from '@/lib/start-login'
@@ -19,13 +20,13 @@ type Menu = { label: string; columns: ReadonlyArray<{ title: string; links: Read
 const menus: ReadonlyArray<Menu> = [
   { label: 'Product', columns: [{ title: 'Features', links: FEATURE_LINKS }, { title: 'Works with', links: PLATFORM_LINKS }], highlight: 'search' },
   { label: 'Use cases', columns: [{ title: 'By team', links: USE_CASE_LINKS }], highlight: 'founder' },
-  { label: 'Resources', columns: [{ title: 'Learn', links: LEARN_LINKS }, { title: 'Updates', links: UPDATE_LINKS }], highlight: 'latest-post' },
+  { label: 'Resources', columns: [{ title: 'Learn', links: LEARN_LINKS }, { title: 'Tools & updates', links: UPDATE_LINKS }], highlight: 'latest-post' },
 ]
 const link = 'transition-colors hover:text-neutral-950'
 const columnTitle = 'px-3 text-[13px] text-neutral-500'
 ---
-<!-- Inset 4px inside the homepage hero card on each side: the 1200px column, minus its 1px border, the hero's 12px gutter and a 4px margin. -->
-<header class="pointer-events-none fixed inset-x-0 top-2 z-40 mx-auto max-w-[1200px] px-[17px]">
+<!-- Inset 4px inside the homepage hero card on each side: the page column (`frame`), minus its 1px border, the hero's 12px gutter and a 4px margin. -->
+<header class:list={[frame, 'pointer-events-none fixed inset-x-0 top-2 z-40 px-[17px]']}>
   <div data-nav class="pointer-events-auto relative flex h-[57px] items-center gap-8 rounded-xl border border-transparent px-5 transition-[background-color,border-color] duration-200 data-[scrolled=true]:border-neutral-200 data-[scrolled=true]:bg-white sm:px-7">
     <a href="/" class="flex items-center gap-2">
       <GitCMSLogo className="size-8" />
@@ -90,13 +91,12 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
               )}
               {menu.highlight === 'latest-post' && latestPost && (
                 <a href={`/blog/${latestPost.id.replace(/\.mdx?$/, '')}/`} class="group/card flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-[#f4f4f4]">
-                  {latestPost.data.cover
-                    ? <img src={latestPost.data.cover} alt="" loading="lazy" class="aspect-[1.9/1] w-full border-b border-neutral-200 object-cover" />
-                    : <span class="m-6 mb-0 grid size-10 place-items-center rounded-lg border border-neutral-200 bg-white text-neutral-700"><Newspaper className="size-[18px]" strokeWidth={1.75} /></span>}
-                  <div class="p-6">
+                  <img src={coverArtPath(latestPost.id.replace(/\.mdx?$/, ''))} alt="" width="600" height="280" loading="lazy" class="aspect-[600/280] w-full border-b border-neutral-200 object-cover" />
+                  <!-- Art cropped and text kept to two lines so the card is no taller than the link columns (the menu matches Use cases' height). -->
+                  <div class="px-5 py-4">
                     <div class="text-[12px] text-[#898989]">Latest post · <time datetime={latestPost.data.date}>{formatDate(latestPost.data.date)}</time></div>
-                    <div class="mt-1.5 line-clamp-3 text-[17px] font-semibold leading-snug tracking-tight text-neutral-900">{latestPost.data.title}</div>
-                    <span class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900">Read the post <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>
+                    <div class="mt-1 line-clamp-2 text-[17px] font-semibold leading-snug tracking-tight text-neutral-900">{latestPost.data.title}</div>
+                    <span class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900">Read the post <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>
                   </div>
                 </a>
               )}
@@ -104,6 +104,7 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
           </div>
         </div>
       ))}
+      <a href="/blog/" class={link}>Blog</a>
       <a href="/docs/" class={link}>Docs</a>
       <a href="/pricing/" class={link}>Pricing</a>
     </nav>
@@ -126,6 +127,7 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
             ))}
           </div>
           <div class="mt-6 flex gap-6 border-t border-neutral-100 pt-4 text-[15px] font-medium text-neutral-900">
+            <a href="/blog/">Blog</a>
             <a href="/docs/">Docs</a>
             <a href="/pricing/">Pricing</a>
           </div>

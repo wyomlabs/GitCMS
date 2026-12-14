@@ -1,10 +1,12 @@
 ---
-// An agent working through the GitCMS MCP server. The prompt is typed into
-// the composer and sent with the cursor; Claude then runs its tool calls one
-// after another (each spins, then checks), streams its reply, and hands the
-// change to a person for review instead of publishing. The take ends on a
-// click on Open review, which the product tour follows into the review.
-import { ArrowUp, Check, LoaderCircle, Plus } from 'lucide-react'
+// An agent working through the GitCMS MCP server, the way Claude shows it.
+// The prompt is typed and sent; Claude runs the real GitCMS tools (`bash` to
+// find the pages, `gitcms task new`, `open_site`, `edit`, `gitcms task
+// submit`), each row spinning, then checked. `open_site` opens the GitCMS
+// editor beside the chat as an MCP App, and every `edit` lands in it as a
+// highlighted change. The take ends on a click on Open review, which the
+// product tour follows into the review.
+import { ArrowUp, Check, ChevronDown, ExternalLink, LoaderCircle, Plus, Tag, Clock, X } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 
@@ -20,58 +22,116 @@ const {
   agent = { name: 'Claude', logo: '/ai-logos/claude-orange.svg', model: 'Opus 5.5', accent: '#d97757' },
 } = Astro.props
 
-const tools = [
-  { name: 'search_entries', detail: '“pricing” in Pages, Services · 6 entries' },
-  { name: 'update_entry', detail: 'pages/pricing.mdx · 3 fields' },
-  { name: 'update_entry', detail: 'services/*.mdx · 5 entries' },
-  { name: 'submit_for_review', detail: 'Content task #57' },
-] as const
 // Step the message is sent; everything in the thread follows it. Tool calls
 // run one per step, so `data-ms` is the pace of the agent's work.
 const sent = 3
-const reply = 'I drafted the changes on 6 pages. Nothing is live yet; Jess can review them in GitCMS.'
+const task = '/sites/acme-roofing/tasks/57-q4-pricing-update'
+const tools = [
+  { name: 'bash', detail: 'grep -rl "$219" /sites/acme-roofing/content', result: '6 files' },
+  { name: 'gitcms', detail: 'task new /sites/acme-roofing "Q4 pricing update"', result: '#57' },
+  { name: 'open_site', detail: 'acme-roofing.com', result: 'Opened' },
+  { name: 'edit', detail: `${task}/content/pages/pricing.mdx`, result: '2 fields' },
+  { name: 'edit', detail: `${task}/content/services/*.mdx`, result: '5 entries' },
+  { name: 'gitcms', detail: `task submit ${task}`, result: 'In review' },
+] as const
+const at = (index: number) => sent + 1 + index
+// The app opens with `open_site`; the two edits and the submit land in it.
+const openAt = at(2)
+const priceAt = at(3)
+const serviceAt = at(4)
+const submitAt = at(5)
+const replyAt = at(6)
+const finalStep = replyAt + 1
+const reply = 'Drafted on 6 pages in task #57. Nothing is live yet; Jess can review it in GitCMS.'
+const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
 ---
-<div data-seq={sent + 6} data-final={sent + 6} data-ms="550" data-hold={`${sent - 1}:850 ${sent}:600 ${sent + 6}:2000`} class:list={['relative flex h-full flex-col bg-[#faf9f5] text-[12.5px] text-neutral-800', className]}>
-  <div class="flex-1 space-y-3 overflow-hidden px-5 py-4">
-    <div class="ml-auto w-fit max-w-[78%] rounded-2xl bg-[#f0eee6] px-3.5 py-2 leading-snug" data-at={sent}>{prompt}</div>
-    <div class="space-y-1.5" data-at={sent + 1} data-fx="fade">
-      <div class="flex items-center gap-1.5 text-[11.5px] text-neutral-500">
-        <img src={agent.logo} alt="" class="size-3.5" /> Working in GitCMS · acme-roofing.com
+<div data-seq={finalStep} data-final={finalStep} data-ms="650" data-hold={`${sent - 1}:700 ${sent}:500 ${openAt}:900 ${finalStep}:2200`} class:list={['relative flex h-full bg-[#faf9f5] text-[12.5px] text-neutral-800', className]}>
+  <!-- The chat. -->
+  <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex-1 space-y-2 overflow-hidden px-5 py-3.5">
+      <div class="ml-auto w-fit max-w-[82%] rounded-2xl bg-[#f0eee6] px-3.5 py-2 leading-snug" data-at={sent}>{prompt}</div>
+      <div class="space-y-1">
+        {tools.map((tool, index) => (
+          <div class="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-2.5 py-1" data-at={at(index)}>
+            <GitCMSLogo className="size-3.5 shrink-0" />
+            <code class="shrink-0 text-[11px] font-semibold text-neutral-900">{tool.name}</code>
+            <code class="min-w-0 truncate text-[10.5px] text-neutral-500">{tool.detail}</code>
+            <LoaderCircle className="rd-spin ml-auto size-3.5 shrink-0 text-neutral-400" data-at={at(index)} data-until={at(index) + 1} data-fx="collapse" />
+            <span class="ml-auto flex shrink-0 items-center gap-1 text-[10.5px] text-neutral-500" data-at={at(index) + 1} data-fx="collapse">{tool.result} <Check className="size-3.5 text-emerald-600" /></span>
+          </div>
+        ))}
       </div>
-      {tools.map((tool, index) => (
-        <div class="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5" data-at={sent + 1 + index}>
-          <GitCMSLogo className="size-3.5 shrink-0" />
-          <code class="text-[11px] font-medium text-neutral-900">{tool.name}</code>
-          <span class="truncate text-[11px] text-neutral-500">{tool.detail}</span>
-          <LoaderCircle className="rd-spin ml-auto size-3.5 shrink-0 text-neutral-400" data-at={sent + 1 + index} data-until={sent + 2 + index} data-fx="collapse" />
-          <Check className="ml-auto size-3.5 shrink-0 text-emerald-600" data-at={sent + 2 + index} data-fx="collapse" />
-        </div>
-      ))}
-    </div>
-    <div class="leading-snug" data-type data-at={sent + 5} data-fx="fade" data-speed="9" data-text={reply}></div>
-    <div class="rounded-xl border border-neutral-200 bg-white p-3" data-at={sent + 6}>
-      <div class="flex items-center gap-2">
-        <span class="rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700">#57 · In review</span>
+      <div class="leading-snug" data-type data-at={replyAt} data-fx="fade" data-speed="9" data-text={reply}></div>
+      <div class="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2" data-at={finalStep}>
+        <span class="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700"><span class="size-1.5 rounded-full bg-violet-500"></span>#57</span>
         <span class="text-[11.5px] font-medium text-neutral-900">Q4 pricing update</span>
+        <span class="text-[11px] text-neutral-500">· 6 pages</span>
+        <span data-cursor-at={finalStep} class="ml-auto rounded-md bg-neutral-900 px-2 py-1 text-[11px] font-medium text-white">Open review</span>
       </div>
-      <div class="mt-2 flex items-center justify-between text-[11px] text-neutral-500">
-        <span>6 entries · 14 fields changed</span>
-        <span data-cursor-at={sent + 6} class="rounded-md bg-neutral-900 px-2 py-1 font-medium text-white">Open review</span>
+    </div>
+    <!-- Composer: the prompt is typed here, then sent. -->
+    <div class="m-3 mt-0 rounded-2xl border border-neutral-200 bg-white px-3 py-2" data-cursor-at="0">
+      <div class="min-h-[2.6em] text-[12.5px] leading-snug text-neutral-800">
+        <span class="text-neutral-400" data-at="0" data-until="1" data-fx="collapse">How can I help you today?</span>
+        <span data-type data-at="1" data-until={sent} data-fx="collapse" data-speed="7" data-text={prompt}></span>
+        <span class="text-neutral-400" data-at={sent} data-fx="collapse">Reply to {agent.name}…</span>
+      </div>
+      <div class="mt-2 flex items-center gap-2 text-neutral-400">
+        <Plus className="size-3.5" />
+        <span class="inline-flex items-center gap-1 rounded-md border border-neutral-200 px-1.5 py-0.5 text-[10.5px] text-neutral-600"><GitCMSLogo className="size-3" /> GitCMS</span>
+        <span class="ml-auto text-[10.5px]">{agent.model}</span>
+        <span data-at="1" data-until={sent} data-fx="enable" data-cursor-at={sent - 1} class="grid size-6 place-items-center rounded-full text-white" style={`background-color: ${agent.accent ?? '#171717'}`}><ArrowUp className="size-3.5" /></span>
       </div>
     </div>
   </div>
-  <!-- Composer: the prompt is typed here, then sent. -->
-  <div class="m-3 mt-0 rounded-2xl border border-neutral-200 bg-white px-3 py-2" data-cursor-at="0">
-    <div class="min-h-[2.6em] text-[12.5px] leading-snug text-neutral-800">
-      <span class="text-neutral-400" data-at="0" data-until="1" data-fx="collapse">How can I help you today?</span>
-      <span data-type data-at="1" data-until={sent} data-fx="collapse" data-speed="16" data-text={prompt}></span>
-      <span class="text-neutral-400" data-at={sent} data-fx="collapse">Reply to {agent.name}…</span>
-    </div>
-    <div class="mt-2 flex items-center gap-2 text-neutral-400">
-      <Plus className="size-3.5" />
-      <span class="inline-flex items-center gap-1 rounded-md border border-neutral-200 px-1.5 py-0.5 text-[10.5px] text-neutral-600"><GitCMSLogo className="size-3" /> GitCMS</span>
-      <span class="ml-auto text-[10.5px]">{agent.model}</span>
-      <span data-at="1" data-until={sent} data-fx="enable" data-cursor-at={sent - 1} class="grid size-6 place-items-center rounded-full text-white" style={`background-color: ${agent.accent ?? '#171717'}`}><ArrowUp className="size-3.5" /></span>
+
+  <!-- The GitCMS editor as an MCP App, docked beside the chat. It slides open
+       when `open_site` runs, and each edit shows up in it as it lands. -->
+  <!-- Inline transition: the Sequencer's `state` rule sets its own transition list, which would drop width. -->
+  <div class="w-0 shrink-0 overflow-hidden [&.on]:w-[470px]" style="transition: width 0.5s cubic-bezier(0.19, 1, 0.22, 1)" data-at={openAt} data-fx="state">
+    <div class="flex h-full w-[470px] flex-col border-l border-neutral-200 bg-white">
+      <div class="flex h-10 shrink-0 items-center gap-2 border-b border-black/[0.07] px-3 text-[11.5px]">
+        <GitCMSLogo className="size-4" />
+        <span class="font-medium text-neutral-900">GitCMS</span>
+        <span class="text-neutral-400">acme-roofing.com</span>
+        <span class="ml-auto inline-flex items-center gap-1 text-[10.5px] text-neutral-500">Open in GitCMS <ExternalLink className="size-3" /></span>
+        <X className="size-3.5 text-neutral-400" />
+      </div>
+      <div class="flex h-9 shrink-0 items-center gap-1.5 border-b border-black/[0.07] px-4 text-[11px] text-neutral-500">
+        <span>Pages</span><span class="text-neutral-300">›</span><span class="text-neutral-900">Pricing</span>
+        <!-- The task chip: a draft while Claude edits, In review once it submits. -->
+        <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700">
+          <span class="size-1.5 rounded-full bg-violet-500"></span>#57
+          <span data-at={openAt} data-until={submitAt + 1} data-fx="collapse">· Draft</span>
+          <span data-at={submitAt + 1} data-fx="collapse">· In review</span>
+          <ChevronDown className="size-3" />
+        </span>
+      </div>
+      <div class="flex-1 overflow-hidden px-5 py-4">
+        <h3 class="font-logo text-[24px] leading-tight tracking-tight text-neutral-900">Pricing</h3>
+        <dl class="mt-3 grid grid-cols-[118px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
+          <dt class="flex items-center gap-1.5 text-neutral-500"><Tag className="size-3.5" /> Starting price</dt>
+          <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">
+            <span data-at="0" data-until={priceAt + 1} data-fx="collapse">$219</span>
+            <span class={changed} data-at={priceAt + 1} data-fx="collapse">$249</span>
+          </dd>
+          <dt class="flex items-center gap-1.5 text-neutral-500"><Clock className="size-3.5" /> Emergency service</dt>
+          <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">
+            <span data-at="0" data-until={priceAt + 1} data-fx="collapse">Weekdays, 8am to 6pm</span>
+            <span class={changed} data-at={priceAt + 1} data-fx="collapse">24/7, holidays included</span>
+          </dd>
+        </dl>
+        <div class="mt-4 border-t border-black/[0.07] pt-3 font-logo text-[13px] leading-relaxed text-neutral-700">
+          <p class="font-sans text-[12.5px] font-semibold text-neutral-900">What a repair costs</p>
+          <p class="mt-1">Every repair starts with a free inspection and a written quote.
+            <span class={changed} data-at={serviceAt + 1} data-fx="fade">Storm damage? Crews answer 24/7, across Austin.</span>
+          </p>
+        </div>
+        <div class="mt-4 flex w-fit items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-2.5 py-1.5 text-[10.5px] text-neutral-500 shadow-[0_1px_2px_rgb(0_0_0/0.04)]" data-at={serviceAt + 1}>
+          <Check className="size-3 text-emerald-600" />
+          <span>Saved to task #57 · 6 pages changed</span>
+        </div>
+      </div>
     </div>
   </div>
   <Cursor />

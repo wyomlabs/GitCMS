@@ -78,7 +78,7 @@ GitCMS has an **MCP app** for ChatGPT, Claude, and other MCP clients—paired wi
 
 A company blog only pays off if posts keep attracting readers from search engines and AI answer engines months after launch. Ghost gives you post metadata and publication analytics, but search performance still lives outside the editor.
 
-GitCMS connects **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages and Vercel draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, full-text-searchable collections and a Content Calendar with scheduled publishing, keeping your blog and docs fresh becomes a simple weekly routine.
+GitCMS connects **Google Search Console and Bing data** directly beside every post and page (with one-link **"Ask client"** GSC onboarding), flags posts that are *near page one* or *losing clicks*, runs automated **SEO and broken-link checks** alongside **Cloudflare Pages, Vercel and Netlify draft previews**, and handles **safe page renames** with automatic internal-link rewriting and redirects. Combined with queryable, full-text-searchable collections and a Content Calendar with scheduled publishing, keeping your blog and docs fresh becomes a simple weekly routine.
 
 ## Feature comparison
 
@@ -98,7 +98,7 @@ GitCMS connects **Google Search Console and Bing data** directly beside every po
     },
     {
       category: 'Drafts, previews & scheduling',
-      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel previews (approval enforced)',
+      gitcms: 'Content tasks, Content Calendar, scheduled publishing, Cloudflare/Vercel/Netlify previews (approval enforced)',
       competitor: 'Draft, scheduled, and published states; contributors draft, editors publish',
     },
     {
@@ -225,7 +225,7 @@ GitCMS covers all of it in one admin: a visual editor, reviews in the editor, Go
 
 1. **Export your Ghost JSON (15 minutes).** In Ghost Admin, go to Settings → Import/Export and download your JSON export along with your `content/images` folder.
 2. **Convert posts to Markdown (30–60 minutes).** Hand the JSON export to a coding agent to generate one Markdown/MDX file per post with frontmatter (title, date, slug, tags, excerpt, feature image) matching your Astro or Next.js blog collection.
-3. **Preserve URLs and connect GitCMS (15 minutes).** Match every existing post URL (or add redirects), connect your repo to GitCMS, and run `npx create-gitcms@latest`.
+3. **Preserve URLs and connect GitCMS (15 minutes).** Match every existing post URL (or add redirects), connect your repo to GitCMS, and run `npx gitcms@latest init`.
 4. **Connect GSC and invite writers (10 minutes).** Link Google Search Console, enable review before publish and Content Calendar scheduling, and invite writers via Google sign-in.
 
 ## FAQ

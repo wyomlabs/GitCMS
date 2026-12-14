@@ -1,0 +1,61 @@
+---
+title: 'Start a Next.js site marketing can edit'
+description: 'Have a coding agent build a new Next.js site with its words in MDX and JSON files, so marketing can change them without touching a component.'
+category: handoff
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 4
+lastReviewed: '2026-12-13'
+---
+
+## The prompt
+
+```text
+Build a new Next.js site (App Router, TypeScript) in this repository for
+[COMPANY AND WHAT IT SELLS].
+Pages: [HOME, PRICING, CUSTOMERS, BLOG, CHANGELOG].
+People outside engineering will edit this site after launch, so keep content
+and code apart from the first commit.
+
+Content
+- Put long-form content in MDX under content/, one folder for each type:
+  content/blog, content/customers, content/changelog.
+- Put everything short and structured in JSON under src/data/: navigation,
+  footer, pricing, FAQs, and the headline and buttons of each marketing page.
+- Write one small loader per content type in src/lib/ with a TypeScript type for
+  its frontmatter. Throw an error that names the file when a field is missing.
+- Never hardcode copy in .tsx files. Headlines, button labels, prices and alt
+  text all come from a content or data file.
+- Use field names a non-developer understands (teamPrice, not tier2Amount).
+- Keep MDX components few and simple, with plain string, number and boolean
+  props. Avoid props that take objects or JSX.
+
+Build
+- Render every content page at build time with generateStaticParams.
+- Set each page's title and description in generateMetadata from its file.
+- Add app/sitemap.ts covering every public page, using [https://DOMAIN].
+- Write real draft copy for every page. Mark any fact you need from me with TODO
+  instead of inventing it.
+
+When you're done
+- Run next build and fix every error.
+- Search the .tsx files for leftover copy and move what you find.
+- List each content folder and data file, and what marketing can change in it.
+```
+
+## What it does
+
+A Next.js site built by an agent usually has its copy inside components, because nothing in the framework says otherwise. This prompt draws the line at the start: articles in `content/`, short structured copy in `src/data/`, and components that only lay it out. Simple props matter too, because a component with plain props can be edited as a form.
+
+## Before you run it
+
+- Replace the parts in square brackets. Describe the company and its customers in a few sentences, not one.
+- If you already use Content Collections, Velite or Fumadocs, name it, and the agent will use that instead of writing loaders.
+
+## After you run it
+
+Open two or three data files and check that the field names would make sense to someone in marketing. Then [set up GitCMS](/prompts/set-up-gitcms/), and the content folders and data files open as collections and forms.
+
+Already have the site? Use [make a site client-editable](/prompts/make-site-client-editable/) to move existing copy out of components.

@@ -1,0 +1,51 @@
+---
+title: Planning and scheduling
+description: Plan content tasks on a calendar with target dates, and schedule a reviewed task to publish at an exact time in GitCMS.
+---
+GitCMS has two kinds of dates, and they do different things:
+
+- A **planned date** is a target. It puts a task on the calendar and triggers nothing.
+- A **scheduled publish** is a commitment. A task in Review publishes on its own at the time you pick.
+
+Both need a site set to **Review first** (see [publishing modes](/docs/getting-started/configuration/#publishing-modes)).
+
+## Plan work on the calendar
+
+Open **Content tasks** and switch from **Board** to **Calendar**. Tasks with a date sit on their day; published ones show where they went live. Tasks without a date wait in the **Unplanned** tray on the right.
+
+![The gitcms.dev content calendar for December: published tasks on their days and the next week's ideas, drafts, and a review planned from Dec 14 to Dec 18](/images/docs/screenshots/content-tasks-calendar.webp)
+
+To plan a task:
+
+- Drag it from **Unplanned** onto a day, or from one day to another.
+- Or open the task and choose **Plan for…** under its title.
+
+Switch between **Month** and **Week**, and use the same **Collection**, **Author**, and **Planned date** filters as the board. A planned date works for ideas, drafts, and reviews alike. The site's [Home](/docs/features/site-home/) shows the next seven days, and flags planned tasks that are overdue.
+
+## Schedule a publish
+
+A task can publish at a time you choose:
+
+- From a draft, open the arrow beside **Submit for review** and choose **Submit and schedule…**. The task goes to review and this version publishes on its own.
+- From a task in Review, choose **Schedule…** under its title, or open the arrow beside **Publish**.
+
+Pick a date, a time, and a time zone. The date starts at the task's planned date when it has one. GitCMS publishes exactly the version you scheduled.
+
+When the task adds new entries with a date field, **Update “Date” to …** sets that field to the publish day, so a post doesn't go live showing the day it was drafted.
+
+![The Schedule dialog for task #116, starting on its planned date of Dec 14, with quick times, the time zone, and the option to update the Date field in new entries](/images/docs/screenshots/schedule-publish.webp)
+
+Until then, the task offers **Change time…**, **Publish now**, and **Unschedule**.
+
+### What keeps a schedule safe
+
+- Scheduling needs permission to publish (Publisher, Admin, or Owner; see [roles](/docs/features/access-control/)).
+- On sites that require approval, a scheduled task publishes only if it was approved before the time. An agent can never skip an approval.
+- If someone saves a change after scheduling, the schedule shows **Paused**. One click schedules it again, with the new version.
+- If a publish can't go through, GitCMS retries, then shows **Didn't publish**. Home lists it under **Needs attention** and the sidebar counts it on **Content tasks**.
+
+GitCMS doesn't send email alerts for schedules yet.
+
+## Agents and dates
+
+Connected agents can set or clear a planned date, so you can ask one to draft and plan the month's posts. People review, schedule, and publish them.

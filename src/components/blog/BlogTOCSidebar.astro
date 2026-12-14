@@ -1,0 +1,295 @@
+---
+import { ArrowRight, Check, Facebook, Link2, Linkedin } from 'lucide-react'
+import { GitCMSLogo } from '@/components/gitcms-logo'
+import { loginUrl } from '@/lib/start-login'
+
+export type TOCItem = {
+  title: string
+  url: string
+  depth: number
+}
+
+export type BlogSidebarCta = {
+  title: string
+  description: string
+  label?: string
+  href?: string
+}
+
+interface Props {
+  toc: Array<TOCItem>
+  shareTitle: string
+  cta?: BlogSidebarCta
+}
+
+const { toc, shareTitle, cta } = Astro.props
+
+type TOCSection = {
+  item: TOCItem
+  id: string
+  children: Array<TOCItem & { id: string }>
+}
+
+const sections: Array<TOCSection> = []
+for (const item of toc) {
+  const id = item.url.slice(1)
+  if (item.depth === 3 && sections.length > 0) {
+    sections[sections.length - 1].children.push({ ...item, id })
+  } else {
+    sections.push({ item, id, children: [] })
+  }
+}
+
+const sidebarCta = {
+  title: cta?.title ?? 'Edit your site in Git',
+  description:
+    cta?.description ??
+    'A visual CMS for clients, writers, and AI agents — right on top of your repo.',
+  label: cta?.label ?? 'Connect your repo',
+  href: cta?.href ?? loginUrl('/'),
+}
+
+const iconButton =
+  'flex size-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-200/60 hover:text-neutral-800'
+---
+
+{toc.length > 0 && (
+  <div
+    class="sticky top-24 flex max-h-[calc(100vh-11rem)] flex-col"
+    data-blog-toc
+    data-share-title={shareTitle}
+  >
+    <p class="mb-3 shrink-0 text-xs font-medium uppercase tracking-wider text-neutral-500">
+      On this page
+    </p>
+
+    <div data-toc-scroll class="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+      <nav aria-label="On this page" class="flex flex-col border-l border-neutral-200 pb-4">
+        {sections.map((section, sectionIndex) => (
+          <div data-toc-section={section.id}>
+            <a
+              href={section.item.url}
+              data-toc-link={section.id}
+              data-active={sectionIndex === 0 ? 'true' : 'false'}
+              class="block -ml-px border-l-2 border-transparent py-1.5 pl-3.5 text-[13.5px] leading-snug text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-800 data-[active=true]:border-neutral-900 data-[active=true]:font-medium data-[active=true]:text-neutral-900"
+            >
+              {section.item.title}
+            </a>
+            {section.children.length > 0 && (
+              <div data-toc-children class="hidden flex-col">
+                {section.children.map((child) => (
+                  <a
+                    href={child.url}
+                    data-toc-link={child.id}
+                    data-active="false"
+                    class="block -ml-px border-l-2 border-transparent py-1.5 pl-6 text-[13px] leading-snug text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-800 data-[active=true]:border-neutral-900 data-[active=true]:font-medium data-[active=true]:text-neutral-900"
+                  >
+                    {child.title}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <div class="mt-4 shrink-0 rounded-xl border border-neutral-200 bg-white p-4">
+      <div class="flex items-center gap-2">
+        <GitCMSLogo className="size-4 shrink-0" />
+        <p class="text-[13.5px] font-semibold text-neutral-900">{sidebarCta.title}</p>
+      </div>
+      <p class="mt-1.5 text-[12.5px] leading-relaxed text-neutral-600">{sidebarCta.description}</p>
+      <a
+        href={sidebarCta.href}
+        class="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-neutral-800"
+      >
+        {sidebarCta.label}
+        <ArrowRight className="size-3.5" />
+      </a>
+    </div>
+
+    <div class="mt-4 shrink-0 flex items-center justify-between border-t border-neutral-200 pt-3">
+      <p class="text-[11px] font-medium uppercase tracking-wider text-neutral-500">
+        Share
+      </p>
+      <div class="flex items-center gap-0.5">
+        <button type="button" aria-label="Share on X" data-share="x" class={iconButton}>
+          <svg viewBox="0 0 24 24" class="size-3.5 fill-current" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg>
+        </button>
+        <button type="button" aria-label="Share on LinkedIn" data-share="linkedin" class={iconButton}>
+          <Linkedin className="size-3.5" />
+        </button>
+        <button type="button" aria-label="Share on Facebook" data-share="facebook" class={iconButton}>
+          <Facebook className="size-3.5" />
+        </button>
+        <button type="button" aria-label="Copy link" data-share="copy" class={iconButton}>
+          <span data-copy-icon="idle"><Link2 className="size-3.5" /></span>
+          <span data-copy-icon="done" class="hidden"><Check className="size-3.5 text-green-600" /></span>
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-blog-toc]')) {
+    const scrollEl = root.querySelector<HTMLElement>('[data-toc-scroll]')
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'))
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-toc-section]'))
+    const shareTitle = root.dataset.shareTitle ?? document.title
+
+    if (scrollEl && links.length > 0) {
+      const headingEntries = links
+        .map((link) => {
+          const id = link.dataset.tocLink ?? ''
+          const heading = document.getElementById(id)
+          return heading ? { id, link, heading } : null
+        })
+        .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+
+      const updateFade = () => {
+        const top = scrollEl.scrollTop > 4
+        const bottom = scrollEl.scrollTop + scrollEl.clientHeight < scrollEl.scrollHeight - 4
+        const mask =
+          top && bottom
+            ? 'linear-gradient(to bottom, transparent, black 20px, black calc(100% - 28px), transparent)'
+            : top
+              ? 'linear-gradient(to bottom, transparent, black 20px, black)'
+              : bottom
+                ? 'linear-gradient(to bottom, black, black calc(100% - 28px), transparent)'
+                : ''
+        scrollEl.style.maskImage = mask
+        scrollEl.style.webkitMaskImage = mask
+      }
+
+      let currentActiveId = ''
+      const setActive = (activeId: string) => {
+        if (!activeId || activeId === currentActiveId) return
+        currentActiveId = activeId
+
+        let activeLink: HTMLAnchorElement | null = null
+        for (const link of links) {
+          const isActive = link.dataset.tocLink === activeId
+          link.dataset.active = isActive ? 'true' : 'false'
+          if (isActive) activeLink = link
+        }
+
+        for (const section of sections) {
+          const children = section.querySelector<HTMLElement>('[data-toc-children]')
+          if (!children) continue
+          const isSectionActive =
+            section.dataset.tocSection === activeId ||
+            Boolean(section.querySelector(`[data-toc-link="${CSS.escape(activeId)}"]`))
+          children.classList.toggle('hidden', !isSectionActive)
+          children.classList.toggle('flex', isSectionActive)
+        }
+
+        if (activeLink) {
+          const containerRect = scrollEl.getBoundingClientRect()
+          const linkRect = activeLink.getBoundingClientRect()
+          if (linkRect.top < containerRect.top + 24 || linkRect.bottom > containerRect.bottom - 28) {
+            const offset = linkRect.top - containerRect.top + scrollEl.scrollTop - scrollEl.clientHeight / 3
+            scrollEl.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' })
+          }
+        }
+
+        updateFade()
+      }
+
+      const TRIGGER_TOP = 224
+      let clickedId = ''
+      let clickLockUntil = 0
+
+      const syncFromScroll = () => {
+        if (headingEntries.length === 0) return
+        if (clickedId && performance.now() < clickLockUntil) {
+          setActive(clickedId)
+          return
+        }
+        clickedId = ''
+        let activeId = headingEntries[0].id
+        for (const entry of headingEntries) {
+          if (entry.heading.getBoundingClientRect().top <= TRIGGER_TOP) {
+            activeId = entry.id
+          } else {
+            break
+          }
+        }
+        setActive(activeId)
+      }
+
+      for (const link of links) {
+        link.addEventListener('click', () => {
+          const id = link.dataset.tocLink ?? ''
+          if (!id) return
+          clickedId = id
+          clickLockUntil = performance.now() + 600
+          setActive(id)
+        })
+      }
+
+      let raf = 0
+      const onWindowScroll = () => {
+        if (raf) return
+        raf = requestAnimationFrame(() => {
+          raf = 0
+          syncFromScroll()
+        })
+      }
+
+      window.addEventListener('scroll', onWindowScroll, { passive: true })
+      window.addEventListener('resize', updateFade, { passive: true })
+      scrollEl.addEventListener('scroll', updateFade, { passive: true })
+      syncFromScroll()
+      updateFade()
+    }
+
+    const cleanUrl = () => {
+      const url = new URL(window.location.href)
+      url.hash = ''
+      return url.toString()
+    }
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-share]')) {
+      button.addEventListener('click', () => {
+        const type = button.dataset.share
+        const url = cleanUrl()
+        if (type === 'x') {
+          window.open(
+            `https://x.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(url)}`,
+            '_blank',
+            'noopener,noreferrer',
+          )
+        } else if (type === 'linkedin') {
+          window.open(
+            `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+            '_blank',
+            'noopener,noreferrer',
+          )
+        } else if (type === 'facebook') {
+          window.open(
+            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+            '_blank',
+            'noopener,noreferrer',
+          )
+        } else if (type === 'copy') {
+          navigator.clipboard.writeText(url).then(() => {
+            const idle = button.querySelector('[data-copy-icon="idle"]')
+            const done = button.querySelector('[data-copy-icon="done"]')
+            idle?.classList.add('hidden')
+            done?.classList.remove('hidden')
+            button.setAttribute('aria-label', 'Copied')
+            window.setTimeout(() => {
+              idle?.classList.remove('hidden')
+              done?.classList.add('hidden')
+              button.setAttribute('aria-label', 'Copy link')
+            }, 2000)
+          })
+        }
+      })
+    }
+  }
+</script>

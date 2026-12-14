@@ -2,7 +2,7 @@
 
 GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
-That sentence is the canonical definition (`src/data/positioning.json`, re-exported by `src/lib/positioning.ts`). Reuse it verbatim when a page needs to say what GitCMS is. Answer engines quote whichever description they find, so paraphrases dilute it.
+That sentence is the canonical definition (`src/data/positioning.json`, re-exported by `src/lib/positioning.ts`). Reuse it verbatim in `positioning.json`, structured data (JSON-LD), `llms.txt`, the footer, and the homepage or about page. Do not paste it verbatim into blog intros or comparison posts—explain GitCMS naturally in the reader's context instead.
 
 We believe:
 - AI made websites easy to build. It didn't make them easy to run, or to grow. Building is Day One; GitCMS owns Day Two.
@@ -21,8 +21,8 @@ Every page can pick its own angle, but these stay fixed:
 - **Definition:** the sentence above.
 - **Category:** the agent-first CMS for custom-coded and AI-built websites. Don't say "control plane": nobody searches for it and non-engineers don't know it.
 - **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. The headline is "Your agent built the site. Now your team can run and grow it."
-- **The loop.** One sequence carries every page: search data says what to work on → it gets a day on the calendar → a person or an agent drafts it → someone reviews it → it publishes. Tell it for one person, one team, or every client an agency runs.
-- **Four pillars.** File every feature under one:
+- **The loop (product & landing pages).** On marketing, audience, and feature pages, tell the full sequence: search data says what to work on → it gets a day on the calendar → a person or an agent drafts it → someone reviews it → it publishes. Do not force all four steps into conviction posts or head-to-head comparisons where the reader only asked one question.
+- **Four pillars (product & feature pages).** File every feature under one:
   - **Search data decides what's next** — Google Search Console and Bing beside each page, opportunities turned into planned work.
   - **People edit** — clients and marketers change the site without Git or an IDE.
   - **Agents propose** — ChatGPT, Claude, and other MCP agents draft through structured access.
@@ -30,10 +30,12 @@ Every page can pick its own angle, but these stay fixed:
 - **Proof points:** no migration, no content database, works with the user's framework and hosting, content stays theirs if they leave.
 - **Pricing:** monthly plans, per site: Solo, Team and Agency, one for each audience. Read prices from `src/lib/pricing-plans.ts`; never hardcode them in content. The no-cost plan is called Preview: don't call it Free, and don't say "free until you save". Say what the price covers (a hosted service that runs every day) and that cancelling leaves the site and its content untouched. Never describe GitCMS as a license or a one-time purchase.
 - **Claims we don't make:** rankings or traffic; tracking which AI assistants cite a page; agents scheduling or publishing (they draft and plan, people schedule and publish); Google and Bing figures added together.
-- **Links:** name competitors, but never link to them; don't send them free backlinks or traffic. Link out only to neutral sources that back a claim (data, research, specs).
+- **Links:** name competitors, but don't link to their homepages or marketing pages, and use no affiliate links; don't send them free backlinks or traffic. To back a fact about a competitor, cite the page it came from (their docs, pricing page or changelog) with `rel="nofollow"`: comparison tables do this from each product entry's `sources`. Link out freely to neutral sources that back a claim (data, research, specs). How comparisons are made is public at `/how-we-compare/` (`content/pages/how-we-compare.mdx`); change that page when the method changes.
 - **Publishing modes:** sites can use review before publish or direct publish. Don't promise that changes always wait for review; say "with review before publish" when the claim depends on it.
 
-Avoid as headlines: "Notion-like", "markdown CMS", "content agents", "lifetime deal", "Git-based CMS", "growth platform". "A better WordPress" works as a hook on agency and WordPress pages ("the WordPress admin your clients miss"), never as the definition. Our audience searches by problem and by the tool they built with, not by CMS architecture.
+**Brand vs. search language.** Separate how we position the brand from the terms buyers actually type into Google:
+- **Avoid in brand heroes, footers, and conviction headlines:** "Notion-like", "content agents", "lifetime deal", "growth platform", "control plane". "A better WordPress" works as a hook on agency and WordPress pages ("the WordPress admin your clients miss"), never as the definition.
+- **Allowed and encouraged in SEO `<title>` tags, H1s, and commercial pages:** "Git-based CMS", "Git CMS", "GitHub CMS", "Markdown CMS", "Static site CMS", "SEO CMS", "AI CMS", "AI-native CMS", and framework/tool terms ("CMS for Astro", "CMS for Next.js", "CMS for Claude Code", "CMS for Lovable"). Capture demand in the terms buyers search, then reframe to the agent-first build/run/grow story on the page.
 
 ## Audience
 
@@ -117,7 +119,10 @@ Rules for SEO posts:
 - Internal link to at least 2 other pages (docs, features, related posts) where it genuinely helps.
 - External link to 1-2 authoritative sources when citing data.
 - Prefer depth over breadth. One well-covered topic beats a shallow overview.
-- Use question-based H2s where they match "People Also Ask" queries.
+- Use question-based H2s where they match "People Also Ask" queries—only when they fit the page's core intent (do not bolt unrelated AEO/AI-search sections onto a focused buyer guide just to chase zero-click impressions).
+- **Protect converting snippets on refreshes:** Check GSC clicks and CTR before changing a live `<title>` or meta description. Never replace a converting human hook (like "An honest comparison...") with a dry feature checklist.
+- **Year and date hygiene:** Only add a year (e.g., "in 2027") to time-sensitive roundups and comparisons when the entry's `date`/`lastmod` is updated to match; keep tutorials, docs, and evergreen guides undated.
+- **Keep comparisons balanced:** Give GitCMS roughly the same space and scrutiny as competitors, and avoid stacking multiple rows of a recommendation table with GitCMS.
 
 Quality bar: Does this answer the search query better than the current top 3 results?
 
@@ -146,8 +151,7 @@ Rules for guides:
 
 ## Formatting
 
-- Prefer long-form (1500-3000 words) for conviction and pillar posts.
-- Guides and how-tos: as long as they need to be.
+- Write every post as long as it needs to be to make the point or answer the query completely—never pad to hit a word count.
 - Comparison posts: include a summary table when comparing 3+ options.
 - Use frontmatter fields consistently: title, description, date, authors, tags.
 

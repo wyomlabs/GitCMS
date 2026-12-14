@@ -1,0 +1,92 @@
+---
+title: 'Pages CMS vs TinaCMS (2027): No Code Changes or Live Editing'
+description: 'Pages CMS is a hosted editor that needs one config file and has an MCP server. TinaCMS wires visual editing into your pages and adds review on paid plans.'
+products:
+  - pages-cms
+  - tinacms
+cta: 'A hosted editor that leaves your code alone, with review before publish, scheduled publishing, and agents that draft for a person to confirm.'
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick **Pages CMS** if you want editors working this afternoon without touching your site's code: one `.pages.yml` file, a hosted app, editors invited by email, and an MCP server for AI agents. Pick **TinaCMS** if your site is React or Astro and editors need to see the real page change as they type, or if you need branches and pull requests for review.
+
+Pages CMS vs TinaCMS comes down to where the CMS lives. Both edit Markdown and data files in a GitHub repository, both are open source, and both have a hosted tier. Pages CMS sits entirely outside your site and reads one config file. TinaCMS goes inside it: a TypeScript schema, a build step, and hooks in your pages that make visual editing possible.
+
+## Pages CMS vs TinaCMS at a glance
+
+GitCMS is our product; we added it as a third column because it takes the outside-your-code route too, with review before publish and search data.
+
+<FactsTable />
+
+## How Pages CMS and TinaCMS differ
+
+### Outside your code, or inside it
+
+Pages CMS needs a `.pages.yml` in your repository that describes what can be edited. Its docs say any static site generator works if it reads files. You sign in to the hosted app with GitHub, or self-host it under MIT, though Pro features are hosted only.
+
+TinaCMS needs more setup and gives more back. You define collections in `tina/config.ts`, build the admin with your site, and in production connect to TinaCloud or a self-hosted backend that indexes your content and serves it over GraphQL. For visual editing, you also wire each page or region to Tina's editor.
+
+### Forms, or the page itself
+
+Pages CMS is a form editor with rich text. Its docs don't describe a preview of your page.
+
+TinaCMS's visual editing shows your rendered page beside the fields and updates it live: on React pages through the `useTina` hook, and on Astro through `@tinacms/astro`, which needs no React in your pages. On Hugo and other generators, TinaCMS is a form editor too, and the main reason to accept its setup goes away.
+
+MDX is a related split. Pages CMS's rich text saves Markdown or HTML, not MDX components. TinaCMS edits MDX components you define as templates in its schema.
+
+### Review before publish
+
+Pages CMS saves commit directly. Pro adds branch permissions and custom roles, but no approval step.
+
+TinaCMS has an editorial workflow: editors save to a new branch, TinaCMS opens a pull request automatically, and protected branches keep editors off production. It's on the Team plan and up.
+
+### AI agents
+
+Pages CMS has a hosted MCP server today, with 19 tools that let Claude, ChatGPT or Cursor read entries, create and update posts and upload images. Writes become commits on the selected branch as soon as they succeed; its docs suggest asking the agent to show you a draft in the conversation before it saves.
+
+TinaCMS lists an MCP server as coming soon on its roadmap. Until then, an agent works on the files in your repository like any other code change.
+
+### Price
+
+The paid tiers cost almost the same, per project:
+
+- **Pages CMS Pro:** $24 a month billed yearly ($288 a year), or $29 month to month. The free plan includes basic collaborators and a monthly API and MCP allowance.
+- **TinaCMS Team:** $24 a month billed yearly ($290 a year), or $29 month to month, with 3 users included and up to 10. The free plan covers 2 users.
+
+What you get for the money differs: Pages CMS Pro buys roles and permissions; TinaCMS Team buys the editorial workflow.
+
+## When Pages CMS is the better choice
+
+- You want **no changes to your site's code**, and your generator just reads files from the repo.
+- Editors need to start **from an email invite**, filling in forms rather than learning a new tool.
+- You want **AI agents editing through MCP now**, and you're fine with their saves committing directly.
+
+## When TinaCMS is the better choice
+
+- Your site is **React or Astro**, and editors judge changes by how the page looks.
+- You need **review before publish** with branches and pull requests, not just branch permissions.
+- Your content uses **MDX components** that editors should insert and edit.
+
+## Where GitCMS fits
+
+Pages CMS shows that an editor can live outside your code. It doesn't have review before publish, and its agents commit straight away. TinaCMS has review, but only once you've wired it into your site and moved to a paid plan. GitCMS is a hosted app for clients, marketers and AI agents that adds nothing to your site's code, with a document-style editor, [review before publish](/docs/features/editorial-workflow/), scheduled publishing, Search Console data beside each page, and an MCP server where agents draft and a person confirms what goes live.
+
+The trade-offs: it only connects to GitHub today, it isn't open source, and it's a paid service per site once you leave the Preview plan. More in [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/) and [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
+
+## FAQ
+
+### Is Pages CMS easier than TinaCMS?
+
+For setup, yes: Pages CMS needs one config file and no code changes, while TinaCMS needs a schema, a build step and a backend, plus per-page wiring for visual editing. TinaCMS gives back live editing on React and Astro pages.
+
+### Do Pages CMS and TinaCMS work with GitLab?
+
+Not today. Both connect to GitHub; Pages CMS lists GitLab and Forgejo as coming.
+
+### Can AI agents publish through Pages CMS?
+
+Its MCP server's writes are Git commits on the branch the agent picks, so a write to the branch your site deploys from goes live with the next deploy. Pages CMS has no review step in between.
+
+### Does TinaCMS have an MCP server?
+
+Not yet. TinaCMS lists one as coming soon on its roadmap.

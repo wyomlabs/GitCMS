@@ -3,10 +3,11 @@ title: Coding Agents Setup
 description: Set up GitCMS with Claude Code, Codex, or Cursor, and connect them to GitCMS MCP for reviewed content changes.
 ---
 
-Coding agents like Claude Code, Codex, and Cursor work with GitCMS in two ways:
+Coding agents like Claude Code, Codex, and Cursor work with GitCMS in three ways:
 
-1. **Set up GitCMS on a repository.** The agent runs the setup CLI and pushes the `.gitcms` configuration.
+1. **Set up GitCMS on a repository.** The agent runs the GitCMS CLI and pushes the `.gitcms` configuration.
 2. **Work on content through MCP.** The agent connects to GitCMS and edits content using the website's chosen publishing mode.
+3. **Work from the terminal.** In the site's repository, the agent runs the same GitCMS commands through the CLI: content tasks, reviews, entry checks and search data.
 
 Code changes still go through your normal pull requests. GitCMS covers content.
 
@@ -21,13 +22,13 @@ Agent guides: [Claude Code](/agents/claude-code/), [Codex](/agents/codex/), [Cur
 
 In GitCMS, choose **Add site**, pick the repository, and choose **Set up with your coding agent**. Paste the prompt into your agent and keep the dialog open; each site is ticked off as soon as the setup is pushed.
 
-The agent runs the onboarding CLI:
+The agent runs the GitCMS CLI:
 
 ```bash
-npx create-gitcms@latest --yes
+npx gitcms@latest init --yes
 ```
 
-See [CLI Onboarding](/docs/getting-started/cli-onboarding/) for flags, and the [prompt library](/prompts/set-up-gitcms/) for the full prompt.
+See [GitCMS CLI](/docs/getting-started/cli-onboarding/) for flags, and the [prompt library](/prompts/set-up-gitcms/) for the full prompt.
 
 If copy is hardcoded in components, ask the agent to move it into content collections first. See [Make a site client-editable](/prompts/make-site-client-editable/).
 
@@ -74,6 +75,16 @@ Add the server in Cursor Settings under MCP, or in `~/.cursor/mcp.json` (all pro
 ```
 
 Cursor shows that the server needs authentication. Sign in to GitCMS when prompted.
+
+## Work from the terminal with the GitCMS CLI
+
+An agent already working in the site's repository can use the CLI instead of MCP. Install the `gitcms` skill so it knows the commands:
+
+```bash
+npx skills add wyomlabs/GitCMS --skill gitcms
+```
+
+Then sign in once with `npx gitcms@latest login`, which opens GitCMS in your browser, or set `GITCMS_TOKEN` to an agent token where no one is at a browser. The agent lists tasks with `npx gitcms@latest task list`, works on a task's draft, and sends it for review. See [GitCMS CLI](/docs/getting-started/cli-onboarding/#working-with-gitcms-from-the-terminal).
 
 ## Check the connection
 

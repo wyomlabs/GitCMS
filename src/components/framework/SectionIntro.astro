@@ -1,0 +1,13 @@
+---
+// SectionHeading for copy with `code` in its description.
+import type { ComponentProps } from 'astro/types'
+import InlineCode from '@/components/feature/InlineCode.astro'
+import SectionHeading from '@/components/site/SectionHeading.astro'
+import { bareCode, sub } from '@/components/site/styles'
+
+type Props = Omit<ComponentProps<typeof SectionHeading>, 'description'> & { description: string }
+const { description, ...heading } = Astro.props
+---
+<SectionHeading {...heading}>
+  <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={description} /></p>
+</SectionHeading>
