@@ -5,7 +5,11 @@ import { coverSceneNames } from './lib/blog-cover/scene-library'
 import { factKeys, productCategories } from './lib/product-facts'
 
 const dateSchema = z.preprocess(
-  (value) => value instanceof Date ? value.toISOString().split('T')[0] : value,
+  (value) => {
+    if (value instanceof Date) return value.toISOString().split('T')[0]
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value)) return value.slice(0, 10)
+    return value
+  },
   z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 )
 
