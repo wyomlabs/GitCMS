@@ -1,10 +1,8 @@
 /**
- * Blog covers: one 1200×630 image per post, its OG image. Blog cards use the
- * same render without the hook (`renderBlogCoverPanel`) and set the hook in
- * HTML over it (CoverThumb.astro), so it stays sharp at card size. The left
- * side is the hook, set in Geist with the subject word in the post's hue; the
- * right side is a panel tinted with that hue, holding a scene from the library
- * and the post's logos (or the GitCMS mark) on stickers.
+ * Blog covers: one 1200×630 image per post, used as its OG image and its blog
+ * card. The left side is the hook, set in Geist with the subject word in the
+ * post's hue; the right side is a panel tinted with that hue, holding a scene
+ * from the library and the post's logos (or the GitCMS mark) on stickers.
  *
  * The panel is one SVG (shape, clouds, ground, scene, seam) placed as an image,
  * so satori only lays out text and the stickers.
@@ -167,8 +165,7 @@ function ArtTemplate({ cover }: { cover: CoverInput }) {
   )
 }
 
-/** The cover; without `text` it is the panel alone, for cards that set the hook in HTML. */
-function CoverTemplate({ cover, variant, text }: { cover: CoverInput; variant: CoverVariant; text: boolean }) {
+function CoverTemplate({ cover, variant }: { cover: CoverInput; variant: CoverVariant }) {
   const frame = frames[variant]
   const style = hookStyles[variant]
   const hue = hues[cover.hue ?? DEFAULT_HUE]
@@ -179,31 +176,27 @@ function CoverTemplate({ cover, variant, text }: { cover: CoverInput; variant: C
     <div style={{ width: WIDTH, height: HEIGHT, display: 'flex', position: 'relative', backgroundColor: PAPER }}>
       <img src={panelSvg(frame, hue, cover.scene ?? DEFAULT_SCENE)} width={WIDTH} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0 }} />
       <Stickers logos={cover.logos} />
-      {text && (
-        <div style={{ position: 'absolute', left: HOOK_BOX.left, top: 0, width: HOOK_BOX.width, height: HEIGHT, display: 'flex', alignItems: 'center' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: 'Geist', fontSize: size, fontWeight: style.weight, lineHeight: HOOK_LINE_HEIGHT, letterSpacing: HOOK_TRACKING * size, color: INK }}>
-            {words.map((word, index) => (
-              <div key={index} style={{ display: 'flex', marginRight: size * HOOK_WORD_GAP }}>
-                {word.map((part, partIndex) => (
-                  <span key={partIndex} style={part.accent ? accentStyle(hue) : {}}>
-                    {style.lowercase ? part.text.toLowerCase() : part.text}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
+      <div style={{ position: 'absolute', left: HOOK_BOX.left, top: 0, width: HOOK_BOX.width, height: HEIGHT, display: 'flex', alignItems: 'center' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: 'Geist', fontSize: size, fontWeight: style.weight, lineHeight: HOOK_LINE_HEIGHT, letterSpacing: HOOK_TRACKING * size, color: INK }}>
+          {words.map((word, index) => (
+            <div key={index} style={{ display: 'flex', marginRight: size * HOOK_WORD_GAP }}>
+              {word.map((part, partIndex) => (
+                <span key={partIndex} style={part.accent ? accentStyle(hue) : {}}>
+                  {style.lowercase ? part.text.toLowerCase() : part.text}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
-      )}
-      {text && (
-        <div style={{ position: 'absolute', left: HOOK_BOX.left, bottom: 56, display: 'flex' }}>
-          <Brand size={40} />
-        </div>
-      )}
+      </div>
+      <div style={{ position: 'absolute', left: HOOK_BOX.left, bottom: 56, display: 'flex' }}>
+        <Brand size={40} />
+      </div>
     </div>
   )
 }
 
-type Layout = CoverVariant | `${CoverVariant}:panel` | 'art'
+type Layout = CoverVariant | 'art'
 
 function cachePath(cover: CoverInput, layout: Layout, fonts: Awaited<ReturnType<typeof ogFonts>>) {
   const hash = createHash('sha256')
@@ -220,10 +213,9 @@ async function renderPng(cover: CoverInput, layout: Layout) {
   const path = cachePath(cover, layout, fonts)
   if (existsSync(path)) return readFileSync(path)
 
-  const [variant, part] = layout.split(':') as [CoverVariant, 'panel' | undefined]
   const [element, width, height] = layout === 'art'
     ? [<ArtTemplate cover={cover} />, ART.width, ART.height]
-    : [<CoverTemplate cover={cover} variant={variant} text={part !== 'panel'} />, WIDTH, HEIGHT]
+    : [<CoverTemplate cover={cover} variant={layout} />, WIDTH, HEIGHT]
   const svg = await satori(element, { width, height, fonts })
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng()
   mkdirSync(dirname(path), { recursive: true })
@@ -232,6 +224,4 @@ async function renderPng(cover: CoverInput, layout: Layout) {
 }
 
 export const renderBlogCover = (cover: CoverInput, variant: CoverVariant) => renderPng(cover, variant)
-/** The cover without its hook and lockup; blog cards set the hook in HTML over it. */
-export const renderBlogCoverPanel = (cover: CoverInput, variant: CoverVariant) => renderPng(cover, `${variant}:panel`)
 export const renderBlogCoverArt = (cover: CoverInput) => renderPng(cover, 'art')

@@ -13,7 +13,7 @@ interface Props {
 const { post, compact = false } = Astro.props
 ---
 <a href={`/blog/${post.slug}/`} class:list={['group flex flex-col overflow-hidden transition-colors hover:border-neutral-300', card]}>
-  <CoverThumb slug={post.slug} title={post.title} cover={post.cover} class="border-b border-neutral-200/70" />
+  <CoverThumb slug={post.slug} class="border-b border-neutral-200/70" />
   <div class:list={['flex flex-1 flex-col', compact ? 'p-5' : 'p-6']}>
     <div class="text-[12px] font-medium text-neutral-500">
       <time datetime={post.date}>{formatDate(post.date)}</time> · {post.readingTime} min read

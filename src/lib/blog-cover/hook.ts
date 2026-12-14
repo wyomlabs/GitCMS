@@ -1,12 +1,8 @@
-/**
- * The cover's hook: parsed and sized the same way for the OG image (satori)
- * and for blog cards, which set it as live HTML text over the text-free panel
- * image so it stays as sharp as the rest of the page at any size.
- */
+/** The cover's hook: how it is parsed, sized and styled. */
 import type { Hue } from './palette'
 import type { CoverVariant } from './variants'
 
-/** Hook box in cover pixels (1200×630); cards scale it with the card. */
+/** Hook box in cover pixels (1200×630). */
 export const HOOK_BOX = { left: 80, width: 540 }
 export const HOOK_LINE_HEIGHT = 1.04
 /** Letter spacing and the gap after each word, in em. */
