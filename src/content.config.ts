@@ -29,6 +29,12 @@ const blog = defineCollection({
       hue: z.enum(hueNames).optional(),
       scene: z.string().refine((name) => coverSceneNames().includes(name), (name) => ({ message: `No cover scene "${name}". Scenes: ${coverSceneNames().join(', ')}` })).optional(),
     }).optional(),
+    cta: z.object({
+      title: z.string(),
+      description: z.string(),
+      label: z.string().optional(),
+      href: z.string().optional(),
+    }).optional(),
     draft: z.boolean().optional(),
   }),
 })

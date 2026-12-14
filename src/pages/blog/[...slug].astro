@@ -11,7 +11,8 @@ import Section from '@/components/site/Section.astro'
 import Breadcrumbs from '@/components/site/Breadcrumbs.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import PostCard from '@/components/blog/PostCard.astro'
-import { BlogTOCSidebar } from '@/components/blog/blog-toc'
+import BlogCta from '@/components/blog/BlogCta.astro'
+import BlogTOCSidebar from '@/components/blog/BlogTOCSidebar.astro'
 import { card, h1, heading, prose, sub } from '@/components/site/styles'
 import { blogCategoryLabels } from '@/lib/blog'
 import { formatDate } from '@/lib/format-date'
@@ -57,7 +58,7 @@ const structuredData = {
   image: `https://gitcms.dev${ogImage}`,
   mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(postPath, Astro.site).href },
 }
-const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Cards, img: ImageZoom }
+const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Cards, BlogCta, img: ImageZoom }
 ---
 <MarketingLayout
   title={pageTitle}
@@ -93,7 +94,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       </div>
     )}
 
-    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_256px]">
       <article class:list={['min-w-0 px-6 py-10 sm:px-12 sm:py-14', card]}>
         <div class={prose}>
           <Content components={mdxComponents} />
@@ -106,7 +107,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       </article>
       {toc.length > 0 && (
         <aside class="hidden lg:block">
-          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} client:load />
+          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} cta={post.data.cta} />
         </aside>
       )}
     </div>
