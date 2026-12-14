@@ -12,17 +12,12 @@ export const COVER_LAYOUT: CoverVariant = 'slash-lowercase'
 // `astro dev` applies `trailingSlash: 'always'` to dynamic endpoints too; builds write a real file.
 const imagePath = (path: string) => (import.meta.env.DEV ? `${path}/` : path)
 
-/** The post's full cover in COVER_LAYOUT: the OG image. */
+/** The post's cover in COVER_LAYOUT: its OG image and its blog card. */
 export function coverPath(slug: string) {
   return imagePath(`/blog/${slug}/cover.png`)
 }
 
-/** The cover without its hook, for blog cards. */
-export function coverPanelPath(slug: string) {
-  return imagePath(`/blog/${slug}/panel.png`)
-}
-
-/** The scene and logos alone in a short landscape frame, for small slots like the Resources menu. */
+/** The scene and logos alone in a short landscape frame, for the Resources menu. Built for the latest post only. */
 export function coverArtPath(slug: string) {
   return imagePath(`/blog/${slug}/art.png`)
 }
