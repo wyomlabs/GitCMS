@@ -49,8 +49,8 @@
       "name": "sources",
       "type": "list",
       "label": "Sources",
-      "itemLabel": "{url}",
       "required": true,
+      "itemLabel": "{url}",
       "fields": [
         {
           "name": "url",

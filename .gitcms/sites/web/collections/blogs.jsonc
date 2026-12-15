@@ -21,13 +21,6 @@
       "label": "Date"
     },
     {
-      "name": "updatedDate",
-      "type": "datetime",
-      "label": "Updated Date",
-      "required": false,
-      "autoValue": "updated_at"
-    },
-    {
       "name": "category",
       "type": "text",
       "label": "Category"

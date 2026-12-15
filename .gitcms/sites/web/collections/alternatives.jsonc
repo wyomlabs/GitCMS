@@ -1,8 +1,10 @@
 {
+  "label": "",
   "git_path": "/content/alternatives/",
   "file_extension": ".mdx",
   "filename_pattern": "",
   "collection_type": "flat",
+  "route": "/alternatives/{path}/",
   "frontmatter_schema": [
     {
       "name": "title",

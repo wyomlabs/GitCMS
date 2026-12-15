@@ -21,9 +21,9 @@
       "type": "reference",
       "label": "Products",
       "description": "The two products compared, in the order of the file name.",
+      "required": true,
       "collection": "products",
-      "multiple": true,
-      "required": true
+      "multiple": true
     },
     {
       "name": "cta",
