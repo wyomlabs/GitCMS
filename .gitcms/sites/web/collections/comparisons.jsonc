@@ -4,6 +4,7 @@
   "file_extension": ".mdx",
   "filename_pattern": "",
   "collection_type": "flat",
+  "route": "/compare/{path}/",
   "i18n": {
     "enabled": true,
     "strategy": "path"
