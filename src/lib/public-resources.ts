@@ -670,7 +670,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       og: { type: 'files', logo: framework.logo, name: framework.name, files: 'markdown' },
       ogCopy: {
         eyebrow: `${framework.name} CMS`,
-        subtitle: `Visual editor, Search Console SEO, and agent drafts for ${framework.name} sites.`,
+        subtitle: `Visual editor, Google and Bing search data, and agent drafts for ${framework.name} sites.`,
       },
     }))
   }

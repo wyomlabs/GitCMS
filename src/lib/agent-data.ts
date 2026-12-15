@@ -3,7 +3,8 @@
  * - assistant: chat assistants that connect over OAuth, guided for ChatGPT and
  *   Claude, by hand for Gemini
  * - coding: coding agents that build the site and connect over OAuth MCP
- * - personal: general-purpose agents that connect with a personal access token
+ * - personal: proactive, general-purpose agents; Claude Duet and ChatGPT Dots
+ *   sign in over OAuth, the others connect with a personal access token
  */
 export type AgentFamily = 'assistant' | 'coding' | 'personal'
 
@@ -57,7 +58,7 @@ export const AGENT_FAMILY_DESCRIPTIONS: Record<AgentFamily, string> = {
   coding:
     'The agents that build custom-coded sites. Set up GitCMS on the repository, then draft content changes through the same review flow.',
   personal:
-    'General-purpose agents that run tasks across your tools. Give them scoped access to website content instead of your repository.',
+    'Proactive agents that run tasks across your tools, on request or on a schedule. Give them scoped access to website content instead of your repository.',
 }
 
 const TOKEN_STEPS = (name: string): ReadonlyArray<AgentSetupStep> => [
@@ -78,10 +79,10 @@ const TOKEN_STEPS = (name: string): ReadonlyArray<AgentSetupStep> => [
 ]
 
 /** How each family connects: all use the same connector URL and the same review workflow. */
-export const AGENT_CONNECTIONS: ReadonlyArray<{ family: AgentFamily; method: string; auth: string; signIn: 'Sign-in' | 'Token'; bestFor: string }> = [
+export const AGENT_CONNECTIONS: ReadonlyArray<{ family: AgentFamily; method: string; auth: string; signIn: 'Sign-in' | 'Sign-in or token'; bestFor: string }> = [
   { family: 'assistant', method: 'App or custom connector', auth: 'Sign in to GitCMS (OAuth)', signIn: 'Sign-in', bestFor: 'Drafting in conversation with the assistant your team already uses' },
   { family: 'coding', method: 'Remote MCP server', auth: 'Sign in to GitCMS (OAuth)', signIn: 'Sign-in', bestFor: 'Content changes next to the code you just shipped' },
-  { family: 'personal', method: 'Remote MCP server', auth: 'Personal access token (bearer)', signIn: 'Token', bestFor: 'Background and scheduled work on your site’s content' },
+  { family: 'personal', method: 'Connector or remote MCP server', auth: 'Sign in to GitCMS (OAuth) or a personal access token', signIn: 'Sign-in or token', bestFor: 'Background and scheduled work on your site’s content' },
 ]
 
 export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
@@ -585,6 +586,148 @@ export const agentList: ReadonlyArray<AgentInfo> = [
       },
       ...SHARED_AGENT_FAQS,
     ],
+  },
+  {
+    slug: 'claude-duet',
+    name: 'Claude Duet',
+    logoPath: '/ai-logos/claude-duet.svg',
+    accentColor: '#D97757',
+    family: 'personal',
+    support: 'self-managed',
+    heroTitle: 'Let Claude Duet keep your website moving.',
+    description:
+      'Connect GitCMS to Claude so Claude Duet can check your site and draft changes for your team to review.',
+    whatIs:
+      'Claude Duet is Anthropic’s proactive agent for work. You message it like a person, and it can also start on its own: it checks your connected apps every few hours, runs tasks on a schedule, and asks when it needs a decision.',
+    whyGitcms:
+      'Website upkeep is the work everyone means to get to: the outdated page, the post nobody started. Duet can pick that up without being asked, and GitCMS gives it somewhere safe to put the result. It reads your collections and CONTENT.md, then leaves drafts in content tasks. On sites with review before publish, a person approves them before they go live.',
+    setupSteps: [
+      {
+        title: 'Add GitCMS to your Claude account',
+        body: 'Duet uses the connectors on your Claude account. Open claude.ai/customize/connectors, click Add, choose a custom web connector, and paste the GitCMS connector URL.',
+        showConnector: true,
+      },
+      {
+        title: 'Sign in to GitCMS',
+        body: 'Continue through the connector’s sign-in, use Google or GitHub for GitCMS, and allow access. If GitCMS is already connected to Claude, skip to the next step.',
+      },
+      {
+        title: 'Check it in Duet',
+        body: 'Open claude.ai/duet or the Duet app and ask it to list your GitCMS sites. If it can, the connection works.',
+      },
+      {
+        title: 'Give it a routine',
+        body: 'Ask for a repeating task, such as a Monday check for outdated pages. Tell it whether to only report or to draft changes too. On a direct-publish site, saves go straight to the live branch, so keep routines read-only there.',
+      },
+    ],
+    prompts: [
+      {
+        title: 'Monday content check',
+        prompt:
+          'Every Monday at 9 am, use GitCMS to look through the blog on [site] for posts with outdated facts or dates. Send me the three that need work most. Don’t change anything yet.',
+      },
+      {
+        title: 'Keep reviews moving',
+        prompt:
+          'Every weekday afternoon, use GitCMS to list the content tasks on [site] that are waiting for review, and tell me what each one changes in a sentence.',
+      },
+      {
+        title: 'Draft from search data',
+        prompt:
+          'Using GitCMS, find a page on [site] that is close to page one for a search that matters to us. Draft an improvement in a content task and submit it for review.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do I connect GitCMS to Claude and Claude Duet separately?',
+        answer:
+          'No. Anthropic says apps you’ve connected to Claude carry over to Duet, so you add GitCMS to your Claude account once.',
+      },
+      {
+        question: 'Does Claude Duet work with custom connectors like GitCMS?',
+        answer:
+          'Duet shares your Claude account’s connectors, but as of December 2026 Anthropic’s custom connector guide doesn’t name Duet. Ask Duet to list your GitCMS sites first, and run a routine once while you’re watching before you rely on it. If Duet can’t see GitCMS, the same connector works in Claude.',
+      },
+      {
+        question: 'Who can use Claude Duet?',
+        answer:
+          'As of December 2026, it’s on Claude’s Pro, Max, Ultra and Team plans, but not for accounts billed in the UK, Switzerland or the EEA. It runs on the web, iOS, Android and Mac. Check Anthropic’s help center for the current list.',
+      },
+      ...SHARED_AGENT_FAQS,
+    ],
+    compatibilityNote:
+      'Duet uses your Claude account’s connectors. Anthropic doesn’t yet document custom connectors for Duet by name, so check the connection before you set up a routine. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
+  },
+  {
+    slug: 'chatgpt-dots',
+    name: 'ChatGPT Dots',
+    logoPath: '/ai-logos/chatgpt-dots.svg',
+    accentColor: '#141414',
+    family: 'personal',
+    support: 'self-managed',
+    heroTitle: 'Put a ChatGPT dot to work on your website.',
+    description:
+      'Add GitCMS to ChatGPT as a plugin so your dot can check your site and draft changes for a person to review.',
+    whatIs:
+      'Dots are OpenAI’s always-on agents in ChatGPT. Your dot has its own computer and browser in the cloud, so it stays available when your computer is off. It works through the plugins on your account, on request or on a schedule.',
+    whyGitcms:
+      'A dot can research while you do something else, but research isn’t a published page. GitCMS gives its website work a destination: your collections and fields, your CONTENT.md rules, and a content task for every draft. On sites with review before publish, a person approves the draft before it goes live.',
+    setupSteps: [
+      {
+        title: 'Add GitCMS as a plugin',
+        body: 'Open chatgpt.com/plugins, select the plus button, then Add custom MCP server. Name it GitCMS and paste the connector URL.',
+        showConnector: true,
+      },
+      {
+        title: 'Sign in to GitCMS',
+        body: 'Choose OAuth if asked, review the risk warning, and select Create as a plugin. Sign in to GitCMS with Google or GitHub and allow access.',
+      },
+      {
+        title: 'Check it with your dot',
+        body: 'Open dots in the ChatGPT mobile app, desktop app or a desktop browser, and ask your dot to list your GitCMS sites. If it can, the connection works.',
+      },
+      {
+        title: 'Decide when it should ask',
+        body: 'On desktop or web, open Settings → Personalization → Custom rules to choose when your dot acts and when it asks first. On a direct-publish GitCMS site, saves go straight to the live branch, so have it ask before it changes anything.',
+      },
+    ],
+    prompts: [
+      {
+        title: 'Research, then plan',
+        prompt:
+          'Research what [audience] is asking about [topic] this month. Then use GitCMS to check what [site] already covers, and suggest three posts we’re missing. Don’t create anything yet.',
+      },
+      {
+        title: 'Weekly refresh',
+        prompt:
+          'Every Tuesday at 10 am in my time zone, use GitCMS to pick one outdated post on [site], draft the update in a content task, and submit it for review.',
+      },
+      {
+        title: 'Turn an update into a draft',
+        prompt:
+          'Turn these release notes into a changelog draft on [site] using GitCMS, following our CONTENT.md voice, and submit it for review: [notes]',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can a dot use GitCMS as a custom plugin?',
+        answer:
+          'OpenAI says a dot can use supported plugins that are installed and enabled for your account. As of December 2026, it doesn’t say whether MCP servers you add yourself count. Ask your dot to list your GitCMS sites to find out. If it can’t, use GitCMS in a regular ChatGPT conversation.',
+      },
+      {
+        question: 'Is this different from connecting ChatGPT?',
+        answer:
+          'You add GitCMS to the same ChatGPT account. In a chat, ChatGPT works while you’re there; a dot keeps working in the background and can run tasks on a schedule. See the ChatGPT page for using GitCMS in a chat.',
+      },
+      {
+        question: 'Which ChatGPT plans have dots?',
+        answer:
+          'As of December 2026, OpenAI lists dots for Plus, Pro, Business and Enterprise plans. Access also depends on your region and workspace, so check OpenAI’s current details.',
+      },
+      ...SHARED_AGENT_FAQS,
+    ],
+    compatibilityNote:
+      'OpenAI doesn’t yet say whether dots can use MCP servers you add yourself, so check the connection before you schedule work. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
   },
   {
     slug: 'openclaw',

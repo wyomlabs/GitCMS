@@ -21,7 +21,7 @@ import { MCP_CONNECTOR_URL } from '@/lib/mcp'
   <div class="grid border-t border-neutral-200 md:grid-cols-3 md:divide-x md:divide-neutral-200">
     {AGENT_CONNECTIONS.map((connection) => {
       const agents = getAgentsByFamily(connection.family)
-      const SignIn = connection.signIn === 'Token' ? KeyRound : LogIn
+      const SignIn = connection.signIn === 'Sign-in or token' ? KeyRound : LogIn
       return (
         <div class="flex flex-col border-b border-neutral-200 p-7 last:border-b-0 md:border-b-0">
           <h3 class="text-[17px] font-semibold tracking-tight">{AGENT_FAMILY_LABELS[connection.family]}s</h3>
@@ -40,7 +40,7 @@ import { MCP_CONNECTOR_URL } from '@/lib/mcp'
             </div>
             <div class="flex items-baseline justify-between gap-3">
               <dt class="text-[#898989]">Signs in with</dt>
-              <dd class="inline-flex items-center gap-1.5 text-right text-neutral-800"><SignIn className="size-3.5 text-neutral-500" /> {connection.signIn === 'Token' ? 'A personal access token' : 'Your GitCMS account'}</dd>
+              <dd class="inline-flex items-center gap-1.5 text-right text-neutral-800"><SignIn className="size-3.5 text-neutral-500" /> {connection.signIn === 'Sign-in or token' ? 'Your account or a token' : 'Your GitCMS account'}</dd>
             </div>
           </dl>
         </div>

@@ -38,7 +38,7 @@ import { DAY_TWO_REQUESTS, FAQS, HERO_COPY } from '@/lib/site-content'
 const integrations = [
   { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
   { group: 'Hosting and data', items: [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg'], ['Search Console', '/logos/search-console.svg'], ['Bing Webmaster', '/logos/bing.svg'], ['AWS S3', '/logos/amazon-s3.svg']] },
-  { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
+  { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Duet', '/ai-logos/claude-duet.svg'], ['Dots', '/ai-logos/chatgpt-dots.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
 ] as const
 
 // Hosts whose preview deployments GitCMS finds, circling it in the preview card.
@@ -393,12 +393,12 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
 
   <!-- Integrations -->
   <Section>
-    <SectionHeading eyebrow="Integrations" icon={Plug} title="Your stack. Your agents. Your search data." description="GitCMS works with the framework and host you already use. Connect Google Search Console or Bing Webmaster Tools, and the agents you already rely on, like OpenClaw, Hermes or Grok, become content agents: they see what ranks, draft the fix, and wait for a person to approve it." />
+    <SectionHeading eyebrow="Integrations" icon={Plug} title="Your stack. Your agents. Your search data." description="GitCMS works with the framework and host you already use. Connect Google Search Console or Bing Webmaster Tools, and the agents you already rely on, like Claude Duet, ChatGPT Dots or OpenClaw, become content agents: they see what ranks, draft the fix, and wait for a person to approve it." />
     <div class="mt-16 grid gap-5 lg:grid-cols-3">
       {integrations.map((group) => (
         <div class:list={['p-7', card]}>
           <div class="text-[15px] font-medium text-neutral-900">{group.group}</div>
-          <div class="mt-4 grid grid-cols-3 gap-2">
+          <div class:list={['mt-4 grid gap-2', group.items.length > 6 ? 'grid-cols-4' : 'grid-cols-3']}>
             {group.items.map(([name, logo]) => (
               <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 py-3.5 text-[11px] text-neutral-500">
                 <img src={logo} alt="" class="size-6" />{name}
