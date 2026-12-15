@@ -28,6 +28,9 @@
   "frontmatter_format": "yaml",
   "sitemap_url": "https://gitcms.dev/sitemap.xml",
   "publishing_mode": "editorial_workflow",
+  "brand_terms": [
+    "gitcms"
+  ],
   "i18n": {
     "enabled": true,
     "locales": [
