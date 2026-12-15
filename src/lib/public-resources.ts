@@ -10,6 +10,7 @@ import { getUseCase, useCases } from '@/lib/use-cases'
 import {
   DEFAULT_SEO_DESCRIPTION,
   DEFAULT_SEO_TITLE,
+  EYEBROW_CATEGORY,
   PRODUCT_DEFINITION,
   SITE_URL,
 } from '@/lib/positioning'
@@ -413,9 +414,9 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
     htmlPath: '/',
     og: { type: 'orbit', out: DEFAULT_ORBIT_OUT },
     ogCopy: {
-      eyebrow: 'For agencies, freelancers & SEO teams',
-      titleLines: ['Move clients to Astro.', 'Keep the CMS.'],
-      subtitle: 'Visual editor, Search Console SEO, and agent drafts on top of your Git repo.',
+      eyebrow: EYEBROW_CATEGORY,
+      titleLines: ['AI built your site.', 'Now run and grow it.'],
+      subtitle: 'Your team, clients and AI agents edit and review in one place. Google and Bing data shows what’s next.',
     },
     body: [
       PRODUCT_DEFINITION,

@@ -313,47 +313,69 @@ function OuterOrbitNode({ item, left, top, size, rotate }: { item: OgOrbitOut; l
 }
 
 function OrbitScene({ out }: { out: ReadonlyArray<OgOrbitOut> }) {
-  // Panel is 590x630; center shifted right to (415, 315) so the far outer
-  // dashed ring (r=355) creates a wide visual gulf from the tight lime core (r=112).
+  // The core sits right of the panel's center so the far dashed ring leaves a
+  // wide gulf between the sites being left behind and the tight lime core.
+  const center = { x: 395, y: 315 }
+  const innerRadius = 122
+  const outerRadius = 335
+  const tileSize = 70
   const isSingle = out.length === 1
   const singleOut = out[0]
+  // Clockwise from the top.
   const innerNodes = [
-    { src: '/ai-logos/claude-orange.svg', left: 381, top: 169, icon: 36 },
-    { src: '/ssg-logos/astro.svg', left: 269, top: 281, icon: 36 },
-    { src: '/logos/search-console.svg', left: 381, top: 393, icon: 35 },
-    { src: isSingle ? '/ssg-logos/nextjs.svg' : '/ai-logos/openai-bw.svg', left: 493, top: 281, icon: 35 },
-  ]
+    { src: '/ai-logos/claude-orange.svg', icon: 37 },
+    { src: '/logos/search-console.svg', icon: 36 },
+    { src: '/logos/bing.svg', icon: 36 },
+    { src: '/ssg-logos/astro.svg', icon: 37 },
+    { src: isSingle ? '/ssg-logos/nextjs.svg' : '/ai-logos/openai-bw.svg', icon: 36 },
+  ].map((node, index, nodes) => {
+    const angle = (index / nodes.length) * 2 * Math.PI - Math.PI / 2
+    return {
+      ...node,
+      left: Math.round(center.x + innerRadius * Math.cos(angle) - tileSize / 2),
+      top: Math.round(center.y + innerRadius * Math.sin(angle) - tileSize / 2),
+    }
+  })
+  // Places a tile on the outer ring, in degrees above (+) or below (-) its left edge.
+  const onOuterRing = (degrees: number, size: number) => {
+    const angle = (degrees * Math.PI) / 180
+    return {
+      left: Math.round(center.x - outerRadius * Math.cos(angle) - size / 2),
+      top: Math.round(center.y - outerRadius * Math.sin(angle) - size / 2),
+      size,
+    }
+  }
 
   return (
     <div style={{ flex: 1, position: 'relative', display: 'flex', height: HEIGHT }}>
-      {/* Far outer dashed orbit ring (710px diameter, r=355) */}
-      <svg xmlns="http://www.w3.org/2000/svg" width={710} height={710} viewBox="0 0 710 710" style={{ position: 'absolute', left: 60, top: -40 }}>
-        <circle cx="355" cy="355" r="350" fill="none" stroke="#d4d4cc" strokeWidth="2.5" strokeDasharray="8 8" />
+      {/* Far outer dashed orbit ring */}
+      <svg xmlns="http://www.w3.org/2000/svg" width={710} height={710} viewBox="0 0 710 710" style={{ position: 'absolute', left: center.x - 355, top: center.y - 355 }}>
+        <circle cx="355" cy="355" r={outerRadius} fill="none" stroke="#d4d4cc" strokeWidth="2.5" strokeDasharray="8 8" />
       </svg>
 
-      {/* Tight inner lime halo (224px diameter, r=112) */}
-      <div style={{ position: 'absolute', left: 303, top: 203, width: 224, height: 224, borderRadius: 999, backgroundColor: 'rgba(220, 249, 134, 0.44)', border: '2px solid rgba(181, 215, 78, 0.58)' }} />
+      {/* Tight inner lime halo */}
+      <div style={{ position: 'absolute', left: center.x - innerRadius, top: center.y - innerRadius, width: innerRadius * 2, height: innerRadius * 2, borderRadius: 999, backgroundColor: 'rgba(220, 249, 134, 0.44)', border: '2px solid rgba(181, 215, 78, 0.58)' }} />
 
       {/* Center GitCMS core */}
-      <div style={{ position: 'absolute', left: 363, top: 263, width: 104, height: 104, borderRadius: 26, backgroundColor: '#ffffff', border: `2.5px solid ${LIME_STROKE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 38px rgba(154, 196, 42, 0.24), 0 4px 10px rgba(0, 0, 0, 0.06)' }}>
+      <div style={{ position: 'absolute', left: center.x - 52, top: center.y - 52, width: 104, height: 104, borderRadius: 26, backgroundColor: '#ffffff', border: `2.5px solid ${LIME_STROKE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 16px 38px rgba(154, 196, 42, 0.24), 0 4px 10px rgba(0, 0, 0, 0.06)' }}>
         <LogoSvg size={72} />
       </div>
 
       {/* Inner stack icons hugging the lime core */}
       {innerNodes.map((node) => (
-        <div key={node.src} style={{ position: 'absolute', left: node.left, top: node.top, width: 68, height: 68, borderRadius: 17, backgroundColor: '#ffffff', border: '1px solid #e4e8d8', boxShadow: '0 10px 26px rgba(0, 0, 0, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div key={node.src} style={{ position: 'absolute', left: node.left, top: node.top, width: tileSize, height: tileSize, borderRadius: 17, backgroundColor: '#ffffff', border: '1px solid #e4e8d8', boxShadow: '0 10px 26px rgba(0, 0, 0, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <img src={asset(node.src)} width={node.icon} height={node.icon} style={{ objectFit: 'contain' }} />
         </div>
       ))}
 
       {/* Far outer legacy stack nodes with red X */}
       {isSingle && singleOut ? (
-        <OuterOrbitNode item={singleOut} left={20} top={275} size={80} rotate={-7} />
+        <OuterOrbitNode item={singleOut} {...onOuterRing(0, 80)} rotate={-7} />
       ) : (
         <>
-          {out[0] ? <OuterOrbitNode item={out[0]} left={110} top={76} size={58} rotate={-8} /> : null}
-          {out[1] ? <OuterOrbitNode item={out[1]} left={32} top={286} size={58} rotate={7} /> : null}
-          {out[2] ? <OuterOrbitNode item={out[2]} left={110} top={494} size={58} rotate={-6} /> : null}
+          {out[0] ? <OuterOrbitNode item={out[0]} {...onOuterRing(39, 62)} rotate={-8} /> : null}
+          {out[1] ? <OuterOrbitNode item={out[1]} {...onOuterRing(0, 62)} rotate={7} /> : null}
+          {out[2] ? <OuterOrbitNode item={out[2]} {...onOuterRing(-39, 62)} rotate={-6} /> : null}
         </>
       )}
     </div>
