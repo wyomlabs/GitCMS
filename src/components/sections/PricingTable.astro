@@ -17,23 +17,25 @@ const button = 'inline-flex w-full justify-center whitespace-nowrap rounded-lg p
 const primary = dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-neutral-900 text-white hover:bg-neutral-800'
 const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50'
 ---
+{launchPricingOpen && (
+  // Sits on the top edge of the card around the table (`p-5 sm:p-8` wherever it's used).
+  <div data-launch-only class="relative z-10 -mt-5 mb-3 flex justify-center sm:-mt-8">
+    <span class="inline-flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#B5D74E] bg-[#DCF986] px-4 py-1.5 text-[14px] font-semibold text-neutral-900"><Clock className="size-4" /> Limited-time price, yours to keep</span>
+  </div>
+)}
 <div class="overflow-x-auto">
   <!-- Fixed layout: the four plans get equal columns, whatever their text. -->
   <table class="w-full min-w-[720px] table-fixed border-collapse text-[15px]">
     <thead>
       <tr>
-        <th class="w-[28%] pb-5 pr-6 pt-5 text-left align-top font-normal">
-          {launchPricingOpen && (
-            <span data-launch-only class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#DCF986] px-3 py-1 text-[13px] font-semibold text-neutral-900"><Clock className="size-3.5" /> Limited-time price</span>
-          )}
-        </th>
+        <th class="w-[28%]"></th>
         {PRICING_PLANS.map((plan) => (
           <th class:list={['w-[18%] px-4 pb-5 pt-5 text-left align-top font-normal', plan.key === highlight && (dark ? 'rounded-t-xl bg-white/[0.06]' : 'rounded-t-xl bg-neutral-50')]}>
             <div class:list={['text-[15px] font-medium', dark ? 'text-white' : 'text-neutral-900']}>{plan.name}</div>
             <div class:list={['mt-2 whitespace-nowrap text-[28px] font-semibold tracking-tight', dark ? 'text-white' : 'text-neutral-900']}>
               {plan.monthlyPrice === 0 ? '$0' : `$${plan.monthlyPrice}`}
               {launchPricingOpen && plan.key !== 'preview' && (
-                <s data-launch-only class:list={['relative', dark ? 'text-neutral-500' : 'text-neutral-400']}><span class="sr-only">From {LAUNCH_PRICING.risesLabel}: </span>${LAUNCH_PRICING.laterPrice[plan.key]}</s>
+                <s data-launch-only class:list={['relative', dark ? 'text-neutral-500' : 'text-neutral-400']}><span class="sr-only">After launch: </span>${LAUNCH_PRICING.laterPrice[plan.key]}</s>
               )}
               <span class:list={['text-[15px] font-normal', muted]}>{plan.key === 'agency' ? '/mo' : plan.monthlyPrice === 0 ? '' : '/site/mo'}</span>
             </div>
@@ -62,4 +64,4 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
     </tbody>
   </table>
 </div>
-<p class:list={['mt-5 text-center text-[14px]', muted]}>{BILLING_TERMS} Prices in USD, before tax.{launchPricingOpen && <span data-launch-only> Crossed-out prices start {LAUNCH_PRICING.risesLabel}. Subscribe before then and <a href="/terms/" class="underline underline-offset-2">keep today’s price</a>.</span>}</p>
+<p class:list={['mt-5 text-center text-[14px]', muted]}>{BILLING_TERMS} Prices in USD, before tax.{launchPricingOpen && <span data-launch-only> Crossed-out prices apply after launch; <a href="/terms/" class="underline underline-offset-2">subscribers keep theirs</a>.</span>}</p>
