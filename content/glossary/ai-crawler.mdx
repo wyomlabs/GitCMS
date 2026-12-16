@@ -1,0 +1,49 @@
+---
+title: 'AI crawler'
+category: seo
+definition: 'An AI crawler is a bot run by an AI company that fetches web pages to train models, to build an AI search index, or to load a page a user asked about.'
+description: 'What AI crawlers are, the three jobs they do, how they differ from Googlebot, and how to allow or block them on your site.'
+related:
+  - robots-txt
+  - answer-engine
+  - aeo
+  - client-side-rendering
+  - sitemap
+lastReviewed: '2026-12-23'
+---
+
+## What is an AI crawler?
+
+An AI crawler is an automated program that requests pages from your website on behalf of an AI company. It identifies itself with a user agent name, such as `GPTBot` or `ClaudeBot`, which is how you recognize it in server logs and address it in [robots.txt](/glossary/robots-txt/).
+
+## The three jobs
+
+| Job | What it does | Examples |
+| --- | --- | --- |
+| Training | Collects content that may be used to train future models | `GPTBot`, `ClaudeBot`, `CCBot` |
+| Search index | Builds the index an [answer engine](/glossary/answer-engine/) searches before it writes a reply | `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot` |
+| User-triggered fetch | Loads one page because a person asked the assistant about it | `ChatGPT-User`, `Claude-User`, `Perplexity-User` |
+
+The job matters more than the company. Blocking a training crawler keeps your content out of training data. Blocking a search crawler removes you from that product's answers.
+
+## How AI crawlers differ from Googlebot
+
+- **Most don't run JavaScript.** Googlebot renders pages like a browser. In a 2024 study of crawler traffic by Vercel, the crawlers from OpenAI, Anthropic and Perplexity read only the HTML. Content added by JavaScript was invisible to them.
+- **They are controlled separately.** Each has its own user agent, so you can allow one and block another.
+- **Some aren't crawlers at all.** `Google-Extended` is a control token that Googlebot checks. No bot by that name visits your site.
+
+## What to do on your site
+
+- Decide per job which crawlers to allow. See [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+- Make sure your content is in the HTML. See [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+- Check that your host or CDN isn't blocking bots your robots.txt allows.
+
+## FAQ
+
+### How do I see which AI crawlers visit my site?
+
+Search your server or CDN logs for their user agent names. Hosting dashboards that show bot traffic usually list them too.
+
+### Is Googlebot an AI crawler?
+
+It's a search crawler whose index also feeds Google's AI Overviews and AI Mode. You can't allow it for Search and block it for those features in robots.txt.
