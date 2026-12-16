@@ -1,0 +1,190 @@
+---
+title: "JSON-LD for Answer Engines: Generate It From Content"
+description: "Add JSON-LD to an Astro, Next.js or Hugo site by generating it from frontmatter, so the markup always matches the page. Which types to use and how to test them."
+date: "2026-12-24"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - structured-data
+  - json-ld
+  - astro
+  - nextjs
+cover:
+  hook: "JSON-LD from *frontmatter*"
+  hue: indigo
+  scene: editor
+---
+
+The reliable way to add JSON-LD to a coded site is to generate it from the same fields that render the page: title, description, dates, author and FAQ. Write the template once per page type, and every new post gets correct markup with no extra work. Hand-written JSON-LD drifts from the page, and markup that doesn't match the page is worse than none.
+
+This guide covers which types are worth it, the code for Astro, Next.js and Hugo, and how to test the result.
+
+## Does JSON-LD help with AI search?
+
+Less directly than most posts claim. Google's own guidance says: "Structured data isn't required for generative AI search, and there's no special schema.org markup you need to add." See [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features).
+
+So why do it?
+
+- **It removes guesswork about facts.** Who published this, when it was updated, what the product is called and what it costs are stated as data instead of inferred from layout.
+- **It makes pages eligible for rich results** in Google and Bing, which is ordinary SEO that still brings visits.
+- **It's nearly free on a coded site.** The data is already in your frontmatter.
+
+Do it for accuracy and for regular search. Don't expect it to earn citations by itself.
+
+## Which JSON-LD types should a marketing site use?
+
+| Page | Type | Generated from |
+| --- | --- | --- |
+| Every page | `Organization` | One site-wide data file: name, URL, logo, description |
+| Home | `WebSite` | The same data file |
+| Blog post | `BlogPosting` | Title, description, date, updated date, author |
+| Product or pricing page | `SoftwareApplication` or `Product` | Product data, including offers |
+| Page with a FAQ section | `FAQPage` | A `faq` list in frontmatter |
+| Glossary entry | `DefinedTerm` | Term and definition fields |
+| Any deep page | `BreadcrumbList` | The URL path |
+
+Start with `Organization` and `BlogPosting`. They cover most pages on most sites. For the definition of each term, see [structured data (JSON-LD)](/glossary/structured-data/).
+
+## Astro: a component per page type
+
+Create `src/components/ArticleSchema.astro`:
+
+```astro
+---
+const { post } = Astro.props
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  author: { '@type': 'Person', name: post.data.author },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+```
+
+Use it in the post layout's `<head>` with `<ArticleSchema post={post} />`. Adjust the field names to your collection's schema.
+
+## Next.js: an object in the page
+
+In `app/blog/[slug]/page.tsx`, build the object from the post and render it in a script tag:
+
+```tsx
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const post = await getPost(slug)
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: { '@type': 'Person', name: post.author },
+    mainEntityOfPage: `https://example.com/blog/${slug}/`,
+  }
+
+  return (
+    <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      {/* the post */}
+    </article>
+  )
+}
+```
+
+The `.replace` escapes any `<` in your content, so a title can't close the script tag early. The Next.js docs recommend the same step.
+
+## Hugo: a partial
+
+Create `layouts/partials/schema-article.html` and include it from the single-post template's head:
+
+```go-html-template
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "description" .Description
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "author" (dict "@type" "Person" "name" .Params.author)
+  "mainEntityOfPage" .Permalink
+}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+```
+
+## How do I keep FAQ markup and the visible FAQ in sync?
+
+Store the questions once, in frontmatter, and render both from that list:
+
+```yaml
+faq:
+  - question: "Do you offer weekend appointments?"
+    answer: "Yes. Saturday appointments are available from 9am to 1pm."
+```
+
+The page template loops over `faq` to print the visible section. The schema template loops over the same list:
+
+```ts
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: post.data.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+}
+```
+
+Now an editor who changes an answer changes both. This is also where a CMS earns its place: the person who edits the FAQ never touches the markup. In [GitCMS](/), a list like this is a repeating field in the editor, and the site's code turns it into the page and the JSON-LD.
+
+One expectation to set: since 2023 Google has shown FAQ rich results for only a small set of sites, so don't expect the dropdowns under your search result. The markup still states your questions and answers as data.
+
+## What are the common JSON-LD mistakes?
+
+- **Markup that says something the page doesn't.** Every value in the JSON-LD should be visible on the page. Google's structured data guidelines require this, and it's the first thing to break when markup is written by hand.
+- **JSON-LD added by client-side JavaScript.** Most AI crawlers don't run JavaScript, so they never see it. Render it in the HTML. See [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+- **A different company description in every place.** The `Organization` description, the homepage and llms.txt should say the same sentence.
+- **`dateModified` set to the build time.** If every page claims it was updated today, the field means nothing. Use a real updated date.
+- **Review or rating markup for reviews that aren't on the page.** Don't.
+
+## How do I test JSON-LD?
+
+1. View the page source and search for `application/ld+json`. If it isn't in the source, it isn't in the HTML.
+2. Paste the URL into Google's [Rich Results Test](https://search.google.com/test/rich-results) to see which rich results the page is eligible for.
+3. Paste it into the [Schema Markup Validator](https://validator.schema.org/) to catch syntax errors in types Google doesn't show rich results for.
+4. After Google recrawls, check the enhancement reports in Search Console for errors across the whole site.
+
+Structured data is one of six jobs in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/). The next one is [writing answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+
+## FAQ
+
+### Is JSON-LD required for AI Overviews?
+
+No. Google says structured data isn't required for its generative AI search features and that no special markup exists for them.
+
+### Where does the JSON-LD script go?
+
+In the `<head>` or the `<body>`. Both are valid. What matters is that it's in the HTML the server sends.
+
+### Can I have more than one JSON-LD block on a page?
+
+Yes. A blog post can carry `Organization`, `BlogPosting` and `FAQPage` as separate script tags, or as one block with an `@graph` array.
+
+### JSON-LD or microdata?
+
+JSON-LD. Google recommends it, and it lives in one block instead of being spread across your HTML attributes, which makes it easy to generate from data.
