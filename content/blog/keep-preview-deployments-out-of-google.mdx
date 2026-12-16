@@ -1,0 +1,151 @@
+---
+title: "Keep Staging and Preview Deployments Out of Google"
+description: "Who can see a preview deployment, which preview URLs hosts mark noindex, and how to keep a staging site out of Google on Vercel, Netlify and Cloudflare Pages."
+date: "2027-01-07"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - preview-deployments
+  - noindex
+  - staging
+  - launch-checklist
+cover:
+  hook: "Keep *previews* out of Google"
+  hue: indigo
+  scene: previews
+---
+
+Every pull request on your site gets its own URL. That is the point of a preview deployment. It also means there are copies of your site on the public internet that you never meant anyone to find.
+
+By default, anyone with the link can open a preview deployment. Hosts keep the standard preview URLs out of Google by sending a `noindex` header with them. The gap is everything outside that default: a staging site on your own subdomain, a long-lived branch deploy, or a production deployment's own default hostname. Those can be indexed unless you block them yourself.
+
+There are two separate questions here. Who can open the URL, and whether search engines may list it. They have different fixes.
+
+## Who can see a preview deployment, and can Google index it?
+
+| Host | Default preview URLs | Where the gap is |
+| --- | --- | --- |
+| Vercel | Sent with `X-Robots-Tag: noindex` | A custom domain assigned to a non-production branch, such as `staging.example.com`, does not get the header |
+| Netlify | Deploy previews and per-deploy URLs get `noindex`, according to Netlify's support staff | Branch deploy URLs do not appear to get it |
+| Cloudflare Pages | Every preview deployment is sent with `X-Robots-Tag: noindex` | The production `pages.dev` address and custom domains are not covered |
+
+On all three, previews are public by default. The header keeps them out of search. It does not stop a person who has the link.
+
+These are the hosts' documented behaviors at the time of writing. Check with the command below, because one request tells you what your own URL does.
+
+## How do you check a URL?
+
+```bash
+curl -sI https://staging.example.com | grep -i x-robots-tag
+```
+
+If it prints `x-robots-tag: noindex`, search engines are told to leave it out. If it prints nothing, check the HTML:
+
+```bash
+curl -s https://staging.example.com | grep -i 'name="robots"'
+```
+
+If both come back empty, nothing is stopping that URL from being indexed.
+
+## Before you start
+
+List every address your site answers on:
+
+- The production domain.
+- The host's default production address, such as `your-project.vercel.app` or `your-project.pages.dev`.
+- Preview URLs for pull requests.
+- Any staging or branch address you set up yourself.
+
+Run the check above on each. Only the first should be indexable.
+
+## Option 1: Require a login
+
+If nobody outside your team needs to see previews, put them behind access control. This answers both questions at once, because a crawler that cannot load the page cannot index it.
+
+- **Vercel** has Deployment Protection, which restricts previews to people logged in to your team.
+- **Cloudflare Pages** has an access policy setting for preview deployments, built on Cloudflare Access. It covers previews only. Protecting the production `pages.dev` address takes a separate rule.
+- **Netlify** offers password protection and team login for deploys, depending on your plan.
+
+The trade-off is sharing. A client or reviewer without an account cannot open a protected preview, and link previews in chat apps come back blank. Each host has a way to share a protected preview with outsiders, so check its docs before you turn protection on.
+
+## Option 2: Send noindex on everything that is not production
+
+If previews should stay open to anyone with the link, tell crawlers to stay away. The reliable way is in your own code, using the environment variable your host sets for each deploy.
+
+| Host | Variable | Production value |
+| --- | --- | --- |
+| Vercel | `VERCEL_ENV` | `production` |
+| Netlify | `CONTEXT` | `production` |
+| Cloudflare Pages | `CF_PAGES_BRANCH` | Your production branch name |
+
+In an Astro layout:
+
+```astro
+---
+const isProduction = import.meta.env.VERCEL_ENV === "production";
+---
+{!isProduction && <meta name="robots" content="noindex" />}
+```
+
+In Next.js with the App Router:
+
+```ts
+// app/layout.tsx
+const isProduction = process.env.VERCEL_ENV === "production";
+
+export const metadata = {
+  robots: isProduction ? undefined : { index: false, follow: false },
+};
+```
+
+Swap in your host's variable. This covers the cases the host's own header misses, because it depends on what kind of deploy it is, not on which hostname is serving it.
+
+Deploy, then run the `curl` checks again on the staging address and on production. Staging should show the tag. Production must not.
+
+## Why not just block previews in robots.txt?
+
+Because robots.txt stops crawling, not indexing. A URL that is disallowed can still be listed if something links to it. And once it is blocked, a crawler can no longer fetch the page to see its `noindex` tag.
+
+There is also the accident to consider. A `Disallow: /` file written for staging is one bad merge away from production. See [robots.txt for a new website](/blog/robots-txt-for-new-website/).
+
+## What about the host's default production address?
+
+Your live site is usually reachable at two addresses: your domain and the host's default one, such as `your-project.vercel.app`. That second address serves the same production build, so the environment check above treats it as production.
+
+Two things keep it out of search:
+
+1. **Redirect it.** Vercel sends `noindex` when a production deployment is opened through its unique deployment URL. For the stable default address, set it to redirect to your domain in the project's domain settings, or remove it if your host allows.
+2. **Use absolute canonical URLs.** A [canonical URL](/glossary/canonical-url/) on every page that points at your real domain tells search engines which copy to keep.
+
+## A preview is already in Google. Now what?
+
+1. Make sure the URL can be crawled and returns `noindex`, or redirects to the real page. Do not block it in robots.txt, or Google will never see the change.
+2. Wait for it to be re-crawled. It drops out on its own.
+3. To hurry it, verify that hostname in Search Console as a URL-prefix property and use the Removals tool. That hides it from results for a time while the `noindex` takes effect.
+
+Deleting the deployment works too. A URL that returns 404 drops out of the index.
+
+## Where this fits
+
+This is one row in the [website launch checklist](/blog/website-launch-checklist/). The glossary has short entries on [preview deployments](/glossary/preview-deployment/) and [noindex](/glossary/noindex/).
+
+Previews matter more when people who are not developers review content on them. On a site that publishes with review, each content change gets a preview to look at before it goes live. Our post on [reviewing an AI agent's website changes](/blog/review-ai-agent-website-changes/) covers that side.
+
+## Frequently asked questions
+
+### Are preview deployments public?
+
+By default, yes. Anyone with the URL can open one on Vercel, Netlify and Cloudflare Pages unless you turn on access protection.
+
+### Does Google index preview deployments?
+
+Standard preview URLs are sent with a `noindex` header, so they should not be. Staging sites on custom domains and some branch URLs are not covered, and those can be indexed.
+
+### Is noindex enough, or do I need a password?
+
+`noindex` keeps a page out of search results. It does not stop someone who has the link. Use a password or login when the content itself is private.
+
+### Will noindex on staging hurt my production site?
+
+No, as long as the tag is not present on production. Check production after every change to this logic.
