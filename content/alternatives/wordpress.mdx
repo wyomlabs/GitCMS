@@ -241,7 +241,7 @@ Stay if any of these describe your site:
 
 ## How do you move a WordPress site to code?
 
-Here's the practical path. Each step has a prompt you can hand to Claude Code, Codex, or Cursor.
+Here's the practical path. Each step has a prompt you can hand to Claude Code, Codex, or Cursor. For every command in order, see the [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/), or the [WordPress to Next.js migration guide](/blog/wordpress-to-nextjs-migration/) if that's your framework.
 
 1. **Export the content.** In the WordPress admin, go to Tools → Export and download everything as a WXR (XML) file. Download the media library too, or let the agent fetch images from the live site.
 2. **Convert posts to Markdown.** Turn the export into one Markdown file per post, with title, date, slug, categories, featured image, and meta description in frontmatter. Use the [convert WordPress posts to Markdown prompt](/prompts/convert-wordpress-posts-to-markdown/), and match field names to your framework's content schema first.
@@ -249,7 +249,7 @@ Here's the practical path. Each step has a prompt you can hand to Claude Code, C
 4. **Make the site client-editable.** Agents tend to write copy straight into components. Move headlines, opening hours, prices, and contact details into content files so a CMS can edit them safely. Use the [make a site client-editable prompt](/prompts/make-site-client-editable/).
 5. **Give the client back an admin.** Connect the repository to a Git-based CMS, invite the client to their site only, and decide whether changes publish directly or wait for review. The [Claude Code client handoff guide](/blog/hand-off-claude-code-website-to-client/) walks through the whole handoff.
 
-Before you switch DNS, check every template, a sample of posts, and the redirects against the old site's URLs. Lost rankings after a migration usually come from broken URLs, not the new framework.
+Before you switch DNS, check every template, a sample of posts, and the redirects against the old site's URLs. Lost rankings after a migration usually come from broken URLs, not the new framework. The [website migration SEO checklist](/blog/website-migration-seo-checklist/) lists what to compare.
 
 ## FAQ
 
