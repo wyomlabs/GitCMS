@@ -13,14 +13,14 @@ export const PAPER = '#F7F6F1'
 export type Hue = {
   /** Color of the hook's subject word; null means the lime highlighter. */
   accent: string | null
-  /** Panel background, top to bottom, like the landing page's audience-card backdrops. */
+  /** Panel background, top to bottom. */
   tint: readonly [string, string]
   /** Ground the scene stands on. */
   ground: string
 }
 
-// Lime, blue and orange are the audience-card backdrops on the landing page
-// (AudienceCards.astro); keep them in step. The other tints match their lightness.
+// All the tints are about as light as each other, so covers sit together on the
+// blog index.
 export const hues = {
   orange: { accent: '#E9720F', tint: ['#FDEBD8', '#F9D9B5'], ground: '#F5C795' },
   teal: { accent: '#0A9E92', tint: ['#D7F2EE', '#BEE9E1'], ground: '#A6E0D7' },
