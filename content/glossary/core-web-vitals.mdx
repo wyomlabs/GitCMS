@@ -1,0 +1,49 @@
+---
+title: 'Core Web Vitals'
+category: seo
+definition: 'Core Web Vitals are three metrics from Google that measure how a page feels to real visitors: how fast it loads, how quickly it responds and how stable its layout is.'
+description: 'What the three Core Web Vitals measure, the thresholds for a good score, how much they matter for rankings and what moves them on a coded site.'
+related:
+  - seo
+  - hydration
+  - islands-architecture
+  - static-site-generation
+  - server-side-rendering
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+| Metric | Measures | Good |
+| --- | --- | --- |
+| Largest Contentful Paint (LCP) | How long the largest visible element takes to render | 2.5 seconds or less |
+| Interaction to Next Paint (INP) | How long the page takes to respond to a click, tap or key press | 200 milliseconds or less |
+| Cumulative Layout Shift (CLS) | How much the layout moves while the page loads | 0.1 or less |
+
+A page passes when it meets each threshold at the 75th percentile of visits. The definitions and thresholds are on [web.dev](https://web.dev/articles/vitals).
+
+## Field data, not lab data
+
+The scores that count come from real visitors in Chrome, not from a test you run on your own laptop. A lab tool such as Lighthouse is useful for finding causes. The pass or fail comes from field data, which you can see in Google Search Console and PageSpeed Insights once a site has enough traffic.
+
+INP replaced First Input Delay as the responsiveness metric on 12 March 2024. Guides that still mention FID are out of date.
+
+## Do they affect rankings?
+
+Yes, with limits. Google's page experience documentation says "Core Web Vitals are used by our ranking systems." The same page says relevance still comes first. A fast page with a weak answer doesn't outrank a slower page with a better one.
+
+Treat them as a floor to clear, not a lever to pull.
+
+## What moves each metric
+
+- **LCP:** server response time, render-blocking CSS and scripts, and an unoptimized hero image
+- **INP:** how much JavaScript runs on the main thread, especially during [hydration](/glossary/hydration/)
+- **CLS:** images and embeds without dimensions, web fonts that swap late, and content injected above what's already on screen
+
+## On custom-coded sites
+
+Static and server-rendered pages start with an advantage on LCP, because the HTML arrives complete. INP depends on how much JavaScript the page ships. That's the argument for [islands architecture](/glossary/islands-architecture/): hydrate the parts that need it and leave the rest as HTML.
+
+[How rendering mode affects SEO](/blog/rendering-modes-seo/) compares the options, and the [static site SEO checklist](/blog/static-site-seo-checklist/) covers the setup around them.
+
+Core Web Vitals belong to the site's code and hosting. A CMS that edits content files doesn't change them, apart from the size of the images people upload.
