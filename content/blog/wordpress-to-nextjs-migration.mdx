@@ -1,0 +1,306 @@
+---
+title: "WordPress to Next.js Migration: A Step-by-Step Guide"
+description: "Migrate WordPress to Next.js: choose headless WordPress or Markdown files, export your posts, keep every URL with App Router routes, and redirect the rest."
+date: "2026-12-19"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - wordpress
+  - nextjs
+  - migration
+  - mdx
+  - redirects
+cover:
+  hook: "*WordPress* to Next.js"
+  logos:
+    - src: /logos/wordpress.svg
+    - src: /ssg-logos/nextjs.svg
+  hue: indigo
+  scene: files
+---
+
+A **WordPress to Next.js migration** has one decision and five jobs. The decision: keep WordPress as a headless backend, or move the content into files in your repository. The jobs: export the content, build routes that serve every post at its old address, carry over titles and descriptions, redirect the URLs WordPress made that you won't keep, and check everything before DNS.
+
+This guide takes the files route, with the code for each step. The code was built and run on Next.js 16 with the App Router.
+
+## Headless WordPress or content in files?
+
+| | Headless WordPress | Content in files |
+| --- | --- | --- |
+| Where content lives | WordPress database, read over its API | Markdown files in the Git repository |
+| Editors use | The WordPress admin they know | A Git-based CMS, or the files directly |
+| WordPress hosting, updates and plugins | Still yours to run | Gone |
+| Preview of a draft | Needs extra setup | Each branch can have a preview deployment |
+| Best when | Many editors depend on WordPress workflows and plugins | You want one system and nothing left to patch |
+
+Headless keeps the part of WordPress most people want to leave: the server, the updates, the plugin security notices. It's the right call when the editorial team can't change tools. For everyone else, files are simpler, and the rest of this guide assumes them.
+
+## Should you pick Next.js or Astro?
+
+Both work. Choose by what the site is.
+
+- **Pick Next.js** if the marketing site lives beside a React app, shares its components or sign-in, or your team already works in React every day.
+- **Pick Astro** if the site is content: pages, a blog, docs. It ships less JavaScript by default and has content collections built in, so there's less to write.
+
+If you're on the fence and the site is mostly a blog, the [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/) is the shorter road.
+
+## Before you start
+
+- Admin access to the WordPress site.
+- Node.js and a GitHub repository.
+- A host for Next.js (Vercel, Netlify, Cloudflare, or your own server).
+- Access to the domain's DNS.
+- The full list of live URLs. Save the WordPress sitemap, usually `/wp-sitemap.xml` or `/sitemap_index.xml`.
+
+Note your permalink format too. `https://example.com/post-slug/` and `https://example.com/2023/05/post-slug/` lead to different routes below.
+
+## Step 1: Export the posts to Markdown
+
+In WordPress, go to **Tools → Export**, choose **All content**, and download the file. Then convert it:
+
+```bash
+npx wordpress-export-to-markdown --input=export.xml --post-folders=false --save-images=all
+```
+
+You get an `output` folder with one Markdown file per post and the downloaded images.
+
+Move the posts to `content/blog/` and the images to `public/images/`, then fix image paths in the files so they start with `/images/`. Add a `description` field to each post from your SEO plugin's meta description. The export doesn't include it. [Convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/) covers both, with a prompt that makes a coding agent do the cleanup.
+
+## Step 2: Read the files in Next.js
+
+Create the project and add three packages:
+
+```bash
+npx create-next-app@latest
+npm install gray-matter react-markdown remark-gfm
+```
+
+Then write one small loader. It reads every post, checks the fields the pages depend on, and sorts by date:
+
+```ts title="lib/posts.ts"
+import fs from 'node:fs'
+import path from 'node:path'
+import matter from 'gray-matter'
+
+const postsDir = path.join(process.cwd(), 'content/blog')
+
+export type Post = {
+  slug: string
+  title: string
+  description?: string
+  date: string
+  coverImage?: string
+  content: string
+}
+
+export function getPosts(): Post[] {
+  return fs
+    .readdirSync(postsDir)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => {
+      const { data, content } = matter(fs.readFileSync(path.join(postsDir, file), 'utf8'))
+      if (!data.title || !data.date) throw new Error(`${file} is missing a title or date`)
+      return {
+        slug: file.replace(/\.md$/, ''),
+        title: data.title,
+        description: data.description,
+        date: new Date(data.date).toISOString(),
+        coverImage: data.coverImage,
+        content,
+      }
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+}
+
+export function getPost(slug: string) {
+  return getPosts().find((post) => post.slug === slug)
+}
+```
+
+A post with a missing title now fails the build and names the file, which is what you want during a migration.
+
+## Step 3: Serve every post at its old URL
+
+If your WordPress posts live at the root, like `/post-slug/`, the route is `app/[slug]/page.tsx`:
+
+```tsx title="app/[slug]/page.tsx"
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { getPost, getPosts } from '@/lib/posts'
+
+type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return getPosts().map((post) => ({ slug: post.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const post = getPost(slug)
+  if (!post) return {}
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/${post.slug}/` },
+  }
+}
+
+export default async function PostPage({ params }: Props) {
+  const { slug } = await params
+  const post = getPost(slug)
+  if (!post) notFound()
+
+  return (
+    <article>
+      <h1>{post.title}</h1>
+      <Markdown remarkPlugins={[remarkGfm]}>{post.content}</Markdown>
+    </article>
+  )
+}
+```
+
+What each part does for the migration:
+
+- `generateStaticParams` builds every post as static HTML.
+- `dynamicParams = false` makes any other slug a 404, not an empty page.
+- `generateMetadata` carries over the title, description and canonical URL.
+
+For the canonical to be a full address, set your domain once in the root layout:
+
+```tsx title="app/layout.tsx"
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.example.com'),
+}
+```
+
+WordPress URLs end in a slash. Make Next.js match, so Google doesn't see every address as changed:
+
+```ts title="next.config.ts"
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  trailingSlash: true,
+}
+
+export default nextConfig
+```
+
+Run `npm run build`. The route list should show each post under `/[slug]`.
+
+## Step 4: Redirect the URLs you're not keeping
+
+Next.js reads redirects from the same config file. This covers the usual WordPress leftovers:
+
+```ts title="next.config.ts"
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
+  trailingSlash: true,
+  async redirects() {
+    return [
+      { source: '/feed', destination: '/rss.xml', permanent: true },
+      { source: '/:year(\\d{4})/:month(\\d{2})/:slug', destination: '/:slug/', permanent: true },
+      { source: '/category/:name', destination: '/blog/', permanent: true },
+    ]
+  },
+}
+
+export default nextConfig
+```
+
+Three details that matter:
+
+- **`permanent: true` sends a 308.** Per the [Next.js redirects reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects), that's its permanent redirect. Google treats it like a 301.
+- **Write destinations with the trailing slash.** With `trailingSlash: true`, a destination of `/:slug` redirects twice: once to `/post-slug`, then again to `/post-slug/`. Ending it with a slash lands in one step.
+- **The dated rule only applies if you're dropping dates from URLs.** `(\\d{4})` limits it to four-digit years, so it can't catch other three-part paths.
+
+Only add the dated rule if your old permalinks had dates and the new ones don't. If you're keeping dated URLs, build the route as `app/[year]/[month]/[slug]/page.tsx` instead and skip the redirect.
+
+The reasoning behind each rule, and the full list of WordPress URLs to think about, is in [301 redirects for a site migration](/blog/site-migration-redirects-astro/). That guide uses Astro for its examples, but the URL map and the testing loop are the same.
+
+## Step 5: Add the sitemap
+
+```ts title="app/sitemap.ts"
+import type { MetadataRoute } from 'next'
+import { getPosts } from '@/lib/posts'
+
+const site = 'https://www.example.com'
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    { url: `${site}/` },
+    ...getPosts().map((post) => ({ url: `${site}/${post.slug}/`, lastModified: post.date })),
+  ]
+}
+```
+
+Next.js serves this at `/sitemap.xml`. Add your other pages to the list as you build them.
+
+## Step 6: Replace what plugins did
+
+| WordPress had | In Next.js |
+| --- | --- |
+| Yoast or Rank Math titles and descriptions | `generateMetadata`, from each file's frontmatter |
+| Contact Form 7, Gravity Forms, WPForms | A form service, or a Route Handler that sends the submission on |
+| Comments | A hosted comment service, or drop them |
+| Site search | A static search index, or a hosted search service |
+| The RSS feed at `/feed/` | A Route Handler at `app/rss.xml/route.ts`, plus the redirect above |
+| Caching and image plugins | Static pages and `next/image` |
+
+List your active plugins before you start and decide the fate of each one. The plugin nobody remembers is the one that turns out to matter on launch day.
+
+## Step 7: Check, then switch DNS
+
+On a preview deployment, before DNS:
+
+1. Request every URL from the old sitemap. Each returns 200, or redirects once to a page that does.
+2. Compare titles and descriptions for your top pages against the live site.
+3. Open `/sitemap.xml` and confirm it lists final URLs with trailing slashes.
+4. Submit every form.
+5. Search the repository for the old domain's `wp-content` paths.
+
+The [website migration SEO checklist](/blog/website-migration-seo-checklist/) has a script for step 2 and the list of what to watch after launch.
+
+## How do editors publish without the WordPress admin?
+
+This is the part to settle before the migration, not after. Your writers had a dashboard. Now posts are Markdown files in a repository.
+
+[GitCMS](https://gitcms.dev), which I build, gives them a visual editor on top of those files. Connect the repository, point it at `content/blog/`, and editors sign in with Google and write. Each save is a commit, so the site rebuilds the same way it does for a developer's change, and you can require a review first. The [Next.js setup guide](/git-based-cms-for-nextjs/) shows how it reads a Next.js project.
+
+Starting the Next.js site from scratch? The [Next.js site marketing can edit prompt](/prompts/start-client-editable-nextjs-site/) has a coding agent keep content and components apart from the first commit.
+
+What editors lose is the plugin shelf. In WordPress, a new feature was an install away. Here it's a change to the code.
+
+## What goes wrong most often?
+
+- **Raw HTML in old posts.** WordPress content often has HTML mixed into it. `react-markdown` ignores raw HTML by default. Convert those blocks to Markdown, or render them with a plugin you trust.
+- **Dates that shift by a day.** A date without a time zone can land on the previous day. Format dates in UTC when you display them.
+- **Images still on the old server.** Any `wp-content/uploads` link will break when WordPress is switched off.
+- **Pages, not only posts.** The export includes pages. Rebuild the important ones as real routes with their own layouts, not as blog posts.
+
+## FAQ
+
+### Can I use Next.js with WordPress as the backend?
+
+Yes. That's headless WordPress: Next.js reads posts from the WordPress API and renders them. You keep the WordPress admin, and you keep hosting and updating WordPress.
+
+### Will I lose SEO moving from WordPress to Next.js?
+
+Not if URLs, titles, descriptions and content stay the same, and the URLs you drop are redirected. Match the trailing slash and test every old URL before DNS.
+
+### Should I use MDX or Markdown for migrated posts?
+
+Start with Markdown. MDX is stricter, and old WordPress content with stray HTML often fails to compile. Move a post to MDX when it needs a component.
+
+### Is Next.js or Astro better for a WordPress migration?
+
+Astro for a content site, since it needs less code and ships less JavaScript. Next.js when the site shares a codebase with a React app.
+
+## Next step
+
+Run the export and build the `[slug]` route with five real posts. If those five look right at their old addresses, the rest is repetition.
