@@ -50,12 +50,11 @@ export const metadata: Metadata = {
     template: "%s | Example",
   },
   description: "What the site is, in one sentence.",
-  alternates: { canonical: "./" },
   openGraph: { images: ["/og/default.png"] },
 };
 ```
 
-Every relative URL in metadata is resolved against `metadataBase`. Use your exact final address. The `title.template` gives each page its own title when the page sets one.
+Every relative URL in metadata is resolved against `metadataBase`. Use your exact final address. The `title.template` gives each page its own title when the page sets one. Set each page's canonical URL in that page's own metadata with `alternates.canonical`.
 
 ## Step 2: Add the sitemap and robots files
 
