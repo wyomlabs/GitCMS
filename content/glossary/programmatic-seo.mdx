@@ -1,0 +1,39 @@
+---
+title: 'Programmatic SEO'
+category: seo
+definition: 'Programmatic SEO is creating many search-targeted pages from structured data and a shared template, such as one page per integration, comparison or location, instead of writing each page by hand.'
+description: 'What programmatic SEO is, how it works on a site built from files, and what separates useful generated pages from thin content.'
+related:
+  - content-collections
+  - data-files
+  - structured-content
+  - internal-links
+  - seo
+lastReviewed: '2027-01-09'
+---
+
+## How it works
+
+You keep a data set with one entry per item. A template reads an entry and produces a page. The site build runs the template once per entry and writes the pages. Change a fact in the data and every page that uses it updates on the next build.
+
+## Example
+
+A collection of product files, each with the same fifteen checked facts, can produce a comparison page for any two products. The table is drawn from the two files. The analysis under it is written for that pair.
+
+```yaml
+products:
+  - keystatic
+  - tinacms
+```
+
+## What it doesn't do
+
+It does not make a page worth reading. If the only thing that differs between pages is the name in the heading, search engines treat them as near-duplicates, and Google's spam policies call mass-produced pages without value scaled content abuse. The data has to carry real, distinct information, and most pages need a part written for that entry alone.
+
+## On custom-coded sites
+
+Static frameworks suit this well. Entries live as files in a [content collection](/glossary/content-collections/), and data-driven routes generate one page each. See [programmatic SEO for static sites](/blog/programmatic-seo-static-sites/) for the steps and [where the line is with thin content](/blog/programmatic-seo-thin-content/).
+
+## In GitCMS
+
+GitCMS edits the entries, not the template. Each item in the collection is a form, so someone who does not write code can update a fact, and on sites that publish with review a person approves the change before the pages rebuild. Our own [comparison pages](/blog/programmatic-seo-comparison-pages/) are built this way.
