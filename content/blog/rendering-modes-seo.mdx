@@ -1,0 +1,153 @@
+---
+title: "SSG, SSR or CSR: How Rendering Mode Affects SEO"
+description: "How SSG, SSR, ISR and CSR affect SEO: what crawlers get from each rendering mode, what Google says about JavaScript, and which mode each framework defaults to."
+date: "2026-12-31"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - seo
+  - technical-seo
+  - rendering
+  - javascript-seo
+  - ssg
+  - ssr
+cover:
+  hook: "*Rendering* and SEO"
+  hue: violet
+  scene: versus
+---
+
+For SEO, the rendering mode matters for one reason: whether the page's content is in the HTML when a crawler first asks for it. Static generation (SSG) and server-side rendering (SSR) both put it there. Client-side rendering (CSR) doesn't. It sends a near-empty page and builds the content in the browser.
+
+So **SSG vs SSR for SEO** is close to a tie, and the real line is between those two and CSR. Google can render JavaScript, but later and with caveats. Many other crawlers can't.
+
+This guide compares the four modes, explains what Google does with JavaScript, answers whether hydration matters and lists the default in each framework. It expands step 2 of the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## How do SSG, SSR, ISR and CSR compare for SEO?
+
+| Mode | When the HTML is built | What a crawler gets first | The SEO risk |
+| --- | --- | --- | --- |
+| SSG | Once, at build time | Complete HTML | Content is stale until the next build |
+| SSR | On every request | Complete HTML | A slow or failing server is a slow or failing page |
+| ISR | At build, then again in the background | Complete HTML, sometimes an older copy | A short window where the page is out of date |
+| CSR | In the browser, after JavaScript runs | A near-empty shell | Indexing depends on the crawler running JavaScript |
+
+The glossary has the definitions: [static site generation](/glossary/static-site-generation/), [server-side rendering](/glossary/server-side-rendering/), [incremental static regeneration](/glossary/incremental-static-regeneration/) and [client-side rendering](/glossary/client-side-rendering/).
+
+## SSG vs SSR: which is better for SEO?
+
+Neither has a ranking advantage. A crawler can't tell whether the HTML was built last week or a millisecond ago. It reads the same tags either way.
+
+The differences are practical:
+
+- **SSG is fast by default.** The page is a file on a CDN. There's no server to be slow.
+- **SSR is always current.** Prices, stock and anything personalized stay right without a rebuild.
+- **SSG fails at build time.** A broken page stops the deploy, where you see it.
+- **SSR fails at request time.** A broken page returns an error to whoever asked, crawlers included.
+
+For content that changes when someone edits it, such as blogs, docs and marketing pages, I'd pick SSG. For content that changes by itself, SSR or ISR. The longer comparison is in [SSG vs SSR](/glossary/ssg-vs-ssr/).
+
+Speed feeds into [Core Web Vitals](/glossary/core-web-vitals/), which Google's ranking systems use. That's a tiebreaker between pages of similar relevance, not a way to outrank a better answer.
+
+## What does Google do with a JavaScript page?
+
+Google processes JavaScript pages in three phases: crawling, rendering and indexing.
+
+1. **Crawling.** Googlebot fetches the URL and reads the HTML response. Links and content in that HTML are available right away.
+2. **Rendering.** The page goes into a queue. When Google's resources allow, a headless Chromium runs the JavaScript.
+3. **Indexing.** Google indexes what the rendered page contains.
+
+For a CSR page, nothing useful exists until phase 2. Google doesn't promise how long the queue takes. A pre-rendered page skips the wait, because its content is already there in phase 1.
+
+Google's own advice is plain. Its [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) guide says server-side or pre-rendering "is still a great idea because it makes your website faster for users and crawlers, and not all bots can run JavaScript".
+
+That last clause covers a lot. Social preview fetchers and many other crawlers read the HTML response and stop. For them a CSR page is an empty page.
+
+### Two traps on client-rendered pages
+
+**A `noindex` you plan to remove with JavaScript.** If the initial HTML carries a `noindex` robots tag, Google skips rendering. The script that would remove the tag never runs.
+
+**Head tags set in the browser.** A title, description or canonical added by JavaScript only exists after rendering. Anything that reads the raw HTML sees the shell's tags, which are usually the same on every page.
+
+### What about dynamic rendering?
+
+Dynamic rendering means serving pre-rendered HTML to bots and the JavaScript app to people. Google calls it [a workaround, not a long-term solution](https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering). If you're at the point of adding it, move the content routes to SSG or SSR instead.
+
+## Does hydration affect SEO?
+
+Not directly. [Hydration](/glossary/hydration/) happens after the HTML arrives. The server sends a complete page, then JavaScript attaches event handlers to it. A crawler that reads the HTML has everything before hydration starts.
+
+It matters in two indirect ways.
+
+**JavaScript weight.** Hydrating a whole page means shipping and running the code for every component on it. That can slow down how fast the page responds to input, which is one of the Core Web Vitals. [Islands architecture](/glossary/islands-architecture/) limits the cost by hydrating only the interactive parts.
+
+**Content that differs after hydration.** If the browser version replaces server-rendered text with something else, crawlers and readers may see different pages. Keep what the server sends and what the browser shows the same.
+
+## Which rendering mode does each framework use by default?
+
+| Framework | Default | How to change it |
+| --- | --- | --- |
+| Astro | Static HTML at build time | An adapter plus `prerender = false` renders a page on demand |
+| Next.js | Server-rendered, pre-rendered where it can be | `output: 'export'` makes the whole site static |
+| Nuxt | Server-side rendering | `nuxt generate` or `routeRules` to prerender, `ssr: false` for client-only |
+| SvelteKit | Server-side rendering | `prerender = true` per route, `ssr = false` for client-only |
+| TanStack Start | Server-side rendering | The `prerender` option in the Vite plugin |
+| Hugo, Jekyll, Eleventy, Zola, MkDocs | Static HTML only | Nothing to change |
+| Docusaurus | Static HTML that hydrates into a React app | Nothing to change |
+
+Three settings in that table produce an empty shell: Nuxt's `ssr: false`, SvelteKit's `ssr = false`, and a component with `client:only` in Astro. They're fine for a dashboard. Keep them off pages you want found.
+
+The framework guides show each option in context: [Astro](/blog/astro-seo-checklist/), [Next.js](/blog/nextjs-seo-checklist/), [Nuxt](/blog/nuxt-seo-checklist/), [SvelteKit](/blog/sveltekit-seo-checklist/) and [TanStack Start](/blog/tanstack-start-seo-checklist/).
+
+## How do you check what a crawler sees?
+
+Ask for the page the way a simple crawler does, with no JavaScript:
+
+```bash
+curl -s https://example.com/pricing | grep -o '<h1[^>]*>[^<]*'
+```
+
+If the heading comes back, the content is in the HTML. If nothing comes back, the page is built in the browser.
+
+View Source in a browser shows the same raw response. The Elements panel in dev tools doesn't. It shows the page after JavaScript ran.
+
+For Google's view, the URL Inspection tool in [Google Search Console](/glossary/google-search-console/) shows the rendered HTML Google ended up with.
+
+## When is client-side rendering fine?
+
+When the page isn't meant to be found. Dashboards, account settings, editors and anything behind a login have no search traffic to lose. CSR is often the simpler build there.
+
+Mixed sites are normal. Pre-render the marketing pages, blog and docs. Render the app in the browser. Every framework in the table above except the pure static generators lets you choose per route.
+
+## What stays content work?
+
+Rendering is a code decision, made once per route. It decides whether your content can be read. It says nothing about whether the content is worth ranking.
+
+That second part is ongoing work on titles, descriptions, internal links and updates. GitCMS is the tool I build for it, and it does that side only. It edits the Markdown your framework renders and shows Search Console data beside each entry. How pages render stays in your code.
+
+## FAQ
+
+### Is SSR better than SSG for SEO?
+
+No. Both deliver complete HTML, which is what matters. Choose by how often the content changes and how much server you want to run.
+
+### Can Google index a client-side rendered site?
+
+Yes. Google renders JavaScript, in a second phase after crawling. Indexing can lag behind, and crawlers that don't run JavaScript see nothing.
+
+### Is JavaScript bad for SEO?
+
+No. JavaScript on top of server-rendered HTML is fine. The problem is content that only exists after JavaScript runs.
+
+### Does ISR cause SEO problems?
+
+Rarely. A crawler may get a copy that's a few minutes or hours old, depending on your revalidation setting. For most content that's harmless.
+
+### Do AI crawlers run JavaScript?
+
+I can't confirm that from the vendors' own documentation, so I won't claim it either way. Google's statement that not all bots can run JavaScript is reason enough to pre-render.
+
+## How this was checked
+
+Statements about Google come from the two Google Search Central pages linked above, read on 16 December 2026. Framework defaults come from each framework's documentation, read in December 2026: Astro 7, Next.js 16, Nuxt 4, SvelteKit 3, TanStack Start 1.0 and Docusaurus 3.10.
