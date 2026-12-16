@@ -74,7 +74,7 @@ Two habits keep titles useful:
 - Don't let two pages share a nav label such as "Overview". Search results show them as identical.
 - Start each page with one level 1 heading that says what the page covers.
 
-Descriptions need more care. Plain MkDocs has one, `site_description`, and the built-in themes repeat it on every page. Material for MkDocs reads a `description` from each page's front matter:
+Descriptions need more care. Plain MkDocs has one, `site_description`, for the whole site. The built-in themes have no per-page field. Material for MkDocs reads a `description` from each page's front matter:
 
 ```md
 ---
@@ -85,7 +85,7 @@ description: Install the Example CLI on macOS, Linux and Windows, check the vers
 # Install the CLI
 ```
 
-Pages without the field fall back to `site_description`, so a missing one doesn't fail the build. You have to look for them. Step 9 has a command for that.
+With Material, pages without the field fall back to `site_description`, so a missing one doesn't fail the build. You have to look for them. Step 9 has a command for that.
 
 A [meta description](/glossary/meta-description/) doesn't affect ranking directly. It's often the text under your result, so it affects who clicks.
 
@@ -125,8 +125,9 @@ theme:
   custom_dir: overrides
 ```
 
+Then create `overrides/main.html`:
+
 ```html
-<!-- overrides/main.html -->
 {% extends "base.html" %}
 
 {% block extrahead %}
@@ -158,7 +159,7 @@ plugins:
   - social
 ```
 
-Once you add a `plugins` list, the defaults no longer apply. Keep `search` in it.
+Once you add a `plugins` list, the defaults no longer apply. Keep `search` in it. The plugin needs image libraries installed, which Material's setup guide lists.
 
 Share images don't change rankings. They change how a docs link looks when someone pastes it into a chat.
 
@@ -187,7 +188,7 @@ mkdocs build --strict
 Then check the output folder:
 
 ```bash
-# Pages still using the site-wide description
+# Pages still using the site-wide description (Material)
 grep -rl 'content="Guides and API reference for the Example platform."' site --include='*.html'
 
 # Pages with no canonical link
