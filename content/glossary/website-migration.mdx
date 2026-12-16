@@ -1,0 +1,57 @@
+---
+title: 'Website migration'
+category: seo
+definition: 'A website migration is a change to where or how a website is built or served, such as a new platform, URL structure, domain or host, that search engines have to process again.'
+description: 'What a website migration is, the four kinds, what each one asks of search engines, how long it takes, and the guides for each platform.'
+related:
+  - 301-redirect
+  - redirect-map
+  - canonical-url
+  - sitemap
+  - google-search-console
+lastReviewed: '2026-12-16'
+---
+
+## The four kinds
+
+| What changes | Example | What search engines need |
+| --- | --- | --- |
+| Platform | WordPress, Webflow or Framer to a coded site, same domain | The same pages at the same addresses, with the same titles and content |
+| URL structure | `/2023/05/my-post/` becomes `/blog/my-post/` | A [301 redirect](/glossary/301-redirect/) from every old address |
+| Domain | `old-name.com` becomes `new-name.com` | Redirects, plus Google's Change of Address tool |
+| Host | The same site served from a new provider | Nothing new, if the URLs and pages are unchanged |
+
+One launch often combines several. The more that changes at once, the harder it is to tell what moved your rankings.
+
+## Example
+
+An agency moves a client's WordPress site to Astro. The domain stays. Posts keep their addresses, and the feed and the category archives get new ones. That's a platform migration with a small URL change: most pages need no redirect, and a short [redirect map](/glossary/redirect-map/) covers the rest.
+
+## How long it takes
+
+Two parts. The rebuild depends on how many templates and interactions the site has. After launch, when URLs change, Google says "a small to medium-sized website can take a few weeks for most pages to move, and larger sites take longer", and that visibility "may fluctuate temporarily during the move".
+
+## Common mistakes
+
+- URLs change and nothing redirects them.
+- A staging `noindex` or a blocking `robots.txt` goes live with the new site.
+- Titles and meta descriptions are lost in the content export.
+- Canonical tags still point at the preview address.
+- Platform and content change in the same launch.
+
+Each has a check in the [website migration SEO checklist](/blog/website-migration-seo-checklist/).
+
+## On custom-coded sites
+
+Moving to code means the pages are rebuilt, not exported. The content converts to Markdown files, and the design is recreated as components. The guides, by starting point:
+
+- [WordPress to Astro](/blog/wordpress-to-astro-migration/)
+- [Webflow to Astro](/blog/webflow-to-astro-migration/)
+- [Framer to Astro](/blog/framer-to-astro-migration/)
+- [What a website migration costs and how long it takes](/blog/website-migration-cost/)
+
+All of them are listed on the [website migration guides](/blog/website-migration-guides/) page.
+
+## In GitCMS
+
+Connecting GitCMS to a site is not a migration. Content stays as files in your repository, at the paths it already has. After a platform move, GitCMS gives editors a visual editor on those files and shows Search Console data beside each page.
