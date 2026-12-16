@@ -1,0 +1,120 @@
+---
+title: "www vs non-www: Pick One and Redirect the Other"
+description: "www vs non-www makes no difference to rankings, but your site needs one address. How to choose, set the redirect on your host, and check all four versions."
+date: "2027-01-04"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - dns
+  - redirects
+  - canonical-urls
+  - launch-checklist
+cover:
+  hook: "*www* or not?"
+  hue: blue
+  scene: versus
+---
+
+Should your site live at `www.example.com` or `example.com`? For search rankings, www vs non-www does not matter. What matters is that you pick one, redirect the other to it, and use the same one everywhere.
+
+Search engines treat the two as different URLs. If both load the same pages with no redirect, you have two copies of your site, and links and signals get split between them. The fix takes a few minutes on any modern host.
+
+If you have no strong preference, the bare domain is shorter to say and type, and `www` is a little more flexible at the DNS level. The table below has the trade-offs.
+
+## What is the difference between www and non-www?
+
+| | `example.com` (bare domain) | `www.example.com` |
+| --- | --- | --- |
+| Rankings | No difference | No difference |
+| DNS record | A record, or ALIAS / flattened CNAME where the provider supports it | CNAME, supported everywhere |
+| Host routing | A fixed IP on some DNS providers | The host can route each visitor through the CNAME |
+| Cookies | Cookies set on the bare domain can be sent to every subdomain | Cookies can stay on `www` only |
+| Reads as | Short, common for products and startups | Familiar, common for larger sites |
+
+The DNS row is the one with practical weight. A root domain cannot hold a CNAME record, so some hosts can only give it a fixed IP address. Netlify, for example, recommends `www` as the primary domain when your DNS is managed elsewhere. If your DNS provider supports ALIAS records or CNAME flattening, this difference mostly goes away.
+
+## How do you choose?
+
+Use this order:
+
+1. **The site is already live and indexed on one of them.** Keep that one. Switching means redirects and a period of re-crawling for no gain.
+2. **Your host recommends one for your DNS setup.** Follow it.
+3. **You run other services on subdomains and care about cookie scope.** Use `www`.
+4. **None of the above.** Pick the one you would say out loud. Most small product sites use the bare domain.
+
+Whichever you pick, connect both in your host. People will type the other one.
+
+## How do you redirect one to the other?
+
+Add both names to your host first. [Connect a custom domain](/blog/connect-custom-domain-dns/) has the DNS records for each. Then set the redirect:
+
+| Host | Where the redirect is set |
+| --- | --- |
+| Vercel | In the project's domain settings, set one domain to redirect to the other |
+| Netlify | Set your choice as the primary domain. Netlify redirects the other one to it |
+| GitHub Pages | Enter your choice as the custom domain. With DNS set for both, Pages redirects the other |
+| Cloudflare Pages | Add both as custom domains, then add a redirect rule in the Cloudflare dashboard |
+
+Use a permanent redirect, status `301` or `308`. A temporary one (`302` or `307`) tells search engines the move may be undone.
+
+## How do you check all four versions?
+
+Your site has four possible entry points. Three should redirect to the fourth.
+
+```bash
+curl -sI http://example.com | grep -iE "^HTTP|^location"
+curl -sI http://www.example.com | grep -iE "^HTTP|^location"
+curl -sI https://www.example.com | grep -iE "^HTTP|^location"
+curl -sI https://example.com | grep -iE "^HTTP|^location"
+```
+
+If `https://example.com` is your final address, the output for the first three should look like this:
+
+```txt
+HTTP/2 308
+location: https://example.com/
+```
+
+And the last one should return `HTTP/2 200` with no `location` line.
+
+Test a deep URL too, such as `/pricing/`. The redirect should keep the path. A redirect that sends every URL to the home page loses the visitor's place.
+
+## What else has to match the address you picked?
+
+The redirect is half the job. These should all use the same address:
+
+- The [canonical URL](/glossary/canonical-url/) tag on every page.
+- Every URL in your [sitemap](/glossary/sitemap/).
+- The `Sitemap:` line in robots.txt.
+- `og:url` and `og:image` in your Open Graph tags.
+- The site URL in your framework config. Astro calls it `site`, and in Next.js it is `metadataBase`.
+- Internal links written as full URLs.
+
+A sitemap that lists `www` URLs on a site that redirects `www` away sends crawlers through a redirect for every page. It works, but it is a signal that disagrees with itself.
+
+The same idea applies to the end of the URL. See [trailing slashes and canonical URLs](/blog/trailing-slash-canonical-urls/).
+
+## Does Search Console need both versions?
+
+Not if you use a Domain property. It covers every subdomain and both protocols in one property, so `www` and non-www data appear together. A URL-prefix property covers only the exact address you enter. [Set up Google Search Console](/blog/google-search-console-setup/) explains the two types.
+
+This step is part of the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### Is www better for SEO?
+
+No. Google treats both as valid. The only SEO problem is serving the same site on both without a redirect.
+
+### Can I switch from www to non-www later?
+
+Yes. Set a permanent redirect from the old address to the new one, then update canonical tags, the sitemap and internal links. Expect search engines to take some time to re-crawl the pages.
+
+### Do I still need the www record if I use the bare domain?
+
+Yes. Without it, anyone who types `www.example.com` gets an error instead of your site.
+
+### Should the redirect be a 301 or a 308?
+
+Either. Both are permanent. A `308` also keeps the request method, which matters for forms and APIs, and several hosts use it by default.
