@@ -1,0 +1,221 @@
+---
+title: "How to Add llms.txt to Astro, Next.js or Hugo"
+description: "Generate llms.txt at build time from your content in Astro, Next.js or Hugo, so it never goes stale. Copy-paste code, what to put in it, and what it won't do."
+date: "2026-12-24"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - llms-txt
+  - astro
+  - nextjs
+  - hugo
+cover:
+  hook: "Ship an *llms.txt*"
+  hue: lime
+  scene: files
+---
+
+To add llms.txt to a coded site, generate it at build time from the same content your pages use, and serve it as plain text at `/llms.txt`. In Astro that's an endpoint file, in Next.js a route handler, and in Hugo a custom output format. Each takes about twenty lines, and the file updates itself every time you publish.
+
+Don't write it by hand. A hand-written llms.txt is out of date the first time someone adds a page.
+
+## What goes in an llms.txt file?
+
+[llms.txt](/glossary/llms-txt/) is a proposed convention, described at [llmstxt.org](https://llmstxt.org): a Markdown file at your site's root that tells AI systems what the site is and where its most useful pages are.
+
+The format is small:
+
+| Part | Markdown | Required |
+| --- | --- | --- |
+| Site or product name | One `# H1` | Yes |
+| One-paragraph summary | A `>` blockquote | No, but include it |
+| Extra context | Plain paragraphs or lists | No |
+| Groups of links | `## H2` sections, each a list of `[title](url): note` | No |
+| Skippable links | An `## Optional` section | No |
+
+A finished file looks like this:
+
+```md
+# Example Co.
+
+> Example Co. makes scheduling software for dental clinics.
+
+## Product
+- [Features](https://example.com/features/): What the product does
+- [Pricing](https://example.com/pricing/): Plans and what each includes
+
+## Blog
+- [How to cut no-shows](https://example.com/blog/cut-no-shows/): Reminder timing that works
+```
+
+Use the same one-sentence summary you use on your homepage and in your structured data. More on that in [One definition everywhere](/blog/one-definition-everywhere/).
+
+## Will llms.txt get my site into AI answers?
+
+Not by itself, and I won't claim otherwise. Google says you don't need AI text files or other new machine-readable files to appear in its AI features, and that Search doesn't use them. See [Google's guidance on AI features](https://developers.google.com/search/docs/appearance/ai-features). It isn't a ranking signal anywhere that I can point to.
+
+What it does give you today is a clean map for tools: coding agents, documentation assistants and anyone who pastes your site into a chat. It costs twenty lines once. That's the right amount of effort for it, and the reason this guide generates it instead of maintaining it.
+
+If you only have an hour for AEO this week, spend it on [whether crawlers can read your pages](/blog/can-ai-crawlers-read-ai-built-websites/) first.
+
+## Astro: an endpoint file
+
+Create `src/pages/llms.txt.ts`. Astro builds it to a static `/llms.txt`.
+
+```ts
+import type { APIRoute } from 'astro'
+import { getCollection } from 'astro:content'
+
+export const GET: APIRoute = async ({ site }) => {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  )
+
+  const url = (path: string) => new URL(path, site).href
+
+  const lines = [
+    '# Example Co.',
+    '',
+    '> Example Co. makes scheduling software for dental clinics.',
+    '',
+    '## Product',
+    `- [Features](${url('/features/')}): What the product does`,
+    `- [Pricing](${url('/pricing/')}): Plans and what each includes`,
+    '',
+    '## Blog',
+    ...posts.map(
+      (post) => `- [${post.data.title}](${url(`/blog/${post.id}/`)}): ${post.data.description}`,
+    ),
+  ]
+
+  return new Response(lines.join('\n') + '\n', {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  })
+}
+```
+
+Three things to adjust:
+
+- `site` comes from the `site` option in `astro.config.mjs`. Set it, or the URLs won't be absolute.
+- `post.id` is the entry's slug in Astro 5 content collections. On older projects it's `post.slug`.
+- The collection name, the `draft` field and the `date` field should match your own schema.
+
+## Next.js: a route handler
+
+Create `app/llms.txt/route.ts`. The folder is named `llms.txt`, and the handler returns the text.
+
+```ts
+import { getAllPosts } from '@/lib/posts'
+
+export const dynamic = 'force-static'
+
+const SITE = 'https://example.com'
+
+export async function GET() {
+  const posts = await getAllPosts()
+
+  const lines = [
+    '# Example Co.',
+    '',
+    '> Example Co. makes scheduling software for dental clinics.',
+    '',
+    '## Product',
+    `- [Features](${SITE}/features/): What the product does`,
+    `- [Pricing](${SITE}/pricing/): Plans and what each includes`,
+    '',
+    '## Blog',
+    ...posts.map((post) => `- [${post.title}](${SITE}/blog/${post.slug}/): ${post.description}`),
+  ]
+
+  return new Response(lines.join('\n') + '\n', {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  })
+}
+```
+
+`getAllPosts` stands for whatever function your blog index already uses to list posts. Reuse it, so the file and the blog page can't disagree. `force-static` makes Next.js build the file once instead of running the handler on each request.
+
+## Hugo: a custom output format
+
+Hugo can render the home page in more than one format. Add an `llms` format to `hugo.toml`:
+
+```toml
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms"]
+```
+
+Then add the template at `layouts/index.llms.txt`. On Hugo 0.146 and later, with the newer template layout, name it `layouts/home.llms.txt`.
+
+```go-text-template
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}
+
+## Blog
+{{ range where .Site.RegularPages "Section" "blog" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+```
+
+Hugo writes the result to `/llms.txt` on every build.
+
+## What should I link to?
+
+Link to the pages you'd send a new customer, grouped under plain headings. For most marketing sites that's:
+
+- The product or services pages
+- Pricing
+- Docs or help, if you have them
+- Comparison pages
+- The blog, newest first
+
+Leave out legal pages, tag archives and anything behind a login. If the list of posts is long, keep the full list under `## Optional` and put your best five under `## Blog`.
+
+Write the note after each link as a plain description of what's on the page. Your meta description usually works as is, which is why the code above reuses it.
+
+## Do I need llms-full.txt too?
+
+Only if you have docs. Some sites publish a second file, `llms-full.txt`, with the full text of their documentation in one Markdown document, so a tool can load everything at once. For a marketing site with a blog, the short file is enough.
+
+## How do I check it works?
+
+After you deploy, fetch it:
+
+```bash
+curl -s -i https://example.com/llms.txt | head -n 20
+```
+
+Check four things:
+
+1. The status is `200`.
+2. `Content-Type` is `text/plain`.
+3. The links are absolute and open the right pages.
+4. A post you published today is in the list.
+
+Then add the file to your launch checks, next to the sitemap and robots.txt. The full list is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### Where does llms.txt go?
+
+At the root of your domain, as `https://yourdomain.com/llms.txt`. It's a public file, like robots.txt and your sitemap.
+
+### Is llms.txt the same as robots.txt?
+
+No. [robots.txt](/glossary/robots-txt/) tells crawlers what they may fetch. llms.txt describes your site and points to its best pages. One doesn't replace the other. For crawler rules, see [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+
+### Does Google use llms.txt?
+
+Google says its Search AI features don't use it, and that you don't need special files to appear in them.
+
+### How often should I update llms.txt?
+
+You shouldn't have to. If it's generated at build time, it updates each time the site deploys.
