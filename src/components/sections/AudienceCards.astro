@@ -5,7 +5,7 @@
 // work, agencies their client sites in one list. The figures match the SEO
 // and calendar demos elsewhere on the page.
 import { ArrowRight, Check, Clock, TrendingUp } from 'lucide-react'
-import { card } from '@/components/site/styles'
+import { card, stageTone } from '@/components/site/styles'
 import { PLANS, type PlanKey } from '@/lib/pricing-plans'
 
 type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanKey; href: string; backdrop: string; headline: string; body: string; aside?: string }
@@ -50,10 +50,10 @@ const planOf = (key: PlanKey) => {
 // A week of planned work, as the calendar shows it: stage colours are the app's.
 const week = [
   { day: 'Mon', tasks: [] },
-  { day: 'Tue', tasks: [{ title: 'Pricing', dot: 'bg-[oklch(0.65_0.175_234)]' }] },
+  { day: 'Tue', tasks: [{ title: 'Pricing', stage: 'draft' }] },
   { day: 'Wed', tasks: [] },
-  { day: 'Thu', tasks: [{ title: 'Launch', dot: 'bg-[oklch(0.6_0.22_292)]', time: '9:00' }] },
-  { day: 'Fri', tasks: [{ title: 'Docs', dot: 'bg-[oklch(0.74_0.175_84)]' }] },
+  { day: 'Thu', tasks: [{ title: 'Launch', stage: 'review', time: '9:00' }] },
+  { day: 'Fri', tasks: [{ title: 'Docs', stage: 'ideas' }] },
 ] as const
 
 const clients = [
@@ -92,12 +92,12 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
               <div class="flex items-center justify-between text-[10.5px] text-neutral-500"><span class="font-medium text-neutral-900">This week</span><span>3 planned</span></div>
               <div class="mt-2 grid grid-cols-5 gap-1">
                 {week.map(({ day, tasks }) => (
-                  <div class="flex min-h-[86px] flex-col gap-1 rounded-md bg-neutral-50 p-1">
-                    <span class="text-[9.5px] text-neutral-400">{day}</span>
+                  <div class="flex min-h-[86px] flex-col gap-1 rounded-md bg-neutral-50 p-[3px]">
+                    <span class="px-0.5 text-[9.5px] text-neutral-400">{day}</span>
                     {tasks.map((task) => (
-                      <span class="rounded bg-white px-1 py-0.5 text-[9px] leading-tight text-neutral-800 shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
-                        <span class:list={['mr-0.5 inline-block size-1 rounded-full align-middle', task.dot]}></span>{task.title}
-                        {'time' in task && <span class="mt-0.5 flex items-center gap-0.5 text-[8.5px] text-violet-700"><Clock className="size-2" />{task.time}</span>}
+                      <span class:list={['rounded px-[3px] py-[3px] text-[9px] font-medium leading-tight tracking-tight shadow-[0_0_0_1px_var(--ring)]', stageTone[task.stage]]}>
+                        {task.title}
+                        {'time' in task && <span class="mt-0.5 flex items-center gap-0.5 text-[8.5px]"><Clock className="size-2" />{task.time}</span>}
                       </span>
                     ))}
                   </div>

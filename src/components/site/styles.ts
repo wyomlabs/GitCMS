@@ -40,3 +40,15 @@ export const primaryButton = 'inline-flex h-10 items-center gap-2 rounded-xl bg-
 export const secondaryButton = 'inline-flex h-10 items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 text-[14px] font-medium text-neutral-900 hover:bg-neutral-50'
 /** Long-form article body: blog posts, glossary terms, prompts, changelog, comparisons. */
 export const prose = `${HEADING_FONT === 'brand' ? 'prose-headings:font-medium' : 'site-prose prose-headings:font-semibold'} prose prose-neutral prose-lg max-w-none prose-h2:text-[28px] prose-a:text-neutral-900 prose-a:underline-offset-2 prose-img:rounded-xl [&_:is(h1,h2,h3,h4,h5,h6)_a]:no-underline`
+export type Stage = 'ideas' | 'draft' | 'review' | 'published'
+/**
+ * The app's stage colours (packages/ui `base.css`) for a task on a calendar: filled
+ * with its stage's surface, ringed in its border colour (`--ring`) and written in
+ * its foreground.
+ */
+export const stageTone: Record<Stage, string> = {
+  ideas: 'bg-[oklch(0.975_0.048_92)] text-[oklch(0.36_0.095_66)] [--ring:oklch(0.87_0.12_88)]',
+  draft: 'bg-[oklch(0.968_0.032_232)] text-[oklch(0.34_0.095_240)] [--ring:oklch(0.84_0.095_232)]',
+  review: 'bg-[oklch(0.962_0.032_294)] text-[oklch(0.35_0.125_292)] [--ring:oklch(0.84_0.105_294)]',
+  published: 'bg-[oklch(0.965_0.042_162)] text-[oklch(0.34_0.095_162)] [--ring:oklch(0.84_0.105_162)]',
+}
