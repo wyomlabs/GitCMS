@@ -1,0 +1,134 @@
+---
+title: "Can AI Crawlers Read Your AI-Built Website?"
+description: "Many AI-built websites are client-rendered React apps that AI crawlers see as an empty page. Test yours in two minutes with curl, then fix it with static or server rendering."
+date: "2026-12-23"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - ai-built-websites
+  - rendering
+  - seo
+cover:
+  hook: "Can AI *read* your site?"
+  hue: orange
+  scene: alert
+---
+
+Often they can't. If your AI website builder produced a client-rendered React app, the server sends an almost empty HTML file and the browser builds the page with JavaScript. Google runs that JavaScript. The crawlers behind ChatGPT, Claude and Perplexity mostly don't, so they receive the empty file. A page they can't read can't appear in their answers.
+
+You can find out which kind of site you have in two minutes, without touching the code. This guide covers the test, which stacks are safe by default, and the fixes from cheapest to most work.
+
+## How do I test whether AI crawlers can read my site?
+
+Pick a page that matters and a phrase that appears on it, like your headline. Then run:
+
+```bash
+curl -s https://example.com/ | grep -c "your headline text"
+```
+
+- `1` or more: the phrase is in the HTML. Crawlers that don't run JavaScript can read it.
+- `0`: the phrase only exists after JavaScript runs. Most AI crawlers won't see it.
+
+No terminal? Open the page in a browser, right-click, and choose **View Page Source**. Don't use Inspect: Inspect shows the page after JavaScript has run, which is the view the crawler doesn't get. Search the source for your headline.
+
+A client-rendered page's source looks like this, whatever the page shows on screen:
+
+```html
+<body>
+  <div id="root"></div>
+  <script type="module" src="/assets/index-4f2a1c.js"></script>
+</body>
+```
+
+If that's all there is between the `body` tags, everything else on this page applies to you.
+
+Test more than the homepage. Check a blog post and your pricing page too, because some setups render one route on the server and the rest in the browser.
+
+## Which AI crawlers run JavaScript?
+
+The best public data I know is a [Vercel study of crawler traffic](https://vercel.com/blog/the-rise-of-the-ai-crawler) across its network, published in December 2024. Its finding was blunt: "none of the major AI crawlers currently render JavaScript."
+
+| Crawler | Ran JavaScript in the study |
+| --- | --- |
+| Googlebot (also feeds Google's AI results and Gemini) | Yes |
+| AppleBot | Yes |
+| OpenAI: GPTBot, OAI-SearchBot, ChatGPT-User | No |
+| Anthropic: ClaudeBot | No |
+| PerplexityBot | No |
+| Meta-ExternalAgent, Bytespider, CCBot | No |
+
+Two caveats. The study is a snapshot from 2024 and crawlers change. And some of those crawlers did download JavaScript files without executing them. Neither changes the safe assumption: if the words aren't in the HTML, don't count on an AI crawler reading them.
+
+Google is the exception that causes the confusion. A client-rendered site can be indexed by Google and get search traffic, so everything looks fine in Search Console while the page is blank to most other AI systems.
+
+## Which stacks are safe by default?
+
+| Stack | Content in the HTML by default? |
+| --- | --- |
+| Astro, Hugo, Eleventy, Jekyll | Yes. They build static HTML. |
+| Next.js with server components or static generation | Yes. |
+| Next.js pages that fetch their content in a client component | No, for that content. |
+| Nuxt, SvelteKit, Remix with default settings | Yes. They render on the server. |
+| Vite + React single-page app | No. |
+| Create React App | No. |
+
+AI site builders vary, and their defaults change. A single-page React app is the default for Lovable and many Bolt projects, and v0 generates Next.js. Don't go by a table, including this one. Run the test on your own site.
+
+## How do I fix a client-rendered site?
+
+In order of effort:
+
+### 1. Ask your builder for server rendering or static output
+
+Check your builder's docs for "SSR", "SSG" or "prerendering" first. If it supports one, this is a setting or a prompt, not a rebuild. Then run the test again.
+
+### 2. Prerender the pages at build time
+
+A single-page app can still ship real HTML if a build step renders each route to a file. React Router has a prerender option in its framework mode, and there are prerender plugins for Vite. You keep the app, and each public URL gets an HTML file with the content in it.
+
+This suits a site with a known list of pages: home, pricing, a blog. It fits poorly when pages depend on who is logged in, and those pages shouldn't be public content anyway.
+
+### 3. Move the content pages to a static framework
+
+If the marketing site and the app are tangled together, split them. Rebuild the public pages in Astro or Next.js with static output and leave the app as an app, on a subdomain or behind the login. It's the most work and the cleanest result: [static pages](/glossary/static-site-generation/) for crawlers, [client-side rendering](/glossary/client-side-rendering/) where it belongs.
+
+### 4. Serve prerendered HTML to bots only
+
+A prerender service detects crawlers and returns a rendered snapshot. It works and it's quick to add. It is also one more service that can fail silently and show crawlers a stale page. I'd use it as a stopgap while doing one of the first three.
+
+## What doesn't fix it
+
+- **`llms.txt` or a sitemap.** They point crawlers at pages that are still empty.
+- **Meta tags set in JavaScript.** A title or description added by a client-side head library isn't in the source either. Check for it with the same View Source test.
+- **JSON-LD added in JavaScript.** Same problem.
+- **Moving copy into content files.** Putting your text in Markdown or JSON makes the site editable. A client-rendered app that reads those files still renders in the browser.
+
+That last one matters for how I describe my own product. A CMS changes who can edit the content, not how the site renders it. Rendering belongs to your code or your builder. If your site came from Lovable, Bolt or v0 and you also need clients to edit it, that's a separate job, covered on the [CMS for Lovable](/cms-for-lovable/) page.
+
+## After the fix
+
+Run the `curl` test again on three different pages. Then:
+
+1. Request indexing for the changed pages in Google Search Console, and check them in Bing Webmaster Tools.
+2. Check that your `robots.txt` isn't blocking the crawlers you just fixed the site for. See [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+3. Move on to the rest of [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### Can ChatGPT read JavaScript websites?
+
+Only the part that's in the HTML. OpenAI's crawlers fetch the page source and, in Vercel's 2024 study, did not execute JavaScript. Content a browser builds after load is missing from what they read.
+
+### Does Google index client-rendered websites?
+
+Yes. Googlebot renders JavaScript, though rendering happens in a second step after the first crawl. Google's AI Overviews and AI Mode use the same index, so a client-rendered page can appear there.
+
+### Is a site built with an AI website builder bad for SEO?
+
+Not because an AI built it. What matters is the output. If the builder produced static or server-rendered HTML, the site is as readable as any other. If it produced a client-rendered app, Google can still index it, and most AI crawlers get an empty page.
+
+### Do I need server-side rendering, or is static enough?
+
+Static is enough for content pages. Server-side rendering and static generation both put the content in the HTML, which is the only thing this test checks. The difference between them is [when the HTML gets built](/glossary/ssg-vs-ssr/).
