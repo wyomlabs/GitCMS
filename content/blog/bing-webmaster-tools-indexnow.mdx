@@ -1,0 +1,177 @@
+---
+title: "Bing Webmaster Tools and IndexNow: Setup Guide"
+description: "Set up Bing Webmaster Tools by importing your site from Google Search Console, then add IndexNow so Bing and other engines hear about new pages right away."
+date: "2027-01-05"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - bing-webmaster-tools
+  - indexnow
+  - seo
+  - launch-checklist
+cover:
+  hook: "*Bing* in five minutes"
+  hue: violet
+  scene: ranking
+---
+
+Most launch guides stop at Google. Bing gets skipped because it sends less traffic, and then a whole search engine never hears about the site.
+
+Setting up Bing Webmaster Tools takes about five minutes if you already verified your site in Google Search Console, because Bing can import the verified site and its sitemaps. IndexNow is a second, optional step: a small protocol that lets your site tell Bing and several other engines the moment a URL changes.
+
+Do the import on launch day. Add IndexNow when you publish often enough to care how fast new pages are picked up.
+
+## What do you get from each?
+
+| | Bing Webmaster Tools | IndexNow |
+| --- | --- | --- |
+| What it is | Bing's version of Search Console | A way to notify search engines that a URL was added, changed or removed |
+| Setup | Import from Search Console, or verify by hand | A key file on your site, plus one HTTP request per change |
+| Who it reaches | Bing | Bing and the other engines that take part |
+| Google | Not applicable | Google is not on IndexNow's list of participating engines |
+
+## Before you start
+
+You need:
+
+- A Microsoft account.
+- Your site verified in Google Search Console. See [how to set up Google Search Console](/blog/google-search-console-setup/).
+- For IndexNow, the ability to add a file to your site's public folder and run a command after a deploy.
+
+## Step 1: Import your site from Search Console
+
+1. Open [Bing Webmaster Tools](https://www.bing.com/webmasters) and sign in.
+2. Choose the option to import from Google Search Console.
+3. Sign in with the Google account that owns the Search Console property, and allow the import.
+4. Pick the site or sites to bring over.
+
+Bing verifies imported sites automatically and brings their sitemaps along. Bing's announcement of the feature says up to 100 sites can be imported at once, and that traffic data can take up to 48 hours to appear.
+
+One thing to know: Bing keeps the verification by checking your Search Console account from time to time. If you later remove that access, verify the site in Bing by another method.
+
+## Step 2: Or verify by hand
+
+If you do not use Search Console, add the site by its URL and pick a method:
+
+| Method | What you do |
+| --- | --- |
+| XML file | Upload the file Bing gives you to your site's root |
+| Meta tag | Add a tag to the `<head>` of your home page |
+| DNS record | Add a TXT record at your DNS provider |
+| Domain Connect | Approve the change with your DNS provider, where supported |
+
+On a custom-coded site, the XML file is the simplest. Put it in your `public` folder and deploy.
+
+## Step 3: Check the sitemap
+
+Open **Sitemaps** in Bing Webmaster Tools. If the import brought your sitemap over, it is listed. If not, submit the same URL you gave Google. Bing says it processes sitemaps at least once every 24 hours.
+
+For most small sites, this is enough. The steps below are optional.
+
+## Step 4: Create an IndexNow key
+
+IndexNow proves that a notification comes from the site owner with a key that you host on the site. The key is 8 to 128 characters, using letters, numbers and dashes.
+
+Generate one:
+
+```bash
+openssl rand -hex 16
+```
+
+Save it as a text file named after the key, containing only the key, in your site's public folder:
+
+```txt
+public/3f9a1c5e7b2d4f6a8c0e1b3d5f7a9c2e.txt
+```
+
+Deploy, then confirm it is reachable:
+
+```bash
+curl https://example.com/3f9a1c5e7b2d4f6a8c0e1b3d5f7a9c2e.txt
+```
+
+The response should be the key and nothing else.
+
+## Step 5: Submit a URL
+
+Send one changed URL with a GET request:
+
+```bash
+curl -i "https://api.indexnow.org/indexnow?url=https://example.com/blog/new-post/&key=3f9a1c5e7b2d4f6a8c0e1b3d5f7a9c2e"
+```
+
+Send several at once with a POST request. One request can carry up to 10,000 URLs:
+
+```bash
+curl -i -X POST "https://api.indexnow.org/indexnow" \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -d '{
+    "host": "example.com",
+    "key": "3f9a1c5e7b2d4f6a8c0e1b3d5f7a9c2e",
+    "keyLocation": "https://example.com/3f9a1c5e7b2d4f6a8c0e1b3d5f7a9c2e.txt",
+    "urlList": [
+      "https://example.com/",
+      "https://example.com/blog/new-post/"
+    ]
+  }'
+```
+
+You only need to notify one endpoint. Participating engines share submissions with each other.
+
+## What do the responses mean?
+
+| Status | Meaning |
+| --- | --- |
+| `200` | The URL was received |
+| `202` | Received, and the key is still being checked |
+| `400` | The request format is wrong |
+| `403` | The key is not valid, or the key file was not found |
+| `422` | The URLs do not belong to the host, or the key does not match |
+| `429` | Too many requests |
+
+A `200` means the engine heard you. The [IndexNow documentation](https://www.indexnow.org/documentation) is clear that submitting a URL does not guarantee it will be indexed right away.
+
+## Step 6: Run it after each deploy
+
+Sending the request by hand gets forgotten. Run it as the last step of your deploy with the URLs that changed.
+
+The simplest version submits what changed in the latest commit. If your content lives in files, the changed files map to URLs:
+
+```bash
+git diff --name-only HEAD~1 HEAD -- src/content/blog
+```
+
+Turn that list into URLs in a small script and POST it. Submit only pages that were added, changed or removed. IndexNow's FAQ asks for that, and resubmitting the whole site on every build is the kind of use that gets rate limited.
+
+## Which search engines use IndexNow?
+
+At the time of writing, the [IndexNow FAQ](https://www.indexnow.org/faq) lists Amazon, Bing, Naver, Seznam.cz, Yandex and Yep. Google is not on the list. For Google, your sitemap and Search Console remain the way in.
+
+So IndexNow does not replace a sitemap. The sitemap is the full list, and IndexNow is the nudge when one thing changes.
+
+## Is it worth it for a small site?
+
+Import into Bing Webmaster Tools: yes, always. It is five minutes for a second set of search data.
+
+IndexNow: it depends on how often you publish. A site that ships a post a week will be found through its sitemap soon enough. A site that publishes or updates pages daily gets more out of it. If your host or framework has an IndexNow plugin, use that before you write your own script.
+
+Both steps come after the basics in the [website launch checklist](/blog/website-launch-checklist/). The [IndexNow](/glossary/indexnow/) glossary entry has the short definition.
+
+## Frequently asked questions
+
+### Does Google support IndexNow?
+
+Google is not listed among the engines that take part. Use a sitemap and Search Console for Google.
+
+### Do I need to verify my site in Bing Webmaster Tools to use IndexNow?
+
+No. IndexNow only needs the key file on your site. Bing Webmaster Tools is where you can see what Bing did with the submissions.
+
+### Is the IndexNow key a secret?
+
+No. It sits in a public file. It only proves that whoever sends the request can also publish files on that host.
+
+### Can I submit a URL I deleted?
+
+Yes. IndexNow covers added, updated and removed URLs. Submitting a removed URL tells engines to re-check it and see that it is gone.
