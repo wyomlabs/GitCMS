@@ -1,0 +1,194 @@
+---
+title: "Programmatic SEO for Static Sites: Pages From Data"
+description: "How to do programmatic SEO on a static site: model your data as files, build one template, generate a page per entry, and add the parts a template cannot write."
+date: "2027-01-09"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - programmatic-seo
+  - static-sites
+  - content-collections
+  - seo
+cover:
+  hook: "*Pages* from data"
+  hue: indigo
+  scene: files
+---
+
+You have a list: integrations, cities you serve, tools you compare against, templates you offer. People search for each item by name. Writing a page for every one by hand would take months.
+
+Programmatic SEO is building those pages from structured data and a shared template. On a static site this is a natural fit. Your data is files in the repository, a template reads them, and the build writes one HTML page per entry. There is no database to run and nothing to render on request.
+
+The mechanics are the easy half. The harder half is making sure each page deserves to exist, and this guide covers both.
+
+## Which kinds of pages work as programmatic pages?
+
+| Pattern | Data you need per page | Example search |
+| --- | --- | --- |
+| Comparisons | Checked facts about two products | "tool a vs tool b" |
+| Alternatives | Facts about one product and its rivals | "tool a alternatives" |
+| Integrations | What the integration does, setup steps, limits | "your product + slack" |
+| Templates or examples | The template itself, a preview, when to use it | "invoice template for freelancers" |
+| Glossary | A definition, an example, related terms | "what is a canonical url" |
+| Locations | Real local details: coverage, prices, contact | "service in city" |
+
+The pattern works when two things are true. People search for the items one by one, and you hold real information about each item that differs from the others. If all you can change between pages is the name in the heading, you do not have a programmatic SEO project. You have one page.
+
+## Before you start
+
+You need:
+
+- A static site framework with data-driven routes. The examples use Astro. Next.js does the same with `generateStaticParams`.
+- A data set you can vouch for. Count the fields that differ between entries. If it is fewer than four or five, collect more before you build.
+- A reason to believe each page answers a search. Look at what people already search for in your Search Console data, and at what you get asked.
+
+## Step 1: Model the data as files
+
+Put one entry per file in a [content collection](/glossary/content-collections/), with a schema that makes missing fields a build error:
+
+```ts
+// src/content.config.ts
+import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+
+const integrations = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/integrations" }),
+  schema: z.object({
+    name: z.string(),
+    summary: z.string().min(80),
+    setupSteps: z.array(z.string()).min(2),
+    limits: z.array(z.string()),
+    checked: z.string(),
+    sources: z.array(z.string().url()).min(1),
+  }),
+});
+
+export const collections = { integrations };
+```
+
+Files beat a spreadsheet export for one reason: every change is a diff that someone can review. A wrong fact in a data set is copied onto every page that uses it, so you want to see changes before they ship.
+
+Two fields earn their place on every entry: where the information came from, and when it was last checked.
+
+## Step 2: Build one template
+
+```astro
+---
+// src/pages/integrations/[slug].astro
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("integrations");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Layout title={`${entry.data.name} integration`} description={entry.data.summary}>
+  <h1>{entry.data.name} integration</h1>
+  <p>{entry.data.summary}</p>
+
+  <h2>How to set it up</h2>
+  <ol>
+    {entry.data.setupSteps.map((step) => <li>{step}</li>)}
+  </ol>
+
+  <Content />
+
+  <p>Last checked: {entry.data.checked}</p>
+</Layout>
+```
+
+`getStaticPaths` returns one route per entry. The build writes one page for each.
+
+Notice `<Content />`. That is the Markdown body of the entry, and it is where the page stops being a filled-in form.
+
+## Step 3: Add what a template cannot write
+
+A page made only of fields reads like a database row. The pages that hold up have a part written for that entry alone:
+
+- On a comparison, when each option is the better choice.
+- On an integration page, the thing that trips people up during setup.
+- On a location page, something only true of that place.
+
+Keep it in the body of each entry's file, so the structured fields and the written part travel together. An agent can draft these, as long as it has real information to draft from and a person reads the result.
+
+We built our own comparison pages this way: a generated table and a hand-written analysis. The write-up is in [how we built 35 comparison pages from 26 products](/blog/programmatic-seo-comparison-pages/).
+
+## Step 4: Decide which entries get a page
+
+Not every row should become a URL. Filter in `getStaticPaths`:
+
+```ts
+const entries = await getCollection("integrations", ({ data }) => {
+  return data.setupSteps.length >= 2 && data.limits.length > 0;
+});
+```
+
+An entry without enough information stays in the data set and gets no page until someone completes it. This one filter is the difference between a set of useful pages and a set of thin ones. [Programmatic SEO without thin content](/blog/programmatic-seo-thin-content/) goes deeper on where to draw that line.
+
+## Step 5: Link the pages together
+
+Generated pages are often orphans. Nothing links to them except the sitemap. Fix that in the template:
+
+1. **A hub page** that lists every entry, grouped in a way a person would browse.
+2. **Related entries** on each page, chosen by a shared field such as category, not at random.
+3. **Links from your existing pages** where an entry is mentioned by name.
+
+Google's spam policies describe doorway pages as closer to search results than to "a clearly defined, browseable hierarchy". A hub and sensible groups are how you build that hierarchy. See the glossary entry on [internal links](/glossary/internal-links/).
+
+## Step 6: Get the titles and the sitemap right
+
+- **Titles and descriptions** come from the data, and they should not be one pattern with a name swapped in. Use a field written per entry for the description.
+- **Canonical URLs** are each page's own address.
+- **The sitemap** includes the generated pages, with `lastmod` taken from the entry's checked date, not the build time.
+
+## Step 7: Ship a small batch first
+
+Publish ten or twenty pages, not a thousand. Then watch:
+
+| Signal | Where | What it tells you |
+| --- | --- | --- |
+| Indexed or not | Search Console, Pages report | Whether Google thinks the pages are worth keeping |
+| "Crawled - currently not indexed" | Same report | The pages were read and judged too thin or too similar |
+| Impressions by page | Search Console, Performance report | Which patterns match real searches |
+
+If the first batch is not getting indexed, more pages of the same kind will not fix it. Improve the template and the data, then try again.
+
+## How do you keep the pages true?
+
+A generated page is as accurate as its data on the day someone last checked it. Put a re-check on the calendar, show the checked date on the page, and treat a data update like any other content change: edited in the file, reviewed, published.
+
+This is where content as files helps. If your data lives in [data files](/glossary/data-files/) in the repository, a non-developer can update an entry through an editor, and the change shows up as a diff. In GitCMS, a collection like this is edited as a form per entry, and on sites that publish with review, a person approves the change before it goes live. The [collections docs](/docs/features/collections/) show how a collection is described.
+
+## Common mistakes
+
+- **Starting from keywords instead of data.** You end up with pages for which you have nothing to say.
+- **One sentence template with swapped nouns.** Every page reads the same.
+- **Generating every combination.** Most combinations are not real questions.
+- **No hub.** The pages exist only in the sitemap.
+- **No owner for the data.** The pages go stale together.
+
+## Frequently asked questions
+
+### What is programmatic SEO?
+
+It is creating many pages from structured data and a shared template, so each page targets a specific search. See the [programmatic SEO](/glossary/programmatic-seo/) glossary entry.
+
+### Is programmatic SEO against Google's rules?
+
+No. Google's policy is against pages made mainly to manipulate rankings without helping users. Generating pages from data is a method. What matters is whether each page is useful.
+
+### How many pages should I generate?
+
+As many as you have real, distinct information for. Start small, check that the first batch gets indexed, then add more.
+
+### Do I need a database for programmatic SEO?
+
+No. On a static site, files in a content collection are enough, and they give you review and history for every change.
