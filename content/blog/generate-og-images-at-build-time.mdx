@@ -1,0 +1,160 @@
+---
+title: "Generate OG Images at Build Time: How We Do It"
+description: "How to generate OG images at build time from frontmatter, so every post ships with a cover and nobody opens a design tool. The setup behind the GitCMS blog."
+date: "2027-01-06"
+category: engineering
+authors:
+  - Waishnav
+tags:
+  - og-images
+  - build-time
+  - frontmatter
+  - engineering
+cover:
+  hook: "*OG images* from frontmatter"
+  hue: lime
+  scene: og
+---
+
+Every post on this blog has a cover image, and nobody made any of them by hand. Each one is drawn when the site builds, from four fields in the post's frontmatter. The same image is the card on the blog index and the preview you see when the link is shared.
+
+To generate OG images at build time, you need three things: a small set of fields that describe the image, a template that turns those fields into a picture, and a build step that writes one PNG per page and points `og:image` at it. This post explains how we set that up, what we would keep, and the options if you want to build your own.
+
+The reason to do it is boring. An image that depends on a person opening a design tool is an image that gets skipped.
+
+## What does build-time OG image generation look like?
+
+| Piece | Our version | Generic version |
+| --- | --- | --- |
+| Input | A `cover` group in each post's frontmatter | Any structured fields: title, category, author |
+| Template | A layout with a hook, logos, a color and a drawing | An HTML or JSX layout with your fonts and colors |
+| Output | One image per post, written at build | One PNG per page in the build output |
+| Wiring | The post's card and its `og:image` use the same file | The layout builds the image URL from the page's slug |
+
+## The input: four fields
+
+This is the whole cover definition for one of our posts:
+
+```yaml
+cover:
+  hook: "Cloudflare *Pages* or Workers?"
+  logos:
+    - src: /logos/cloudflare.svg
+  hue: orange
+  scene: fork
+```
+
+**`hook`** is the text on the cover. It is not the post's title. We treat it like a video thumbnail: two to six words, under 30 characters, because the title already sits under the card. The word between stars is drawn in the cover's color.
+
+**`logos`** are the brands the post is about, at most three. Leave it out and the cover shows our own mark.
+
+**`hue`** picks the panel color from a fixed list of seven.
+
+**`scene`** names a drawing from a small library of SVG files. `fork` is two paths splitting. There is one for a ranked list, one for a link preview on a phone, one for a handoff.
+
+That is all a writer decides. There is no canvas, no font picker and no export step.
+
+## Why a hook instead of the title?
+
+Our first instinct was to print the post title on the image. Most generated OG images do that. The trouble is that the title then appears twice wherever the card is shown: once in the image and once as text right below it.
+
+A short hook does a different job. It gives the reader the subject in three words at thumbnail size, and the title carries the detail. Short hooks can also be set in much larger type, which matters when the preview is shown small in a chat.
+
+## Why a library of drawings instead of screenshots or stock art?
+
+A cover needs something to look at besides text. We wanted every cover to look like part of one set, and we did not want to source an image for each post.
+
+So the drawings are SVG files with strict rules. Each one uses the same canvas size, the same stroke, and only colors from a shared palette file. There are no gradients, shadows, embedded images or text. The renderer puts the drawing on the colored panel and roughens the lines, so clean geometry comes out looking hand-drawn.
+
+The rules are checked by the build. A scene that uses a color outside the palette fails the build. That sounds strict, but it means a new drawing cannot quietly break the look of the set.
+
+A scene is named for an idea, not for a post. `versus` works for any comparison, so the library grows slowly.
+
+> **Draft note for Waishnav:** I wrote this section from the Blog covers skill. Please add what only you know: which library renders the image, how the line roughening is done, how long the covers add to a build, and one before-and-after of a cover you rejected. I left those out because I could not see them in the content.
+
+## Why at build time and not on request?
+
+There are two common ways to make OG images from data.
+
+| | At build time | On request |
+| --- | --- | --- |
+| How | The build writes a PNG for every page | A server or edge function draws the image when a crawler asks for it |
+| Hosting | Any static host | Needs a function runtime |
+| Speed for crawlers | A static file, served from the CDN | Depends on the function and its cache |
+| Cost of a change | A rebuild | Nothing, the next request picks it up |
+| Good fit | Blogs, docs and marketing sites | Pages with data that changes between builds, such as user profiles |
+
+Our content is files in a repository, and the site rebuilds when a post is published. The image has nothing to wait for that is not known at build. A static file is also the most dependable thing you can hand a preview crawler: there is no cold start and no timeout.
+
+If your pages are created from data that changes after the build, generate on request and cache the result.
+
+## How to build your own
+
+You do not need our setup. The pattern is the same in any framework that builds from [frontmatter](/glossary/frontmatter/).
+
+**1. Pick the fields.** Start with what you already have. A title and a category are enough. Add a dedicated field only when the title does not work as image text.
+
+**2. Write the template.** The common approach is to write the layout as HTML and CSS, or JSX, and convert it to an image with a library. Satori turns a JSX layout into SVG, and a second library such as resvg or sharp turns the SVG into a PNG. Next.js wraps this as `ImageResponse`, and an `opengraph-image` file in a route segment generates the image for that route. The other approach is to load an HTML page in a headless browser and take a screenshot, which supports any CSS and is much slower.
+
+**3. Generate one file per page.** In Astro, a static endpoint with `getStaticPaths` can return a PNG for each entry in a [content collection](/glossary/content-collections/):
+
+```ts
+// src/pages/og/[slug].png.ts
+import { getCollection } from "astro:content";
+import { renderCover } from "../../lib/cover";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+export async function GET({ props }) {
+  const png = await renderCover(props.post.data);
+  return new Response(png, {
+    headers: { "Content-Type": "image/png" },
+  });
+}
+```
+
+`renderCover` is your template function. It takes the post's fields and returns the PNG bytes.
+
+**4. Point the tags at it.** In the post layout, build the absolute URL from the slug and use it for `og:image`. [OG image size and tags](/blog/og-image-size-and-tags/) has the tag set.
+
+**5. Make the build fail on bad input.** If the hook is too long or a named drawing does not exist, stop the build. A broken cover that ships is worse than a build that tells you why it stopped.
+
+## What we would tell someone starting now
+
+- **Fix the size first.** 1200 by 630 pixels, and design for how it looks at a third of that.
+- **Limit the choices.** Seven colors and a short list of drawings give a consistent set. A free-form field gives you forty slightly different blues.
+- **Use the same image for the card and the preview.** One file to generate and one thing to check.
+- **Embed the fonts.** Image libraries do not use system fonts the way a browser does. Load the font files in the template.
+- **Check the result in the review step.** Because the cover is frontmatter, a change to it shows up in the same diff and preview as the post.
+
+That last point is where this meets how we handle content in general. On this site, an agent or a writer drafts a post inside a content task, the preview deployment builds the cover, and a person looks at it before it is published. The cover is four lines in a file, so it is reviewed like the rest of the post.
+
+## What this does not solve
+
+Generated covers all look related. That is the goal, and it is also the limit. A launch post or a landing page still deserves an image made for it. Our home page and pricing page do not use this system.
+
+It also does not fix a preview that fails for other reasons. If the tags are missing from the HTML or a platform cached an old image, see [link preview not showing or not updating](/blog/link-preview-not-showing/).
+
+## Frequently asked questions
+
+### Do generated OG images slow down the build?
+
+They add work per page. For a blog with tens or hundreds of posts it is usually small next to the rest of the build. Cache the output between builds if it grows.
+
+### Can I generate OG images without a server?
+
+Yes. Build-time generation writes plain image files, so any static host can serve them.
+
+### Should the OG image show the page title?
+
+It can. We chose a shorter hook because the title is already shown next to the image in most places.
+
+### What size should generated images be?
+
+1200 by 630 pixels, as PNG or JPG. See [OG image size and tags](/blog/og-image-size-and-tags/).
