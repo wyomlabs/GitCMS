@@ -1,0 +1,270 @@
+---
+title: "How to Add JSON-LD Structured Data to an Astro Site"
+description: "Add JSON-LD structured data to an Astro site with one small component: Organization on the home page, BlogPosting from collection data and BreadcrumbList."
+date: "2027-01-01"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - structured-data
+  - json-ld
+  - seo
+  - technical-seo
+cover:
+  hook: "*JSON-LD* in Astro"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: indigo
+  scene: cite
+---
+
+To add **JSON-LD structured data to an Astro site**, render a `script` tag with `type="application/ld+json"` and pass the data through `set:html`. Build the object in the component's frontmatter from the same fields that fill the page, then stringify it. One small component handles every schema type.
+
+Astro has nothing built in for this, and you don't need a package. The work is deciding which pages get which type and keeping the markup equal to what the page shows.
+
+This guide covers the reusable component, `Organization` and `WebSite` on the home page, `BlogPosting` from content collection data, `BreadcrumbList`, what Google still shows rich results for, and how to validate the output.
+
+## Which schema type goes on which page?
+
+| Page | Type | Data comes from |
+| --- | --- | --- |
+| Home page | `Organization` and `WebSite` | Site constants |
+| Blog post | `BlogPosting` | The collection entry |
+| Any page with a breadcrumb trail | `BreadcrumbList` | The same list that renders the trail |
+| Product, event, recipe, job | The matching type | Only if the page shows that content |
+
+Start with the first three. They apply to almost every content site, and each one maps to data you already have.
+
+## The reusable component
+
+```astro
+---
+// src/components/JsonLd.astro
+interface Props {
+  schema: Record<string, unknown>;
+}
+
+const { schema } = Astro.props;
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />
+```
+
+Two details matter here.
+
+First, `set:html` is required. Astro doesn't evaluate expressions inside a `script` tag, so writing the object between the tags prints the source text, braces and all.
+
+Second, `set:html` doesn't escape what you give it. The `replace` call turns every `<` into its Unicode escape, which is still valid JSON. Without it, a title containing a closing script tag would end the block early. Build the object from your own content, never from visitor input.
+
+The script can sit in the head or the body. Google reads JSON-LD in both.
+
+## Organization and WebSite on the home page
+
+```astro
+---
+// src/pages/index.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const siteURL = new URL('/', Astro.site).href;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Example',
+  url: siteURL,
+  logo: new URL('/logo.png', Astro.site).href,
+  sameAs: [
+    'https://github.com/example',
+    'https://www.linkedin.com/company/example',
+  ],
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Example',
+  url: siteURL,
+};
+---
+
+<BaseLayout title="Example" description="What Example does, in one sentence.">
+  <JsonLd schema={organization} />
+  <JsonLd schema={website} />
+  <!-- page content -->
+</BaseLayout>
+```
+
+Every URL is absolute and built from `Astro.site`, so it needs `site` set in `astro.config.mjs`. Put these two blocks on the home page only. Repeating `Organization` on every page adds nothing.
+
+## BlogPosting from collection data
+
+The post route already has the entry. Build the schema from it, next to the props you pass to the layout.
+
+```astro
+---
+// src/pages/blog/[...slug].astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, ogImage, author } = post.data;
+
+const pageURL = new URL(Astro.url.pathname, Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image: [new URL(ogImage ?? '/og-default.png', Astro.site).href],
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: [{ '@type': 'Person', name: author }],
+  mainEntityOfPage: pageURL,
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <JsonLd schema={schema} />
+  <article>
+    <h1>{title}</h1>
+    <Content />
+  </article>
+</BaseLayout>
+```
+
+This assumes the schema from [Astro meta tags from content collections](/blog/astro-meta-tags-content-collections/), plus an `author` string field. Because `pubDate` and `updatedDate` use `z.coerce.date()`, they're `Date` objects and `toISOString()` gives the format search engines expect.
+
+The headline, description and dates in the markup are the same values the page prints. That's the rule that matters most, and building both from one entry makes it hard to break.
+
+## BreadcrumbList from the visible trail
+
+Render the trail and the markup from one list, in one component.
+
+```astro
+---
+// src/components/Breadcrumbs.astro
+import JsonLd from './JsonLd.astro';
+
+interface Props {
+  items: { name: string; path: string }[];
+}
+
+const { items } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: new URL(item.path, Astro.site).href,
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb">
+  <ol>
+    {items.map((item) => (
+      <li><a href={item.path}>{item.name}</a></li>
+    ))}
+  </ol>
+</nav>
+<JsonLd schema={schema} />
+```
+
+Use it like this:
+
+```astro
+<Breadcrumbs
+  items={[
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: title, path: Astro.url.pathname },
+  ]}
+/>
+```
+
+## What does Google still show rich results for?
+
+Less than older tutorials suggest. Check the date on any guide that promises a rich result.
+
+- **FAQ rich results are gone.** Google stopped showing them in May 2026. `FAQPage` markup is still valid schema, but it no longer changes how a result looks.
+- **HowTo rich results were removed** in September 2023.
+- **The sitelinks search box** stopped appearing in November 2024, so `SearchAction` on `WebSite` has no visible effect in Google.
+- **Breadcrumbs** show on desktop results only since January 2025.
+
+Google's [search gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery) is the current list of supported types. Read it before you add a type for the sake of a rich result.
+
+Two rules from Google's [structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) apply to every type. The markup must describe content that's visible on the page. And correct markup makes a page eligible for a rich result. It doesn't guarantee one.
+
+This guide stops at the how-to. Which types are worth the effort for answer engines is a strategy question of its own.
+
+## How do you validate JSON-LD on an Astro site?
+
+Check three ways, in this order.
+
+**1. The build output.** The dev server and the build can differ, so look at the files.
+
+```bash
+npx astro build
+grep -c 'application/ld+json' dist/index.html
+```
+
+Open the file and confirm the block is complete JSON with absolute URLs on your production domain.
+
+**2. The Schema Markup Validator** from schema.org. Paste the HTML of a built page. It checks syntax and vocabulary for any type, whether or not Google uses it.
+
+**3. Google's Rich Results Test.** It reports only the types Google supports and lists missing recommended fields. Run it on a deployed URL, or paste the built HTML.
+
+After launch, the enhancement reports in Search Console show errors Google finds across the whole site.
+
+## Common mistakes
+
+- **Markup that disagrees with the page.** A `dateModified` that changes on every build while the visible date stays the same. Use one source for both.
+- **Relative URLs.** `image: '/og.png'` is a path. Build full URLs with `new URL(path, Astro.site)`.
+- **The block lives in a `client:only` component.** That component isn't rendered at build time, so the JSON-LD isn't in the HTML.
+- **Dates as display strings.** "4 November" isn't a date format for markup. Use `toISOString()`.
+- **A type the page doesn't earn.** Review markup on a page with no visible reviews breaks Google's policies.
+
+## Where the data comes from
+
+Every value above is read from frontmatter. If a post's `updatedDate` is wrong or its description is stale, the markup repeats the mistake. Keeping those fields current is content work. If editors on your team don't use Git, [GitCMS for Astro](/git-based-cms-for-astro/) gives them a form over the same collection fields, with review before anything goes live. The component and the schema types stay in your code.
+
+For the rest of the setup, see the [Astro SEO checklist](/blog/astro-seo-checklist/) or the [static site SEO checklist](/blog/static-site-seo-checklist/) for other frameworks. The glossary has a short definition of [structured data](/glossary/structured-data/).
+
+## FAQ
+
+### Where do I put JSON-LD in Astro?
+
+In any `.astro` component that renders on the page, usually the layout or the page route. Head and body both work.
+
+### Why does my JSON-LD print curly braces instead of data?
+
+The object was written between the script tags. Astro doesn't evaluate expressions there. Pass the string with `set:html`, as in the component above.
+
+### Should I still add FAQ schema to an Astro site?
+
+Not for a rich result. Google no longer shows FAQ rich results. If the page has a visible FAQ, the markup is harmless, but it won't change the listing.
+
+### Do I need a package for structured data in Astro?
+
+No. The component above is six lines. If you want type checking for the objects, Google's `schema-dts` package provides TypeScript types for schema.org.
+
+## How this was checked
+
+Astro behavior follows the Astro 7 documentation for `set:html`, scripts and content collections, read in December 2026. Statements about rich results come from Google Search Central's structured data documentation and its updates page, read the same month. No rich result outcomes are claimed for any markup shown here.
