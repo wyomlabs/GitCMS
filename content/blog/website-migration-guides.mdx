@@ -1,0 +1,100 @@
+---
+title: "Website Migration Guides: WordPress, Webflow, Framer to Code"
+description: "Every website migration guide in one place: move from WordPress, Webflow, Framer, an AI builder or a headless CMS to code you own, with prompts and checklists."
+date: "2026-12-20"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - migration
+  - astro
+  - wordpress
+  - agencies
+  - claude-code
+cover:
+  hook: "Every *migration* guide"
+  hue: lime
+  scene: signpost
+---
+
+These **website migration guides** cover one kind of move: taking a site off WordPress, Webflow, Framer, an AI builder or a headless CMS, and onto code you own, with the content as Markdown files in Git. Pick the row that matches where your site is today. Each guide has the commands, and most have a prompt you can hand to a coding agent.
+
+Start with the question the guides can't answer for you: whether to move at all.
+
+## Should you migrate, or stay?
+
+Stay when the platform is doing a job that code would make harder: a store, memberships, or a team that designs new layouts every week without a developer. Each alternatives guide has a stay-or-go table:
+
+- [WordPress alternatives](/alternatives/wordpress/)
+- [Webflow alternatives](/alternatives/webflow/)
+- [Framer alternatives](/alternatives/framer/)
+
+If the answer is go, [what a website migration costs and how long it takes](/blog/website-migration-cost/) helps you size the job before you commit.
+
+## Which migration guide do you need?
+
+| Your site is on | You're moving to | Guide | Prompt for a coding agent |
+| --- | --- | --- | --- |
+| WordPress | Astro | [WordPress to Astro migration](/blog/wordpress-to-astro-migration/) | [Migrate a WordPress site to Astro](/prompts/migrate-wordpress-to-astro/) |
+| WordPress | Next.js | [WordPress to Next.js migration](/blog/wordpress-to-nextjs-migration/) | [Convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/) |
+| Webflow | Astro | [Webflow to Astro migration](/blog/webflow-to-astro-migration/) | [Migrate a Webflow site to Astro](/prompts/migrate-webflow-to-astro/) |
+| Framer | Astro | [Framer to Astro migration](/blog/framer-to-astro-migration/) | [Migrate a Framer site to Astro](/prompts/migrate-framer-to-astro/) |
+| Lovable, Bolt or v0 | Your own repository, hosting and CMS | [Migrate an AI-built website](/blog/migrate-ai-built-website-to-cms/) | [Make an AI-built site editable](/prompts/make-ai-built-site-editable/) |
+| A headless CMS, such as Sanity or Contentful | Markdown files in Git | [Headless CMS to Markdown](/blog/headless-cms-to-markdown-migration/) | None yet |
+
+Every platform guide follows the same order: inventory the URLs, export the content, rebuild the design, keep or redirect every address, replace what the platform ran for you, check on a preview, then switch DNS.
+
+## What does every migration share?
+
+Four pieces apply whatever platform you're leaving. Read them in this order.
+
+1. **The budget.** [Website migration cost and timeline](/blog/website-migration-cost/): the bills to expect, what drives the hours, and what to ask in a quote.
+2. **The search checklist.** [Website migration SEO checklist](/blog/website-migration-seo-checklist/): what to record before the move, match during the build, and watch for 28 days after.
+3. **The redirects.** [301 redirects for a site migration to Astro](/blog/site-migration-redirects-astro/): the file for Netlify, Vercel and Cloudflare, and a script that tests every rule.
+4. **Editing after launch.** [How to let clients edit an Astro site](/blog/let-clients-edit-astro-site/) and the [Claude Code client handoff guide](/blog/hand-off-claude-code-website-to-client/): how non-developers keep publishing once the old admin is gone.
+
+The fourth is the one migrations forget. A site nobody but a developer can edit will be blamed for more than it did wrong.
+
+## Which prompts help with a migration?
+
+Each is a prompt to paste into Claude Code, Codex or Cursor.
+
+- [Migrate a WordPress site to Astro](/prompts/migrate-wordpress-to-astro/)
+- [Migrate a Webflow site to Astro](/prompts/migrate-webflow-to-astro/)
+- [Migrate a Framer site to Astro](/prompts/migrate-framer-to-astro/)
+- [Convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/)
+- [Make a site client-editable](/prompts/make-site-client-editable/), for moving copy out of components after the rebuild
+- [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/), for giving editors a way in
+
+The migration prompts make the agent study the live site in a browser and compare screenshots of old and new. You still review the result. Each platform guide has a table of who does which step.
+
+## Migration terms
+
+- [Website migration](/glossary/website-migration/): the four kinds, and what each asks of search engines.
+- [301 redirect](/glossary/301-redirect/): how it differs from 302 and 308, and how to check one.
+- [Redirect map](/glossary/redirect-map/): the list of old and new addresses that redirects are written from.
+- [Canonical URL](/glossary/canonical-url/) and [sitemap](/glossary/sitemap/): the two things to re-check on the new domain.
+
+## What don't these guides cover?
+
+- **Stores and logins.** WooCommerce, Webflow Ecommerce, memberships and courses are applications. Moving them is re-platforming.
+- **Moves between hosted builders.** WordPress to Webflow, or Framer to Squarespace, use each platform's own importer.
+- **A domain change.** These guides assume the domain stays. A new domain adds Google's Change of Address tool to the list.
+
+## FAQ
+
+### Which migration guide should I start with?
+
+The one for your current platform, in the table above. Read the cost guide first if you need a budget, and the SEO checklist before you touch the old site, because its first list can only be done while the old site is live.
+
+### Can I migrate a website without losing rankings?
+
+Yes, if the same pages stay at the same addresses with the same titles and content, and every changed URL gets a permanent redirect. Rankings drop after migrations because of broken URLs and lost metadata, not because of the new framework.
+
+### Do I need a developer to migrate to Astro?
+
+You need someone who can run commands and review code, or a coding agent and someone who checks its work. After launch, editors don't need a developer for content if a Git-based CMS sits on the repository. New layouts still go through code.
+
+## Next step
+
+Find your row in the table and do that guide's first step today. In every one of them it's the same: save the list of URLs your site has now.
