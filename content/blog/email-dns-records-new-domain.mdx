@@ -1,0 +1,152 @@
+---
+title: "Email DNS Records for a New Domain: MX, SPF, DKIM"
+description: "The email DNS records a new domain needs: MX to receive mail, SPF and DKIM so your mail is trusted, and DMARC to tie them together. With commands to test."
+date: "2027-01-04"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - dns
+  - email
+  - launch-checklist
+cover:
+  hook: "*Email* DNS, done once"
+  hue: indigo
+  scene: files
+---
+
+Your new domain can serve a website and still fail at email. Mail from `hello@example.com` lands in spam, or the contact form's replies never arrive. The cause is almost always missing email DNS records.
+
+A domain needs four kinds of record for email: MX to receive mail, SPF and DKIM to prove that mail sent from the domain is yours, and DMARC to tell receivers what to do when that proof fails. Your mail provider gives you the exact values. You add them in the same DNS zone as your website records.
+
+Set them up before launch. A domain with no sending history and no authentication is the easiest kind of sender to filter.
+
+## Which DNS records does email need?
+
+| Record | Type | Where it goes | What it does |
+| --- | --- | --- | --- |
+| MX | MX | Root domain | Says which servers receive mail for the domain |
+| SPF | TXT | Root domain | Lists the services allowed to send mail for the domain |
+| DKIM | TXT or CNAME | `selector._domainkey` | Publishes the key that verifies each message's signature |
+| DMARC | TXT | `_dmarc` | Tells receivers what to do when SPF and DKIM fail, and where to send reports |
+
+Google's [email sender guidelines](https://support.google.com/mail/answer/81126) require every sender to Gmail accounts to set up SPF or DKIM. Senders of 5,000 or more messages a day need SPF, DKIM and DMARC. Set up all three anyway. It takes ten minutes and you will not have to revisit it when you grow.
+
+## Before you start
+
+You need:
+
+- A mail provider for the domain, such as Google Workspace, Fastmail or Zoho.
+- The login for your DNS provider.
+- A list of everything that sends mail as your domain. That includes the mailbox, and also the service behind your contact form, newsletter or app notifications.
+
+The last point is where most setups go wrong. Each sending service needs to be covered by SPF and to sign with its own DKIM key.
+
+## Step 1: Add the MX records
+
+Your mail provider lists its MX records in its setup guide. Add them on the root domain exactly as given, including the priority numbers.
+
+Check them:
+
+```bash
+dig +short example.com MX
+```
+
+The output should list your provider's mail servers. If an old provider's servers are still there, delete those records. Mixed MX records split incoming mail between two systems.
+
+## Step 2: Add one SPF record
+
+SPF is a TXT record on the root domain. It starts with `v=spf1`, lists who may send, and ends with what to do about everyone else:
+
+```txt
+v=spf1 include:_spf.mailprovider.example include:spf.formservice.example ~all
+```
+
+Each `include:` comes from a sending service's docs. Two rules matter:
+
+- **One SPF record per domain.** If you add a second TXT record that starts with `v=spf1`, SPF fails for all mail. Merge the `include:` parts into one record.
+- **Stay under ten lookups.** The SPF standard caps the DNS lookups a receiver will follow at ten, and each `include:` uses at least one. Remove services you no longer use.
+
+`~all` marks other senders as suspicious. `-all` rejects them outright. Start with `~all` until every legitimate sender is listed.
+
+## Step 3: Turn on DKIM for each sender
+
+DKIM signs every message with a private key that the sending service holds. You publish the matching public key in DNS, under a name the service gives you:
+
+```txt
+selector._domainkey.example.com
+```
+
+In your mail provider's admin panel, generate the DKIM key, add the TXT or CNAME record it shows, then switch signing on. Do the same in each other service that sends as your domain. Each uses its own selector, so the records sit side by side.
+
+## Step 4: Add a DMARC record
+
+DMARC is a TXT record at `_dmarc.example.com`. Start with a policy that only watches:
+
+```txt
+v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com
+```
+
+`p=none` changes nothing about delivery. It asks receivers to send summary reports to the `rua` address, so you can see who is sending as your domain and whether they pass.
+
+Once the reports show that all of your real mail passes, tighten the policy to `p=quarantine` and later `p=reject`. Moving there too early blocks your own mail from any service you forgot to set up.
+
+## Step 5: Test it
+
+Send a message from the new address to a Gmail account. Open it, choose **Show original**, and look for three lines:
+
+```txt
+SPF:   PASS
+DKIM:  PASS
+DMARC: PASS
+```
+
+Then send a test through every other path: submit the contact form, trigger a notification from your app, send a newsletter to yourself. Each path has to pass, not only the mailbox.
+
+You can also read the records directly:
+
+```bash
+dig +short example.com TXT | grep spf1
+dig +short _dmarc.example.com TXT
+```
+
+## Troubleshooting
+
+**SPF shows "permerror".** There are two SPF records, or the record goes over ten lookups. Merge or trim.
+
+**DKIM fails for the contact form only.** The form service is sending as your domain without its own DKIM record. Add the record from its docs, or have it send from a subdomain you set up for it.
+
+**DMARC fails while SPF and DKIM pass.** The domain that passed is not the domain in the From address. DMARC needs one of the two checks to pass for the same domain your readers see. Turn on custom-domain signing in the sending service.
+
+**Mail still lands in spam.** Authentication is the entry ticket, not a guarantee. A new domain has no reputation yet. Send to real people who reply, and avoid bulk sends in the first weeks.
+
+## What if the domain never sends email?
+
+Publish that fact, so nobody can pass off mail as yours. A common setup is an SPF record that allows no one and a DMARC policy that rejects:
+
+```txt
+example.com         TXT  "v=spf1 -all"
+_dmarc.example.com  TXT  "v=DMARC1; p=reject"
+```
+
+## Where this fits
+
+Email records live in the same zone as the records that [connect your custom domain](/blog/connect-custom-domain-dns/), and the [DNS records](/glossary/dns-records/) glossary entry explains each type. Both are part of the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### Do I need DMARC for a small site?
+
+Google only requires it from senders of 5,000 or more messages a day. A `p=none` record still costs nothing and shows you who is sending as your domain.
+
+### Can I have two SPF records?
+
+No. A domain may have one. Combine every `include:` into a single record.
+
+### Does changing website hosts affect email?
+
+Not on its own. Email follows the MX and TXT records. It breaks only if you move nameservers and forget to copy those records to the new DNS provider.
+
+### How long do email DNS changes take?
+
+Usually minutes, sometimes a few hours, depending on how long the old answers were cached.
