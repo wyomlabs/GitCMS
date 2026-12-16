@@ -44,7 +44,7 @@ Don't combine `noindex` with a robots.txt block on the same page. The block hide
 
 ## On custom-coded sites
 
-The common mistake is a noindex meant for staging that ships to production. It can come from a layout that sets the tag whenever an environment variable is missing, or from a header rule copied between projects. Hosts also add `X-Robots-Tag: noindex` to [preview deployments](/glossary/preview-deployment/) on their own, which is what you want there.
+The common mistake is a noindex meant for staging that ships to production. It can come from a layout that sets the tag whenever an environment variable is missing, or from a header rule copied between projects. Some hosts, including Vercel and Cloudflare Pages, add `X-Robots-Tag: noindex` to [preview deployments](/glossary/preview-deployment/) on their own, which is what you want there.
 
 Check the live site, not the code:
 
