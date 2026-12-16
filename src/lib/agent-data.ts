@@ -131,7 +131,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     guidedProviderId: 'chatgpt',
     heroTitle: 'Run your website’s SEO with ChatGPT.',
     description:
-      'Connect ChatGPT to your website’s CMS and search data. It finds the pages close to page one on Google, drafts the fix, and you decide what goes live.',
+      'Connect ChatGPT to your website’s CMS and search data. It finds what to fix or write, plans it on your content calendar, and drafts it for your review.',
     whatIs:
       'ChatGPT is OpenAI’s AI assistant. With developer mode turned on, it can connect to apps built on the Model Context Protocol (MCP), so it can use tools from products like GitCMS inside a conversation.',
     whyGitcms:
@@ -196,7 +196,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     guidedProviderId: 'claude',
     heroTitle: 'Run your website’s SEO with Claude.',
     description:
-      'Give Claude your Google Search Console data and your website’s CMS in one connector. It finds what to fix, drafts it, and you decide what goes live.',
+      'Give Claude your Search Console data and website CMS in one connector. It finds what to fix, plans your content calendar, and drafts it for your review.',
     whatIs:
       'Claude is Anthropic’s AI assistant, available on the web, desktop, and mobile. Custom connectors let Claude use remote MCP servers, so it can work with tools from products like GitCMS during a conversation.',
     whyGitcms:
@@ -260,7 +260,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Run your website’s SEO with Gemini.',
     description:
-      'Add GitCMS to Gemini as a custom app. It reads what people search to find you, drafts updates to your pages, and leaves them for your review.',
+      'Add GitCMS to Gemini as a custom app. It reads what people search to find you, plans your content calendar, and drafts updates for your review.',
     whatIs:
       'Gemini is Google’s AI assistant, on the web and in its mobile apps. Custom apps let Gemini use remote MCP servers, so it can work with tools from products like GitCMS during a chat or a longer task.',
     whyGitcms:
@@ -596,7 +596,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Let Claude Duet run your website’s SEO.',
     description:
-      'Connect your website to Claude Duet through GitCMS, so it can check your search data every week, pick a page to fix, and draft it for your review.',
+      'Connect your website to Claude Duet through GitCMS, so it can check your search data every week, plan your content calendar, and draft what’s due.',
     whatIs:
       'Claude Duet is Anthropic’s proactive agent for work. You message it like a person, and it can also start on its own: it checks your connected apps every few hours, runs tasks on a schedule, and asks when it needs a decision.',
     whyGitcms:
@@ -667,7 +667,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Put a ChatGPT dot on your website’s SEO.',
     description:
-      'Add GitCMS to ChatGPT as a plugin, so your dot can check your search data on a schedule and draft page updates for a person to review.',
+      'Add GitCMS to ChatGPT as a plugin, so your dot can check your search data, plan your content calendar, and draft updates for a person to review.',
     whatIs:
       'Dots are OpenAI’s always-on agents in ChatGPT. Your dot has its own computer and browser in the cloud, so it stays available when your computer is off. It works through the plugins on your account, on request or on a schedule.',
     whyGitcms:
@@ -738,7 +738,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Let OpenClaw run your website’s SEO.',
     description:
-      'Connect OpenClaw to your website’s CMS and search data. It finds pages to improve on a schedule, drafts the updates, and people review them.',
+      'Connect OpenClaw to your website’s CMS and search data. It finds what to write on a schedule, fills your content calendar, and drafts it for review.',
     whatIs:
       'OpenClaw is an open-source personal AI agent you run yourself. It works across your chat apps and tools, can run tasks on a schedule, and can use MCP servers.',
     whyGitcms:
@@ -772,7 +772,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Let Hermes run your website’s SEO.',
     description:
-      'Give Hermes your website’s search data and a CMS to work in. It finds pages losing clicks, drafts the refresh, and leaves it for your review.',
+      'Give Hermes your website’s search data and a CMS to work in. It finds pages losing clicks, plans the refresh on your calendar, and drafts it for review.',
     whatIs:
       'Hermes is an open-source, self-hosted AI agent that runs tasks with tools and can connect to MCP servers.',
     whyGitcms:
@@ -806,7 +806,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Let Grok Bot run your website’s SEO.',
     description:
-      'Connect an MCP-capable Grok Bot to your website’s CMS. It reads your Google and Bing search data, drafts SEO updates, and leaves them for review.',
+      'Connect an MCP-capable Grok Bot to your website’s CMS. It reads your search data, plans your content calendar, and leaves drafts for your review.',
     whatIs:
       'Grok Bot setups run agents on xAI’s Grok models. When your setup supports remote MCP servers with a bearer token, it can use GitCMS’s content tools.',
     whyGitcms:
@@ -840,7 +840,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Let Muse run your website’s SEO.',
     description:
-      'Connect an MCP-capable Muse setup to your website’s CMS. It reads your search data, drafts SEO updates, and leaves them for a person to review.',
+      'Connect an MCP-capable Muse setup to your website’s CMS. It reads your search data, plans your content calendar, and leaves drafts for your review.',
     whatIs:
       'Muse is a personal AI agent. Some Muse environments expose MCP configuration for remote tools; others document custom connectors through APIs and CLIs.',
     compatibilityNote:
@@ -869,8 +869,8 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
   },
 ]
 
-/** What people ask about an agent and search work, first on every agent page. */
-function seoFaqs({ name, family }: AgentInfo): ReadonlyArray<AgentFaq> {
+/** What people ask about an agent, search work and the calendar, first on every agent page. */
+function growthFaqs({ name, family }: AgentInfo): ReadonlyArray<AgentFaq> {
   return [
     {
       question: `Can ${name} do SEO for my website?`,
@@ -880,10 +880,14 @@ function seoFaqs({ name, family }: AgentInfo): ReadonlyArray<AgentFaq> {
       question: `Does ${name} need its own Google Search Console connector?`,
       answer: 'No. Connect Google Search Console or Bing Webmaster Tools to GitCMS once, and every agent you connect to GitCMS can read that data beside the pages it’s about. It needs a paid plan.',
     },
+    {
+      question: `Can ${name} manage my content calendar?`,
+      answer: `Yes, once it’s connected. It can add ideas to your GitCMS calendar, give them planned dates, move them, and draft what’s due. It can also schedule a reviewed task to publish, if your account may publish, and GitCMS tells it to show you what would go live and ask first.`,
+    },
   ]
 }
 
-export const agentList: ReadonlyArray<AgentInfo> = AGENTS.map((agent) => ({ ...agent, faqs: [...seoFaqs(agent), ...agent.faqs] }))
+export const agentList: ReadonlyArray<AgentInfo> = AGENTS.map((agent) => ({ ...agent, faqs: [...growthFaqs(agent), ...agent.faqs] }))
 
 export const agentsBySlug: Readonly<Record<string, AgentInfo>> =
   Object.fromEntries(agentList.map((agent) => [agent.slug, agent]))

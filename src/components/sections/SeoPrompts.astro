@@ -1,12 +1,12 @@
 ---
 // Three prompts for a site's search work, each with what the agent answers.
-// Copy comes from lib/seo-prompts.ts.
+// Copy comes from lib/agent-work.ts.
 import CopyButton from '@/components/site/CopyButton.astro'
 import { card } from '@/components/site/styles'
-import { SEO_PROMPTS_NOTE, type SeoPrompt } from '@/lib/seo-prompts'
+import { SEO_PROMPTS_NOTE, type WorkPrompt } from '@/lib/agent-work'
 
 interface Props {
-  prompts: ReadonlyArray<SeoPrompt>
+  prompts: ReadonlyArray<WorkPrompt>
   /** Who answers; without one, "Your agent". */
   agent?: { name: string; logo: string }
   class?: string

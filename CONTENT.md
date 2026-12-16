@@ -42,7 +42,7 @@ Every page can pick its own angle, but these stay fixed:
 - Coding agents and site builders: "CMS for Claude Code: SEO, Content, and Client Edits". Keep "CMS" in front; those pages are found by "claude code cms" and "lovable cms".
 - Frameworks: "Astro CMS for SEO, Teams, and AI Agents".
 
-Each of these pages has one section on search work (`src/lib/seo-prompts.ts`). Be exact about who does what: GitCMS and the agent do the content side; rendering, speed and sitemaps belong to the site's code or its builder.
+Each of these pages has one section on search work, and agent pages follow it with the content calendar: search data finds the work, the agent plans and drafts it, a person approves it (`src/lib/agent-work.ts`). Be exact about who does what: GitCMS and the agent do the content side; rendering, speed and sitemaps belong to the site's code or its builder.
 
 ## Audience
 

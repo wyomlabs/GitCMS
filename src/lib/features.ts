@@ -241,7 +241,7 @@ export const features: ReadonlyArray<Feature> = [
       { title: 'Month or week', body: 'A month grid or a week of days, Monday first. Published tasks stay on the day they went live, ticked, and a plan whose day has passed shows in red.' },
       { title: 'The exact version', body: 'A schedule holds the version that was reviewed. Any later save pauses it, and one click schedules it again.' },
       { title: 'Approval still counts', body: 'On sites that require approval, a scheduled task publishes only if it was approved before its time. Until then it reads Needs approval.' },
-      { title: 'People schedule, agents plan', body: 'A connected agent can put a task on the calendar. Setting a publish time is for a person with permission to publish.' },
+      { title: 'Agents plan, you decide', body: 'A connected agent can put tasks on the calendar and draft what’s due. It schedules a publish only if your account may publish, and is told to ask you first.' },
       { title: 'A Home that shows what’s due', body: 'Each site opens on the next seven days, and on what needs you: a paused schedule, a publish that didn’t go through, a plan that has passed.' },
       { title: 'Never a day late', body: 'If a publish can’t go through, GitCMS retries, then marks the task Didn’t publish. It would rather tell you than publish at the wrong time.' },
     ],

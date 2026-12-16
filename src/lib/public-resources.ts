@@ -3,7 +3,7 @@ import { agentList, getAgentLandingDescription, getAgentLandingTitle } from '@/l
 import { savedCode, type CodeFile, type ShowcaseSection } from '@/lib/framework-showcase'
 import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@/lib/framework-data'
 import { features } from '@/lib/features'
-import { seoPrompts, seoPromptsMarkdown } from '@/lib/seo-prompts'
+import { CALENDAR_PROMPTS_NOTE, SEO_PROMPTS_NOTE, calendarPrompts, seoPrompts, workPromptsMarkdown } from '@/lib/agent-work'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
 import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
@@ -232,7 +232,9 @@ function agentBody(agent: (typeof agentList)[number]) {
   return [
     agent.description,
     '',
-    ...seoPromptsMarkdown(`How ${agent.name} helps your site get found`, seoPrompts({ routine: agent.family === 'personal' })),
+    ...workPromptsMarkdown(`How ${agent.name} helps your site get found`, seoPrompts({ routine: agent.family === 'personal' }), SEO_PROMPTS_NOTE),
+    '',
+    ...workPromptsMarkdown(`Let ${agent.name} fill your content calendar`, calendarPrompts({ routine: agent.family === 'personal' }), CALENDAR_PROMPTS_NOTE),
     '',
     `## What is ${agent.name}?`,
     '',
@@ -351,7 +353,7 @@ async function frameworkBody(framework: (typeof frameworkList)[number]) {
     ...section(showcase.markdown, [{ ...showcase.markdown.file, code: savedCode(showcase.markdown.file) }]),
     ...section(showcase.data, [{ ...showcase.data.file, code: savedCode(showcase.data.file) }]),
     ...section(showcase.seo),
-    ...seoPromptsMarkdown('Or ask your agent to do it', seoPrompts()),
+    ...workPromptsMarkdown('Or ask your agent to do it', seoPrompts(), SEO_PROMPTS_NOTE),
     '',
     `## ${showcase.start.title}`,
     '',
@@ -387,7 +389,7 @@ function builderBody(builder: (typeof siteBuilders)[number]) {
     '',
     `${builder.name} usually builds ${builder.stack}.`,
     '',
-    ...seoPromptsMarkdown(`Get your ${builder.name} site found`, seoPrompts()),
+    ...workPromptsMarkdown(`Get your ${builder.name} site found`, seoPrompts(), SEO_PROMPTS_NOTE),
     '',
     builder.ownSeo,
     '',

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Bot, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, CalendarDays, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -8,11 +8,12 @@ import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
+import CalendarWork from '@/components/agents/CalendarWork.astro'
 import ConnectGrid from '@/components/agents/ConnectGrid.astro'
 import { card, heading, primaryButton } from '@/components/site/styles'
 import { AGENT_FAMILY_DESCRIPTIONS, AGENT_FAMILY_LABELS, SHARED_AGENT_FAMILIES, SHARED_AGENT_FAQS, getAgentsByFamily } from '@/lib/agent-data'
 import { MCP_CONNECTOR_URL } from '@/lib/mcp'
-import { seoPrompts } from '@/lib/seo-prompts'
+import { seoPrompts } from '@/lib/agent-work'
 import { faqStructuredData } from '@/lib/structured-data'
 
 const steps = [
@@ -23,7 +24,7 @@ const steps = [
 ---
 <MarketingLayout
   title="CMS for AI Agents: SEO and Content, Reviewed by You — GitCMS"
-  description="Connect ChatGPT, Claude, Gemini, or a proactive agent to your website. It reads your search data, finds pages to fix, and drafts them for people to review."
+  description="Connect ChatGPT, Claude, Gemini, or a proactive agent to your website. It reads your search data, plans your content calendar, and drafts for people to review."
   structuredData={faqStructuredData(SHARED_AGENT_FAQS)}
 >
   <Section first>
@@ -53,6 +54,11 @@ const steps = [
   <Section id="seo">
     <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title="Three things to ask any agent" description="Paste these into the agent you connect. It works from your own search data, so it fixes pages people are already looking for." />
     <SeoPrompts prompts={seoPrompts()} class="mt-16" />
+  </Section>
+
+  <Section id="calendar">
+    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Let your agent fill the content calendar" description="Knowing what to write is half of it. Your agent puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place." />
+    <CalendarWork class="mt-16" />
   </Section>
 
   <Section id="product">

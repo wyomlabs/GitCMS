@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Quote, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow } from 'lucide-react'
+import { ArrowRight, CalendarDays, Quote, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -12,6 +12,7 @@ import BuilderSessionMock from '@/components/mock/BuilderSessionMock.astro'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import LinkGrid from '@/components/sections/LinkGrid.astro'
+import CalendarWork from '@/components/agents/CalendarWork.astro'
 import ConnectionMethods from '@/components/agents/ConnectionMethods.astro'
 import { card, eyebrow, h1, heading, primaryButton, sub } from '@/components/site/styles'
 import {
@@ -23,7 +24,7 @@ import {
 } from '@/lib/agent-data'
 import { AI_PROVIDERS } from '@/lib/ai-providers'
 import { MCP_CONNECTOR_URL } from '@/lib/mcp'
-import { seoPrompts } from '@/lib/seo-prompts'
+import { seoPrompts } from '@/lib/agent-work'
 import { faqStructuredData } from '@/lib/structured-data'
 
 export function getStaticPaths() {
@@ -75,6 +76,11 @@ const others = directoryAgentList
   <Section id="seo">
     <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title={`How ${agent.name} helps your site get found`} description={`GitCMS gives ${agent.name} your Google and Bing search data next to the pages it’s about, so it works on what people already search, in search results and in AI answers.`} />
     <SeoPrompts prompts={seoPrompts({ routine: agent.family === 'personal' })} agent={{ name: agent.name, logo: agent.logoPath }} class="mt-16" />
+  </Section>
+
+  <Section id="calendar">
+    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title={`Let ${agent.name} fill your content calendar`} description={`Knowing what to write is half of it. ${agent.name} puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place.`} />
+    <CalendarWork routine={agent.family === 'personal'} class="mt-16" />
   </Section>
 
   <Section>
