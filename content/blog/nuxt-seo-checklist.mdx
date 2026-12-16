@@ -1,0 +1,268 @@
+---
+title: "Nuxt SEO Checklist: Meta Tags, Sitemap and Prerendering"
+description: "A Nuxt SEO checklist with the code: site config, useSeoMeta, the Nuxt SEO module for sitemap and robots.txt, prerendering with routeRules and build checks."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - nuxt
+  - seo
+  - technical-seo
+  - sitemap
+  - prerendering
+cover:
+  hook: "*Nuxt* SEO checklist"
+  logos:
+    - src: /ssg-logos/nuxtjs.svg
+  hue: teal
+  scene: plugin
+---
+
+Nuxt renders pages on the server by default, so crawlers get full HTML. Core Nuxt also gives you `useSeoMeta` for titles and descriptions. It has no sitemap, no robots.txt and no canonical tag until you add a module or write them yourself.
+
+This **Nuxt SEO checklist** takes the module route, because the Nuxt SEO module covers most of the list in one install. Where you'd rather not add a module, I show the hand-written version.
+
+It covers the site URL, titles and descriptions, canonicals, trailing slashes, the sitemap, robots.txt, prerendering, structured data and what to check after the build.
+
+## What does Nuxt handle for SEO, and what's left to you?
+
+| Part | In Nuxt | Your work |
+| --- | --- | --- |
+| HTML rendering | Server-side rendering by default | Prerender content routes, keep `ssr` on |
+| Title and description | `useSeoMeta` composable in core | Call it on every page |
+| Canonical tag | Automatic with the Nuxt SEO module | Set `site.url`, then check the output |
+| Sitemap | `/sitemap.xml` with the Nuxt SEO module | Install the module |
+| robots.txt | `/robots.txt` with the Nuxt SEO module | Check it on the live site |
+| Trailing slash | `site.trailingSlash`, off by default | Make `NuxtLink` match |
+| Structured data | Schema.org module inside Nuxt SEO | Describe your page types |
+
+For the same table across eleven frameworks, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Install Nuxt SEO and set the site URL
+
+```bash
+npx nuxt module add @nuxtjs/seo
+```
+
+`@nuxtjs/seo` is a bundle. It installs separate modules for the sitemap, robots.txt, Open Graph images, Schema.org, link checking, SEO utilities and shared site config.
+
+All of them read one setting:
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@nuxtjs/seo'],
+  site: {
+    url: 'https://example.com',
+    name: 'Acme',
+  },
+});
+```
+
+`site.url` is the production address. Canonical links and sitemap URLs are built from it. You can also set it with the `NUXT_SITE_URL` environment variable, which helps when staging and production build from the same code.
+
+The module fails the build on a Nuxt version it doesn't support. Update Nuxt first if that happens.
+
+## 2. Set a title and description on every page
+
+`useSeoMeta` is part of Nuxt itself. Call it in each page component.
+
+```vue
+<script setup lang="ts">
+useSeoMeta({
+  title: 'Pricing',
+  description: 'Plans for teams of every size, billed monthly or yearly.',
+  ogTitle: 'Pricing',
+  ogDescription: 'Plans for teams of every size, billed monthly or yearly.',
+  twitterCard: 'summary_large_image',
+});
+</script>
+```
+
+Add the brand once with a title template. The Nuxt docs recommend setting it in `app.vue`, so it applies to every page.
+
+```vue
+<script setup lang="ts">
+useHead({
+  titleTemplate: '%s - Acme',
+});
+</script>
+```
+
+For pages built from data, pass getters so the tags update when the data arrives. This example uses Nuxt Content:
+
+```vue
+<script setup lang="ts">
+const route = useRoute();
+
+const { data: page } = await useAsyncData(route.path, () =>
+  queryCollection('content').path(route.path).first()
+);
+
+useSeoMeta({
+  title: () => page.value?.title,
+  description: () => page.value?.description,
+});
+</script>
+```
+
+Make `title` and `description` required in the collection schema. A missing [title tag](/glossary/title-tag/) or [meta description](/glossary/meta-description/) should stop the build, not reach production.
+
+## 3. Check the canonical tag
+
+With Nuxt SEO installed, the SEO utilities module adds a [canonical URL](/glossary/canonical-url/) to each page from `site.url` and the route path. You don't write it.
+
+Verify it in the built HTML anyway. If the canonical shows a localhost or preview address, `site.url` isn't set in that environment.
+
+Without the module, add the tag yourself in a layout:
+
+```vue
+<script setup lang="ts">
+const route = useRoute();
+
+useHead({
+  link: [
+    { rel: 'canonical', href: () => `https://example.com${route.path}` },
+  ],
+});
+</script>
+```
+
+## 4. Pick a trailing slash and make links match
+
+Two settings are involved, and they're separate.
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  site: {
+    url: 'https://example.com',
+    trailingSlash: true,
+  },
+  experimental: {
+    defaults: {
+      nuxtLink: { trailingSlash: 'append' },
+    },
+  },
+});
+```
+
+`site.trailingSlash` is `false` by default. It changes the URLs in the sitemap and the canonical tag. It doesn't change the links that `NuxtLink` renders. The second setting does that, with `'append'` or `'remove'`.
+
+Set both to the same form. If the canonical says `/pricing/` and every internal link says `/pricing`, you're sending mixed signals. [Trailing slashes and SEO](/blog/trailing-slash-seo/) has the host side.
+
+## 5. Check the sitemap and robots.txt
+
+With the module there's nothing to write. After a build, open both:
+
+- `/sitemap.xml` should list your pages with the production domain.
+- `/robots.txt` should allow crawling and name the sitemap.
+
+Nuxt SEO blocks indexing on non-production builds. That protects staging and previews. It also means you should open `/robots.txt` on the live site once, to confirm production isn't treated as a preview.
+
+Keep the [sitemap](/glossary/sitemap/) honest. Pages with [noindex](/glossary/noindex/), redirects and drafts don't belong in it. For dates, see [sitemap lastmod with real dates](/blog/sitemap-lastmod/).
+
+Remember what [robots.txt](/glossary/robots-txt/) does. It controls crawling, not indexing.
+
+## 6. Prerender the pages that should rank
+
+Server rendering is fine for SEO. Prerendering is faster and removes the server from the picture for content pages.
+
+For a fully static site, run:
+
+```bash
+npx nuxt generate
+```
+
+For a mixed site, prerender by route:
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  routeRules: {
+    '/': { prerender: true },
+    '/blog/**': { prerender: true },
+  },
+});
+```
+
+The setting to avoid on content pages is `ssr: false`. It sends an empty shell and builds the page in the browser. Google can render that in a later pass, but its own guide says not every bot runs JavaScript. [How rendering mode affects SEO](/blog/rendering-modes-seo/) covers the tradeoffs.
+
+## 7. Add structured data
+
+Nuxt SEO includes a Schema.org module that generates JSON-LD with defaults from your site config. Its docs describe the richer page types you can opt in to.
+
+Without the module, add the script with `useHead`:
+
+```vue
+<script setup lang="ts">
+const { data: post } = await useAsyncData('post', () => fetchPost());
+
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.value?.title,
+        datePublished: post.value?.publishedAt,
+        dateModified: post.value?.updatedAt,
+      }),
+    },
+  ],
+});
+</script>
+```
+
+Build the object from your own content fields only. [Structured data](/glossary/structured-data/) has to match what the page shows.
+
+## 8. Check the built HTML
+
+Build, preview and read the response a crawler gets.
+
+```bash
+npx nuxt build
+npx nuxt preview
+```
+
+Open the home page, one content page and one listing page with View Source, not the dev tools. Check:
+
+1. One title per page, with the template applied.
+2. A description that differs between pages.
+3. A canonical on the production domain, in your chosen slash form.
+4. `/sitemap.xml` lists the same URLs in the same form.
+5. `/robots.txt` allows crawling and points at the sitemap.
+
+The dev server isn't a reliable check. Nuxt SEO treats it as a non-production environment.
+
+## What stays content work?
+
+Everything above is setup, and the module does most of it. After launch the work is content: titles that earn impressions and no clicks, new pages with no internal links, guides that have gone stale.
+
+That work stalls when each change needs a developer. GitCMS handles the content side only. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. Rendering, speed and the sitemap stay in your Nuxt code.
+
+If your content lives in the repository, see [GitCMS for Nuxt](/git-based-cms-for-nuxtjs/).
+
+## FAQ
+
+### Is Nuxt good for SEO?
+
+Yes. Pages are server-rendered by default, and `useSeoMeta` is built in. You still need a sitemap, robots.txt and canonical tags, which the Nuxt SEO module adds.
+
+### Do I need the Nuxt SEO module?
+
+No, but it saves writing a sitemap route, a robots.txt and canonical tags by hand. On a small site, a server route for the sitemap and a static robots.txt do the same job.
+
+### Does Nuxt generate a sitemap by itself?
+
+No. Core Nuxt has no sitemap. The sitemap module inside Nuxt SEO serves one at `/sitemap.xml`.
+
+### Does `ssr: false` hurt SEO?
+
+It makes indexing depend on JavaScript rendering. Google can do that, with a delay. Other crawlers may not. Keep `ssr` on for any page you want found.
+
+## How this was checked
+
+Options and code follow the Nuxt 4 documentation and the Nuxt SEO 6 documentation, read in December 2026. Nuxt's own guide to head tags is the [SEO and meta page](https://nuxt.com/docs/4.x/getting-started/seo-meta). The note about bots and JavaScript comes from Google's [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
