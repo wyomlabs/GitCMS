@@ -1,0 +1,247 @@
+---
+title: "Eleventy SEO Checklist: Build the Parts 11ty Leaves Out"
+description: "An Eleventy SEO checklist with code for what 11ty leaves out: meta tags, canonical URLs, a sitemap template, robots.txt, required descriptions and real dates."
+date: "2027-01-01"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - eleventy
+  - seo
+  - technical-seo
+  - sitemap
+  - static-site-generator
+cover:
+  hook: "*Eleventy* SEO checklist"
+  logos:
+    - src: /ssg-logos/eleventy.svg
+  hue: indigo
+  scene: editor
+---
+
+Eleventy gives you fast, static HTML and nothing else for SEO. There's no built-in sitemap, no robots.txt, no canonical tag and no meta description. You write each one as a template. The upside is that all of it is about sixty lines you can read.
+
+This **Eleventy SEO checklist** builds those parts in order, with the code for each step. The examples use Nunjucks and Eleventy 3. Version 4 is in alpha and the project is being renamed Build Awesome, so check the release notes before you upgrade.
+
+It covers site metadata, the head tags, required fields, a sitemap template, robots.txt, drafts, dates, JSON-LD and what to check in `_site/`.
+
+## What does Eleventy handle for SEO, and what's left to you?
+
+| Part | In Eleventy | Your work |
+| --- | --- | --- |
+| HTML rendering | Always static | Nothing |
+| URLs | Folder URLs with a trailing slash by default | Link to the same form |
+| Absolute URLs | `HtmlBasePlugin` and its `htmlBaseUrl` filter | Add the plugin, store the site URL once |
+| Sitemap | Nothing built in | A short template |
+| robots.txt | Nothing built in | A file or a template |
+| Canonical tag | Nothing built in | One line in the base layout |
+| Title and description | Nothing built in | Two lines in the layout, enforced by a data schema |
+| Dates | File or Git dates on request | Set them on purpose |
+
+The same table for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Store the site URL in global data
+
+Eleventy has no `site` or `baseURL` setting. Put the production address in a global data file, and every template can read it.
+
+```js
+// _data/metadata.js
+export default {
+  title: "Example",
+  url: "https://example.com/",
+  description: "One sentence about the site.",
+};
+```
+
+Then add the plugin that turns a path into an absolute URL:
+
+```js
+// eleventy.config.js
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
+export default function (eleventyConfig) {
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+}
+```
+
+The plugin ships with Eleventy, so there's nothing to install. It adds the `htmlBaseUrl` filter used in the next steps.
+
+## 2. Write the head tags in the base layout
+
+```html
+<!-- _includes/layouts/base.njk -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }} | {{ metadata.title }}</title>
+    <meta name="description" content="{{ description }}">
+    <link rel="canonical" href="{{ page.url | htmlBaseUrl(metadata.url) }}">
+    {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  </head>
+  <body>
+    {{ content | safe }}
+  </body>
+</html>
+```
+
+These are the [title tag](/glossary/title-tag/), the [meta description](/glossary/meta-description/) and the [canonical URL](/glossary/canonical-url/). `title` and `description` come from each page's front matter. `page.url` is the path Eleventy wrote, so the canonical always matches the real URL.
+
+By default Eleventy writes `about.md` to `/about/index.html`, and `page.url` is `/about/`. Use that same form in internal links, and make sure the host redirects `/about` to it. [Trailing slashes and SEO](/blog/trailing-slash-seo/) covers the host side.
+
+## 3. Make title and description required
+
+There's no fallback in the layout above, on purpose. A fallback hides missing fields. Since version 3, Eleventy can validate data and fail the build instead.
+
+```js
+// content/blog/blog.11tydata.js
+export default {
+  layout: "layouts/base.njk",
+  eleventyDataSchema(data) {
+    for (const field of ["title", "description"]) {
+      if (!data[field]) {
+        throw new Error(`Missing ${field} in ${data.page.inputPath}`);
+      }
+    }
+  },
+};
+```
+
+A directory data file applies to every template in its folder. The [Eleventy data validation docs](https://www.11ty.dev/docs/data-validate/) show the same idea with a schema library, if you want length limits too.
+
+## 4. Add a sitemap template
+
+```xml
+---
+permalink: /sitemap.xml
+layout: false
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if not item.data.noindex %}
+  <url>
+    <loc>{{ item.url | htmlBaseUrl(metadata.url) }}</loc>
+    <lastmod>{{ (item.data.updated or item.date).toISOString() }}</lastmod>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>
+```
+
+Save it as `sitemap.njk`. `collections.all` holds every page Eleventy builds. `eleventyExcludeFromCollections` keeps the sitemap file out of its own list, and the `noindex` check keeps out pages you've marked with that front matter flag.
+
+There's no `priority` or `changefreq` here. Google says it ignores both. A [sitemap](/glossary/sitemap/) needs the URL and, if it's accurate, the date.
+
+## 5. Add robots.txt
+
+```text
+---
+permalink: /robots.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | htmlBaseUrl(metadata.url) }}
+```
+
+Save it as `robots.njk`. The Sitemap line needs a full URL, and the filter builds it from the same global data as everything else.
+
+[robots.txt](/glossary/robots-txt/) controls crawling. It doesn't keep a page out of search results. For that, set `noindex: true` in the page's front matter, which the layout in step 2 turns into a [noindex](/glossary/noindex/) tag.
+
+## 6. Keep drafts out of production builds
+
+Eleventy 3 has preprocessors, and the docs use drafts as the example.
+
+```js
+// eleventy.config.js
+export default function (eleventyConfig) {
+  eleventyConfig.addPreprocessor("drafts", "*", (data, content) => {
+    if (data.draft && process.env.ELEVENTY_RUN_MODE === "build") {
+      return false;
+    }
+  });
+}
+```
+
+A page with `draft: true` still shows up under `--serve` and is skipped in a build. Because it's never built, it never reaches `collections.all` or the sitemap.
+
+## 7. Set dates on purpose
+
+Without a `date` in front matter, Eleventy looks for a date in the file name and then falls back to the file's creation date. The docs warn that this last one can reset on a CI server. Give every post an explicit date.
+
+```yaml
+---
+title: "How we moved our docs to Eleventy"
+description: "What we changed, what broke and how long the move took."
+date: 2026-11-02
+updated: 2026-12-20
+---
+```
+
+`updated` is a field of your own. The sitemap template in step 4 prefers it and falls back to `date`.
+
+Eleventy can also read the date from Git with `date: git Last Modified`. It has three catches. It replaces `page.date`, so sort order follows the last commit. The docs call it resource intensive. And a file that isn't committed yet gets the current time. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) compares the options.
+
+## 8. Add JSON-LD in the layout
+
+```html
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": title,
+  "description": description,
+  "datePublished": page.date.toISOString()
+} | dump | safe }}
+</script>
+```
+
+Put it in the post layout, not the base layout, so it only appears on posts. [Structured data](/glossary/structured-data/) has to describe what's visible on the page.
+
+## 9. Check the build output
+
+```bash
+npx @11ty/eleventy
+```
+
+Then open `_site/` and check five things:
+
+1. `_site/sitemap.xml` uses the production domain in every URL.
+2. `_site/robots.txt` has a `Sitemap:` line with a full URL.
+3. The home page, a post and a listing page each have one `<title>`, one description and one canonical.
+4. No draft or `noindex` page is in the sitemap.
+5. `lastmod` values differ between pages.
+
+## What stays content work?
+
+The templates above are written once. After that, results come from the content: a title rewritten because the page gets impressions and no clicks, a new post linked from older ones, a guide refreshed when it slips.
+
+On an Eleventy site each of those is a front matter edit and a commit. That suits a developer and stops most other people. I build GitCMS for that gap. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. It works on the content only. Templates, speed and the sitemap stay in your Eleventy project.
+
+If that's your situation, see [GitCMS for Eleventy](/git-based-cms-for-eleventy/).
+
+## FAQ
+
+### Is Eleventy good for SEO?
+
+Yes, if you do the setup. The output is plain static HTML with no client JavaScript unless you add it. Every SEO tag is yours to write, which also means none of it is hidden.
+
+### Does Eleventy generate a sitemap?
+
+No. You add a template like the one in step 4. It's about fifteen lines and uses `collections.all`.
+
+### Do I need an SEO plugin for 11ty?
+
+No. The head tags are four lines in the base layout. The only plugin this guide uses is `HtmlBasePlugin`, which ships with Eleventy.
+
+### How do I add a canonical URL in Eleventy?
+
+Print `page.url` through the `htmlBaseUrl` filter with your site URL, inside a canonical link tag in the base layout. Step 2 has the line.
+
+## How this was checked
+
+Config and template code follow the Eleventy 3 documentation, read in December 2026. The statement that Google ignores `priority` and `changefreq` comes from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
