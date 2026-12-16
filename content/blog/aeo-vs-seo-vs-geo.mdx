@@ -1,0 +1,113 @@
+---
+title: "AEO vs SEO vs GEO: What Actually Changes on Your Site"
+description: "AEO vs SEO vs GEO in plain terms: what each one aims for, what they share, and the short list of things that change on your website. One table, no hype."
+date: "2026-12-22"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - seo
+  - geo
+  - ai-search
+cover:
+  hook: "*AEO* vs SEO vs GEO"
+  hue: violet
+  scene: versus
+---
+
+SEO gets a page ranked in search results. AEO gets a passage from that page quoted in an AI answer. GEO gets your brand described correctly when an AI system talks about your category. They are three goals on one site, and most of the work behind them is the same work.
+
+If you're weighing AEO vs SEO vs GEO as three separate strategies, stop. You need one checklist with two short additions. This post shows which parts are shared, which parts are new, and what changes on a website you run from a repository.
+
+## AEO vs SEO vs GEO at a glance
+
+| | SEO | AEO | GEO |
+| --- | --- | --- | --- |
+| Full name | Search engine optimization | Answer engine optimization | Generative engine optimization |
+| Aims for | A high position in search results | Being the cited source for a question | Being named and described accurately |
+| Unit of success | A click | A citation | A mention |
+| Works on | Pages, titles, links | Passages, headings, direct answers | Your description, on your site and others |
+| Measured with | Search Console and Bing clicks | AI reports in Google and Bing, partly | A fixed set of questions you ask by hand, or a tracking tool |
+| Mostly decided by | Your site | Your site | Your site plus what others say about you |
+
+Definitions for each are in the glossary: [SEO](/glossary/seo/), [AEO](/glossary/aeo/) and [GEO](/glossary/geo/).
+
+## What do SEO, AEO and GEO share?
+
+Everything that gets a page found.
+
+- **Crawling.** A crawler has to be allowed in and has to receive the content in the HTML.
+- **Indexing.** Answer engines retrieve pages through search indexes. A page Google or Bing hasn't indexed is not a candidate.
+- **Relevance.** A clear title, one H1 and headings that say what each section covers.
+- **Links.** Internal links tell crawlers which pages matter and what they're about.
+- **Accuracy and freshness.** Current facts, visible dates.
+
+Google's guidance for its AI features says as much: a page needs to be [indexed and eligible for a snippet](https://developers.google.com/search/docs/appearance/ai-features), with no special markup or file on top. So the base layer of all three acronyms is SEO. If that layer has holes, the other two have nothing to stand on.
+
+## What does AEO add to SEO?
+
+AEO changes how you write, not what you build.
+
+A search result quotes your title and a snippet. An answer engine lifts a paragraph out of the page and puts it in a reply, away from everything around it. So each answer has to work alone:
+
+- The heading is the question.
+- The first sentence under it is the answer.
+- The sentence names its subject. "GitCMS supports GitHub repositories" survives being quoted. "It only supports that" doesn't.
+- Comparisons go in tables, steps in numbered lists.
+
+That's the whole addition. The patterns are in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+
+## What does GEO add to AEO?
+
+GEO moves the focus from a page to your name.
+
+Ask an AI assistant "what is the best CMS for an Astro site" and no single page gets quoted. The model lists products and says a sentence about each. Whether you're on that list, and whether the sentence is true, depends on two things.
+
+**What your own pages say.** If your homepage, docs and pricing page describe you three different ways, the model picks one or blends them. One definition, repeated word for word, fixes this.
+
+**What other sites say.** Directories, comparisons, reviews and forum threads. This is the part you don't control from your repository, and the honest name for it is PR.
+
+So GEO is partly a content job and partly a reputation job. Only the first half lives in your codebase.
+
+## What actually changes on your site?
+
+Here is the full list. It is shorter than the acronyms suggest.
+
+| Change | Belongs to | Effort |
+| --- | --- | --- |
+| Allow the AI crawlers you want in `robots.txt` | AEO | Minutes |
+| Make sure content is in the HTML, not added by JavaScript | SEO and AEO | Minutes to check, days to fix if it's wrong |
+| Add direct answers under question headings | AEO | Ongoing |
+| Keep one product definition in a data file and reuse it | GEO | An hour |
+| Generate JSON-LD from frontmatter | SEO and GEO | An hour or two |
+| Publish `llms.txt` | AEO, optional | An hour |
+| Watch the AI reports in Search Console and Bing | All three | Monthly |
+
+Each line has its own guide, and they're laid out in order in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## Is SEO dead?
+
+No. I can only show you one site, but here it is. On gitcms.dev, in the 28 days to December 13, 2026, Google sent 659 clicks. Its AI results, AI Overviews and AI Mode together, sent 87 of them. The other 572 came from ordinary results.
+
+AI results are a real and growing slice. They are also a slice of traffic that exists because the pages were indexed and ranking first. Dropping SEO to "do GEO" removes the thing GEO depends on.
+
+The counterargument is fair: clicks per impression are much lower in AI answers, and some questions now end without a visit to anyone. That is true and it should change what you count as a win. It doesn't change the order of the work.
+
+## FAQ
+
+### Is GEO the same as AEO?
+
+Nearly. People use the terms interchangeably. When they're separated, AEO is about being the quoted source for one question, and GEO is about how AI systems describe your brand overall.
+
+### What about AIO, LLMO and AI SEO?
+
+They're more names for the same work. AIO (AI optimization), LLMO (large language model optimization) and "AI SEO" all mean making your site easy for AI systems to find, read and repeat accurately. Pick one term for your team and move on.
+
+### Which should I do first: SEO, AEO or GEO?
+
+SEO, because the other two retrieve pages through search indexes. Then AEO, because it only changes how you write. GEO last, because half of it happens off your site and takes longest.
+
+### Do I need different tools for each?
+
+Search Console and Bing Webmaster Tools cover SEO and now report some AI results. Tracking how assistants describe your brand needs either a monthly manual check or a dedicated monitoring tool. A CMS doesn't do that part.
