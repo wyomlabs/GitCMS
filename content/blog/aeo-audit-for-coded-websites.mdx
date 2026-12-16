@@ -1,0 +1,168 @@
+---
+title: "AEO Audit for Coded Websites: 12 Checks to Run"
+description: "A 12-point AEO audit for Astro, Next.js, Hugo and AI-built sites. Each check has a command or a place to look and a clear pass, so you know what to fix first."
+date: "2026-12-27"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - seo
+  - audit
+  - checklist
+cover:
+  hook: "The 12-check *AEO* audit"
+  hue: orange
+  scene: review
+---
+
+An AEO audit for a coded site checks five things: whether AI crawlers can reach your pages, whether the content is in the HTML, whether each page answers its question up front, whether the site describes itself the same way everywhere, and whether you can measure the result. The 12 checks below cover all five. Most take a minute each and need only a terminal and a browser.
+
+Run them in order. The early ones decide whether the later ones matter: a well-written answer on a page no crawler can read does nothing.
+
+## The 12 checks at a glance
+
+| # | Check | How to test | Pass |
+| --- | --- | --- | --- |
+| 1 | robots.txt allows AI search crawlers | Read `/robots.txt` | No `Disallow: /` for search crawlers |
+| 2 | Nothing in front of the site blocks them | `curl` with a crawler's user agent | Status `200` |
+| 3 | Sitemap exists and is current | Open `/sitemap.xml` | Lists today's pages |
+| 4 | Content is in the HTML | `curl` a page and search for a sentence | The sentence is found |
+| 5 | Links are real links | View source | `<a href>` elements, not click handlers |
+| 6 | Opening answers the page's question | Read the first 40 to 60 words | The answer is there |
+| 7 | Headings state what sections answer | Read only the headings | You can follow the page |
+| 8 | One definition everywhere | Compare homepage, JSON-LD, llms.txt | The same sentence |
+| 9 | JSON-LD is present and matches the page | View source, Rich Results Test | Valid, and every value visible |
+| 10 | llms.txt is generated | `curl /llms.txt` | `200`, includes your newest page |
+| 11 | Dates are real | Compare visible date, `dateModified`, sitemap | They agree |
+| 12 | Reports are set up | Search Console and Bing Webmaster Tools | Both verified |
+
+## Can crawlers reach the site?
+
+### 1. Does robots.txt allow AI search crawlers?
+
+```bash
+curl -s https://example.com/robots.txt
+```
+
+Look for groups that name `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot` or `Bingbot`. If any has `Disallow: /`, that product can't index you. Blocking training crawlers such as `GPTBot` is a separate choice and doesn't fail this check.
+
+Fix: [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+
+### 2. Is something in front of the site blocking them?
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" -A "OAI-SearchBot" https://example.com/
+```
+
+`200` passes. `403` or a challenge page means your host, CDN or firewall is blocking bots regardless of robots.txt. Look for a bot or AI crawler setting in the host's dashboard.
+
+### 3. Is the sitemap current?
+
+Open `/sitemap.xml` and find the page you published most recently. If it's missing, the sitemap is hand-written or generated from a stale list. Generate it at build time, and reference it from robots.txt with a `Sitemap:` line.
+
+## Can crawlers read it?
+
+### 4. Is the content in the HTML?
+
+Pick a sentence from the middle of an important page and search the raw HTML for it:
+
+```bash
+curl -s https://example.com/pricing/ | grep -c "a sentence from the page"
+```
+
+`0` means the text is added by JavaScript after load. Most AI crawlers don't run JavaScript, so they see an empty page. This is the most common failure on sites made with AI site builders that output a single-page React app.
+
+Fix: [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+
+### 5. Are links real links?
+
+View the page source and check that navigation and in-text links are `<a href="/path/">` elements. Buttons with click handlers that change the route in JavaScript give a crawler nothing to follow, so the pages behind them may never be found.
+
+## Does each page answer its question?
+
+### 6. Does the opening answer the question?
+
+For your ten most important pages, read only the title and the first 40 to 60 words. Could you answer the title's question from that alone? If the opening is a welcome, a story or a claim about how much things have changed, it fails.
+
+### 7. Do headings state what each section answers?
+
+Read only the H2s. They should tell you what the page covers, and the ones over question-shaped content should be the question. "Overview" and "More information" fail.
+
+Fix for 6 and 7: [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+
+## Does the site describe itself consistently?
+
+### 8. Is there one definition everywhere?
+
+Put four things side by side: the sentence on your homepage that says what you are, the `description` in your `Organization` JSON-LD, the summary line in llms.txt and your footer. They should be the same sentence. If they differ, pick one and store it in a single data file that all four read from.
+
+Fix: [One definition everywhere](/blog/one-definition-everywhere/).
+
+### 9. Is JSON-LD present, valid and true to the page?
+
+```bash
+curl -s https://example.com/blog/a-post/ | grep -c "application/ld+json"
+```
+
+Then run the URL through Google's [Rich Results Test](https://search.google.com/test/rich-results). Pass means: the markup is in the server HTML, it has no errors, and every value in it is also visible on the page.
+
+Fix: [JSON-LD for answer engines](/blog/json-ld-for-answer-engines/).
+
+### 10. Is llms.txt generated from your content?
+
+```bash
+curl -s -i https://example.com/llms.txt | head -n 15
+```
+
+Pass is a `200`, a `text/plain` content type and your newest page in the list. A missing file is a small miss, not a failure of the audit. A stale hand-written one is worse than none, because it describes a site that no longer exists.
+
+Fix: [How to add llms.txt to Astro, Next.js or Hugo](/blog/add-llms-txt-to-astro-nextjs-hugo/).
+
+### 11. Are the dates real?
+
+Compare the date a reader sees on a post, the `dateModified` in its JSON-LD and its `lastmod` in the sitemap. They should agree, and they should change only when the content changes. If every page shows today's date because it's set at build time, fix the template to read the date from the content.
+
+## Can you measure it?
+
+### 12. Are Search Console and Bing Webmaster Tools set up?
+
+Both should be verified for the domain. In Search Console, check whether the Generative AI performance report appears under Performance. In Bing Webmaster Tools, open AI Performance. If neither is set up, you have no first-party view of AI search at all.
+
+Fix: [How to measure AI search visibility](/blog/measure-ai-search-visibility/).
+
+## What should I fix first?
+
+Fix in the order of the list.
+
+1. **Checks 1, 2 and 4 first.** These are the blockers. If any fails, nothing else on the site can be read.
+2. **Then 6 and 7**, on the pages that already get impressions. This is where the visible gains are.
+3. **Then 8 and 9.** A one-time template change that covers every page.
+4. **Then 3, 5, 10 and 11.** Small, and usually quick.
+5. **12 any time.** It takes minutes and starts collecting data from the day you do it.
+
+Checks 1 to 5 and 9 to 11 are code changes, for a developer or a coding agent. Checks 6 to 8 are content changes, and those are the ones that keep coming back as the site grows. That's the part a CMS is for: the people who write the pages can fix the openings and headings without a deploy.
+
+## Can a coding agent run this audit?
+
+Yes, and it's a good use of one. Most of these checks are commands and file reads. There's a ready prompt: [Run an AEO audit with your coding agent](/prompts/run-aeo-audit/). It reports what passed and failed and proposes fixes without making them.
+
+For the reasoning behind each check, start with [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### How long does an AEO audit take?
+
+For a small marketing site, the 12 checks fit in one sitting. Checks 6 and 7 take the longest, because they mean reading pages.
+
+### How often should I run it?
+
+After any change to the framework, hosting or templates, and every few months otherwise. Checks 1, 2 and 4 are worth adding to your deploy checks so a regression is caught the day it ships.
+
+### Do I need a paid tool for an AEO audit?
+
+No. Every check here uses `curl`, your browser's view-source, and the free reports from Google and Bing.
+
+### Is an AEO audit different from an SEO audit?
+
+They overlap heavily. An AEO audit adds the AI crawler checks, the JavaScript rendering check with stricter consequences, the consistency of your own description, and the AI reports. Everything in a normal SEO audit still applies.
