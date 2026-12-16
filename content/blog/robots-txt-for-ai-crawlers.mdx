@@ -1,0 +1,189 @@
+---
+title: "robots.txt for AI Crawlers: Who to Allow and Block"
+description: "A robots.txt for AI crawlers, by job: which bots train models, which build AI search indexes, which fetch pages for users. Three copy-paste setups for coded sites."
+date: "2026-12-23"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - robots-txt
+  - ai-crawlers
+  - seo
+cover:
+  hook: "*robots.txt* for AI bots"
+  hue: teal
+  scene: signpost
+---
+
+A robots.txt for AI crawlers should treat three kinds of bot differently: crawlers that collect training data, crawlers that build an AI search index, and fetchers that load a page because a user asked. Block the first kind if you don't want your content used for training. Allow the second and third if you want to appear in AI answers. Blocking all three takes you out of those answers.
+
+Most "block AI bots" snippets list every name they can find and block the lot. This guide sorts the crawlers by job, using each company's own documentation, and gives you three files to copy.
+
+## Which AI crawlers exist, and what does each one do?
+
+| Company | User agent | Job | Follows robots.txt |
+| --- | --- | --- | --- |
+| OpenAI | `GPTBot` | Collects content that may be used to train models | Yes |
+| OpenAI | `OAI-SearchBot` | Builds the index for ChatGPT search | Yes |
+| OpenAI | `ChatGPT-User` | Loads a page when a user's request needs it | OpenAI says rules "may not apply" |
+| Anthropic | `ClaudeBot` | Collects content that may be used to train models | Yes |
+| Anthropic | `Claude-SearchBot` | Builds Claude's search index | Yes |
+| Anthropic | `Claude-User` | Loads a page when a Claude user's request needs it | Yes |
+| Perplexity | `PerplexityBot` | Builds Perplexity's search index. Not used for training. | Yes |
+| Perplexity | `Perplexity-User` | Loads a page when a user's request needs it | Perplexity says it "generally ignores" the rules |
+| Google | `Googlebot` | Google Search, including AI Overviews and AI Mode | Yes |
+| Google | `Google-Extended` | A control token, not a crawler: training and grounding for Google's AI products outside Search | Yes |
+| Microsoft | `Bingbot` | Bing Search, which also feeds Copilot | Yes |
+
+Sources: [OpenAI's crawler overview](https://developers.openai.com/api/docs/bots), [Anthropic's crawler page](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity's crawler docs](https://docs.perplexity.ai/guides/perplexitybot) and [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended). These lists change, so check the source before you rely on a name.
+
+You'll also see `CCBot` (Common Crawl, whose public dataset is widely used for training) and `Applebot-Extended` (Apple's opt-out token for AI training) in most blocklists.
+
+## What happens if I block each type?
+
+**Training crawlers** (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`). Your future content is left out of training data. It doesn't remove what was collected before, and it doesn't affect whether you appear in AI search results.
+
+**Search crawlers** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). Your pages drop out of that product's search index, so it can't cite them. For a site that wants to be found, this is the group to keep allowed.
+
+**User-triggered fetchers** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`). The assistant can't open your page when someone pastes your URL or asks about your site. Two of the three companies say these may not follow robots.txt at all, since a person started the request.
+
+## Can I block Google's AI Overviews with robots.txt?
+
+No. AI Overviews and AI Mode use Googlebot and the regular Search index. Blocking Googlebot removes you from Google Search entirely.
+
+`Google-Extended` doesn't help here either. Google states that it "doesn't impact a site's inclusion in Google Search" and isn't a ranking signal. It covers Google's AI products outside Search.
+
+For AI features inside Search, Google points to a separate setting, the Search generative AI control in Search Console. That lives in your Search Console property, not in a file in your repository.
+
+## Three setups to copy
+
+### Setup 1: Be in AI answers, opt out of training
+
+The common choice for a marketing site or blog.
+
+```text
+User-agent: *
+Disallow: /api/
+
+# Training: opt out
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+The search crawlers and user fetchers aren't named, so they follow the `*` group and are allowed.
+
+### Setup 2: Allow everything
+
+If you want the widest reach, including in future models, you don't need AI-specific rules at all.
+
+```text
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+This is what I'd pick for a product site whose content exists to be found. Being in the training data is one of the ways a model learns your product exists.
+
+### Setup 3: Block AI crawlers
+
+For paid content or anything you don't want reused.
+
+```text
+User-agent: *
+Disallow: /api/
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Applebot-Extended
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+Know the limits. [robots.txt](/glossary/robots-txt/) is a request, not a lock. Well-behaved crawlers follow it, some user fetchers say they may not, and a scraper with a made-up name ignores it. If the content must stay private, put it behind a login.
+
+## Where does robots.txt live in my framework?
+
+It has to be served at `https://yourdomain.com/robots.txt`.
+
+**Astro.** Put a static file at `public/robots.txt`. It's copied to the site root at build.
+
+**Next.js (App Router).** Use a static `public/robots.txt`, or generate it from `app/robots.ts`:
+
+```ts
+import type { MetadataRoute } from 'next'
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      { userAgent: '*', disallow: '/api/' },
+      {
+        userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended'],
+        disallow: '/',
+      },
+    ],
+    sitemap: 'https://example.com/sitemap.xml',
+  }
+}
+```
+
+Don't keep both. If `public/robots.txt` and `app/robots.ts` both exist, they conflict.
+
+**Hugo.** Put the file at `static/robots.txt`. Or set `enableRobotsTXT = true` in your config and add a template at `layouts/robots.txt`.
+
+## Mistakes that are easy to make
+
+**A named group replaces the `*` group, it doesn't add to it.** A crawler follows only the most specific group that matches it. If you write a `GPTBot` group with `Allow: /`, GPTBot stops following your `*` rules, including `Disallow: /api/`. Repeat the rules you still want inside the named group.
+
+**Your host blocks what your file allows.** Some CDNs and hosts block AI bots at the firewall, and Cloudflare has a setting for exactly this. The file says allow, the bot gets a 403. Check your host's bot settings as well as the file.
+
+**Expecting instant results.** OpenAI says robots.txt changes can take about 24 hours to affect its search results.
+
+**Blocking by accident with a staging file.** A `Disallow: /` meant for a preview site that ships to production blocks everyone. Check the live file after each deploy.
+
+## How do I check it works?
+
+Fetch the live file, then request a page as one of the crawlers:
+
+```bash
+curl -s https://example.com/robots.txt
+curl -s -o /dev/null -w "%{http_code}\n" -A "GPTBot" https://example.com/
+```
+
+The second command should print `200` for a crawler you allow. A `403` means something in front of your site is blocking it, whatever the file says.
+
+Access is only the first check. A crawler that gets in still has to find the content in the HTML, which is the next thing to test: [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/) Both are part of [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### Should I block GPTBot?
+
+Block it if you don't want your content used to train OpenAI's models. Blocking GPTBot doesn't remove you from ChatGPT search, which uses `OAI-SearchBot`. Decide the two separately.
+
+### Does blocking AI crawlers hurt SEO?
+
+Not in Google or Bing, as long as you leave `Googlebot` and `Bingbot` alone. It does remove you from the AI products whose search crawlers you block.
+
+### What is the difference between GPTBot and OAI-SearchBot?
+
+`GPTBot` collects content that may be used for training. `OAI-SearchBot` builds the index that ChatGPT search draws on when it cites websites. They are controlled separately in robots.txt.
+
+### Do AI crawlers respect robots.txt?
+
+The training and search crawlers from OpenAI, Anthropic, Perplexity and Google say they do. The fetchers that act on a user's request are the exception: OpenAI and Perplexity both say those may not follow it.
