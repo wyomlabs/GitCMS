@@ -1,0 +1,256 @@
+---
+title: "Astro Sitemap and robots.txt: Setup and Common Mistakes"
+description: "Set up @astrojs/sitemap and robots.txt in Astro: which options are worth using, how sitemap-index.xml works, and six mistakes that leave pages out of search."
+date: "2026-12-29"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - sitemap
+  - robots-txt
+  - technical-seo
+  - seo
+cover:
+  hook: "*Astro* sitemap setup"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: violet
+  scene: signpost
+---
+
+An **Astro sitemap** takes two things: the official `@astrojs/sitemap` integration and a `site` value in `astro.config.mjs`. On build, Astro writes `sitemap-index.xml` and `sitemap-0.xml` into the output folder. robots.txt is separate. Astro doesn't create one, so you add a static file or a small endpoint that points at the sitemap index.
+
+That's the whole setup, and most sites stop there. The trouble starts later: a robots.txt that names a file which doesn't exist, drafts in the sitemap, or URLs that don't match the canonical tags.
+
+This guide covers the setup, the options worth using, the robots.txt endpoint and six mistakes to check for before you submit anything to Google.
+
+## What do the sitemap files contain?
+
+| File | What it is | Where you use it |
+| --- | --- | --- |
+| `sitemap-index.xml` | A list of the sitemap files | Submit this to Search Console and name it in robots.txt |
+| `sitemap-0.xml` | The page URLs | Nowhere directly. The index points at it |
+| `sitemap-1.xml` and up | More page URLs, on large sites | Nowhere directly |
+| `robots.txt` | Crawl rules and the sitemap address | Crawlers read it at the site root |
+
+The integration starts a new numbered file every 45,000 URLs by default. Google's limit is 50,000 URLs per file, so the default leaves room. The index is the stable address. Numbered files can come and go as the site grows.
+
+## Install the integration and set `site`
+
+```bash
+npx astro add sitemap
+```
+
+The command installs the package and edits the config. The result looks like this:
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://example.com',
+  integrations: [sitemap()],
+});
+```
+
+`site` isn't optional here. The integration builds every URL from it.
+
+Then add one line to your head component so crawlers can find the index from any page:
+
+```html
+<link rel="sitemap" href="/sitemap-index.xml" />
+```
+
+If you use Starlight, skip this section. Starlight includes the sitemap once `site` is set.
+
+## Which sitemap options are worth using?
+
+The integration has more than a dozen options. These are the ones that change what search engines see.
+
+| Option | What it does | Use it when |
+| --- | --- | --- |
+| `filter` | Drops pages by URL | A page is built but shouldn't be indexed |
+| `customPages` | Adds URLs Astro didn't build | Pages come from another app on the same domain |
+| `serialize` | Edits or drops each entry | You want a real `lastmod` per page |
+| `lastmod` | One date for every entry | Almost never. See below |
+| `i18n` | Adds hreflang links to each entry | The site has more than one language |
+| `entryLimit` | URLs per file, 45,000 by default | Rarely |
+| `xslURL` | Styles the XML for people | You want a readable sitemap in the browser |
+
+### `filter`: leave pages out
+
+```js
+sitemap({
+  filter: (page) =>
+    !page.includes('/thank-you/') && !page.includes('/internal/'),
+}),
+```
+
+`page` is the full URL. Anything you mark [noindex](/glossary/noindex/) belongs in this filter too. A sitemap is a list of pages you want indexed, so a noindex page in it sends two opposite signals.
+
+### `customPages`: add what Astro didn't build
+
+```js
+sitemap({
+  customPages: ['https://example.com/app/changelog/'],
+}),
+```
+
+Use full URLs. This also matters for server-rendered sites: the integration can't discover dynamic routes that are rendered on demand, so you list them here.
+
+### `serialize`: real dates per page
+
+```js
+sitemap({
+  serialize(item) {
+    if (item.url.endsWith('/drafts/')) {
+      return undefined;
+    }
+    const date = lastmodByUrl.get(item.url);
+    if (date) {
+      item.lastmod = date.toISOString();
+    }
+    return item;
+  },
+}),
+```
+
+`serialize` runs once per entry. Return `undefined` to drop the entry, or change it and return it. `lastmodByUrl` here is a map you build yourself from frontmatter or Git. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) shows how to build it.
+
+Avoid the top-level `lastmod` option. It stamps one date on every URL, usually the build date. Google uses `lastmod` only when it is consistently accurate, and a sitemap where everything changed today isn't.
+
+Skip `changefreq` and `priority` as well. Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says it ignores both.
+
+### `i18n`: hreflang in the sitemap
+
+```js
+sitemap({
+  i18n: {
+    defaultLocale: 'en',
+    locales: {
+      en: 'en-US',
+      es: 'es-ES',
+      fr: 'fr-CA',
+    },
+  },
+}),
+```
+
+Each entry then lists its language versions as `xhtml:link` elements. [Astro i18n SEO](/blog/astro-i18n-seo/) covers this next to the head tags.
+
+### `xslURL`: a sitemap people can read
+
+```js
+sitemap({
+  xslURL: '/sitemap.xsl',
+}),
+```
+
+This links a stylesheet from `public/`. It changes nothing for crawlers. It helps when a teammate opens the sitemap to check it.
+
+## How do you add robots.txt in Astro?
+
+The simple way is a file at `public/robots.txt`:
+
+```text
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml
+```
+
+The better way is an endpoint. It reads the domain from `site`, so the sitemap line can't drift when the domain changes.
+
+```ts
+// src/pages/robots.txt.ts
+import type { APIRoute } from 'astro';
+
+const getRobotsTxt = (sitemapURL: URL) => `\
+User-agent: *
+Allow: /
+
+Sitemap: ${sitemapURL.href}
+`;
+
+export const GET: APIRoute = ({ site }) => {
+  const sitemapURL = new URL('sitemap-index.xml', site);
+  return new Response(getRobotsTxt(sitemapURL));
+};
+```
+
+Use one or the other. If both exist, you have two sources for one file.
+
+[robots.txt](/glossary/robots-txt/) tells crawlers where they may go. It doesn't remove a page from search results. A blocked page can still be indexed from links alone, and Google can't see a noindex tag on a page it isn't allowed to fetch.
+
+## Six common mistakes
+
+### 1. No `site` in the config
+
+Without `site`, the integration has no domain to write and the canonical tags you build from `Astro.site` break too. Set it first.
+
+### 2. Submitting `sitemap-0.xml`
+
+It works today. It stops covering the whole site the day a second file appears. Submit `sitemap-index.xml`.
+
+### 3. robots.txt points at `/sitemap.xml`
+
+Many templates and other frameworks use `/sitemap.xml`. Astro's integration doesn't write that file. Open the URL from your robots.txt in a browser and confirm it loads.
+
+### 4. Drafts and noindex pages in the sitemap
+
+The integration lists every page Astro builds. If drafts are built, they're listed. Filter drafts out of `getCollection` so they never become pages, and use `filter` for built pages that carry noindex.
+
+### 5. Trailing slashes that don't match
+
+The sitemap, the [canonical URL](/glossary/canonical-url/) and your internal links should all use one form. If the sitemap says `/pricing/` and the canonical says `/pricing`, you've told Google about two pages. Set `trailingSlash` to `'always'` or `'never'` and check the host serves the same form. [Trailing slashes and SEO](/blog/trailing-slash-seo/) has the details.
+
+### 6. A trailing slash on robots.txt
+
+Since Astro 6, an endpoint with a file extension can't be reached with a trailing slash. `/robots.txt` works and `/robots.txt/` doesn't, even with `trailingSlash: 'always'`. Don't add redirects that append a slash to every path.
+
+## Check the output before you submit
+
+Build the site and look at the files, not the dev server.
+
+```bash
+npx astro build
+```
+
+1. `dist/sitemap-index.xml` exists and lists `sitemap-0.xml` on the production domain.
+2. Every URL in `sitemap-0.xml` is a page you want indexed.
+3. `dist/robots.txt` ends with a full `Sitemap:` URL that loads.
+4. Three URLs picked from the sitemap match the canonical tag on their pages.
+
+Then submit the index in Search Console once. After that the sitemap keeps itself current on every build.
+
+The sitemap is code and stays in your repository. What it lists is content, and that part changes weekly. If the people writing that content don't use Git, [GitCMS for Astro](/git-based-cms-for-astro/) lets them edit the same files with review, and it uses the live sitemap to suggest internal links. It doesn't generate or change the sitemap.
+
+For the rest of the setup, see the [Astro SEO checklist](/blog/astro-seo-checklist/) and the [static site SEO checklist](/blog/static-site-seo-checklist/) that covers every framework.
+
+## FAQ
+
+### Where is the sitemap in Astro?
+
+After a build, at `/sitemap-index.xml` on the deployed site and in the output folder as `sitemap-index.xml`. The page URLs are in `sitemap-0.xml`. Nothing is written in dev.
+
+### Does Astro create robots.txt automatically?
+
+No. Add `public/robots.txt` or an endpoint at `src/pages/robots.txt.ts`. Include a `Sitemap:` line with the full URL of the index.
+
+### Can the Astro sitemap have a different name?
+
+Yes. The `filenameBase` option changes the `sitemap` prefix of the generated files. If you change it, update robots.txt and the head link to match.
+
+### Should I set lastmod in the Astro sitemap?
+
+Only with real dates per page, set through `serialize`. One build date on every URL tells search engines nothing they can trust.
+
+### Do I need a sitemap for a small Astro site?
+
+A small, well-linked site gets crawled without one. A [sitemap](/glossary/sitemap/) still costs one line of config, and it gives Search Console a list to report against.
+
+## How this was checked
+
+Options and file names follow the `@astrojs/sitemap` 3.7 reference and the Astro 7 documentation, read in December 2026. Statements about how Google treats `lastmod`, `priority`, `changefreq` and file limits come from Google Search Central's sitemap documentation, linked above.
