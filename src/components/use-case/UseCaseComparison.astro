@@ -19,17 +19,17 @@ const [gitcms, ...rivals] = await useCaseProducts(useCase)
 const products = [gitcms, ...rivals]
 const cell = 'px-4 py-4 align-top leading-snug last:pr-6'
 // Stays in view while the table scrolls sideways on a phone.
-const label = 'sticky left-0 z-10 w-[150px] bg-white py-4 pl-5 pr-3 align-top text-[15px] font-medium leading-snug text-neutral-900 sm:w-[260px] sm:pl-8 sm:text-[16px]'
+const label = 'sticky left-0 z-10 w-[150px] bg-white py-4 pl-5 pr-3 align-top text-[15px] font-medium leading-snug text-neutral-900 sm:w-[20%] sm:pl-8 sm:text-[16px]'
 ---
 <div class={className}>
   <div class:list={['overflow-hidden text-left', card]}>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-[900px] text-left">
+      <table class="w-full min-w-[960px] table-fixed text-left">
         <thead>
           <tr class="border-b border-neutral-200">
             <th class={label}><span class="sr-only">What matters</span></th>
             {products.map((product) => (
-              <th scope="col" class:list={[cell, 'align-middle', product === gitcms && gitcmsCell]}>
+              <th scope="col" class:list={[cell, 'align-middle', product === gitcms && ['w-[24%]', gitcmsCell]]}>
                 <span class="flex items-center gap-2.5 text-[16px] font-semibold text-neutral-900"><img src={product.logo} alt="" class="size-6 object-contain" />{product.name}</span>
               </th>
             ))}
