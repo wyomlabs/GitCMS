@@ -2,29 +2,60 @@
 title: 'AEO (answer engine optimization)'
 category: seo
 definition: 'AEO (answer engine optimization) is making content easy for AI answer engines like ChatGPT, Perplexity, Claude, and Google’s AI Overviews to find, understand, and quote.'
-description: 'What answer engine optimization is, how it differs from SEO, and the content patterns answer engines tend to quote.'
+description: 'What answer engine optimization (AEO) is, what it changes on a page, how it differs from SEO and GEO, and what it cannot promise.'
 related:
   - seo
   - geo
   - answer-engine
   - structured-data
   - llms-txt
-lastReviewed: '2026-10-10'
+lastReviewed: '2026-12-21'
 ---
+
+## What is AEO?
+
+AEO stands for answer engine optimization. It is the work of making your pages easy for an [answer engine](/glossary/answer-engine/) to find, read and quote when it writes a reply to someone's question. The goal is to be the source it cites, or the brand it names.
 
 ## How answer engines use your pages
 
-An answer engine searches the web, retrieves passages that look relevant, and writes an answer, often citing its sources. It quotes **passages**, not whole pages. Your goal is to be the passage it picks.
+An answer engine searches the web, retrieves pages that look relevant, and writes an answer, often citing its sources. It quotes **passages**, not whole pages. Your goal is to be the passage it picks.
 
-## Patterns that get quoted
+## What AEO changes on a page
 
 - **A direct answer first.** Open with a 40–60 word answer to the question in the heading.
-- **One consistent definition.** Describe your product the same way on every page, so engines learn one description.
-- **Question-shaped headings.** "What is…", "How do I…", "X vs Y".
+- **Question-shaped headings.** "What is…", "How do I…", "X vs Y", in the words people search.
+- **Self-contained passages.** Name the subject in the sentence, so the answer still makes sense when quoted alone.
 - **Tables and lists** for comparisons and steps.
+- **One consistent definition.** Describe your product the same way on every page, so engines learn one description.
 - **Freshness.** Visible "last reviewed" dates and current facts.
-- **Corroboration.** Other sites describing you the same way.
+- **Content in the HTML.** Many AI crawlers don't run JavaScript, so the words have to be in the page source.
 
-## AEO vs SEO
+## AEO vs SEO vs GEO
 
-They overlap heavily: answer engines lean on search indexes to find pages. The difference is the unit of success. SEO is measured in clicks; AEO is measured in citations and mentions, which often produce no click at all.
+| | SEO | AEO | GEO |
+| --- | --- | --- | --- |
+| Aims for | A high position in search results | Being the quoted source for a question | Being described accurately by AI systems |
+| Unit of success | A click | A citation | A mention |
+| Works on | Pages and links | Passages and answers | Your description across the web |
+
+They overlap heavily: answer engines lean on search indexes to find pages, so SEO comes first. The longer comparison is in [AEO vs SEO vs GEO](/blog/aeo-vs-seo-vs-geo/).
+
+## What AEO is not
+
+- **Not a guarantee.** No one can promise a citation. You can only remove the reasons to be skipped.
+- **Not a file.** `llms.txt` and structured data help machines read you, but neither makes a weak page quotable.
+- **Not AI-written filler.** Generic paragraphs give an engine nothing specific to quote.
+
+## FAQ
+
+### What does AEO stand for?
+
+Answer engine optimization. You may also see it called AI search optimization or, with a slightly wider meaning, [generative engine optimization (GEO)](/glossary/geo/).
+
+### Does AEO replace SEO?
+
+No. A page that isn't indexed can't be retrieved by an answer engine. AEO builds on SEO.
+
+### How do I start with AEO on my own site?
+
+Check that AI crawlers can reach and read your pages, then give direct answers to the questions you already show up for in Search Console. The full sequence is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
