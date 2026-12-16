@@ -1,0 +1,138 @@
+---
+title: "First 30 Days After a Website Launch: What to Check"
+description: "What to check in the first 30 days after a website launch: redirects and forms in week one, indexing in week two, then the first search data and fixes."
+date: "2027-01-10"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - launch-checklist
+  - google-search-console
+  - indexing
+  - seo
+cover:
+  hook: "The *first* 30 days"
+  hue: teal
+  scene: chart
+---
+
+The site is live, the domain resolves, and the launch post is out. Then nothing seems to happen for a while, and it is hard to tell whether that is normal or a sign that something is broken.
+
+The first 30 days after a website launch come down to three checks in order. In week one, confirm the site works for real visitors: redirects, forms, email and link previews. In week two, confirm Google is crawling and indexing your pages. In weeks three and four, read the first search data and fix what it shows. Most of this takes a few minutes per check, and nearly all of it happens in Google Search Console.
+
+Here is the whole month on one page.
+
+## What should you check, and when?
+
+| When | Check | Where to look |
+|---|---|---|
+| Day 1 | All four address versions end at one URL | `curl -I` on each |
+| Day 1 | Sitemap submitted and read | Search Console, Sitemaps |
+| Days 1 to 3 | Forms, email and payment flows work on the real domain | Use them yourself |
+| Days 1 to 7 | Link previews look right where you share | Paste the URL into each app |
+| Days 3 to 14 | Home page and key pages are indexed | Search Console, URL inspection |
+| Days 7 to 14 | No production page carries a leftover block | Page indexing report |
+| Days 14 to 30 | Which searches show your pages | Performance report |
+| Days 14 to 30 | 404s from old or mistyped URLs | Page indexing report, host logs |
+| Day 30 | A monthly routine for after | Your calendar |
+
+If you have not done the pre-launch work yet, start with the [website launch checklist](/blog/website-launch-checklist/). This post picks up the day after.
+
+## What should you check in the first week after launch?
+
+Week one is about real visitors, not search engines. Things that worked on a preview URL can break on the real domain, because the address changed.
+
+**Test the address itself.** Request `http://`, `https://`, `www` and the bare domain. Each one should reach the same final URL with one redirect.
+
+```bash
+curl -I http://example.com
+curl -I https://www.example.com
+```
+
+**Use every form.** Submit the contact form, the newsletter signup and anything that sends email. Check that the message arrives and does not land in spam. If it does, the fix is usually in your [email DNS records](/blog/email-dns-records-new-domain/).
+
+**Check sign-in and payment callbacks.** Auth providers and payment tools keep a list of allowed URLs. If that list still holds the preview address, sign-in fails only in production.
+
+**Paste the URL where you plan to share it.** Each app fetches your page and caches the preview. If the image is missing or old, see [link preview not showing](/blog/link-preview-not-showing/) before you post the launch announcement again.
+
+**Confirm Search Console can read the sitemap.** If you followed the [Search Console setup guide](/blog/google-search-console-setup/), the Sitemaps page should show a status of Success and a count of discovered pages. If it shows "Couldn't fetch", open the sitemap URL in a browser first. The steps are in [how to submit a sitemap](/blog/submit-sitemap-google-bing/).
+
+## Is Google crawling and indexing the site in week two?
+
+Google says crawling can take from a few days to a few weeks, and that asking again does not speed it up. So week two is the first time the indexing reports say much.
+
+Open **URL inspection** in Search Console and enter your home page. You get one of three answers:
+
+- **URL is on Google.** The page is indexed. Move on to the next page.
+- **URL is not on Google**, with a reason. The reason is the useful part.
+- **URL is unknown to Google.** Google has not found it yet. Check that the sitemap lists it and that another page links to it.
+
+Then open the **Page indexing** report. It groups every URL Google knows about by status. On a new site, these are the ones worth acting on:
+
+| Status in the report | What it usually means | What to do |
+|---|---|---|
+| Excluded by 'noindex' tag | A [noindex](/glossary/noindex/) from staging shipped to production | Remove it and redeploy |
+| Blocked by robots.txt | A `Disallow: /` left over from before launch | Fix [robots.txt](/blog/robots-txt-for-new-website/) |
+| Alternate page with proper canonical tag | Google chose another URL as the main one | Fine if that URL is the one you want |
+| Duplicate without user-selected canonical | Two versions of a page and no canonical | Settle [trailing slashes and canonicals](/blog/trailing-slash-canonical-urls/) |
+| Not found (404) | Something links to a URL that does not exist | Fix the link or leave it |
+| Discovered - currently not indexed | Google knows the URL and has not crawled it | Wait, and link to it from other pages |
+| Crawled - currently not indexed | Google read the page and did not index it | Look at whether the page says enough |
+
+The first two are mistakes and you should fix them the same day. The last two are common on new sites and often clear up without changes. If they persist for a whole section of the site, [new website not showing on Google](/blog/new-website-not-showing-on-google/) walks through the causes.
+
+You can ask Google to index a single page with **Request indexing** in URL inspection. Google's [recrawl documentation](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) notes there is a quota, so use it for the handful of pages that matter and let the sitemap cover the rest.
+
+Do the same pass in Bing once. If you imported the site from Search Console, [Bing Webmaster Tools](/blog/bing-webmaster-tools-indexnow/) already has the sitemap.
+
+## What does the first search data tell you?
+
+By weeks three and four, the **Performance** report has something in it. On a new site the numbers are small, so read them for direction and not for proof.
+
+**Look at queries first.** The first searches to show up are usually your brand name and exact page titles. That tells you Google has connected the name to the site. Searches that are not your name come later.
+
+**Look for pages with impressions and no clicks.** A page that appears for a search and gets no clicks often has a title or description that does not match what the searcher asked. Rewriting those two fields is the cheapest fix you have at this stage.
+
+**Look for pages with no impressions at all.** Run them through URL inspection. Either they are not indexed, or nothing on the page matches a search anyone makes.
+
+**Do not compare weeks yet.** With a few dozen impressions, one extra search changes every percentage. Wait until you have a full month before you call anything a trend.
+
+If you connect Search Console to GitCMS, the same search data shows beside each entry, so the person editing a page can see which searches reach it. That is covered in the [SEO docs](/docs/features/seo/).
+
+## What is not worth worrying about in the first month?
+
+Some things look alarming and are normal for a new site.
+
+- **Positions that jump around.** Google is still working out where your pages fit. Day-to-day movement means little.
+- **An empty Core Web Vitals report.** That report is built from real visits. A new site may not have enough of them for it to show data.
+- **A `site:` search that shows fewer pages than you have.** It is a rough view. URL inspection is the reliable check.
+- **404s for URLs you never had.** Bots request random paths. A [custom 404 page](/blog/custom-404-page/) that returns a real 404 status is all those need.
+
+## What should the routine be after day 30?
+
+Once the launch checks are done, the work turns into a short monthly look:
+
+1. Open the Page indexing report and check that the count of indexed pages is close to the count in your sitemap.
+2. Open the Performance report, sort by impressions, and pick the pages that appear but get few clicks.
+3. Fix one thing: a title, a description, a missing internal link, or a page that needs more on it.
+4. Publish the next piece of content.
+
+If you work with a coding agent connected to your site, the prompt to [check which pages Google has indexed](/prompts/check-indexed-pages/) does step one for you and lists the pages that need a look.
+
+## FAQ
+
+### How long after launch should a new site appear on Google?
+
+Google's documentation says crawling can take from a few days to a few weeks. Submitting a sitemap and having at least one link from another site helps Google find the pages. Nothing guarantees a date.
+
+### Should I request indexing for every page?
+
+No. Request indexing has a quota, and Google says repeated requests do not make crawling faster. Submit the sitemap, request indexing for the home page and a few key pages, and let Google find the rest through links.
+
+### When should I worry that pages are not indexed?
+
+If the home page is still not indexed after a few weeks, check for a `noindex` tag, a robots.txt block, a canonical tag that points elsewhere, or content that only appears after JavaScript runs. Those four cover most cases on new custom-coded sites.
+
+### Do I need analytics as well as Search Console?
+
+They answer different questions. Search Console shows how people find the site in Google. Analytics shows what visitors do once they arrive, from any source. For the first month, Search Console alone is enough to confirm the launch worked.
