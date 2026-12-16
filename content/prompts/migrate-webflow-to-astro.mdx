@@ -81,7 +81,7 @@ pair for each template, and any differences that remain.
 
 Webflow's code export skips CMS items and bundles `webflow.css` and `webflow.js`, while CSV exports leave Rich Text as raw HTML full of `website-files.com` CDN links. If an agent migrates from exports alone, you end up with broken images once you cancel Webflow, dead widgets, and layout drift.
 
-This prompt makes your agent study the live Webflow site in a real browser, measure its styles and interactions, convert CMS Rich Text and references into clean Astro content collections, pull every media asset locally, and verify every template side by side.
+This prompt makes your agent study the live Webflow site in a real browser, measure its styles and interactions, convert CMS Rich Text and references into clean Astro content collections, pull every media asset locally, and verify every template side by side. The [Webflow to Astro migration guide](/blog/webflow-to-astro-migration/) covers the steps around it: the exports, the CSV conversion and the launch checks.
 
 ## Before you run it
 
@@ -90,4 +90,4 @@ This prompt makes your agent study the live Webflow site in a real browser, meas
 
 ## After you run it
 
-Open the before/after screenshots, click through every template and interactive widget on a phone and a laptop, confirm zero `website-files.com` or `webflow.com` asset URLs remain in the repo, and wire up any forms before switching DNS. To give your team or client visual editing back on top of the new Astro repo, [set up GitCMS](/prompts/set-up-gitcms/).
+Open the before/after screenshots, click through every template and interactive widget on a phone and a laptop, confirm zero `website-files.com` or `webflow.com` asset URLs remain in the repo, and wire up any forms before switching DNS. The [website migration SEO checklist](/blog/website-migration-seo-checklist/) has the rest of the launch checks. To give your team or client visual editing back on top of the new Astro repo, [set up GitCMS](/prompts/set-up-gitcms/).
