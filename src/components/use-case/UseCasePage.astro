@@ -3,7 +3,7 @@
 // the workflow, what they get, prompts to start with, proof, what it costs,
 // and their questions. All copy comes from lib/use-cases.ts.
 import { getCollection } from 'astro:content'
-import { ArrowRight, CircleAlert, Quote, Sparkles, Terminal, Wallet, Workflow } from 'lucide-react'
+import { ArrowRight, CircleAlert, Quote, Scale, Sparkles, Terminal, Wallet, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import Stage from '@/components/site/Stage.astro'
@@ -17,6 +17,7 @@ import PricingTable from '@/components/sections/PricingTable.astro'
 import PromptCard from '@/components/sections/PromptCard.astro'
 import QuoteCard from '@/components/sections/QuoteCard.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
+import UseCaseComparison from './UseCaseComparison.astro'
 import { badge, card, primaryButton } from '@/components/site/styles'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { loginUrl } from '@/lib/start-login'
@@ -94,6 +95,11 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
         </div>
       ))}
     </div>
+  </Section>
+
+  <Section id="compare">
+    <SectionHeading eyebrow="Compare" icon={Scale} title={useCase.comparison.title} description={useCase.comparison.description} />
+    <UseCaseComparison useCase={useCase} class="mt-16" />
   </Section>
 
   {prompts.length > 0 && (

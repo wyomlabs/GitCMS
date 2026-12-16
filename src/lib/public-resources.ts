@@ -5,7 +5,7 @@ import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@
 import { features } from '@/lib/features'
 import { CALENDAR_PROMPTS_NOTE, SEO_PROMPTS_NOTE, auditNote, auditRoutines, calendarPrompts, seoPrompts, workPromptsMarkdown } from '@/lib/agent-work'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
-import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
+import { alternativeOptions, competitorLogo, factsMarkdownTable, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, useCaseProducts, withFactsTable, type FactMark } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
 import { getUseCase, useCases } from '@/lib/use-cases'
 import {
@@ -273,8 +273,10 @@ function agentBody(agent: (typeof agentList)[number]) {
   ].join('\n')
 }
 
-function useCaseBody(useCase: (typeof useCases)[number]) {
+async function useCaseBody(useCase: (typeof useCases)[number]) {
   const soon = (item: { soon?: boolean }) => (item.soon ? ' (coming soon)' : '')
+  const { comparison } = useCase
+  const products = await useCaseProducts(useCase)
   return [
     useCase.description,
     '',
@@ -289,6 +291,17 @@ function useCaseBody(useCase: (typeof useCases)[number]) {
     `## ${useCase.featuresTitle}`,
     '',
     ...useCase.features.map((feature) => `- **${feature.title}${soon(feature)}:** ${feature.body}`),
+    '',
+    `## ${comparison.title}`,
+    '',
+    comparison.description,
+    '',
+    factsMarkdownTable(products, comparison.rows.map((row) => ({ key: row.fact, label: row.label }))),
+    '',
+    '### When something else fits better',
+    '',
+    ...comparison.others.map(({ product, when }, index) => `- **${products[index + 1]?.name}:** ${when} [GitCMS vs ${products[index + 1]?.name}](/compare/gitcms-vs-${product}/)`),
+    `- **No CMS at all:** ${comparison.noCms}`,
     '',
     '## FAQ',
     '',
@@ -666,7 +679,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       title: useCase.seoTitle,
       description: useCase.seoDescription,
       htmlPath: useCase.path,
-      body: useCaseBody(useCase),
+      body: await useCaseBody(useCase),
       og: personaOg?.og,
       ogCopy: personaOg?.ogCopy,
     }))

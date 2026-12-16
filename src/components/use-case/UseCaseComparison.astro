@@ -1,0 +1,73 @@
+---
+// GitCMS beside what this audience would use instead, then when each of those
+// is the better pick. Facts come from the product entries, so a re-check
+// there updates every table.
+import { ArrowRight } from 'lucide-react'
+import { CellContent } from '@/components/comparison/mdx-components'
+import LogoTile from '@/components/comparison/LogoTile.astro'
+import { card, gitcmsCell } from '@/components/site/styles'
+import { useCaseProducts } from '@/lib/products'
+import type { UseCase } from '@/lib/use-cases'
+
+interface Props {
+  useCase: UseCase
+  class?: string
+}
+const { useCase, class: className = '' } = Astro.props
+const { rows, others, noCms } = useCase.comparison
+const [gitcms, ...rivals] = await useCaseProducts(useCase)
+const products = [gitcms, ...rivals]
+const cell = 'px-4 py-4 align-top leading-snug last:pr-6'
+// Stays in view while the table scrolls sideways on a phone.
+const label = 'sticky left-0 z-10 w-[150px] bg-white py-4 pl-5 pr-3 align-top text-[15px] font-medium leading-snug text-neutral-900 sm:w-[260px] sm:pl-8 sm:text-[16px]'
+---
+<div class={className}>
+  <div class:list={['overflow-hidden text-left', card]}>
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[900px] text-left">
+        <thead>
+          <tr class="border-b border-neutral-200">
+            <th class={label}><span class="sr-only">What matters</span></th>
+            {products.map((product) => (
+              <th scope="col" class:list={[cell, 'align-middle', product === gitcms && gitcmsCell]}>
+                <span class="flex items-center gap-2.5 text-[16px] font-semibold text-neutral-900"><img src={product.logo} alt="" class="size-6 object-contain" />{product.name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-b border-neutral-100 last:border-b-0">
+              <th scope="row" class={label}>{row.label}</th>
+              {products.map((product) => {
+                const fact = product.facts[row.fact]
+                return (
+                  <td class:list={[cell, product === gitcms && gitcmsCell]}>
+                    <CellContent value={fact.value} />
+                    {fact.note && <p class:list={['mt-1 text-[14px] leading-snug', product === gitcms ? 'text-neutral-600' : 'text-neutral-500']}>{fact.note}</p>}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="mt-14 text-center text-[22px] font-semibold tracking-tight text-neutral-900">When something else fits better</h3>
+  <ul class="mt-6 grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-4">
+    {others.map((other, index) => (
+      <li class:list={['flex flex-col p-6', card]}>
+        <p class="flex items-center gap-3 text-[17px] font-semibold tracking-tight text-neutral-900"><LogoTile name={rivals[index]!.name} logo={rivals[index]!.logo} size="sm" />{rivals[index]!.name}</p>
+        <p class="mb-5 mt-3 text-[15px] leading-relaxed text-neutral-600">{other.when}</p>
+        <a href={`/compare/gitcms-vs-${other.product}/`} class="mt-auto inline-flex items-center gap-1.5 text-[15px] font-medium text-neutral-900 underline-offset-4 hover:underline">GitCMS vs {rivals[index]!.name} <ArrowRight className="size-3.5" /></a>
+      </li>
+    ))}
+    <li class:list={['p-6', card]}>
+      <p class="flex min-h-8 items-center text-[17px] font-semibold tracking-tight text-neutral-900">No CMS at all</p>
+      <p class="mt-3 text-[15px] leading-relaxed text-neutral-600">{noCms}</p>
+    </li>
+  </ul>
+  <p class="mx-auto mt-8 max-w-2xl text-center text-[14px] leading-relaxed text-neutral-500">Facts come from each product’s own docs and pricing pages. “Not documented” means we couldn’t find it there. GitCMS’s column is our own claim. <a href="/how-we-compare/" class="font-medium text-neutral-700 underline underline-offset-2">How we compare</a></p>
+</div>

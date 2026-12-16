@@ -10,6 +10,7 @@
  * calendar, a person or an agent drafts it, someone reviews it, it publishes.
  */
 import type { DemoName } from '@/components/mock/DemoWindow.astro'
+import type { FactKey } from '@/lib/product-facts'
 import { PLANS, monthlyCost, type PlanKey } from '@/lib/pricing-plans'
 import type { PromptCategory } from '@/components/resources/resource-mdx-components'
 import type { TestimonialPersona } from '@/lib/testimonials'
@@ -17,6 +18,23 @@ import type { TestimonialPersona } from '@/lib/testimonials'
 export type UseCaseSlug = 'agencies' | 'freelancers' | 'startups' | 'solo-builders'
 
 type Point = { title: string; body: string }
+
+/**
+ * What this audience would use instead. Columns and answers come from the
+ * checked product entries (`content/products/`); `rows` picks the facts that
+ * decide it for them and says each in their words.
+ */
+export type UseCaseComparison = {
+  title: string
+  description: string
+  rows: ReadonlyArray<{ fact: FactKey; label: string }>
+  /** Product ids, each with when it's the better pick. Each has a `/compare/gitcms-vs-<id>/` page. */
+  others: ReadonlyArray<{ product: string; when: string }>
+  /** The plan for a single site, when the page's own `plan` is the one for many. */
+  oneSitePlan?: PlanKey
+  /** When this audience needs no CMS at all. */
+  noCms: string
+}
 
 export type UseCase = {
   slug: UseCaseSlug
@@ -40,6 +58,7 @@ export type UseCase = {
   showcase?: { eyebrow: string; title: string; body: string; href: string; demo: DemoName }
   featuresTitle: string
   features: ReadonlyArray<Point & { soon?: boolean }>
+  comparison: UseCaseComparison
   promptCategory: PromptCategory
   promptsTitle: string
   testimonial?: TestimonialPersona
@@ -110,6 +129,25 @@ export const useCases: ReadonlyArray<UseCase> = [
       { title: 'A calendar and a schedule', body: 'Plan each site’s month and schedule the client’s launch for the day they announced. If anyone edits the draft afterwards, the schedule pauses.' },
       { title: 'Their agents, your rules', body: 'A client’s ChatGPT or Claude can draft through MCP. On sites with review before publish, its drafts wait for a person like everyone else’s.' },
     ],
+    comparison: {
+      title: 'What you’d hand the client instead',
+      description: 'Most agencies weigh a coded site against WordPress or a visual builder. These are the answers that decide who does the work after launch.',
+      rows: [
+        { fact: 'nonGitUsers', label: 'Clients sign in on their own' },
+        { fact: 'review', label: 'You approve before it goes live' },
+        { fact: 'comments', label: 'Clients comment on drafts' },
+        { fact: 'searchData', label: 'Search data to bring to the client' },
+        { fact: 'mcp', label: 'Your agents can edit content' },
+        { fact: 'storage', label: 'Where the client’s content lives' },
+        { fact: 'price', label: 'Price' },
+      ],
+      others: [
+        { product: 'wordpress', when: 'The client needs a shop, memberships or a plugin you can’t replace.' },
+        { product: 'webflow', when: 'Your designers build in the browser and don’t work in code.' },
+        { product: 'framer', when: 'The site is mostly design and motion, and the client rarely publishes.' },
+      ],
+      noCms: 'The client never edits, and pays you for every change.',
+    },
     promptCategory: 'handoff',
     promptsTitle: 'Prompts for your next client site',
     testimonial: 'agency',
@@ -166,6 +204,26 @@ export const useCases: ReadonlyArray<UseCase> = [
       { title: 'Search data you can both see', body: 'The client connects Search Console with a link. You both see which pages are close to page one, which gives you a reason to talk that isn’t a typo.' },
       { title: 'The content stays theirs', body: 'Plain files in their repository. If they stop using GitCMS, nothing needs exporting.' },
     ],
+    comparison: {
+      title: 'What else you could hand over',
+      description: 'You’re one person, so the question is what keeps coming back to you after the invoice is paid.',
+      rows: [
+        { fact: 'hosting', label: 'What you keep running' },
+        { fact: 'nonGitUsers', label: 'The client signs in on their own' },
+        { fact: 'review', label: 'You see a change before it’s live' },
+        { fact: 'dataFiles', label: 'Menus, hours and settings as forms over your files' },
+        { fact: 'scheduling', label: 'Posts go out on a set day' },
+        { fact: 'storage', label: 'Where the content lives' },
+        { fact: 'price', label: 'Price' },
+      ],
+      others: [
+        { product: 'wordpress', when: 'The client already knows it, or needs a plugin you can’t replace.' },
+        { product: 'squarespace', when: 'A template will do, and the client wants the site, hosting and shop on one bill.' },
+        { product: 'decap-cms', when: 'The budget is zero, and you’re happy to host and update the admin page yourself.' },
+      ],
+      oneSitePlan: 'team',
+      noCms: 'The site changes once a year, and you don’t mind making the edit.',
+    },
     promptCategory: 'handoff',
     promptsTitle: 'Prompts for a client site',
     testimonial: 'agency',
@@ -221,6 +279,25 @@ export const useCases: ReadonlyArray<UseCase> = [
       { title: 'Agents with the same rules', body: 'ChatGPT, Claude and personal agents draft through MCP into content tasks, not straight into production.' },
       { title: 'Fields that protect the design', body: 'Marketing edits content fields and Markdown, not components, so a copy change can’t break the layout.' },
     ],
+    comparison: {
+      title: 'The other ways to get marketing out of the queue',
+      description: 'A headless CMS or a move back to a builder also gives marketing an editor. Here’s how each handles the work, and what it costs.',
+      rows: [
+        { fact: 'storage', label: 'Where your content lives' },
+        { fact: 'review', label: 'Approval before publish' },
+        { fact: 'comments', label: 'Comments on drafts' },
+        { fact: 'scheduling', label: 'Publish at the announced time' },
+        { fact: 'searchData', label: 'Search data beside each page' },
+        { fact: 'mcp', label: 'Agents can draft content' },
+        { fact: 'price', label: 'Price' },
+      ],
+      others: [
+        { product: 'contentful', when: 'The same content feeds several apps and regions, and there’s budget for a platform.' },
+        { product: 'sanity', when: 'Engineers want to model content for more than one website or app.' },
+        { product: 'webflow', when: 'Marketing should design pages too, and the site can leave your repository.' },
+      ],
+      noCms: 'Engineers write all the copy, and a pull request is fast enough.',
+    },
     promptCategory: 'content',
     promptsTitle: 'Prompts for everyday website changes',
     testimonial: 'startup',
@@ -277,6 +354,25 @@ export const useCases: ReadonlyArray<UseCase> = [
       { title: 'Your agent, with a review step', body: 'Agents draft through MCP into content tasks, and you read the change before it publishes.' },
       { title: 'No CMS to run', body: 'No database, no API and no migration. If you leave, your content is already plain files in your repo.' },
     ],
+    comparison: {
+      title: 'What else you’d publish with',
+      description: 'You can put the blog on another tool, or keep asking your agent to edit the repo. The difference is whether anything tells you what to write next.',
+      rows: [
+        { fact: 'storage', label: 'Where your posts live' },
+        { fact: 'searchData', label: 'Shows what people search' },
+        { fact: 'mcp', label: 'Your agent can draft in it' },
+        { fact: 'scheduling', label: 'Write three, publish one a week' },
+        { fact: 'review', label: 'Check a draft before it’s live' },
+        { fact: 'mdx', label: 'Works with your MDX components' },
+        { fact: 'price', label: 'Price' },
+      ],
+      others: [
+        { product: 'ghost', when: 'You want a newsletter or paid memberships in the same place as the blog.' },
+        { product: 'notion-sites', when: 'You already write in Notion, and the site can look like Notion.' },
+        { product: 'pages-cms', when: 'You want free, open-source forms over your repo, and every save can go straight live.' },
+      ],
+      noCms: 'You’re the only one who writes, and you already know what to write next.',
+    },
     promptCategory: 'seo',
     promptsTitle: 'SEO and AEO prompts for your agent',
     testimonial: 'solo',

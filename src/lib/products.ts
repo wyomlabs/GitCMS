@@ -1,6 +1,7 @@
 import { getCollection, getEntries, type CollectionEntry, type ReferenceDataEntry } from 'astro:content'
 import type { MatrixProduct } from '@/components/comparison/ProductMatrix'
 import { PLANS } from '@/lib/pricing-plans'
+import type { UseCase } from '@/lib/use-cases'
 import { factRows, GITCMS_PRODUCT_ID, productCategories, type FactKey } from '@/lib/product-facts'
 
 export type Product = CollectionEntry<'products'>
@@ -48,19 +49,35 @@ export function toMatrixProduct(product: Product): MatrixProduct {
   return { id: product.id, name: product.data.name, logo: product.data.logo, checked: product.data.checked, sources: product.data.sources.map((source) => source.url), facts }
 }
 
+/** An audience page's columns: GitCMS at that audience's plan, then what they'd use instead. */
+export async function useCaseProducts(useCase: UseCase): Promise<[MatrixProduct, ...Array<MatrixProduct>]> {
+  const plan = PLANS.find((item) => item.key === useCase.plan)
+  if (!plan) throw new Error(`No ${useCase.plan} plan for ${useCase.slug}.`)
+  const oneSite = PLANS.find((item) => item.key === useCase.comparison.oneSitePlan)
+  const gitcms = toMatrixProduct(await getGitCMSProduct())
+  const note = plan.includedSites ? `${plan.name} plan: ${plan.includedSites} sites included, $${plan.extraSitePrice} for each one after` : `${plan.name} plan; your site’s hosting is separate`
+  const price = oneSite ? { value: oneSite.priceLabel, note: `${oneSite.name} plan. ${plan.name} at ${plan.priceLabel} covers ${plan.includedSites} sites` } : { value: plan.priceLabel, note }
+  const others = await Promise.all(useCase.comparison.others.map(async ({ product: id }) => {
+    const product = await findProduct(id)
+    if (!product) throw new Error(`use-cases: no product named ${id} in content/products/.`)
+    return toMatrixProduct(product)
+  }))
+  return [{ ...gitcms, facts: { ...gitcms.facts, price } }, ...others]
+}
+
 const FACT_TEXT: Record<string, string> = { yes: 'Yes', no: 'No', partial: 'Partial', unknown: 'Not documented' }
 
 /**
  * The facts table as Markdown, for a page's `.md` copy and `llms-full.txt`,
  * which answer engines read instead of the rendered table.
  */
-export function factsMarkdownTable(products: ReadonlyArray<MatrixProduct>) {
+export function factsMarkdownTable(products: ReadonlyArray<MatrixProduct>, rows: ReadonlyArray<{ key: FactKey; label: string }> = factRows) {
   const escape = (text: string) => text.replaceAll('|', '\\|')
   const cell = (fact: { value: string; note?: string }) => escape([FACT_TEXT[fact.value] ?? fact.value, fact.note].filter(Boolean).join(': '))
   return [
     `| What matters | ${products.map((product) => product.name).join(' | ')} |`,
     `| --- | ${products.map(() => '---').join(' | ')} |`,
-    ...factRows.map((row) => `| ${row.label} | ${products.map((product) => cell(product.facts[row.key])).join(' | ')} |`),
+    ...rows.map((row) => `| ${row.label} | ${products.map((product) => cell(product.facts[row.key])).join(' | ')} |`),
     '',
     `Checked against each product's own docs and pricing pages: ${products.filter((product) => product.id !== GITCMS_PRODUCT_ID).map((product) => `${product.name} on ${product.checked}`).join(', ')}. GitCMS's column is our own claim. How these comparisons are made: https://gitcms.dev/how-we-compare/`,
     '',
