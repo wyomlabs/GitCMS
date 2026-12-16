@@ -1,0 +1,206 @@
+---
+title: "Website Migration SEO Checklist: Before, During and After"
+description: "A website migration SEO checklist for moving platforms without losing rankings: what to record before, what to match on the new site, and what to watch after."
+date: "2026-12-18"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - seo
+  - migration
+  - google-search-console
+  - redirects
+  - checklist
+cover:
+  hook: "Move, keep your *rankings*"
+  logos:
+    - src: /logos/google-search-console.svg
+  hue: lime
+  scene: ranking
+---
+
+A **website migration SEO checklist** comes down to one rule: Google should see the same pages, at the same addresses, saying the same things, on a new platform. Record what the old site has before you touch it, match it on the new one, redirect what moved, and watch Search Console for four weeks after launch.
+
+This checklist is for a platform move on the same domain, like WordPress, Webflow or Framer to a coded site. It's ordered by when each item is due.
+
+## What causes ranking drops in a migration?
+
+Almost always one of these six. Each has a check below.
+
+| What goes wrong | How it shows up | Checked in |
+| --- | --- | --- |
+| URLs change with no redirect | Pages return 404, clicks fall within days | Before, During |
+| A staging `noindex` or blocked `robots.txt` goes live | Pages leave the index over one to two weeks | Launch day |
+| Titles and descriptions get rewritten or lost | Click-through and positions shift | During |
+| Canonical tags point at the wrong domain | The wrong URL, or none, is indexed | During |
+| Content is dropped in the rebuild | Pages lose the searches that text ranked for | During |
+| Internal links disappear with the old nav or footer | Deep pages slowly lose position | During |
+
+## Before the move: record the old site
+
+You can't compare against a site that's gone. Do these while the old one is still live.
+
+- [ ] **Save the full URL list.** Download the sitemap, and add any URL that gets clicks in Search Console but isn't in it.
+- [ ] **Export your baseline from [Google Search Console](/glossary/google-search-console/).** Take the last three months of pages and queries, with clicks, impressions and position. This is what "no loss" will be measured against.
+- [ ] **Mark the pages that matter.** Sort by clicks. The top twenty or so get checked by hand at every stage.
+- [ ] **Capture each page's search fields.** Title, [meta description](/glossary/meta-description/), canonical, H1 and Open Graph image for every URL. The script further down reads them for you.
+- [ ] **Save the structured data.** Copy the JSON-LD from one page of each template: article, product, FAQ, organization.
+- [ ] **Export existing redirects.** The old platform may already redirect URLs from an earlier redesign. Those rules move too.
+- [ ] **Note the URL format.** Trailing slash or not, `www` or not. The new site matches both.
+- [ ] **Pick a quiet week.** Don't launch during your busiest season, or the week before a holiday when nobody is watching.
+
+One decision belongs here too: **change the platform or change the content, not both.** If you rewrite pages, rename URLs and switch platforms in one launch, you won't know which change moved your rankings.
+
+## During the build: match what Google already knows
+
+Check these on a preview deployment, before DNS changes.
+
+### URLs and redirects
+
+- [ ] **Every old URL returns 200 at the same address, or redirects once to its new one.**
+- [ ] **Redirects are permanent** (301 or 308), not temporary.
+- [ ] **No chains.** An old URL lands on its final address in one step.
+- [ ] **Removed pages go to the closest match**, not the home page.
+
+How to write and test the rules on each host is in [301 redirects for a site migration to Astro](/blog/site-migration-redirects-astro/).
+
+### Page content and search fields
+
+- [ ] **Titles and descriptions match the old site**, unless you chose to change one.
+- [ ] **One H1 per page**, with the same text as before.
+- [ ] **Body content is complete.** Look for text the old theme added outside the editor: category intros, author bios, FAQ blocks.
+- [ ] **Images keep their alt text.**
+- [ ] **Publish and modified dates carry over** for articles.
+
+This script compares the fields that matter between the old site and the preview. It needs Node.js 18 or later and nothing else.
+
+```js title="scripts/compare-pages.mjs"
+import fs from 'node:fs'
+
+const [listPath, oldOrigin, newOrigin] = process.argv.slice(2)
+if (!listPath || !oldOrigin || !newOrigin) {
+  console.error('Usage: node scripts/compare-pages.mjs <paths.txt> <old origin> <new origin>')
+  process.exit(1)
+}
+
+const pick = (html, pattern) => (html.match(pattern)?.[1] ?? '').replace(/\s+/g, ' ').trim()
+
+async function read(origin, path) {
+  const response = await fetch(origin + path, { redirect: 'manual' })
+  const html = response.status === 200 ? await response.text() : ''
+  return {
+    status: response.status,
+    title: pick(html, /<title[^>]*>([\s\S]*?)<\/title>/i),
+    description: pick(html, /<meta[^>]+name=["']description["'][^>]*content=["']([^"']*)["']/i),
+    canonical: pick(html, /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']*)["']/i).replace(origin, ''),
+    robots: pick(html, /<meta[^>]+name=["']robots["'][^>]*content=["']([^"']*)["']/i),
+    h1: pick(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i).replace(/<[^>]+>/g, ''),
+  }
+}
+
+const paths = fs.readFileSync(listPath, 'utf8').split('\n').map((line) => line.trim()).filter(Boolean)
+let different = 0
+for (const path of paths) {
+  const [before, after] = await Promise.all([read(oldOrigin, path), read(newOrigin, path)])
+  const changes = Object.keys(before).filter((field) => before[field] !== after[field])
+  if (changes.length === 0) continue
+  different++
+  console.log(`\n${path}`)
+  for (const field of changes) console.log(`  ${field}: "${before[field]}" -> "${after[field]}"`)
+}
+console.log(`\n${paths.length - different} of ${paths.length} pages match`)
+```
+
+Put one path per line in `paths.txt`, then run it with the two addresses:
+
+```bash
+node scripts/compare-pages.mjs paths.txt https://www.example.com https://preview.example.dev
+```
+
+The output lists only the pages that differ:
+
+```text
+/about/
+  title: "About Acme" -> "About"
+  robots: "" -> "noindex"
+
+2 of 3 pages match
+```
+
+A `noindex` on the preview is expected if your host adds one to previews. Everything else on that list is a decision or a bug.
+
+### Technical signals
+
+- [ ] **[Canonical URLs](/glossary/canonical-url/) use the production domain**, not the preview or the old platform's address. In Astro, that comes from the `site` value in the config.
+- [ ] **A [sitemap](/glossary/sitemap/) is generated** and lists only final URLs: no redirects, no drafts.
+- [ ] **`robots.txt` allows crawling** and points at the new sitemap. See [robots.txt](/glossary/robots-txt/) for what belongs in it.
+- [ ] **[Structured data](/glossary/structured-data/) is back** on each template. Compare against the JSON-LD you saved.
+- [ ] **Open Graph and Twitter tags are present**, with images served from your own domain.
+- [ ] **`hreflang` tags carry over** if the site has more than one language.
+- [ ] **The RSS feed exists**, and the old feed URL redirects to it.
+
+### Links and assets
+
+- [ ] **Internal links point at final URLs**, not at addresses that redirect.
+- [ ] **Navigation and footer links match the old site.** Removing a footer link removes that link from every page.
+- [ ] **No asset loads from the old platform.** Search the code for the old platform's file host.
+- [ ] **Images that get traffic keep their address or redirect.**
+
+## Launch day
+
+- [ ] **Remove every staging block.** No `noindex` meta tag, no `X-Robots-Tag` header, no `Disallow: /` in `robots.txt`, no password on the production site.
+- [ ] **Switch DNS, then run the redirect test against the live domain.**
+- [ ] **Check all four host variants.** `http` and `https`, with and without `www`, should end at one address.
+- [ ] **Submit the new sitemap in Search Console.**
+- [ ] **Inspect your top pages with URL Inspection** and request indexing for a handful.
+- [ ] **Confirm analytics is recording.** A missing tag looks exactly like a traffic drop.
+- [ ] **Keep the old site reachable to you**, not to the public, until the new one has held for a few weeks.
+
+You don't need Search Console's Change of Address tool. It's for moving to a different domain.
+
+## After the move: the first 28 days
+
+Some movement in the first week or two is normal while Google recrawls. What you're looking for is a problem you can name.
+
+- [ ] **Day 1 to 3: check the pages report for new "Not found (404)" entries.** Each is a URL your map missed. Add a redirect.
+- [ ] **Week 1: watch "Page with redirect" and "Excluded by noindex".** Redirects should cover only old URLs. A `noindex` entry should never be a page you want.
+- [ ] **Week 2: compare your top pages with the baseline.** Look at each page's position, not total clicks, since clicks follow the season.
+- [ ] **Week 4: compare the full 28 days with the 28 before the move.** Sort by lost clicks and open the worst ten pages one by one.
+
+When a page has dropped, check in this order: does it return 200, is it indexed, is its title the same, is its content complete, do internal links still reach it. The cause is nearly always in that list.
+
+## Where does GitCMS fit?
+
+I build [GitCMS](https://gitcms.dev), so here's the plain version of what it does in a migration, and what it doesn't. It doesn't move your site. It's the editor your team uses once the content is in a Git repository.
+
+It helps with the "after" part of this checklist. With Search Console connected, each page shows its clicks, impressions, position and index status beside the editor, with the change from the period before. A page that slipped after the move is visible to the person who can fix it. The [SEO and search data docs](/docs/features/seo/) show what's included.
+
+## Platform guides
+
+Each platform lets you take out different things, so the "before" list changes a little:
+
+- [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/)
+- [Webflow to Astro migration guide](/blog/webflow-to-astro-migration/)
+- [Framer to Astro migration guide](/blog/framer-to-astro-migration/)
+
+## FAQ
+
+### How long does SEO take to recover after a migration?
+
+If URLs, content and search fields stayed the same, there may be nothing to recover from. Expect some movement for a week or two while Google recrawls. A drop that lasts past four weeks usually has a specific cause you can find.
+
+### Do I need 301 redirects if my URLs stay the same?
+
+No. A page served at its old address needs no redirect. You still need them for the URLs the old platform created by itself, like feeds, archives and dated paths.
+
+### Should I change my content during a migration?
+
+Hold it for a later release. If platform and content change together, you can't tell which one moved your rankings.
+
+### Do I need to tell Google I changed platforms?
+
+No. Google doesn't need to know what your site runs on. Submit the new sitemap, and use the Change of Address tool only if the domain itself changed.
+
+## Next step
+
+Do the "before" list today, even if the move is weeks away. It takes an hour, and it's the only part you can't do afterwards.
