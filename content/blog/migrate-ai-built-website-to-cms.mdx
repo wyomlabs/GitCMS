@@ -1,0 +1,196 @@
+---
+title: "How to Migrate an AI-Built Website to Your Own Repo and CMS"
+description: "Migrate an AI-built website from Lovable, Bolt or v0 to your own GitHub repo, hosting and CMS. When to keep the builder, when to leave, and what breaks."
+date: "2026-12-19"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - ai-built-websites
+  - lovable
+  - bolt
+  - migration
+  - git-based-cms
+cover:
+  hook: "Leave the *AI builder*"
+  logos:
+    - src: /ai-logos/lovable.svg
+    - src: /ai-logos/bolt.svg
+    - src: /ai-logos/v0.svg
+  hue: pink
+  scene: fork
+---
+
+To **migrate an AI-built website** to your own setup, connect the project to GitHub so the code lives in a repository you own, confirm it builds outside the builder, deploy it from your own hosting account, move the copy out of components into content files, and connect a CMS that edits those files. You don't have to leave the builder to do most of this.
+
+That last point decides how much work you're in for. So start with the question people skip: what are you migrating away from?
+
+## Do you need to migrate at all?
+
+"Migrate" covers three different jobs. Pick the smallest one that fixes your problem.
+
+| Your problem | What to do | Effort |
+| --- | --- | --- |
+| Clients or teammates can't edit the copy | Keep the builder. Move copy into files and add a CMS on the same repository | An hour or two |
+| You've outgrown the builder: credits, limits, or you want a coding agent on the code | Take the repository, host it yourself, keep the same code | An afternoon |
+| The site needs to rank and the pages render in the browser | Rebuild on a framework that outputs HTML, such as Astro or Next.js | Days, depending on size |
+
+If the first row is you, you're done reading this guide. The [AI site builders setup guide](/docs/getting-started/ai-site-builders/) covers that path for Lovable, Bolt, Emergent and v0, including how each builder syncs with GitHub.
+
+The rest of this guide is for rows two and three.
+
+## Before you start
+
+- A GitHub account that you, or the business, own. Not a contractor's personal account.
+- Node.js on your machine.
+- A hosting account that deploys from GitHub (Netlify, Vercel or Cloudflare).
+- Access to the domain's DNS.
+- A coding agent such as Claude Code, Codex or Cursor, if you plan to keep changing the site without the builder.
+
+## Step 1: Get the code into a repository you own
+
+Use the builder's GitHub connection. Each one works a little differently:
+
+- **Lovable** creates a new repository for the project. It can't link one that already exists.
+- **Bolt** can link a new private repository or import an existing one.
+- **v0** connects through its GitHub project integration.
+
+Check who owns the repository afterwards. If it sits under an agency's or freelancer's account, transfer it to the business in GitHub's repository settings. Ownership is the point of this whole exercise.
+
+## Step 2: Prove it builds without the builder
+
+Clone the repository and run it on your own machine:
+
+```bash
+git clone https://github.com/your-account/your-site.git
+cd your-site
+npm install
+npm run build
+npm run dev
+```
+
+If the build finishes and the dev server shows your site, the code doesn't depend on the builder to run. If it fails, the error tells you what's missing. It's usually an environment variable.
+
+List every variable the code expects:
+
+```bash
+grep -rnoE "(import\.meta\.env|process\.env)\.[A-Z0-9_]+" src | sort -u
+```
+
+Each name in that list needs a value on your new host. Copy the values from the builder's project settings. Treat any key that isn't meant for the browser as a secret: set it in the host's dashboard, never in the repository.
+
+## Step 3: Find what the builder was doing for you
+
+A builder does more than write code. Before you switch hosting, write down each of these:
+
+| The builder handled | After you leave |
+| --- | --- |
+| Hosting and the published URL | Your own host, deploying from GitHub |
+| The custom domain | DNS pointed at the new host |
+| Environment variables | Set again in the host's dashboard |
+| A database or sign-in the builder set up for you | Usually a separate service that keeps running. Check which account owns it |
+| Form handling | A form service or a serverless function |
+| AI edits by chat | A coding agent working on the repository |
+
+The database line deserves a second look. If the builder created a backend for you, find out whose account it lives in and whether you can sign in to it directly. A site you own on top of a database you can't reach isn't a finished migration.
+
+## Step 4: Deploy from your own hosting account
+
+Connect the repository to your host and set the build. For a Vite project, which is what Lovable and many Bolt projects are, the build command is `npm run build` and the output folder is `dist`.
+
+A single-page app needs one more thing. Its routes exist only in JavaScript, so a visitor who opens `/pricing` directly gets a 404 unless the host sends every path to `index.html`.
+
+On Netlify, add this file:
+
+```text title="public/_redirects"
+/*  /index.html  200
+```
+
+On Vercel, add this to `vercel.json`:
+
+```json title="vercel.json"
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+Open a deep link on the deployed preview and refresh the page. If it loads, the fallback works.
+
+Then test the site on the preview URL before you touch DNS: every page, every form, sign-in if you have it.
+
+## Step 5: Move the copy into content files
+
+Right now your headlines and prices are probably inside React components. A CMS can't edit those, and neither can a client.
+
+Move every piece of copy a non-developer might change into Markdown and JSON files in the repository. The [make an AI-built site editable prompt](/prompts/make-ai-built-site-editable/) does this in one pass. It was written for the builders, and it works the same when you paste it into a coding agent on the cloned repository.
+
+Check the site afterwards. It should look exactly as it did, with the text now coming from files.
+
+## Step 6: Connect a CMS that edits those files
+
+This is where "what CMS should I migrate to from Lovable or Bolt?" gets its answer.
+
+**Pick a CMS that edits the files in your repository**, a Git-based CMS. The reason is practical. Your site is now maintained by a coding agent, and agents work on files. If content sits in a separate database behind an API, the agent can't see it, review it or fix it along with the code. With files, the editor, the agent and the developer all work on one copy.
+
+[GitCMS](https://gitcms.dev) is the one I build. You sign in with GitHub, choose **Add site**, pick the repository, and it lists the collections and site data it found. Editors are invited by email, sign in with Google, and never need a GitHub account. Each save is a commit, and you can require a review before a change goes live. You can look around on the Preview plan. Saving and publishing need a paid plan.
+
+It isn't the only option. [The best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares GitCMS with CloudCannon, TinaCMS, Pages CMS, Decap and Keystatic, including where each one is the better fit.
+
+**When a Git-based CMS is the wrong choice:** your content is really application data. Thousands of records, content that users create, or anything your app has to query and filter at request time belongs in a database or an API-based CMS.
+
+## Should you rebuild in Astro or Next.js for SEO?
+
+Only if search traffic matters and your pages render in the browser. Test it in ten seconds:
+
+```bash
+curl -s https://www.example.com/ | grep -c "A phrase from your home page headline"
+```
+
+If that prints `0`, the headline isn't in the HTML the server sends. It's added by JavaScript after the page loads. Google can render JavaScript, but it's a slower and less reliable path, and many AI crawlers don't run JavaScript at all.
+
+If it prints `1` or more, your pages are already served as HTML and a rebuild won't help your SEO.
+
+If you do rebuild, two things make it cheaper than it sounds:
+
+- **The content files from Step 5 carry over.** Markdown and JSON don't care which framework reads them. Do Step 5 first for that reason.
+- **Astro can render your existing React components.** Add React support with `npx astro add react`, then move one page at a time: the component stays, and Astro renders it to HTML at build time.
+
+Keep every URL the same during the rebuild. If any must change, the [redirects guide](/blog/site-migration-redirects-astro/) shows the rules for each host, and the [website migration SEO checklist](/blog/website-migration-seo-checklist/) lists what to compare before you switch.
+
+## Step 7: Point the domain and retire the builder's copy
+
+1. Add the custom domain in your new host and update DNS.
+2. Remove the domain from the builder's project, so two deployments don't claim it.
+3. Unpublish the builder's version, or leave it on its default subdomain with a canonical tag pointing at the real domain. Two public copies of one site compete with each other.
+4. If you're done with the builder, disconnect its GitHub access. If you're keeping it, read how it syncs first: some builders overwrite GitHub with their own version when both change.
+
+## What usually goes wrong?
+
+- **The build passes locally and fails on the host.** A missing environment variable, or a Node version that differs. Set the Node version in the host's settings.
+- **Deep links return 404.** The single-page fallback from Step 4 is missing.
+- **The builder overwrites an editor's change.** Both were writing to the same branch. Decide which tool builds from now on.
+- **Nobody can sign in to the database.** It was created under an account you don't control. Sort this out before the builder subscription ends.
+
+## FAQ
+
+### What CMS should I migrate to from Bolt or Lovable?
+
+One that edits files in your GitHub repository, so your coding agent and your editors work on the same content. GitCMS, CloudCannon, TinaCMS and Decap all work this way. Choose an API-based CMS only if your content behaves like application data.
+
+### Can I keep using Lovable or Bolt after adding a CMS?
+
+Yes. The builder and the CMS both work on the same repository. Check how your builder brings changes back from GitHub, so it doesn't build on an old copy.
+
+### Do I own the code an AI builder generates?
+
+Check your builder's terms for the legal answer. In practice, once the project is in a GitHub repository under your account, you hold a full copy that builds and deploys without the builder.
+
+### Will moving off the builder improve my SEO?
+
+Not by itself. Changing where the same single-page app is hosted changes nothing for search. Rendering the pages as HTML, with a framework like Astro or Next.js, is what makes the difference.
+
+## Next step
+
+Run Step 2 today. Cloning the repository and building it takes five minutes, and it tells you whether you own a site or rent one.
+
+Moving a site off an older platform instead? The [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/) covers that route.
