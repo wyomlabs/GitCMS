@@ -15,8 +15,8 @@ import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_
 import { PLANS } from '@/lib/pricing-plans'
 import { LAUNCH_PRICING, launchPricingOpen } from '@/lib/launch-pricing'
 import ProductTour from '@/components/sections/ProductTour.astro'
+import SearchLoop from '@/components/sections/SearchLoop.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
-import EditorMock from '@/components/mock/EditorMock.astro'
 import ScaleFrame from '@/components/mock/ScaleFrame.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
 import HeroWidget from '@/components/mock/HeroWidget.astro'
@@ -217,8 +217,17 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
     </div>
   </section>
 
+  <!-- The story: Google says what to fix, the agent does it, the person decides -->
+  <Section id="seo" class="border-t-0">
+    <SectionHeading eyebrow="Search data" icon={Search} title="Google already tells you what to fix. Let your agent fix it." description="It’s all in Search Console: what to update, what to write, which pages to merge. GitCMS hands that list to the agent you already use. It drafts the work every week, and you decide what goes live.">
+      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <div class="mt-16"><SearchLoop /></div>
+    <ScaleFrame width={1024} height={400} fill class="mt-5"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
+  </Section>
+
   <!-- How it works -->
-  <Section class="border-t-0">
+  <Section>
     <SectionHeading eyebrow="How it works" icon={Rocket} title="From repository to client-ready in minutes" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
     <!-- 50/50 so it lines up with cards 02 and 03 below: with 32px padding and
          the same 20px gap as the cards, the terminal starts at card 03's edge. -->
@@ -332,17 +341,6 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
   <Section id="product">
     <SectionHeading eyebrow="One workflow" icon={GitBranch} title="One loop, every week" description="Search data shows what to write. People and agents draft it. Someone reviews it. It publishes on the day you planned." />
     <div class="mt-16 text-left"><ProductTour /></div>
-  </Section>
-
-  <!-- SEO + Search Console -->
-  <Section id="seo">
-    <SectionHeading eyebrow="Search data" badge="New" icon={Search} title="Know what to publish next" description="Connect Google Search Console and Bing Webmaster Tools. GitCMS marks the pages near page one, the ones losing clicks and the questions people search, and turns the ones you pick into ideas on your board.">
-      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/services/emergency-roof-repair?panel=page" height={480} fill class="mt-16">
-      <EditorMock panel="seo" />
-    </AppWindow>
-    <ScaleFrame width={1024} height={400} fill class="mt-3"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
   </Section>
 
   <!-- Calendar and scheduled publishing -->

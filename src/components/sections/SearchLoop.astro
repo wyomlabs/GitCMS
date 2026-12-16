@@ -1,0 +1,78 @@
+---
+// The search story in one picture, read left to right: what Google says about
+// a page, what the agent does about it, and what the person decides. One row
+// per kind of work GitCMS finds in search data: update, write, merge.
+// The first two searches are also in the SEO demo under it (`SEO_OPPORTUNITIES`).
+import { ArrowRight, CalendarDays, Check, CornerUpLeft } from 'lucide-react'
+import { card } from '@/components/site/styles'
+
+const columns = [
+  { title: 'Google tells you', logos: ['/logos/search-console.svg', '/logos/bing.svg'] },
+  { title: 'Your agent does it', logos: ['/ai-logos/claude-orange.svg', '/ai-logos/openai-bw.svg', '/ai-logos/grok-bot.svg'] },
+  { title: 'You decide', logos: [] },
+]
+const rows = [
+  {
+    job: 'Update',
+    search: 'metal roof cost texas',
+    signal: 'You rank 11. Almost on page one.',
+    work: 'Adds a 2026 price table to your cost guide',
+    decision: 'Approved for Thursday',
+    icon: Check,
+    tone: 'bg-emerald-50 text-emerald-800',
+  },
+  {
+    job: 'Write',
+    search: 'roof insurance claim texas',
+    signal: 'Shown 2,300 times, and you have no page for it.',
+    work: 'Drafts the guide in your voice',
+    decision: 'Planned for next Tuesday',
+    icon: CalendarDays,
+    tone: 'bg-sky-50 text-sky-800',
+  },
+  {
+    job: 'Merge',
+    search: 'roof repair austin',
+    signal: 'Two of your pages compete for it.',
+    work: 'Folds the weaker page into the stronger one',
+    decision: 'Sent back: “Keep the FAQ.”',
+    icon: CornerUpLeft,
+    tone: 'bg-amber-50 text-amber-900',
+  },
+]
+const layout = 'lg:grid lg:grid-cols-[1.25fr_1fr_0.85fr]'
+---
+<div class:list={['overflow-hidden text-left', card]}>
+  <div class:list={['hidden border-b border-neutral-200 bg-neutral-50', layout]}>
+    {columns.map((column) => (
+      <div class="flex items-center gap-2.5 px-7 py-4 text-[16px] font-semibold text-neutral-900">
+        {column.title}
+        <span class="flex items-center gap-1.5">{column.logos.map((logo) => <img src={logo} alt="" class="size-4 object-contain" />)}</span>
+      </div>
+    ))}
+  </div>
+  <ol class="divide-y divide-neutral-200">
+    {rows.map((row) => (
+      <li class:list={['px-6 py-6 max-lg:space-y-5 lg:items-center lg:px-0 lg:py-7', layout]}>
+        <div class="lg:px-7">
+          <p class="mb-2 text-[13px] text-neutral-500 lg:hidden">{columns[0]!.title}</p>
+          <div class="flex items-start gap-3.5">
+            <span class="mt-0.5 w-[68px] shrink-0 rounded-md bg-[#DCF986] py-1 text-center text-[13px] font-semibold text-neutral-900">{row.job}</span>
+            <div>
+              <p class="text-[17px] font-semibold tracking-tight text-neutral-900">“{row.search}”</p>
+              <p class="mt-0.5 text-[15px] text-neutral-500">{row.signal}</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:px-7">
+          <p class="mb-1 text-[13px] text-neutral-500 lg:hidden">{columns[1]!.title}</p>
+          <p class="flex items-center gap-3 text-[16px] text-neutral-800"><ArrowRight className="size-4 shrink-0 text-neutral-400 max-lg:hidden" />{row.work}</p>
+        </div>
+        <div class="lg:px-7">
+          <p class="mb-2 text-[13px] text-neutral-500 lg:hidden">{columns[2]!.title}</p>
+          <span class:list={['inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[14px] font-medium', row.tone]}><row.icon className="size-4 shrink-0" />{row.decision}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
