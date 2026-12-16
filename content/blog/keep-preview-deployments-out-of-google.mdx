@@ -83,7 +83,8 @@ In an Astro layout:
 
 ```astro
 ---
-const isProduction = import.meta.env.VERCEL_ENV === "production";
+// Runs at build time, where the host's variables are set.
+const isProduction = process.env.VERCEL_ENV === "production";
 ---
 {!isProduction && <meta name="robots" content="noindex" />}
 ```
