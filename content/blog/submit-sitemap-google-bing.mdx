@@ -1,0 +1,149 @@
+---
+title: "How to Submit a Sitemap to Google and Bing"
+description: "How to submit a sitemap to Google and Bing: find your sitemap URL, check it lists the right pages, submit it in both tools and fix a Couldn't fetch status."
+date: "2027-01-05"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - sitemap
+  - google-search-console
+  - seo
+  - launch-checklist
+cover:
+  hook: "Submit your *sitemap*"
+  hue: teal
+  scene: ranking
+---
+
+A new site has few links pointing at it, so search engines have little to follow. A sitemap gives them the full list of your pages in one file.
+
+To submit a sitemap, find its URL, confirm it lists your real pages on your final domain, then add that URL in Google Search Console and in Bing Webmaster Tools. Add it to robots.txt as well, so any crawler can find it without an account.
+
+Submitting takes a minute. Most of the work is making sure the file is right first, because a sitemap full of preview URLs or redirects does more harm than no sitemap.
+
+## Where can you submit a sitemap?
+
+| Place | How | What it gives you |
+| --- | --- | --- |
+| robots.txt | A `Sitemap:` line with the full URL | Every crawler that reads robots.txt can find it |
+| Google Search Console | **Sitemaps** report, enter the URL, **Submit** | Fetch status, and a count of pages discovered through it |
+| Bing Webmaster Tools | **Sitemaps** section, submit the URL | The same for Bing |
+
+Do all three. They do not conflict.
+
+## Before you start
+
+You need:
+
+- A site that is live on its final domain.
+- A verified property in Search Console. See [how to set up Google Search Console](/blog/google-search-console-setup/).
+- A sitemap that your site generates at build time. On a custom-coded site that is your framework's job: Astro has an official sitemap integration, and Next.js can generate one from a `sitemap` file in the app directory.
+
+If your site has no sitemap yet, add one before you continue. The [sitemap](/glossary/sitemap/) glossary entry explains what belongs in it.
+
+## Step 1: Find your sitemap URL
+
+Try the common locations:
+
+```bash
+curl -I https://example.com/sitemap.xml
+curl -I https://example.com/sitemap-index.xml
+```
+
+One of them should return `200`. Astro's sitemap integration writes `sitemap-index.xml`, which links to one or more numbered sitemap files. Submit the index, not the numbered files.
+
+If neither exists, look in robots.txt:
+
+```bash
+curl -s https://example.com/robots.txt | grep -i sitemap
+```
+
+## Step 2: Check what the sitemap lists
+
+Open the sitemap in a browser, or print its URLs:
+
+```bash
+curl -s https://example.com/sitemap.xml | grep -o "<loc>[^<]*</loc>" | head -20
+```
+
+Check four things:
+
+1. **The host is your final address.** Not `localhost`, not a preview hostname, not the `www` variant you redirect away from.
+2. **Every URL returns 200.** No redirects and no missing pages.
+3. **The URL format matches your canonical tags.** If your pages end with a slash, the sitemap entries should too.
+4. **Nothing private is listed.** Drafts, thank-you pages and admin routes do not belong.
+
+Wrong hosts almost always come from one config value. Fix the site URL in your framework config, redeploy, and check again.
+
+## Step 3: Add the sitemap to robots.txt
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+The `Sitemap:` line takes a full URL and can appear anywhere in the file. See [robots.txt for a new website](/blog/robots-txt-for-new-website/) for the rest of the file.
+
+## Step 4: Submit it in Google Search Console
+
+1. Open your property and choose **Sitemaps** in the left menu.
+2. Under **Add a new sitemap**, enter the sitemap URL.
+3. Select **Submit**.
+
+The row appears with a status. **Success** means Google fetched and read it. The "Discovered pages" number should be close to the number of pages you expect.
+
+You submit once. Google re-reads the file on its own schedule, so new pages do not need a new submission.
+
+## Step 5: Submit it in Bing Webmaster Tools
+
+If you imported your site into Bing from Search Console, the sitemap came with it. Otherwise open **Sitemaps** in Bing Webmaster Tools and submit the same URL. Bing says it processes sitemaps at least once every 24 hours.
+
+Setting up Bing is covered in [Bing Webmaster Tools and IndexNow](/blog/bing-webmaster-tools-indexnow/).
+
+## What does submitting a sitemap do, and what does it not do?
+
+A sitemap is a list of suggestions. It tells a search engine which URLs exist and when they changed. It does not make a page rank, and it does not guarantee a page gets indexed.
+
+Two details from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) are worth knowing:
+
+- Google uses the `lastmod` date only when it is consistently accurate. Setting every page to today's date on each build teaches Google to ignore it.
+- Google ignores the `priority` and `changefreq` values. You can leave them out.
+
+A single sitemap file can hold up to 50,000 URLs or 50 MB uncompressed. Past that, split it and use a sitemap index.
+
+## Troubleshooting
+
+**"Couldn't fetch".** On a new property this is often temporary. Check that the URL opens in a browser and returns `200`, then wait a day. If it stays, look for a robots.txt rule that blocks the sitemap path, or a typo in the URL you submitted.
+
+**"Sitemap could not be read" or "Has errors".** Open the row to see the line. The usual causes are invalid XML, URLs on a different host than the property, or an HTML page served at the sitemap URL. A single-page app that answers every path with its index page does this.
+
+**Discovered pages is far lower than expected.** The sitemap is missing a section of the site. Check whether your generator skips dynamic routes or a content folder.
+
+**Pages are discovered but not indexed.** That is no longer a sitemap problem. See [new website not showing on Google](/blog/new-website-not-showing-on-google/).
+
+## Keeping the sitemap right after launch
+
+The sitemap should change when content changes, without anyone editing it by hand. On a site that builds from files, that means the generator reads your content and writes real modified dates.
+
+If your content is edited through GitCMS, your site's code still builds the sitemap, and GitCMS can read it to check that every published page is listed. The [sitemaps and internal links docs](/docs/features/sitemaps-internal-links/) cover that. This step is part of the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### Do I need to resubmit my sitemap after adding pages?
+
+No. Search engines fetch it again on their own. Resubmit only if the sitemap URL itself changes.
+
+### Does a small site need a sitemap?
+
+Google says a small site with good internal links may not need one. On a new site with few outside links, it is still a cheap way to make sure every page is known.
+
+### Can I submit more than one sitemap?
+
+Yes. You can submit several, or one sitemap index that points at the others.
+
+### Should the sitemap include every page?
+
+Include every page you want in search results, using its canonical URL. Leave out pages with a `noindex` tag, redirects and duplicates.
