@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, CalendarDays, Quote, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow } from 'lucide-react'
+import { ArrowRight, CalendarDays, ClipboardCheck, Quote, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -12,6 +12,7 @@ import BuilderSessionMock from '@/components/mock/BuilderSessionMock.astro'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import LinkGrid from '@/components/sections/LinkGrid.astro'
+import AuditWork from '@/components/agents/AuditWork.astro'
 import CalendarWork from '@/components/agents/CalendarWork.astro'
 import ConnectionMethods from '@/components/agents/ConnectionMethods.astro'
 import { card, eyebrow, h1, heading, primaryButton, sub } from '@/components/site/styles'
@@ -81,6 +82,11 @@ const others = directoryAgentList
   <Section id="calendar">
     <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title={`Let ${agent.name} fill your content calendar`} description={`Knowing what to write is half of it. ${agent.name} puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place.`} />
     <CalendarWork routine={agent.family === 'personal'} class="mt-16" />
+  </Section>
+
+  <Section id="audits">
+    <SectionHeading eyebrow="SEO audits" icon={ClipboardCheck} title="Put your SEO audit on repeat" description={`See what did well, what didn’t, and what to fix next, every week. GitCMS has the search data and the audit skills; ${agent.name} does the checking and drafts the fixes.`} />
+    <AuditWork routine={agent.family === 'personal'} agent={{ name: agent.name, logo: agent.logoPath }} class="mt-16" />
   </Section>
 
   <Section>

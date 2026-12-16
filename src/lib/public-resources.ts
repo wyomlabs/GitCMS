@@ -3,7 +3,7 @@ import { agentList, getAgentLandingDescription, getAgentLandingTitle } from '@/l
 import { savedCode, type CodeFile, type ShowcaseSection } from '@/lib/framework-showcase'
 import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@/lib/framework-data'
 import { features } from '@/lib/features'
-import { CALENDAR_PROMPTS_NOTE, SEO_PROMPTS_NOTE, calendarPrompts, seoPrompts, workPromptsMarkdown } from '@/lib/agent-work'
+import { CALENDAR_PROMPTS_NOTE, SEO_PROMPTS_NOTE, auditNote, auditRoutines, calendarPrompts, seoPrompts, workPromptsMarkdown } from '@/lib/agent-work'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
 import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
@@ -235,6 +235,8 @@ function agentBody(agent: (typeof agentList)[number]) {
     ...workPromptsMarkdown(`How ${agent.name} helps your site get found`, seoPrompts({ routine: agent.family === 'personal' }), SEO_PROMPTS_NOTE),
     '',
     ...workPromptsMarkdown(`Let ${agent.name} fill your content calendar`, calendarPrompts({ routine: agent.family === 'personal' }), CALENDAR_PROMPTS_NOTE),
+    '',
+    ...workPromptsMarkdown(`Put your SEO audit on repeat with ${agent.name}`, auditRoutines({ routine: agent.family === 'personal' }).map((item) => ({ ...item, title: `${item.every}: ${item.title}` })), auditNote({ routine: agent.family === 'personal', name: agent.name })),
     '',
     `## What is ${agent.name}?`,
     '',

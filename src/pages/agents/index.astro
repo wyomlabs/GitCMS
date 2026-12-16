@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Bot, CalendarDays, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, CalendarDays, ClipboardCheck, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -8,6 +8,7 @@ import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
+import AuditWork from '@/components/agents/AuditWork.astro'
 import CalendarWork from '@/components/agents/CalendarWork.astro'
 import ConnectGrid from '@/components/agents/ConnectGrid.astro'
 import { card, heading, primaryButton } from '@/components/site/styles'
@@ -59,6 +60,11 @@ const steps = [
   <Section id="calendar">
     <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Let your agent fill the content calendar" description="Knowing what to write is half of it. Your agent puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place." />
     <CalendarWork class="mt-16" />
+  </Section>
+
+  <Section id="audits">
+    <SectionHeading eyebrow="SEO audits" icon={ClipboardCheck} title="Put your SEO audit on repeat" description="See what did well, what didn’t, and what to fix next, every week. GitCMS has the search data and the audit skills; your agent does the checking and drafts the fixes." />
+    <AuditWork class="mt-16" />
   </Section>
 
   <Section id="product">

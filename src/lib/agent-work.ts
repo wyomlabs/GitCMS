@@ -1,7 +1,8 @@
 /**
  * What to ask an agent to do for a site: search work, with an example of what
  * comes back (`SeoPrompts.astro`, on agent, site builder and framework pages),
- * and the content calendar (`CalendarWork.astro`, on agent pages). The pages'
+ * the content calendar (`CalendarWork.astro`) and audits on repeat
+ * (`AuditWork.astro`), both on agent pages. The pages'
  * `.md` copies use them too. Each search prompt is something an
  * agent can do over the GitCMS connector: `gitcms search next`, a content
  * task, and `gitcms search results`. The examples are the demo site's, with
@@ -63,6 +64,49 @@ export function calendarPrompts({ routine = false }: { routine?: boolean } = {})
 }
 
 export const CALENDAR_PROMPTS_NOTE = 'Needs a paid plan and a site with review before publish. An agent can schedule only if your own account may publish, and it can never skip a required approval.'
+
+/** The sample audit report. Results are the ones `gitcms search results` gives: gained, lost, or still measuring. */
+export const AUDIT_REPORT = [
+  { page: 'Metal roof cost guide', result: 'gained', detail: '21 clicks before the change, 48 after.' },
+  { page: 'Gutter cleaning', result: 'lost', detail: '19 clicks before the change, 12 after. The shorter version dropped the price section.' },
+  { page: 'Hail damage FAQ', result: 'measuring', detail: 'Published 12 days ago. Its result is ready after 28.' },
+] as const
+
+/** Audits worth repeating. `skill` names a skill in the app's library (`packages/skill-library`). */
+export function auditRoutines({ routine = false }: { routine?: boolean } = {}): ReadonlyArray<WorkPrompt & { every: string; skill: string }> {
+  const on = (schedule: string) => (routine ? `${schedule}, use GitCMS to` : 'Using GitCMS,')
+  return [
+    {
+      every: 'Every week',
+      title: 'What worked, what didn’t',
+      body: 'Which changes gained clicks, which lost them, and a refresh drafted for the page that fell furthest.',
+      skill: 'Blog refresher',
+      prompt: `${on('Every Monday at 9 am')} report how our published changes on [site] did in search: what gained clicks, what lost them, and what is too early to tell. Then use the Blog refresher skill to draft a refresh of the page that lost the most, and leave it for my review.`,
+    },
+    {
+      every: 'Every two weeks',
+      title: 'What to work on next',
+      body: 'The pages closest to more search traffic, added to your content board as ideas.',
+      skill: 'Search opportunities',
+      prompt: `${on('Every second Monday')} run the Search opportunities skill on [site]. Add the best three to the content board as ideas, each with a planned date in the next two weeks.`,
+    },
+    {
+      every: 'Every month',
+      title: 'Can search engines read the site?',
+      body: 'Pages that can’t be crawled or indexed, content problems fixed in a draft, and a list for your developer.',
+      skill: 'Technical SEO audit',
+      prompt: `${on('On the first of every month')} run the Technical SEO audit skill on [site]. Fix what’s in the content in one content task, leave it for my review, and list what needs a developer.`,
+    },
+  ]
+}
+
+/** GitCMS never starts an agent itself, so say who keeps the schedule. */
+export function auditNote({ routine = false, name }: { routine?: boolean; name?: string } = {}) {
+  const schedule = routine
+    ? `${name ?? 'Your agent'} keeps the schedule; GitCMS gives it the data and the skills.`
+    : `If ${name ?? 'your agent'} can run scheduled tasks, set these up there. If not, paste the prompt on the day.`
+  return `${schedule} Add the skills from your site’s skill library first. Needs a paid plan with search data connected.`
+}
 
 /** The prompts as Markdown, for pages' `.md` copies. */
 export function workPromptsMarkdown(title: string, prompts: ReadonlyArray<WorkPrompt>, note: string) {

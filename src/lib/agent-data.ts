@@ -884,6 +884,10 @@ function growthFaqs({ name, family }: AgentInfo): ReadonlyArray<AgentFaq> {
       question: `Can ${name} manage my content calendar?`,
       answer: `Yes, once it’s connected. It can add ideas to your GitCMS calendar, give them planned dates, move them, and draft what’s due. It can also schedule a reviewed task to publish, if your account may publish, and GitCMS tells it to show you what would go live and ask first.`,
     },
+    {
+      question: `Can ${name} run an SEO audit every week?`,
+      answer: `${family === 'personal' ? `Yes, if your ${name} setup can run tasks on a schedule.` : `It can run one whenever you ask. To repeat it, use scheduled tasks if ${name} offers them on your plan, or paste the prompt each week.`} GitCMS supplies the search data, what each published change did in the 28 days after, and skills such as Search opportunities, Blog refresher and Technical SEO audit. GitCMS doesn’t start the agent itself.`,
+    },
   ]
 }
 
