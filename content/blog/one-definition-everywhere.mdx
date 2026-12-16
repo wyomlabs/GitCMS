@@ -1,0 +1,100 @@
+---
+title: "One Definition Everywhere: How We Describe GitCMS"
+description: "Why gitcms.dev keeps one sentence that defines the product in a single file and reuses it in JSON-LD, llms.txt, the footer and the homepage, and how to copy it."
+date: "2026-12-25"
+category: engineering
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - structured-data
+  - llms-txt
+  - positioning
+cover:
+  hook: "One *definition* everywhere"
+  hue: blue
+  scene: form
+---
+
+An answer engine describes your product from whatever it finds: your homepage, your structured data, your llms.txt, your footer, a directory listing. If those five places say five different things, the description it writes is a blend of all of them. So on gitcms.dev I keep one sentence that defines GitCMS, in one file, and every one of those places reads from it.
+
+It took an afternoon. Here is how it works and how to copy it on your own site.
+
+## The sentence
+
+This is the whole definition:
+
+> GitCMS is the agent-first CMS for growing custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+
+It has four parts, in this order:
+
+| Part | In our sentence |
+| --- | --- |
+| The name | GitCMS |
+| The category | the agent-first CMS |
+| Who it's for | custom-coded and AI-built websites; your team, your clients and AI agents |
+| What it does and how it differs | plan, edit, review and publish in one place, guided by search data, with everything in your repository |
+
+A stranger who reads only this should be able to say what the product is and who should use it. That's the test I used.
+
+## Where the sentence lives
+
+In a JSON file in the site's repository:
+
+```json
+{
+  "product": {
+    "category": "The agent-first CMS for growing custom-coded and AI-built websites",
+    "definition": "GitCMS is the agent-first CMS for growing custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository."
+  }
+}
+```
+
+The site's code imports that file wherever the product is described. Nobody retypes the sentence, so nobody can get it slightly wrong.
+
+## Where it's used
+
+- **Structured data.** The `description` in the site's JSON-LD.
+- **llms.txt.** The summary line under the title.
+- **The footer.** On every page.
+- **The homepage and about page.** Where a visitor asks "what is this?"
+
+When the positioning changes, I edit one file and all four change in the same deploy.
+
+## Where it isn't used
+
+Not in blog intros and not in comparison posts. Our editorial rules say so directly: explain GitCMS naturally in the reader's context instead of pasting the definition.
+
+The reason is the reader. Someone on a post about migrating from WordPress came with a WordPress problem. The right description of GitCMS there is the one that speaks to that problem. Repeating one sentence on a hundred pages would read like a press release, and it would add nothing a search engine hasn't already seen.
+
+So the rule is: identical where the site states what the product *is*, natural where a page explains what it *does for this reader*.
+
+## Why I think this matters for AI answers
+
+I'll be careful here, because I can't measure it directly. GitCMS doesn't track which AI assistants cite a page, and I don't have a before-and-after test to show you.
+
+The reasoning is simple, though. An answer engine asked "what is GitCMS?" has to produce one description. Structured data, llms.txt and the visible page are three places it, or the search index behind it, can read. If all three agree word for word, there's one answer to find. If they disagree, the model picks or merges, and you don't control which.
+
+It also costs almost nothing, which makes it an easy call even without proof.
+
+## How to do it on your site
+
+1. **Write the sentence.** Name, category, who it's for, what it does. One or two sentences. Read it to someone outside your company and ask them to say it back.
+2. **Put it in a data file.** `src/data/site.json` in Astro or Next.js, `data/site.toml` or `params` in Hugo.
+3. **Import it in every template that describes the company.** The `Organization` JSON-LD, the llms.txt generator, the footer, the homepage meta description if it fits.
+4. **Search the codebase for old descriptions.** Grep for your product name followed by "is a" or "is the". Replace the ones that define the product. Leave the ones in articles.
+5. **Fix the places outside your site.** Your GitHub organization description, social bios and directory listings. These can't import a file, so paste the same sentence and keep a list of where it went.
+
+The code for steps 2 and 3 is in two guides from this series: [JSON-LD for answer engines](/blog/json-ld-for-answer-engines/) and [How to add llms.txt to Astro, Next.js or Hugo](/blog/add-llms-txt-to-astro-nextjs-hugo/).
+
+## Who edits it?
+
+On gitcms.dev the file is site data in GitCMS, so changing the definition is a form field and a review, not a code change. That's a small thing, but it means the person who owns positioning can change it without asking a developer, and the change still goes through the same draft and review as any other edit.
+
+If you don't use a CMS, the file in your repository works the same way. The point is the single source, not the tool.
+
+## The short version
+
+Write one sentence. Store it once. Import it everywhere the site says what you are. Keep it out of articles.
+
+It's the cheapest of the six jobs in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/), and the one I'd do first.
