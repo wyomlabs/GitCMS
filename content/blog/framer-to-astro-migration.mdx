@@ -48,6 +48,24 @@ So the work splits in two: convert the content, and rebuild the design from the 
 
 Keep the Framer plan active until the new site has been live for a few weeks.
 
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory pages, collections and motion | Agent drafts, you approve | The agent reads the sitemap. You scroll each template and check the motion list |
+| 2. Export the CMS content | You | Only someone with access to the Framer project can do it |
+| 3. Convert the content to Markdown | Agent | [Framer to Astro migration prompt](/prompts/migrate-framer-to-astro/) |
+| 4. Pull every asset off Framer's CDN | Agent drafts, you approve | Run the search again. It should return nothing |
+| 5. Rebuild layouts as Astro components | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 6. Rebuild the motion | Agent drafts, you approve | Tick each effect off your list. You decide which ones to drop |
+| 7. Keep URLs, metadata and redirects | Agent drafts, you approve | Compare the new routes with your URL list |
+| 8. Replace forms, then switch DNS | You decide, agent wires it up | You submit the test forms, change DNS and unpublish the old subdomain |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
 ## Step 1: Inventory pages, collections and motion
 
 Open `/sitemap.xml` on the live site and save every URL. Group them by template: home, marketing pages, collection indexes, collection detail pages, legal pages and the 404.
@@ -252,7 +270,7 @@ Yes. Framer's help center says CMS content can be exported with plugins as CSV o
 
 ### How long does a Framer to Astro migration take?
 
-It depends on the motion more than the page count. A content-heavy site with simple reveals moves fast. A site built around scroll-driven animation takes longer, because each effect is rebuilt and checked by hand.
+It depends on the motion more than the page count. A content-heavy site with simple reveals moves fast. A site built around scroll-driven animation takes longer, because each effect is rebuilt and checked by hand. To size your own site first, see [what a website migration costs and how long it takes](/blog/website-migration-cost/).
 
 ### Will my rankings drop after leaving Framer?
 
