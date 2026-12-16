@@ -1,0 +1,174 @@
+---
+title: "How We Built 35 Comparison Pages From 26 Products"
+description: "A programmatic SEO build log: one file of checked facts per product, a table drawn from two of them, and hand-written analysis on top. What we generated and why."
+date: "2027-01-09"
+category: engineering
+authors:
+  - Waishnav
+tags:
+  - programmatic-seo
+  - comparison-pages
+  - engineering
+  - structured-content
+cover:
+  hook: "*35 pages* from 26 files"
+  hue: lime
+  scene: versus
+---
+
+We publish comparison pages for other tools, such as Keystatic vs TinaCMS. There are 35 of them, and each one opens with a table of fifteen facts about both products with GitCMS as a third column. Nobody typed those tables.
+
+This is programmatic SEO in a small, careful form. Every product has one file of checked facts. A comparison page names two products, and the table is drawn from their two files when the site builds. The analysis under the table is written by hand for each pair. This post is how that is put together, what we chose not to generate, and what we cannot tell you yet.
+
+The short version: generate the part that is data, write the part that is judgment, and do not publish a page that has only the first.
+
+## What are the pieces?
+
+| Piece | What it is | How many |
+| --- | --- | --- |
+| Product registry | One file per product with fifteen facts, each with a source | 26 products |
+| Pair entry | A page that names two products and holds the written comparison | 35 pairs |
+| Facts table | A component that reads the two product files and draws the table | One component |
+| Method page | A public page that says how the facts are checked | [How we compare](/how-we-compare/) |
+
+26 products times fifteen facts is 390 facts. Each one lives in exactly one place.
+
+## Why put the facts in a registry?
+
+A fact written into a paragraph has to be found again on every page that repeats it. When a product changes its pricing, a comparison site built from prose has no way to know how many pages are now wrong.
+
+With a registry, a product's starting price is one line in one file. Change it, rebuild, and every table that includes that product is right. The same registry feeds the comparison pages and the alternatives guides.
+
+It also forces the same questions on every product. If the table has a row for "review before publish", every product gets an answer in that row, including the ones where the answer is unflattering for us.
+
+## What does a product file look like?
+
+Here is part of the file for Keystatic:
+
+```yaml
+name: Keystatic
+category: Git-based CMS
+summary: A Markdown and YAML/JSON CMS that runs inside Astro, Next.js or Remix projects and saves to files or GitHub.
+checked: '2026-12-12'
+sources:
+  - url: https://keystatic.com/docs
+  - url: https://keystatic.com/docs/cloud
+facts:
+  storage:
+    value: Files in your Git repo
+    note: Or the local filesystem
+  openSource:
+    value: 'yes'
+    note: MIT
+  mdx:
+    value: partial
+    note: Components must be declared in the schema
+  review:
+    value: partial
+    note: Branches, but no approval step in their docs
+  comments:
+    value: unknown
+```
+
+Three decisions in that format did most of the work.
+
+**Every fact has a value and a note.** The value is short enough for a table cell: `yes`, `no`, `partial`, or a few words. The note carries the condition that makes it true. "Partial" with no explanation helps nobody.
+
+**"Unknown" is a value.** When a product's own pages do not answer a question, the file says `unknown` and the table shows "Not documented". That is not a "no". We would sooner show a gap than guess, and a guess in a registry gets copied onto every page that uses it.
+
+**Every file has sources and a date.** The facts come only from the product's own docs, pricing page, help center or changelog. The `checked` date is shown on the page, so a reader can see how old the facts are.
+
+## What does a comparison page look like?
+
+A pair entry is short on configuration:
+
+```mdx
+---
+title: 'Keystatic vs TinaCMS: In-App Forms or Live Preview'
+products:
+  - keystatic
+  - tinacms
+lastReviewed: '2026-12-12'
+---
+
+**The short answer:** pick Keystatic if ...
+
+<FactsTable />
+
+## How Keystatic and TinaCMS differ
+```
+
+`products` names two registry files. The `FactsTable` component reads them, adds our own column, and draws the table. Everything else on the page is written for that pair: the short answer, what separates the two in practice, and when each one is the better choice.
+
+That split is the whole design. The table is the same shape on every page because it should be. The writing is different on every page because the reason someone compares Keystatic with TinaCMS is not the reason they compare Framer with Webflow.
+
+## Why 35 pages and not 325?
+
+26 products make 325 possible pairs. A loop over the registry could have published all of them in one build.
+
+We published 35. They are pairs people plausibly weigh against each other: one Git-based CMS against another, one headless CMS against another, one website builder against another. Nobody is choosing between a docs platform and a website builder, so that page would exist only to catch a search, and it would have nothing useful to say under the table.
+
+The test we used is simple. If we could not write an honest "when each one wins" section for a pair, the pair did not get a page. A table alone is not a page.
+
+> **Draft note for Waishnav:** I inferred the selection rule from the list of pairs. If you picked them another way, from search data or from what people asked you, please replace this section with what happened.
+
+## What about our own column?
+
+We build one of the products in the table, which is a conflict of interest. Three things are meant to keep the pages honest:
+
+- GitCMS's column is shaded, so it is always clear which one is ours.
+- Its facts follow the same format, including where it falls short. The table says that GitCMS only connects to GitHub, is not open source, and is paid per site after the Preview plan.
+- The method is public. [How we compare](/how-we-compare/) lists the fifteen facts, where they come from, and how to tell us one is wrong.
+
+Links to the pages a fact came from are marked `nofollow`, and we do not link to other products' home pages.
+
+## How do the facts stay current?
+
+Each product file carries the date it was last checked, and we re-check every product at least every 90 days, sooner when one changes its pricing or ships something that changes a row.
+
+Because the facts are files in the repository, a re-check is an ordinary content change. Someone, or an agent, opens the product's docs, updates the file and its date, and the change goes through review before it is published. The diff shows exactly which facts moved.
+
+This is the part of programmatic SEO that is easy to skip. Generating pages is one afternoon. Keeping 390 facts true is the ongoing cost, and it is why the registry has 26 products and not 200.
+
+## How did it ship?
+
+As one content task. The registry, the 35 pair pages, the component that draws the table, the method page and the sitemap dates were reviewed and published together, so no page went live pointing at data that was not there yet.
+
+The same task also added alternatives guides that read from the registry, and it set `lastmod` in the sitemap from real dates.
+
+> **Draft note for Waishnav:** Please add what I could not see in the content: how long the fact-checking took, how much an agent drafted and how much you corrected, and anything that broke on the way.
+
+## What we cannot tell you yet
+
+Whether it worked. The pages are recent, and we are not going to quote traffic for pages that have barely been crawled. We will update this post with what Search Console shows once there is a full period to compare.
+
+> **Draft note for Waishnav:** Before this publishes, run the search results report for the pair pages and add the real numbers with their dates, good or bad. If there is nothing to report yet, keep this section as it is.
+
+## What we would do the same way on any site
+
+- **Start from data you can stand behind.** The registry came first. The pages came from it.
+- **Give every data point a source and a date.** It is the difference between a page a reader can check and one they have to trust.
+- **Let "unknown" be an answer.**
+- **Generate the table and write the judgment.**
+- **Publish the method.**
+- **Make fewer pages than you can.**
+
+If you want to build something like this on your own site, [programmatic SEO for static sites](/blog/programmatic-seo-static-sites/) covers the mechanics, and [programmatic SEO without thin content](/blog/programmatic-seo-thin-content/) covers where the line is. There is also a [prompt for planning pages from a data collection](/prompts/plan-programmatic-pages/).
+
+## Frequently asked questions
+
+### Is this programmatic SEO if the analysis is written by hand?
+
+Yes. The pages share a template and a data source, which is what the term means. The hand-written part is what keeps them from being thin.
+
+### Why not generate the written sections with AI as well?
+
+An agent can draft them, and on our site agents do draft content inside tasks that a person reviews. The point is that each section says something specific to that pair and that somebody checked it. Filling a template with rephrased table rows adds nothing the table did not already say.
+
+### How many facts per product is enough?
+
+Enough to answer the questions a buyer asks, and few enough to keep current. We use fifteen. More rows means more to re-check.
+
+### What happens when a product is discontinued?
+
+Its file is updated or removed, and the pages that depend on it are redirected or rewritten in the same change.
