@@ -2,12 +2,15 @@
 title: 'Google Search Console'
 category: seo
 definition: 'Google Search Console is Google’s free tool for site owners to see how their site performs in Google Search and fix indexing problems.'
-description: 'What Google Search Console shows, the reports that matter most, and how teams use its data to improve content.'
+description: 'What Google Search Console shows, how to set it up for a new site, the reports that matter most, and how teams use its data to improve content.'
 related:
   - seo
   - sitemap
   - canonical-url
-lastReviewed: '2026-10-10'
+  - noindex
+  - indexnow
+  - dns-records
+lastReviewed: '2027-01-10'
 ---
 
 ## What it shows
@@ -17,15 +20,37 @@ lastReviewed: '2026-10-10'
 - **Sitemaps**: submission status and discovered URLs
 - **URL inspection**: how Google sees a specific page
 
+## How to set it up
+
+Search Console only shows data for sites you prove you own. Setup is three steps:
+
+1. **Add a property.** Choose between two types.
+2. **Verify ownership.** Add the record or file Google gives you.
+3. **Submit your sitemap.** Enter its URL on the Sitemaps page.
+
+| Property type | Covers | How you verify |
+|---|---|---|
+| Domain | Every subdomain, on both `http` and `https` | A TXT entry in your [DNS records](/glossary/dns-records/) |
+| URL prefix | Only URLs under the exact address you enter | An HTML file, a meta tag, a DNS record or a Google Analytics tag |
+
+A Domain property is the better default for a site on its own domain, because `www`, the bare domain and any subdomain land in one place. Use a URL-prefix property when you can't edit DNS, or when you only control one folder of a site.
+
+Data starts collecting once the property is verified, and it can take a few days before reports fill in. The full walkthrough is in [how to set up Google Search Console](/blog/google-search-console-setup/), and [how to submit a sitemap](/blog/submit-sitemap-google-bing/) covers the last step.
+
 ## Reports worth checking monthly
 
 - Queries with many impressions but low click-through rate: titles and descriptions to rewrite
-- Pages ranking on page 2 (positions 11–20): content worth improving
+- Pages ranking on page 2 (positions 11 to 20): content worth improving
 - Duplicate URL pairs: canonical or redirect problems
 - Long, question-like queries: signs of AI systems searching for answers
+- Pages listed as not indexed: a leftover [noindex](/glossary/noindex/) or robots.txt block is the first thing to rule out
 
 ## Getting the data out
 
 The interface caps tables at 1,000 rows. The Search Console API returns more and lets you combine query and page data, which is how agents and dashboards analyze it.
 
-Also set up **Bing Webmaster Tools**: it can import your Search Console setup, and some answer engines rely on Bing's index.
+Also set up **Bing Webmaster Tools**: it can import your Search Console setup, and some answer engines rely on Bing's index. See [Bing Webmaster Tools and IndexNow](/blog/bing-webmaster-tools-indexnow/).
+
+## In GitCMS
+
+Connect Search Console to a site in GitCMS and its search data appears beside each entry and in collection tables, so editors and agents can see which searches reach a page before they change it. See the [SEO docs](/docs/features/seo/).
