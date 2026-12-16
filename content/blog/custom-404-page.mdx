@@ -1,0 +1,151 @@
+---
+title: "Custom 404 Page: What It Needs and How to Add One"
+description: "A custom 404 page should help visitors find their way and return a real 404 status. How to add one in Astro, Next.js and static hosts, and avoid soft 404s."
+date: "2027-01-07"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - 404-page
+  - soft-404
+  - launch-checklist
+  - seo
+cover:
+  hook: "A *404* that helps"
+  hue: pink
+  scene: signpost
+---
+
+Someone follows an old link to your site, or mistypes a URL. What they get next is either your host's bare error screen, your home page with no explanation, or a page that says what happened and where to go.
+
+A custom 404 page does two jobs. For visitors, it says the page was not found and offers a way forward. For search engines, it returns the HTTP status `404`, so the missing URL is not treated as a real page. Most frameworks build the page from a single file. The status code is the part that goes wrong.
+
+## What does a good 404 page need?
+
+| Element | Why |
+| --- | --- |
+| A plain message that the page was not found | So the visitor knows it is not a loading problem |
+| Your normal header and navigation | So they can carry on without the back button |
+| A link to the home page | The simplest way out |
+| Links to your most-used pages, or a search box | Most visitors were looking for something specific |
+| HTTP status `404` | So search engines do not index the error page |
+
+Keep the page light. A joke is fine. A full-screen animation that hides the navigation is not.
+
+## Before you start
+
+Request a URL that does not exist on your live site and note the status:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/this-page-does-not-exist
+```
+
+| Result | Meaning |
+| --- | --- |
+| `404` | The status is right. Check that the page itself is helpful |
+| `200` | A soft 404. Your site says "this exists" for every URL |
+| `301` or `302` to the home page | Also treated as a soft 404 by Google |
+
+## What is a soft 404?
+
+A soft 404 is a page that tells the visitor "not found" while telling the crawler "OK". The content is an error, and the status is `200`.
+
+It matters because search engines trust the status. If every mistyped URL returns `200`, they may crawl and try to index an endless set of URLs that all show the same error text. Search Console reports these as "Soft 404" in the Pages report.
+
+The usual cause on custom-coded sites is a catch-all rule. Single-page apps are deployed with a rewrite that sends every path to `index.html`, so the app's router can handle it. The server then returns `200` for everything, including paths the router does not know.
+
+## Step 1: Add the page
+
+**Astro.** Create `src/pages/404.astro`. Use your normal layout:
+
+```astro
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout title="Page not found">
+  <h1>Page not found</h1>
+  <p>The page you were looking for has moved or never existed.</p>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/pricing/">Pricing</a></li>
+  </ul>
+</Layout>
+```
+
+A static build writes this as `404.html` at the root of the output.
+
+**Next.js (App Router).** Create `app/not-found.tsx`:
+
+```tsx
+import Link from "next/link";
+
+export default function NotFound() {
+  return (
+    <main>
+      <h1>Page not found</h1>
+      <p>The page you were looking for has moved or never existed.</p>
+      <Link href="/">Go to the home page</Link>
+    </main>
+  );
+}
+```
+
+Next.js serves it with a `404` status for unmatched routes. Inside a dynamic route, call `notFound()` when the data for a slug does not exist, so that page returns `404` too.
+
+**Plain HTML and other static sites.** Add a `404.html` file at the root of the deployed folder.
+
+## Step 2: Check how your host serves it
+
+Static hosts look for `404.html` at the root and serve it with a `404` status for unknown paths. That covers Netlify, Vercel, GitHub Pages and Cloudflare Pages.
+
+Cloudflare Pages has one behavior worth knowing. If the project has no top-level `404.html`, Pages assumes it is a single-page app and serves the home page for every unknown path. Adding the file switches that off.
+
+If your project has a rewrite rule that sends all paths to `index.html`, it wins over the 404 page. Remove it if your site is not a single-page app. If it is, the app has to handle unknown routes itself, and the server will still say `200` unless you render on the server or pre-render the known routes.
+
+## Step 3: Test it
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/this-page-does-not-exist
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/blog/this-post-does-not-exist/
+```
+
+Both should print `404`. Test a nested path as well as a top-level one, because dynamic routes often behave differently.
+
+Then open one of those URLs in a browser. Check that the styles load. On nested paths, a 404 page with relative asset paths shows up unstyled. Start asset paths with a slash.
+
+## Should missing pages redirect to the home page?
+
+No. It feels helpful and is not. The visitor lands on the home page with no idea why, and Google treats a redirect to an unrelated page as a soft 404 anyway.
+
+Redirect only when there is a real replacement: the page moved, or two pages were merged. Everything else should return `404`. If a page was removed on purpose and will not come back, `410` says so more firmly.
+
+## How do you find the 404s people hit?
+
+- **Search Console.** The Pages report lists URLs under "Not found (404)". These are URLs Google tried, usually from old links or a stale sitemap.
+- **Your host's analytics or logs.** Filter by status `404` and sort by count.
+- **Your own links.** Run a link checker over the built site before each launch.
+
+A 404 for a URL that never existed needs no action. A 404 for a URL other sites link to deserves a redirect to the closest real page.
+
+## Where this fits
+
+The 404 page is one row in the [website launch checklist](/blog/website-launch-checklist/). If pages that should exist are returning errors or not being indexed, start with [new website not showing on Google](/blog/new-website-not-showing-on-google/). The glossary entry on [client-side rendering](/glossary/client-side-rendering/) explains why single-page apps struggle with status codes.
+
+## Frequently asked questions
+
+### Does a 404 page hurt SEO?
+
+No. A `404` for a URL that does not exist is the correct answer, and Google says so. Problems come from soft 404s and from real pages that return `404` by mistake.
+
+### Should a 404 page have a noindex tag?
+
+It does not need one. A page served with a `404` status is not indexed.
+
+### What is the difference between 404 and 410?
+
+`404` means not found. `410` means gone on purpose. Search engines treat them in a similar way. `410` is a slightly clearer signal for content you removed.
+
+### Why does my 404 page return 200?
+
+A catch-all rewrite or a single-page app fallback is answering every path with the app's HTML. Remove the rewrite, or add a real `404.html` so the host stops treating the site as a single-page app.
