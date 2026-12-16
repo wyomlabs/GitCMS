@@ -3,8 +3,8 @@ import type { PlanKey } from '@/lib/pricing-plans'
 /**
  * GitCMS v2 launch pricing: today's prices (`pricing-plans.ts`) are sold until
  * the last day, then go up for new subscriptions. Whoever subscribes before
- * keeps theirs (Terms, section 5). It shows the coming price, never a
- * struck-through one: nobody has been charged more than today's price.
+ * keeps theirs (Terms, section 5). The crossed-out prices are the coming ones,
+ * not past ones, so the line saying when they start stays with them.
  *
  * On February 1, raise `pricing-plans.ts` to `laterPrice` with the app's plan
  * catalog and Dodo, and delete this file. The app has its own copy of these
