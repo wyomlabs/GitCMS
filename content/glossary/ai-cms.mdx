@@ -1,0 +1,58 @@
+---
+title: 'AI CMS'
+category: cms
+definition: 'An AI CMS is a content management system built to work with AI, either by generating content inside its own editor or by letting outside AI agents read, draft and edit the site.'
+description: 'What an AI CMS is, the two things the term means, how an agent-first CMS differs from a CMS with an AI writing button, and what to check before choosing one.'
+related:
+  - headless-cms
+  - git-based-cms
+  - mcp-server
+  - coding-agent
+  - content-approval-workflow
+lastReviewed: '2026-12-26'
+---
+
+## What is an AI CMS?
+
+An AI CMS is a content management system where AI does part of the content work. The term covers two different products. One has AI features inside the editor, such as a button that drafts or rewrites text. The other is built so that outside AI agents, like ChatGPT, Claude or a coding agent, can work on the site through a structured connection.
+
+## The two meanings
+
+| | AI inside the CMS | CMS that agents operate |
+| --- | --- | --- |
+| Where the AI runs | In the CMS's own editor | In the agent you already use |
+| What it does | Drafts, rewrites, summarizes or translates a field | Reads the site, plans work, drafts entries, proposes changes |
+| How it connects | Built in by the vendor | Through an API or an [MCP server](/glossary/mcp-server/) |
+| Who pays for the AI | Usually bundled as credits | You, through your own AI subscription |
+| Also called | AI-powered CMS | Agent-first CMS, AI-native CMS |
+
+A product can do both. The question to ask a vendor is which one they mean.
+
+## What to check in an AI CMS
+
+- **Can an agent read the content model?** An agent that knows each collection's fields makes valid entries. One that guesses breaks builds.
+- **Is there a draft step?** Agent work should land as a draft a person can read before it goes live.
+- **Who can publish?** Check whether an agent can publish, and whether the site owner can require approval.
+- **Is there a record?** You should be able to see who changed what, person or agent, and undo it.
+- **Where does the content live?** In the vendor's database or in your own repository as files.
+- **Does it see search data?** An agent that can read what people search for can suggest what to work on, not only how to phrase it.
+
+## On custom-coded sites
+
+For a site built with Astro, Next.js or Hugo, or one made with an AI site builder, the content usually lives in the repository as Markdown and data files. A [Git-based CMS](/glossary/git-based-cms/) that agents can connect to keeps it there, so the [coding agent](/glossary/coding-agent/) that built the site and the assistant that edits it work on the same files.
+
+For a comparison of specific products, see [Best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/). For how AI search finds the site afterwards, see [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### Is an AI CMS the same as a headless CMS?
+
+No. A [headless CMS](/glossary/headless-cms/) describes where content is stored and how it's delivered. "AI CMS" describes how AI takes part in the work. A headless CMS can be an AI CMS, and so can a Git-based one.
+
+### Can ChatGPT or Claude edit a CMS directly?
+
+Yes, when the CMS offers a connection the assistant can use, such as an MCP server. The assistant then reads and changes content through the CMS's rules instead of editing raw files.
+
+### Is it safe to let an AI agent publish?
+
+That depends on the controls. Look for a draft and review step, a setting that requires a person's approval, and a history you can roll back.
