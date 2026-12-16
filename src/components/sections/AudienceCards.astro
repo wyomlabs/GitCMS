@@ -5,10 +5,11 @@
 // work, agencies their client sites in one list. The figures match the SEO
 // and calendar demos elsewhere on the page.
 import { ArrowRight, Check, Clock, TrendingUp } from 'lucide-react'
-import { card, stageTone } from '@/components/site/styles'
+import Halftone from '@/components/site/Halftone.astro'
+import { card, halftone, stageTone } from '@/components/site/styles'
 import { PLANS, type PlanKey } from '@/lib/pricing-plans'
 
-type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanKey; href: string; backdrop: string; headline: string; body: string; aside?: string }
+type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanKey; href: string; backdrop: keyof typeof halftone; headline: string; body: string; aside?: string }
 
 const audiences: ReadonlyArray<Audience> = [
   {
@@ -16,7 +17,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Startups',
     plan: 'team',
     href: '/for-startups/',
-    backdrop: 'from-[#E1EDFD] to-[#CADDFB]',
+    backdrop: 'blue',
     headline: 'Marketing ships without an engineering ticket',
     body: 'Marketing plans the calendar, edits visually and reviews what agents draft. Engineering only sees real code changes.',
   },
@@ -25,7 +26,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Solo builders',
     plan: 'solo',
     href: '/for-solo-builders/',
-    backdrop: 'from-[#EEF5D2] to-[#DCEDA8]',
+    backdrop: 'lime',
     headline: 'Get found while you build the product',
     body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
   },
@@ -34,7 +35,7 @@ const audiences: ReadonlyArray<Audience> = [
     label: 'Agencies',
     plan: 'agency',
     href: '/for-agencies/',
-    backdrop: 'from-[#FDEBD8] to-[#F9D9B5]',
+    backdrop: 'orange',
     headline: 'Run every client site as a monthly service',
     body: 'Clients edit and approve for free. You see every site, review and agent in one workspace, and bring each client the search opportunities worth acting on.',
     aside: 'The WordPress admin your clients miss, on the Astro or Next.js site your agent built.',
@@ -69,7 +70,8 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
     const plan = planOf(audience.plan)
     return (
       <a href={audience.href} class:list={['group flex flex-col overflow-hidden transition-colors hover:border-neutral-300', card]}>
-        <div class:list={['grid h-[196px] place-items-center border-b border-neutral-200/70 bg-gradient-to-b px-6', audience.backdrop]} aria-hidden="true">
+        <div class="relative isolate grid h-[196px] place-items-center border-b border-neutral-200/70 px-6" aria-hidden="true">
+          <Halftone {...halftone[audience.backdrop]} />
           {audience.key === 'solo' && (
             <div class={panel}>
               <div class="flex items-center justify-between text-[10.5px] text-neutral-500">

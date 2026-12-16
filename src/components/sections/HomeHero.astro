@@ -8,9 +8,10 @@ import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
 import GrowthMock from '@/components/mock/GrowthMock.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
+import Halftone from '@/components/site/Halftone.astro'
 import Marker from '@/components/site/Marker.astro'
 import RepoBox from '@/components/site/RepoBox.astro'
-import { badge, eyebrow, heading, siteSurface } from '@/components/site/styles'
+import { badge, eyebrow, halftone, heading } from '@/components/site/styles'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { launchPricingOpen } from '@/lib/launch-pricing'
 import type { HomeHeroVariant } from '@/lib/home-hero'
@@ -54,7 +55,8 @@ const worksWith = [
 ---
 <section class="px-3 pb-3 pt-2">
   <div class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]">
-    <div class:list={['px-4 pt-6 sm:px-10 sm:pt-9', siteSurface]}>
+    <div class="relative isolate px-4 pt-6 sm:px-10 sm:pt-9">
+      <Halftone {...halftone.lime} />
       <!-- Cropped on purpose: the chart is the pitch, the lists under it only peek in. -->
       <!-- The longer headline gets a shorter window, so the repo box stays on a laptop's first screen. -->
       <div class:list={['mx-auto max-w-[960px] overflow-hidden rounded-t-xl', variant === 'built' ? 'aspect-[1024/360]' : 'aspect-[1024/430]']}>
