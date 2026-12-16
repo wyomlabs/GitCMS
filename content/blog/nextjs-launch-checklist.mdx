@@ -1,0 +1,211 @@
+---
+title: "Next.js Launch Checklist: From Localhost to Live"
+description: "A Next.js launch checklist for the App Router: metadataBase, sitemap and robots files, not-found page, environment variables and the production build to run."
+date: "2027-01-08"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - nextjs
+  - launch-checklist
+  - deployment
+cover:
+  hook: "*Next.js*: localhost to live"
+  hue: lime
+  scene: handoff
+---
+
+A Next.js site that works in `next dev` can still fail on its first day in production. The dev server forgives missing settings that a live domain does not: absolute URLs, a sitemap, public environment variables, routes that were never built.
+
+This Next.js launch checklist covers what to set before you connect a domain, for projects on the App Router. The first line to add is `metadataBase`. Without it, Open Graph image URLs and canonical URLs have no domain to resolve against.
+
+This is about going live, not about content or on-page SEO. Each item is a file or a setting, with a way to check it.
+
+## What does a Next.js site need before launch?
+
+| Item | Where | What breaks without it |
+| --- | --- | --- |
+| `metadataBase` | Root `layout.tsx` | Relative OG image and canonical URLs cannot resolve |
+| Sitemap | `app/sitemap.ts` | No sitemap |
+| robots.txt | `app/robots.ts` | Crawlers get a 404, nothing names the sitemap |
+| Not-found page | `app/not-found.tsx` | The default error screen |
+| Environment variables | Your host's settings | The build fails, or a secret is exposed to the browser |
+| Preview `noindex` | Root layout or host settings | Staging URLs can be indexed |
+| A clean production build | Your terminal | Errors that only appear in `next build` |
+
+## Before you start
+
+You need a Next.js project on the App Router in a Git repository, a host connected to it, and your final domain decided.
+
+## Step 1: Set metadataBase
+
+```ts
+// app/layout.tsx
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://example.com"),
+  title: {
+    default: "Example",
+    template: "%s | Example",
+  },
+  description: "What the site is, in one sentence.",
+  alternates: { canonical: "./" },
+  openGraph: { images: ["/og/default.png"] },
+};
+```
+
+Every relative URL in metadata is resolved against `metadataBase`. Use your exact final address. The `title.template` gives each page its own title when the page sets one.
+
+## Step 2: Add the sitemap and robots files
+
+```ts
+// app/sitemap.ts
+import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/posts";
+
+const base = "https://example.com";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
+  return [
+    { url: `${base}/` },
+    { url: `${base}/pricing` },
+    ...posts.map((post) => ({
+      url: `${base}/blog/${post.slug}`,
+      lastModified: post.updatedAt,
+    })),
+  ];
+}
+```
+
+Use real modified dates from your content, not the time of the build.
+
+```ts
+// app/robots.ts
+import type { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: "https://example.com/sitemap.xml",
+  };
+}
+```
+
+Next.js serves these at `/sitemap.xml` and `/robots.txt`.
+
+## Step 3: Add a not-found page
+
+Create `app/not-found.tsx` with a short message and links back into the site. Next.js serves it with a `404` status for unmatched routes.
+
+In dynamic routes, call `notFound()` when the data does not exist:
+
+```tsx
+import { notFound } from "next/navigation";
+
+export default async function Page({ params }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) notFound();
+  return <Article post={post} />;
+}
+```
+
+Without that call, a missing slug renders an empty page with a `200` status. See [custom 404 page](/blog/custom-404-page/).
+
+## Step 4: Sort out environment variables
+
+Two rules:
+
+1. **Add every variable to your host.** Your local `.env.local` is not in the repository.
+2. **Check every `NEXT_PUBLIC_` variable.** That prefix puts the value into the browser bundle, where anyone can read it. Secret keys must not have it.
+
+Search for mistakes:
+
+```bash
+grep -rn "NEXT_PUBLIC_" .env* | grep -iE "secret|private|service"
+```
+
+Anything this prints needs to be renamed, moved to server code and rotated.
+
+## Step 5: Keep preview deployments out of search
+
+Preview URLs on your host's default domain are usually sent with a `noindex` header. A staging site on your own subdomain is not. Add the tag yourself for anything that is not production:
+
+```ts
+const isProduction = process.env.VERCEL_ENV === "production";
+
+export const metadata: Metadata = {
+  // ...
+  robots: isProduction ? undefined : { index: false, follow: false },
+};
+```
+
+Use your own host's environment variable if you are not on Vercel. Details are in [keep staging and preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/).
+
+## Step 6: Run the production build locally
+
+```bash
+npm run build
+npm run start
+```
+
+Read the route table that `next build` prints. Each route is marked as static or dynamic.
+
+| Mark | Meaning | Check |
+| --- | --- | --- |
+| Static | Built once as HTML | Expected for marketing pages, blog posts and docs |
+| Dynamic | Rendered on each request | Expected for pages that read cookies, headers or live data |
+
+If a blog post or a marketing page shows as dynamic, something in it opts the route out of static rendering, often a call to `cookies()` or `headers()` or an uncached fetch in a shared layout. Those pages will be slower and cost more to serve than they need to.
+
+Then fix every warning in the build output. A `metadataBase` warning, missing image dimensions or a type error ignored in development will all be there.
+
+## Step 7: Check images and redirects
+
+- **Remote images.** If you use `next/image` with images from another host, that host must be listed under `images.remotePatterns` in `next.config.js`. It fails in production otherwise.
+- **Trailing slashes.** Next.js redirects URLs with a trailing slash to the form without one unless you set `trailingSlash: true`. Match your internal links to whichever you use.
+- **Old URLs.** If the site replaces an older one, add the redirects to `next.config.js` before launch.
+
+## Step 8: Verify the live site
+
+After the domain is connected:
+
+```bash
+curl -s https://example.com/ | grep -oE '<link rel="canonical"[^>]*>|<meta property="og:image"[^>]*>'
+curl -sI https://example.com/sitemap.xml | head -1
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/not-a-real-page
+```
+
+The canonical and image URLs should start with your final address, the sitemap should return `200` and the last line should print `404`.
+
+## Deploying somewhere other than Vercel?
+
+Next.js runs on any Node host with `next build` and `next start`. For a static host, `output: "export"` in `next.config.js` writes plain HTML, as long as the site does not use features that need a server, such as route handlers that read the request or on-demand rendering.
+
+Check your host's own Next.js guide for which features it supports.
+
+## Who edits the content after launch?
+
+In many Next.js projects, the page copy sits in components, and a text change is a code change. If someone who does not write code needs to edit the site, move that content into Markdown or JSON files first. Our guide on [adding a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/) covers how, and the [Next.js setup docs](/docs/getting-started/frameworks/nextjs/) cover connecting GitCMS.
+
+The framework-independent list is the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### What is metadataBase in Next.js?
+
+It is the base URL that relative URLs in your metadata resolve against, such as Open Graph images and canonical links. Set it once in the root layout.
+
+### Does Next.js create a sitemap automatically?
+
+No. Add an `app/sitemap.ts` file that returns your URLs, and Next.js serves it at `/sitemap.xml`.
+
+### Are NEXT_PUBLIC_ variables secret?
+
+No. They are included in the JavaScript sent to the browser. Use them only for values that are safe to publish.
+
+### Why is my page dynamic when it should be static?
+
+Something in the route or a layout above it reads request data or fetches without caching. Find it in the build output and move it to where it is needed.
