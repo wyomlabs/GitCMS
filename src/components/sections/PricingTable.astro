@@ -13,6 +13,14 @@ interface Props {
 const { dark = false, highlight = 'team' } = Astro.props
 const muted = dark ? 'text-neutral-400' : 'text-neutral-500'
 const rule = dark ? 'border-white/10' : 'border-neutral-200'
+// On phones the plans are cards, the paid ones first. The table's rows that
+// tell the plans apart go on each card; the rest are the same on every paid plan.
+const ON_CARDS = ['Sites', 'People who edit']
+const cards = PRICING_PLANS.map((plan, index) => ({
+  plan,
+  facts: PRICING_ROWS.filter((row) => ON_CARDS.includes(row.label)).map((row) => ({ label: row.label, value: row.cells[index] })),
+})).sort((a, b) => Number(a.plan.key === 'preview') - Number(b.plan.key === 'preview'))
+const inEveryPaidPlan = PRICING_ROWS.filter((row) => !ON_CARDS.includes(row.label)).map((row) => row.label)
 const button = 'inline-flex w-full justify-center whitespace-nowrap rounded-lg px-3 py-2 text-[14px] font-medium transition-colors'
 const primary = dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-neutral-900 text-white hover:bg-neutral-800'
 const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50'
@@ -23,7 +31,34 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
     <span class="inline-flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#B5D74E] bg-[#DCF986] px-4 py-1.5 text-[14px] font-semibold text-neutral-900"><Clock className="size-4" /> Limited-time price, yours to keep</span>
   </div>
 )}
-<div class="overflow-x-auto">
+<div class="space-y-3 md:hidden">
+  {cards.map(({ plan, facts }) => (
+    <div class:list={['rounded-2xl border p-5', dark ? 'border-white/10' : 'border-neutral-200', plan.key === highlight && (dark ? 'bg-white/[0.06]' : 'bg-neutral-50')]}>
+      <div class="flex items-baseline justify-between gap-3">
+        <span class:list={['text-[17px] font-semibold', dark ? 'text-white' : 'text-neutral-900']}>{plan.name}</span>
+        <span class:list={['text-[14px]', muted]}>{plan.tagline}</span>
+      </div>
+      <p class:list={['mt-3 text-[30px] font-semibold leading-none tracking-tight', dark ? 'text-white' : 'text-neutral-900']}>
+        {`$${plan.monthlyPrice}`}
+        {launchPricingOpen && plan.key !== 'preview' && (
+          <s data-launch-only class:list={['relative', dark ? 'text-neutral-500' : 'text-neutral-400']}><span class="sr-only">After launch: </span>${LAUNCH_PRICING.laterPrice[plan.key]}</s>
+        )}
+        {plan.monthlyPrice > 0 && <span class:list={['text-[15px] font-normal tracking-normal', muted]}>{plan.key === 'agency' ? '/mo' : '/site/mo'}</span>}
+      </p>
+      <dl class="mt-4 space-y-1.5 text-[15px]">
+        {facts.map((fact) => <div class="flex justify-between gap-4"><dt class={muted}>{fact.label}</dt><dd class:list={['text-right', dark ? 'text-white' : 'text-neutral-900']}>{fact.value}</dd></div>)}
+      </dl>
+      <a href={loginUrl('/')} class:list={['mt-4', button, '!py-2.5 !text-[15px]', plan.key === highlight ? primary : secondary]}>{plan.key === 'preview' ? 'Preview your site' : `Choose ${plan.name}`}</a>
+    </div>
+  ))}
+  <div class="px-1 pt-3">
+    <p class:list={['text-[15px] font-medium', dark ? 'text-white' : 'text-neutral-900']}>Every paid plan includes</p>
+    <ul class:list={['mt-3 space-y-2 text-[15px]', dark ? 'text-neutral-300' : 'text-neutral-700']}>
+      {inEveryPaidPlan.map((item) => <li class="flex items-center gap-2"><Check className="size-4 shrink-0 text-emerald-500" />{item === 'Reviewers and viewers' ? 'Free reviewers and viewers' : item}</li>)}
+    </ul>
+  </div>
+</div>
+<div class="overflow-x-auto max-md:hidden">
   <!-- Fixed layout: the four plans get equal columns, whatever their text. -->
   <table class="w-full min-w-[720px] table-fixed border-collapse text-[15px]">
     <thead>
