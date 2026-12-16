@@ -1,0 +1,262 @@
+---
+title: "Zola SEO Checklist: Sitemap, Feeds and Meta Templates"
+description: "A Zola SEO checklist with the config and Tera templates: base_url, the built-in sitemap and robots.txt, canonical tags, meta descriptions, feeds and updated dates."
+date: "2027-01-01"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - zola
+  - seo
+  - technical-seo
+  - sitemap
+  - static-site-generator
+cover:
+  hook: "*Zola* SEO checklist"
+  logos:
+    - src: /ssg-logos/zola.png
+  hue: blue
+  scene: signpost
+---
+
+Zola handles the crawl files for you. A new site gets a sitemap and a robots.txt on the first build, and the robots.txt already points at the sitemap. What Zola doesn't write is anything inside the page head. The title, meta description and canonical tag come from your Tera templates.
+
+This **Zola SEO checklist** goes through the setup in order, with the config and template code for each step. Most of it lives in `zola.toml` and `templates/base.html`.
+
+It covers `base_url`, the head tags, required descriptions, the sitemap, robots.txt, feeds, drafts, `updated` dates, taxonomy pages, hreflang and what to check in `public/`.
+
+## What does Zola handle for SEO, and what's left to you?
+
+| Part | In Zola | Your work |
+| --- | --- | --- |
+| HTML rendering | Always static | Nothing |
+| Sitemap | Built in, on by default | Set `base_url` |
+| robots.txt | Built in, on by default, with a Sitemap line | Nothing, unless you need rules |
+| Canonical tag | Nothing built in | One line with `current_url` |
+| Title and description | Nothing built in | Blocks in the base template |
+| Feed | Built in, off by default | Turn it on and link it |
+| lastmod | From the `updated` field | Set `updated` when you edit |
+| Link checking | `zola check` | Run it before deploy |
+
+The same table for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `base_url`
+
+```toml
+# zola.toml
+base_url = "https://example.com"
+title = "Example"
+description = "One sentence about the site."
+```
+
+`base_url` is required. Zola builds every permalink, the sitemap and the robots.txt Sitemap line from it.
+
+Current Zola reads its config from `zola.toml`. Older projects have `config.toml`, which still works as a fallback.
+
+Zola writes each page to a folder, so URLs end in a slash: `content/blog/hello.md` becomes `/blog/hello/`. Make sure the host redirects the form without the slash. [Trailing slashes and SEO](/blog/trailing-slash-seo/) covers the host side.
+
+## 2. Write the head tags in the base template
+
+```html
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="{{ lang }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+    {% if current_url %}
+    <link rel="canonical" href="{{ current_url | safe }}">
+    {% endif %}
+  </head>
+  <body>
+    {% block content %}{% endblock content %}
+  </body>
+</html>
+```
+
+Then fill the blocks from the page:
+
+```html
+<!-- templates/page.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+{% endblock content %}
+```
+
+Do the same in `section.html` with `section.title` and `section.description`.
+
+`current_url` is the full URL of the page being rendered, which makes it the [canonical URL](/glossary/canonical-url/). The `safe` filter stops Tera from escaping the URL. The `if` is there because the 404 template doesn't get `current_url`.
+
+## 3. Make the description required
+
+Zola has no content schema. A page without `description` builds fine and ships an empty [meta description](/glossary/meta-description/). Tera can stop the build instead.
+
+```html
+{% block description %}
+  {%- if not page.description -%}
+    {{ throw(message="Missing description: " ~ page.relative_path) }}
+  {%- endif -%}
+  {{ page.description }}
+{% endblock description %}
+```
+
+The front matter for a post then looks like this:
+
+```toml
++++
+title = "How we moved our docs to Zola"
+description = "What we changed, what broke and how long the move took."
+date = 2026-11-02
+updated = 2026-12-20
++++
+```
+
+Section pages get their title and description from the `_index.md` in each folder. Add both to every section that should rank.
+
+## 4. Check the built-in sitemap
+
+Zola writes `sitemap.xml` to the site root on every build. The setting is `generate_sitemap`, and it's on by default.
+
+Each entry has the page's permalink and, when the page has one, its date. Zola doesn't add `priority` or `changefreq`, which is right. Google says it ignores both.
+
+To change what's listed, add your own `templates/sitemap.xml`. Zola passes it one variable, `entries`, and each entry has `permalink`, `updated` and the page's `extra` table. The [Zola sitemap docs](https://www.getzola.org/documentation/templates/sitemap/) describe the template. Sites with more than 30,000 pages are split into several sitemaps with an index.
+
+A [sitemap](/glossary/sitemap/) should list only pages you want indexed. Pages marked as drafts are never built, so they're never listed.
+
+## 5. Check the built-in robots.txt
+
+Zola also writes `robots.txt` by default. The built-in file allows everything and ends with a Sitemap line built from `base_url`. For most sites that's the whole job.
+
+If you need rules of your own, add `templates/robots.txt` and keep the Sitemap line:
+
+```text
+User-agent: *
+Disallow: /drafts-preview/
+Allow: /
+
+Sitemap: {{ get_url(path="sitemap.xml") }}
+```
+
+[robots.txt](/glossary/robots-txt/) controls crawling. It doesn't keep a page out of search results. For that you need a [noindex](/glossary/noindex/) tag in the head, on a page that crawlers can still reach.
+
+## 6. Turn on the feed
+
+Feeds are off by default.
+
+```toml
+# zola.toml
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+```
+
+Then link the feed from the head so readers and tools can find it:
+
+```html
+<link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path="atom.xml", trailing_slash=false) | safe }}">
+```
+
+A feed isn't a ranking signal. It's a cheap way for feed readers and aggregators to pick up new posts.
+
+## 7. Keep drafts and previews out of the index
+
+A page with `draft = true` is only loaded when you pass `--drafts`. Check that your deploy command doesn't include the flag.
+
+Preview deployments are public URLs with real content. Tera can read an environment variable, so set one in the preview build and test for it:
+
+```html
+{% if get_env(name="SITE_ENV", default="production") != "production" %}
+<meta name="robots" content="noindex">
+{% endif %}
+```
+
+Build previews with `SITE_ENV=preview zola build`. The variable name is your own choice.
+
+## 8. Make lastmod true
+
+Zola doesn't read Git. The date in the sitemap comes from front matter, so `updated` is the field to maintain. Set it when you make a real edit, and leave it alone for typo fixes.
+
+After the first build, open `public/sitemap.xml` and look at a page with `updated` and one without. That shows you which date each one gets. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) explains why Google only trusts the field when it's accurate.
+
+## 9. Decide what to do with taxonomy pages
+
+Zola renders a page for every tag when a taxonomy is defined. A tag used once produces a page with one link. If you only use tags for filtering in templates, turn rendering off:
+
+```toml
+# zola.toml
+taxonomies = [
+  { name = "tags", render = false },
+]
+```
+
+## 10. Use aliases for moved pages
+
+```toml
++++
+title = "New title"
+aliases = ["/old-path/"]
++++
+```
+
+`aliases` takes paths, not full URLs. Zola writes a redirect page at each old path. It's an HTML page, not a 301, so add a real redirect at the host as well when a page moves for good.
+
+## 11. Add hreflang on multilingual sites
+
+```html
+{% for t in page.translations %}
+<link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}">
+{% endfor %}
+```
+
+`page.translations` includes the current page, which matters. Each language version has to list itself as well as the others. The [hreflang](/glossary/hreflang/) entry has the rules.
+
+## 12. Check links and the build output
+
+```bash
+zola check
+zola build
+```
+
+`zola check` builds the site in memory and reports broken links. Then open `public/` and check five things:
+
+1. `public/sitemap.xml` uses the production domain in every URL.
+2. `public/robots.txt` has a `Sitemap:` line with a full URL.
+3. The home page, a post and a section page each have one `<title>`, one description and one canonical.
+4. No draft appears in the sitemap or the feed.
+5. `lastmod` values differ between pages.
+
+## What stays content work?
+
+The config and templates above are done once. After that, results come from the content: a [title tag](/glossary/title-tag/) rewritten because the page gets impressions and no clicks, a new post linked from older ones, a guide refreshed when it slips.
+
+On a Zola site each of those is a front matter edit and a commit. That suits a developer and stops most other people. I build GitCMS for that gap. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. It works on the content only. Templates, speed and the sitemap stay in your Zola project.
+
+If that's your situation, see [GitCMS for Zola](/git-based-cms-for-zola/).
+
+## FAQ
+
+### Is Zola good for SEO?
+
+Yes, as a starting point. Pages are static HTML, and the sitemap and robots.txt are automatic. The head tags are yours to write in the templates.
+
+### Does Zola generate a sitemap automatically?
+
+Yes. `generate_sitemap` is on by default, and Zola writes `sitemap.xml` on every build. It only needs a correct `base_url`.
+
+### Does Zola create robots.txt?
+
+Yes. `generate_robots_txt` is on by default. The built-in file allows all crawlers and includes a Sitemap line.
+
+### How do I add a meta description in Zola?
+
+Add `description` to the page's front matter and print `page.description` in a meta tag in the template. Step 3 shows how to fail the build when it's missing.
+
+## How this was checked
+
+Config keys and template variables follow the Zola documentation for version 0.23, read in December 2026. The statement that Google ignores `priority` and `changefreq` comes from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
