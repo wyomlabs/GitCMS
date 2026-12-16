@@ -1,0 +1,264 @@
+---
+title: "Jekyll SEO Checklist: Plugins, Front Matter and URLs"
+description: "A Jekyll SEO checklist with the config: jekyll-seo-tag for meta and canonical tags, jekyll-sitemap, robots.txt, permalinks, lastmod dates and GitHub Pages limits."
+date: "2026-12-31"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - jekyll
+  - seo
+  - technical-seo
+  - sitemap
+  - github-pages
+cover:
+  hook: "*Jekyll* SEO checklist"
+  logos:
+    - src: /ssg-logos/jekyll.svg
+  hue: teal
+  scene: plugin
+---
+
+Jekyll SEO comes down to two plugins and a handful of settings. `jekyll-seo-tag` writes the title, meta description, canonical tag, social tags and JSON-LD from your front matter. `jekyll-sitemap` writes the sitemap. Without them, Jekyll outputs none of those.
+
+This **Jekyll SEO checklist** goes through the setup in order, with the config for each step. Most of it lives in `_config.yml` and one line in your layout.
+
+It covers `url` and `baseurl`, the plugins, the `{% raw %}{% seo %}{% endraw %}` tag, front matter, the sitemap, robots.txt, permalinks, drafts, `lastmod` dates and what changes when the site builds on GitHub Pages.
+
+## What does Jekyll handle for SEO, and what's left to you?
+
+| Part | In Jekyll | Your work |
+| --- | --- | --- |
+| HTML rendering | Always static | Nothing |
+| Title, description, canonical | `jekyll-seo-tag` plugin | Add the plugin and one tag to the layout |
+| Social tags and JSON-LD | `jekyll-seo-tag` plugin | Fill `title`, `description` and `image` in front matter |
+| Sitemap | `jekyll-sitemap` plugin | Add the plugin and set `url` |
+| robots.txt | Written by `jekyll-sitemap` if you have none | Check the built file, or write your own |
+| Trailing slash | Only the `pretty` permalink style has one | Pick a permalink style |
+| lastmod | Front matter or post date | Set `last_modified_at` when you edit |
+
+The same table for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `url` and `baseurl`
+
+```yaml
+# _config.yml
+title: Example
+description: One sentence about the site.
+url: "https://example.com"
+baseurl: ""
+```
+
+`url` is the protocol and host, with no trailing slash. `baseurl` is the subpath, and it's empty unless the site lives in a folder such as `/docs`. Both plugins build absolute URLs from these two values.
+
+## 2. Add the plugins
+
+```ruby
+# Gemfile
+group :jekyll_plugins do
+  gem "jekyll-seo-tag"
+  gem "jekyll-sitemap"
+  gem "jekyll-feed"
+  gem "jekyll-redirect-from"
+end
+```
+
+```yaml
+# _config.yml
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-redirect-from
+```
+
+List them in `_config.yml` even if the Gemfile already has them. GitHub Pages ignores plugins that appear only in the Gemfile. It reads the `plugins:` list.
+
+## 3. Add the SEO tag to your layout
+
+One line, inside the head of your default layout:
+
+```html
+<!-- _layouts/default.html -->
+<head>
+  <meta charset="utf-8">
+  {% seo %}
+  {% feed_meta %}
+</head>
+```
+
+`{% raw %}{% seo %}{% endraw %}` outputs the [title tag](/glossary/title-tag/), the [meta description](/glossary/meta-description/), the [canonical URL](/glossary/canonical-url/), Open Graph tags, a Twitter card and JSON-LD. Remove any hand-written title or description from the layout first, or the page ends up with two.
+
+If the layout builds its own title, keep it and switch the plugin's off:
+
+```html
+{% seo title=false %}
+```
+
+The [jekyll-seo-tag usage docs](https://jekyll.github.io/jekyll-seo-tag/usage/) list every site and page setting the tag reads.
+
+## 4. Fill the front matter on every page
+
+```yaml
+---
+title: "How we moved our docs to Jekyll"
+description: "What we changed, what broke and how long the move took."
+image: /assets/images/docs-move.png
+last_modified_at: 2026-12-20
+---
+```
+
+The tag reads `title`, `description`, `image` and `author` from each page. A page with no `description` falls back to the site description from `_config.yml`. That means every such page shares one description, which is worse than it sounds. Search engines tend to ignore descriptions that repeat across pages.
+
+Jekyll has no schema to make a field required. The practical check is a search of the built site for pages that carry the site-wide description.
+
+To override the canonical on one page, set `canonical_url` in its front matter.
+
+## 5. Check the sitemap
+
+`jekyll-sitemap` writes `sitemap.xml` to the site root on every build. It needs `url` from step 1 and nothing else.
+
+To keep one page out:
+
+```yaml
+---
+sitemap: false
+---
+```
+
+To keep a whole group out, use front matter defaults:
+
+```yaml
+# _config.yml
+defaults:
+  - scope:
+      path: "assets/**/*.pdf"
+    values:
+      sitemap: false
+```
+
+A [sitemap](/glossary/sitemap/) should list only pages you want indexed, in the same URL form your canonical tags use.
+
+## 6. Write robots.txt yourself
+
+If the site has no robots.txt, `jekyll-sitemap` generates one. I'd still write my own, so the content is in the repository where you can read it.
+
+```text
+---
+layout: null
+---
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absolute_url }}
+```
+
+Save it as `robots.txt` in the project root. The empty front matter block makes Jekyll process the Liquid tag, so the Sitemap line always carries the right domain.
+
+[robots.txt](/glossary/robots-txt/) controls crawling only. To keep a page out of search results, use [noindex](/glossary/noindex/) and leave the page crawlable.
+
+## 7. Pick a permalink style
+
+Jekyll's built-in styles mostly end in `.html`. `pretty` is the only one that gives folder URLs with a trailing slash.
+
+```yaml
+# _config.yml
+permalink: pretty
+```
+
+That turns a post into `/2026/12/31/my-post/`. For shorter URLs, write the pattern yourself:
+
+```yaml
+permalink: /blog/:title/
+```
+
+Set this before launch. Changing it later changes every post URL, and each old URL then needs a redirect. Whichever form you choose, the host has to serve it and redirect the other. [Trailing slashes and SEO](/blog/trailing-slash-seo/) has the details.
+
+## 8. Keep drafts and test builds out of the index
+
+Posts in `_drafts/` aren't built unless you pass `--drafts`. A post with `published: false` isn't built at all. Future-dated posts wait until their date unless you pass `--future`.
+
+Build production with the environment set:
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+```
+
+Some themes use `jekyll.environment` to hide analytics or add a `noindex` tag outside production. If yours does, a production build without `JEKYLL_ENV` ships that tag to the live site. Check the built HTML after the first deploy.
+
+## 9. Make lastmod true
+
+`jekyll-sitemap` picks `lastmod` in this order:
+
+1. The file's modified time, if the `jekyll-last-modified-at` plugin is installed.
+2. `last_modified_at` in the page's front matter.
+3. The post's date.
+
+The first option isn't available on GitHub Pages. The second works everywhere, as long as you update the field when you make a real edit. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) explains why Google only trusts the field when it's accurate.
+
+## 10. Use redirects for moved pages
+
+`jekyll-redirect-from` lets a page list its old URLs:
+
+```yaml
+---
+redirect_from:
+  - /old-post/
+---
+```
+
+Jekyll then writes a small page at each old URL that sends visitors to the new one. It's a page, so it returns 200 and not 301. If your host supports real redirects, add them there too.
+
+## 11. Check the built site
+
+`jekyll serve` replaces `url` with a localhost address, so canonicals and sitemap URLs look wrong in dev. Check the output of a real build.
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+```
+
+Then open `_site/` and check five things:
+
+1. `_site/sitemap.xml` uses the production domain in every URL.
+2. `_site/robots.txt` has a `Sitemap:` line with a full URL.
+3. The home page, a post and a listing page each have one `<title>`, one description and one canonical.
+4. No two pages share the site-wide description.
+5. No draft or `sitemap: false` page is in the sitemap.
+
+## What changes on GitHub Pages?
+
+GitHub Pages builds with Jekyll 3.10. The current Jekyll release is 4.4. Three things follow from that.
+
+- Only plugins on the GitHub Pages list run, and they must be named under `plugins:` in `_config.yml`.
+- `jekyll-last-modified-at` isn't on that list, so use the `last_modified_at` front matter field.
+- If you need Jekyll 4 or another plugin, build the site with GitHub Actions and deploy the output.
+
+## What stays content work?
+
+The setup above is done once. After that, results come from the content: descriptions written for the page and not inherited from the config, posts linked to each other, old guides refreshed.
+
+On a Jekyll site each of those is a front matter edit and a commit. That's easy for the developer and a barrier for whoever writes the marketing copy. I build GitCMS for that gap. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. It handles the content side only. Layouts, speed and the sitemap stay in your Jekyll project.
+
+If that's your situation, see [GitCMS for Jekyll](/git-based-cms-for-jekyll/).
+
+## FAQ
+
+### Is Jekyll good for SEO?
+
+Yes, as a starting point. Pages are static HTML, and two official plugins cover meta tags and the sitemap. Unique titles and descriptions are still yours to write.
+
+### What does jekyll-seo-tag add?
+
+A title, a meta description, a canonical link, Open Graph tags, a Twitter card and JSON-LD [structured data](/glossary/structured-data/). It reads them from `_config.yml` and each page's front matter.
+
+### Does Jekyll generate a sitemap automatically?
+
+Only with the `jekyll-sitemap` plugin. Add it to `_config.yml`, set `url`, and `sitemap.xml` appears in the build.
+
+### Do these plugins work on GitHub Pages?
+
+`jekyll-seo-tag` and `jekyll-sitemap` do, once they're listed under `plugins:`. `jekyll-last-modified-at` doesn't. Check the GitHub Pages plugin list before you depend on any other plugin.
+
+## How this was checked
+
+Plugin behavior and config keys follow the Jekyll 4.4 documentation and the `jekyll-seo-tag` and `jekyll-sitemap` documentation, read in December 2026. GitHub Pages ran Jekyll 3.10 at that date.
