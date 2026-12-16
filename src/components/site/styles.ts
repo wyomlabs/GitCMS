@@ -52,9 +52,3 @@ export const stageTone: Record<Stage, string> = {
   review: 'bg-[oklch(0.962_0.032_294)] text-[oklch(0.35_0.125_292)] [--ring:oklch(0.84_0.105_294)]',
   published: 'bg-[oklch(0.965_0.042_162)] text-[oklch(0.34_0.095_162)] [--ring:oklch(0.84_0.105_162)]',
 }
-/** Backdrops for product pictures (`Halftone.astro`): the app's blue, the logo's lime, and an orange beside them. */
-export const halftone = {
-  blue: { color: '#2b7fff', dots: '#6ea8ff' },
-  lime: { color: '#DCF986', dots: '#b3d24f' },
-  orange: { color: '#ff8a3d', dots: '#ffb685' },
-} as const
