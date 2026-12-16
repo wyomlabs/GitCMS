@@ -78,7 +78,7 @@ Everything depends on `site_url`. With it, you get canonicals and a usable sitem
 
 ### Fumadocs
 
-Fumadocs is a docs layer on top of an app framework, most often Next.js. Sitemap, robots.txt, canonicals and metadata are the host framework's job, so follow that framework's checklist: [Next.js](/blog/nextjs-seo-checklist/) or [TanStack Start](/blog/tanstack-start-seo-checklist/). Fumadocs itself adds Open Graph images and can generate llms.txt.
+Fumadocs is a docs layer on top of an app framework such as Next.js. Sitemap, robots.txt, canonicals and metadata are the host framework's job, so follow that framework's checklist: [Next.js](/blog/nextjs-seo-checklist/) or [TanStack Start](/blog/tanstack-start-seo-checklist/). Fumadocs itself adds Open Graph images and can generate llms.txt.
 
 ### VuePress 2
 
@@ -134,7 +134,7 @@ One thing to keep apart: Starlight's `pagefind: false` front matter removes a pa
 
 ### "Last updated" dates that aren't real
 
-A visible date and a sitemap `lastmod` help only when they're true. Google says it uses `lastmod` if it's consistently accurate, and ignores it otherwise.
+A visible date and a sitemap `lastmod` help only when they're true. Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says it uses `lastmod` only if it's consistently and verifiably accurate.
 
 Docs tools read these dates from Git. That breaks in CI, where the repository is often cloned without history and every file appears to have changed today. Docusaurus notes that `showLastUpdateTime` needs the full Git history. In GitHub Actions that means:
 
@@ -193,7 +193,7 @@ Usually not. Keep the current version indexed and add noindex to versions you no
 
 ### Do docs pages need meta descriptions?
 
-Yes. Without one, search engines pick a snippet from the page, often a line of navigation or the first code comment. One sentence saying what the page answers is enough.
+Yes. Without one, search engines choose the snippet from the page text by themselves. One sentence saying what the page answers gives them a better candidate.
 
 ## How this was checked
 
