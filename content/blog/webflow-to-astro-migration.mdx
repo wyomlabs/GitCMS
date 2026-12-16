@@ -50,6 +50,24 @@ So the plan is to treat the export as reference material, and rebuild.
 
 Keep the Webflow project and its hosting plan active until the new site has been live for a few weeks.
 
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory URLs, collections and redirects | Agent drafts, you approve | The agent reads the sitemap. You export the redirect CSV from site settings |
+| 2. Export each CMS collection as CSV | You | Only someone with Designer access can do it |
+| 3. Convert the CSVs to Markdown | Agent | The script below, or the [Webflow to Astro migration prompt](/prompts/migrate-webflow-to-astro/) |
+| 4. Pull every asset off Webflow's CDN | Agent drafts, you approve | Run the search again. It should return nothing |
+| 5. Set up Astro collections and routes | Agent drafts, you approve | Compare the new routes with your URL list |
+| 6. Rebuild the design and interactions | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 7. Replace forms, search and the rest | You decide, agent wires it up | You pick each service and create the accounts |
+| 8. Redirects, checks and DNS | Agent drafts the redirects and runs the URL checks | You submit the test forms and change DNS yourself |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
 ## Step 1: Inventory URLs, collections and redirects
 
 Open `/sitemap.xml` on the live site and save every URL. Group them by template: static pages, collection index pages, collection item pages.
@@ -274,6 +292,18 @@ No. Form processing, file uploads and reCAPTCHA depend on Webflow hosting. Each 
 ### Do I need a paid Webflow plan to migrate?
 
 Only for the code export, which needs a paid Workspace plan. You can migrate without it, using the CSV exports and the published site as your reference.
+
+### Will we lose visual editing if we leave Webflow?
+
+You lose the Designer canvas. You don't have to lose visual content editing. In Astro, layouts are code, so a new page design goes through a developer or a coding agent. Text, images and collection items can still be edited in a browser editor once a Git-based CMS sits on the repository.
+
+### Can marketing still publish without developers after the move?
+
+Yes. Editors sign in to the CMS, change a page or write a post, and publish it, with no Git involved. In GitCMS you choose for each site whether edits publish directly or wait for a review. What changes is new layouts: on Webflow, marketing could build those alone, and on a coded site someone has to write the component first.
+
+### How much does a Webflow to Astro migration cost?
+
+It depends on templates, collections and interactions more than on page count. [What a website migration costs and how long it takes](/blog/website-migration-cost/) shows how to count them for your own site.
 
 ### Will I lose SEO moving from Webflow to Astro?
 
