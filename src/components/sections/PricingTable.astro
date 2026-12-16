@@ -4,6 +4,7 @@ import { loginUrl } from '@/lib/start-login'
 import { PRICING_PLANS, PRICING_ROWS } from '@/lib/site-content'
 import { BILLING_TERMS } from '@/lib/positioning'
 import type { PlanKey } from '@/lib/pricing-plans'
+import { LAUNCH_PRICING, launchPricingOpen } from '@/lib/launch-pricing'
 
 interface Props {
   dark?: boolean
@@ -16,6 +17,12 @@ const button = 'inline-flex w-full justify-center whitespace-nowrap rounded-lg p
 const primary = dark ? 'bg-lime-300 text-neutral-900 hover:bg-lime-200' : 'bg-neutral-900 text-white hover:bg-neutral-800'
 const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 'border border-neutral-200 text-neutral-900 hover:bg-neutral-50'
 ---
+{launchPricingOpen && (
+  <p data-launch-only class:list={['mb-6 rounded-xl px-5 py-4 text-[15px] leading-relaxed', dark ? 'bg-white/[0.06] text-neutral-300' : 'bg-[#DCF986]/35 text-neutral-700']}>
+    <span class:list={['font-semibold', dark ? 'text-white' : 'text-neutral-900']}>GitCMS v2 launch pricing.</span>
+    Subscribe by {LAUNCH_PRICING.lastDayLabel} and keep your price for as long as you stay subscribed. <a href="/terms/" class="underline underline-offset-2">Terms</a>
+  </p>
+)}
 <div class="overflow-x-auto">
   <!-- Fixed layout: the four plans get equal columns, whatever their text. -->
   <table class="w-full min-w-[720px] table-fixed border-collapse text-[15px]">
@@ -29,6 +36,11 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
               {plan.monthlyPrice === 0 ? '$0' : `$${plan.monthlyPrice}`}
               <span class:list={['text-[15px] font-normal', muted]}>{plan.key === 'agency' ? '/mo' : plan.monthlyPrice === 0 ? '' : '/site/mo'}</span>
             </div>
+            {launchPricingOpen && (
+              <p data-launch-only class:list={['mt-1 min-h-5 whitespace-nowrap text-[14px] font-medium', dark ? 'text-lime-300' : 'text-neutral-900']}>
+                {plan.key !== 'preview' && `$${LAUNCH_PRICING.laterPrice[plan.key]} from ${LAUNCH_PRICING.risesLabel}`}
+              </p>
+            )}
             {/* Two lines at most, so every plan's button sits at the same height. */}
             <p class:list={['mt-1 line-clamp-2 min-h-10 text-[14px] leading-snug', muted]}>{plan.tagline}</p>
             {/* Every plan starts the same way: sign in, connect a site, and choose the plan when you save. */}

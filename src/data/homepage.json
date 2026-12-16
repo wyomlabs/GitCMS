@@ -114,6 +114,10 @@
       "answer": "Plans are billed monthly in advance and renew until you cancel. Adding a site mid-month charges only the days left until your renewal. Prices are in USD and tax is added at checkout where it applies."
     },
     {
+      "question": "Will my price go up?",
+      "answer": "Not if you subscribe by January 31, 2027. You keep today’s price on that plan, including for sites you add later, for as long as you stay subscribed. From February 1, new subscriptions cost $19 per site for Solo, $39 per site for Team and $99 for Agency. If you cancel and come back, or switch plans after that, you pay the prices at that time."
+    },
+    {
       "question": "Can I cancel?",
       "answer": "Anytime, from Billing. Your plan stays active until the end of the month you paid for. After that your sites become read-only in GitCMS; your website and its content are untouched, because they were always files in your repository."
     },

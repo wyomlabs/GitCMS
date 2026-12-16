@@ -13,6 +13,7 @@ import { badge, card, eyebrow, heading } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
+import { LAUNCH_PRICING, launchPricingOpen } from '@/lib/launch-pricing'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
@@ -98,7 +99,12 @@ const heroMutedText = HERO_COPY.headlineMuted.replaceAll('*', '')
   <section class="px-3 pb-3 pt-2">
     <div class="grid min-h-[700px] items-center gap-14 overflow-hidden rounded-xl bg-white px-6 py-16 shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)] lg:grid-cols-[572px_1fr] lg:py-20 lg:pl-16 lg:pr-0">
       <div>
-        <a href={HERO_COPY.announcementHref} class={eyebrow}>
+        {launchPricingOpen && (
+          <a href="/pricing/" data-launch-only class={eyebrow}>
+            <span class={badge}>v2</span> Launch pricing ends {LAUNCH_PRICING.lastDayLabel} <ArrowRight className="size-3" />
+          </a>
+        )}
+        <a href={HERO_COPY.announcementHref} data-launch-after hidden={launchPricingOpen} class={eyebrow}>
           {HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}
           {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
         </a>
