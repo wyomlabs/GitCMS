@@ -33,7 +33,7 @@ The best redirect is the one you don't need. If the new site serves a page at it
 | Astro `redirects` with a supported adapter | A real redirect, written into the host's own file | You want the rules in `astro.config.mjs` |
 | Host rules (`_redirects`, `vercel.json`) | A real redirect with the status you choose | A migration. This is the default choice |
 
-The first row surprises people. Per [Astro's configuration reference](https://docs.astro.build/en/reference/configuration-reference/#redirects), a static build with no adapter outputs a meta refresh page for each redirect, and status codes aren't supported. Search engines can follow a meta refresh, but a server-side permanent redirect is the clearer signal, and it's what crawlers and link checkers expect.
+The first row surprises people. Per [Astro's configuration reference](https://docs.astro.build/en/reference/configuration-reference/#redirects), a static build with no adapter outputs a meta refresh page for each redirect, and status codes aren't supported. Search engines can follow a meta refresh, but a server-side permanent redirect, a [301 redirect](/glossary/301-redirect/), is the clearer signal, and it's what crawlers and link checkers expect.
 
 ## Before you start
 
@@ -43,7 +43,7 @@ The first row surprises people. Per [Astro's configuration reference](https://do
 
 ## Step 1: Build the URL map
 
-Make a CSV with two columns, one row per old URL:
+Make a CSV with two columns, one row per old URL. This file is your [redirect map](/glossary/redirect-map/):
 
 ```csv title="redirects.csv"
 old,new
