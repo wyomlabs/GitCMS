@@ -1,0 +1,137 @@
+---
+title: "Link Preview Not Showing or Not Updating? Fix It"
+description: "A link preview not showing usually means the Open Graph tags are missing from the HTML or the image URL is wrong. How to find the cause and refresh the cache."
+date: "2027-01-06"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - link-previews
+  - open-graph
+  - og-images
+  - troubleshooting
+cover:
+  hook: "No link *preview*?"
+  hue: violet
+  scene: og
+---
+
+You share your site and the preview is blank, or it shows last week's image, or it shows the wrong page's title. The site looks right in a browser, so it is hard to see what went wrong.
+
+A link preview not showing has two families of cause. Either the app could not read your Open Graph tags, because they are missing from the HTML, point at a broken image or are blocked. Or it read them some time ago and is showing a cached copy. The first needs a fix on your site. The second needs a refresh on the platform.
+
+Start with one command. It tells you which family you are in.
+
+## What is the quick check?
+
+```bash
+curl -s https://example.com/your-page/ | grep -E 'og:(title|description|image|url)'
+```
+
+| Result | Meaning | Go to |
+| --- | --- | --- |
+| Nothing printed | The tags are not in the HTML that crawlers get | Cause 1 |
+| Tags printed, image is a relative path or wrong host | The image URL cannot be fetched | Cause 2 |
+| Tags printed and correct | The platform has an old copy | Cause 5 |
+
+## Cause 1: The tags are added by JavaScript
+
+Preview crawlers fetch your HTML and read it as text. Most do not run JavaScript. If your site is a single-page app that sets meta tags in the browser, the crawler sees the empty shell and finds nothing.
+
+The fix is to put the tags in the HTML the server sends. On Astro and on Next.js with server rendering, tags in the layout are already there. On a client-rendered React app, you need pre-rendering or server rendering for at least the head of each page. Some AI app builders now serve pre-rendered HTML to preview bots. Check your builder's docs, then run the `curl` command again to confirm.
+
+The glossary entry on [client-side rendering](/glossary/client-side-rendering/) explains why this happens.
+
+## Cause 2: The image URL is wrong
+
+Look at the `og:image` value from the command above.
+
+- **It starts with `/`.** Crawlers need a full URL. Build it from your site's base URL.
+- **It points at `localhost` or a preview hostname.** Your site URL setting is wrong or missing in production.
+- **It returns an error.** Check it:
+
+```bash
+curl -sI "https://example.com/og/your-page.png" | grep -iE "^HTTP|content-type"
+```
+
+You want `200` and an image content type. A `404` means the file is not where the tag says. A `text/html` content type means your app answered with a page where the image should be.
+
+## Cause 3: The image is too large or the wrong format
+
+Use a PNG or JPG at 1200 by 630 pixels and keep it to a few hundred kilobytes. SVG images are not accepted by the major platforms. Very large files get skipped by some apps, and chat apps on mobile are the strictest.
+
+[OG image size and tags](/blog/og-image-size-and-tags/) has the full spec. If the file is heavy, run it through the [image compressor](/tools/image-compressor/).
+
+## Cause 4: The crawler is blocked
+
+A preview bot is a crawler like any other. It can be stopped by:
+
+- A robots.txt rule that disallows the page or the image folder.
+- Password protection or a login wall on the site.
+- Deployment protection on a preview URL. Sharing a protected preview link gives a blank card by design.
+- A firewall or bot-protection rule that challenges unknown user agents.
+
+Test the last one by fetching the page with a preview bot's user agent:
+
+```bash
+curl -sI -A "facebookexternalhit/1.1" https://example.com/your-page/ | head -1
+```
+
+A `403` or a challenge page here means your bot protection is blocking previews. Allow the preview crawlers of the platforms you care about.
+
+## Cause 5: The platform cached an old preview
+
+Platforms store what they read the first time a URL is shared. Fixing your tags does not change the stored copy. Each platform has its own way to refresh.
+
+| Platform | How to refresh |
+| --- | --- |
+| Facebook | Open the Sharing Debugger, enter the URL, choose **Scrape Again** |
+| LinkedIn | Open the Post Inspector and enter the URL. Inspecting it fetches a fresh copy |
+| X | No public refresh tool. Changing the image URL gets a new fetch |
+| Slack, Discord | The preview is cached for a while. A changed URL gets a new fetch |
+| WhatsApp, iMessage | The preview is made on the sender's device when the message is written. Try again in a new message |
+
+The method that works everywhere is to change the image's URL. Rename the file or add a version to it, such as `/og/pricing-v2.png`, and update the tag. A new URL has no cached copy anywhere.
+
+To test a page's preview without waiting on any cache, share the page URL with a throwaway query string, such as `?v=2`. Platforms treat it as a new URL and fetch it fresh.
+
+## Cause 6: The preview shows the wrong page
+
+If every page shows the home page's title and image, your layout sets the tags once and never receives the page's own values. Pass the title, description and image into the layout from each page.
+
+Also check `og:url`. If it holds the home page address on every page, some platforms follow it and show the home page's preview. It should be the page's own canonical URL.
+
+## How do you stop it happening again?
+
+Add the check to your launch routine and to your deploy:
+
+```bash
+for path in / /pricing/ /blog/; do
+  echo "$path"
+  curl -s "https://example.com$path" | grep -c 'property="og:image"'
+done
+```
+
+Each path should print `1`. A `0` is a page that will share badly.
+
+Better, stop making images by hand. If the image is built from the page's title when the site builds, a new page cannot ship without one. See [generate OG images at build time](/blog/generate-og-images-at-build-time/).
+
+Link previews are part of the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### How long do link previews stay cached?
+
+It varies by platform and none of them promise a number. Plan on days, not minutes, unless you refresh it yourself or change the image URL.
+
+### Why does the preview work on one app and not another?
+
+Each app has its own crawler, its own limits and its own cache. Check the tags in the raw HTML first. If they are right, the difference is usually image size or an old cached copy.
+
+### Why does my preview work in production but not on a preview deployment?
+
+Preview deployments are often protected or marked `noindex`, and the tags may point at the production host. That is expected. Test previews on the live domain.
+
+### Do I need the twitter: tags?
+
+Only `twitter:card`, to choose the large image layout. X falls back to the Open Graph tags for the rest.
