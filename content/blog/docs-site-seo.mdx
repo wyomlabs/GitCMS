@@ -1,0 +1,200 @@
+---
+title: "SEO for Docs Sites: Docusaurus, Starlight, MkDocs"
+description: "SEO for docs sites, compared: what Docusaurus, Starlight, MkDocs, Fumadocs and VuePress generate for you, and the docs-only problems none of them solve."
+date: "2027-01-02"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - documentation
+  - seo
+  - docusaurus
+  - starlight
+  - mkdocs
+  - technical-seo
+cover:
+  hook: "SEO for *docs sites*"
+  logos:
+    - src: /ssg-logos/docusaurus.svg
+    - src: /ssg-logos/astro.svg
+    - src: /ssg-logos/mkdocs.svg
+  hue: pink
+  scene: versus
+---
+
+**SEO for docs sites** is mostly handled by the docs tool, which is why it gets ignored. Docusaurus, Starlight and MkDocs all pre-render HTML and build a sitemap with little or no setup. What differs is the canonical tag, per-page descriptions and how each treats old versions.
+
+The bigger problems are specific to documentation. Three versions of one page compete in search. Tag pages and search pages get indexed. "Last updated" dates come from the build and mean nothing.
+
+This guide compares what five docs tools generate, then goes through those docs-only problems with the config that fixes each. Each tool has a fuller checklist linked along the way.
+
+## What does each docs tool generate?
+
+| | Docusaurus | Starlight | MkDocs with Material | Fumadocs | VuePress 2 |
+| --- | --- | --- | --- | --- | --- |
+| Runs on | React | Astro | Python | Next.js and other React frameworks | Vue |
+| Sitemap | Built into the classic preset, production builds only | Built in once `site` is set | Built in | Comes from the host framework | Sitemap plugin |
+| Canonical tag | Automatic | Verify in the built HTML | Automatic once `site_url` is set | Set through the host framework | SEO plugin, when its `canonical` option is set |
+| Title and description | Front matter `title` and `description` | Front matter `title` (required) and `description` | Front matter `title` and `description` | Front matter, wired up in the host framework | Front matter `title` and `description` |
+| Versioned docs | Built in, with `noIndex` per version | No built-in versioning | Separate tooling | Set up by you | Set up by you |
+| hreflang for translations | Automatic for i18n sites | Verify in the built HTML | Verify in the built HTML | Set through the host framework | Verify in the built HTML |
+
+"Verify in the built HTML" means the tool's documentation doesn't state the behavior. Build the site and read the head of one page before you rely on it.
+
+For frameworks that aren't docs tools, the [static site SEO checklist](/blog/static-site-seo-checklist/) has the same comparison.
+
+## Notes on each tool
+
+### Docusaurus
+
+The most complete of the five. It adds the title, description and canonical by itself, writes hreflang tags for translated sites and outputs breadcrumb structured data. The sitemap plugin runs only in production builds, so don't look for it in dev. Set `url`, `baseUrl` and `trailingSlash` explicitly. The [Docusaurus SEO checklist](/blog/docusaurus-seo-checklist/) has every setting.
+
+### Starlight
+
+Starlight is an Astro integration, so it inherits Astro's static HTML. Set `site` and the sitemap appears. `title` is required in every page's front matter, which rules out untitled pages.
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: 'https://docs.example.com',
+  integrations: [
+    starlight({
+      title: 'Example Docs',
+      description: 'Guides and API reference for Example.',
+      lastUpdated: true,
+    }),
+  ],
+});
+```
+
+Extra head tags go in the `head` option, for the site or for one page. Parts of the [Astro SEO checklist](/blog/astro-seo-checklist/) still apply, such as the trailing slash setting and robots.txt.
+
+### MkDocs with Material
+
+Everything depends on `site_url`. With it, you get canonicals and a usable sitemap. Per-page descriptions come from Material. The [MkDocs SEO checklist](/blog/mkdocs-seo-checklist/) covers the setup and where the project stands on maintenance.
+
+### Fumadocs
+
+Fumadocs is a docs layer on top of an app framework, most often Next.js. Sitemap, robots.txt, canonicals and metadata are the host framework's job, so follow that framework's checklist: [Next.js](/blog/nextjs-seo-checklist/) or [TanStack Start](/blog/tanstack-start-seo-checklist/). Fumadocs itself adds Open Graph images and can generate llms.txt.
+
+### VuePress 2
+
+VuePress 2 is still a release candidate. SEO tags and the sitemap come from two plugins, `@vuepress/plugin-seo` and `@vuepress/plugin-sitemap`, and both need a `hostname`. The canonical link is only written when you set the SEO plugin's `canonical` option.
+
+## The problems only docs sites have
+
+### Old versions compete with the current one
+
+Versioned docs publish nearly the same page at several URLs. Search engines may show the v1 page for a query the v3 page answers, and readers follow instructions that no longer work.
+
+Pick one version to rank and take the others out of the index. Docusaurus has a switch for it:
+
+```js
+// docusaurus.config.js
+export default {
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          versions: {
+            '1.0': { noIndex: true },
+            '2.0': { noIndex: true },
+          },
+        },
+      },
+    ],
+  ],
+};
+```
+
+In other tools, add a [noindex](/glossary/noindex/) tag to old versions through the theme's head override, and leave those pages crawlable so the tag is seen. Google's guide to [blocking indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) explains why robots.txt is the wrong tool for this.
+
+Keep old versions out of the sitemap as well.
+
+### Tag pages and search pages get indexed
+
+Docs tools generate pages that exist for navigation: tag lists, category indexes, a search page. They're thin, and there can be hundreds.
+
+In Docusaurus, keep them out of the sitemap:
+
+```js
+sitemap: {
+  lastmod: 'date',
+  ignorePatterns: ['/tags/**'],
+},
+```
+
+That option sits under the classic preset. Leaving a page out of the sitemap doesn't remove it from search. If tag pages show up in Search Console, add noindex to them too.
+
+One thing to keep apart: Starlight's `pagefind: false` front matter removes a page from the site's own search box. It has no effect on Google.
+
+### "Last updated" dates that aren't real
+
+A visible date and a sitemap `lastmod` help only when they're true. Google says it uses `lastmod` if it's consistently accurate, and ignores it otherwise.
+
+Docs tools read these dates from Git. That breaks in CI, where the repository is often cloned without history and every file appears to have changed today. Docusaurus notes that `showLastUpdateTime` needs the full Git history. In GitHub Actions that means:
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+```
+
+After the next deploy, open the sitemap and compare three dates with what you know about those pages. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) goes deeper.
+
+### Two H1 headings on a page
+
+Docusaurus and Starlight render the front matter `title` as the page's H1. If the Markdown body also starts with a level 1 heading, Starlight pages end up with two. Start the body with text or a level 2 heading.
+
+MkDocs works the other way. The first level 1 heading in the file can become the title, so keep exactly one.
+
+### Drafts and unlisted pages
+
+Know what each flag does before you use it for unreleased features.
+
+| Flag | Tool | Effect |
+| --- | --- | --- |
+| `draft: true` | Docusaurus, Starlight | Page is left out of production builds |
+| `unlisted: true` | Docusaurus | Page is built and reachable by link, marked noindex and left out of the sitemap |
+
+An unlisted page is still public to anyone with the URL. Don't put secrets on it.
+
+### Docs on a subpath
+
+If the docs live at `example.com/docs/`, their robots.txt lands at `/docs/robots.txt`, and crawlers only read the one at the root of the host. Name the docs sitemap in the main site's robots.txt, and submit it in Search Console under the main property.
+
+## What about llms.txt?
+
+[llms.txt](/glossary/llms-txt/) is a plain-text index of a site, meant for AI assistants. Docs are the content it suits best. Of these five tools, Fumadocs documents it as a built-in feature you add with its CLI. For the others, look for a plugin, and check what it outputs before you depend on it.
+
+## What stays content work?
+
+The config above removes duplicates and noise. It doesn't make a page answer the question someone typed. That comes from titles that match real searches, a description on every page and links between related guides.
+
+Docs are written by many people, and plenty of them don't want a Git workflow. That's the case I build GitCMS for. It edits the Markdown and MDX files in your repository, shows Search Console data beside each page and flags missing descriptions, duplicate titles and broken internal links before a change is published. Sitemaps, versions and rendering stay in your docs tool. There are setup guides for [Docusaurus](/docs/getting-started/frameworks/docusaurus/), [Starlight](/docs/getting-started/frameworks/starlight/) and [Fumadocs](/docs/getting-started/frameworks/fumadocs/).
+
+## FAQ
+
+### Which docs tool is best for SEO?
+
+Docusaurus does the most by itself: canonicals, hreflang, a sitemap and a noindex switch per version. Starlight and MkDocs with Material cover the basics with less to configure. None of them writes your titles and descriptions.
+
+### Does Starlight have built-in SEO?
+
+Partly. It builds a sitemap once `site` is set, requires a title on every page and reads a description from front matter. Check canonical and hreflang tags in your built HTML, because the docs don't describe them.
+
+### Should old documentation versions be indexed?
+
+Usually not. Keep the current version indexed and add noindex to versions you no longer maintain. Keep them reachable for people who still run old releases.
+
+### Do docs pages need meta descriptions?
+
+Yes. Without one, search engines pick a snippet from the page, often a line of navigation or the first code comment. One sentence saying what the page answers is enough.
+
+## How this was checked
+
+Behavior comes from each project's documentation, read in December 2026: Docusaurus 3.10, Starlight 0.43, MkDocs 1.6 with Material for MkDocs 9, Fumadocs 17 and the VuePress 2 release candidate. Where the documentation is silent, the table says to verify in the built HTML. Statements about noindex and `lastmod` come from Google Search Central.
