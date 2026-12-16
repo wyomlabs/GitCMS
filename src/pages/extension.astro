@@ -1,5 +1,6 @@
 ---
-import { ArrowRight, FileText, Github, MousePointerClick } from 'lucide-react'
+import { ArrowRight, FileText, MousePointerClick } from 'lucide-react'
+import { GitHubIcon } from '@/components/icons/github-icon'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -10,7 +11,7 @@ import { card } from '@/components/site/styles'
 const shortcuts = [
   { icon: MousePointerClick, title: 'Right-click to open', description: 'Open a GitHub repository or Markdown link directly in GitCMS.' },
   { icon: FileText, title: 'Keep your place', description: 'Pass the selected GitHub file or folder location to GitCMS.' },
-  { icon: Github, title: 'Jump from the address bar', description: 'Type gitcms, then a repository name or GitHub URL.' },
+  { icon: GitHubIcon, title: 'Jump from the address bar', description: 'Type gitcms, then a repository name or GitHub URL.' },
 ]
 ---
 <MarketingLayout

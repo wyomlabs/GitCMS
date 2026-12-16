@@ -3,6 +3,7 @@
 // opens any public repository in GitCMS without an account, and who it works
 // with. Copy is Site Data (`hero` in homepage.json).
 import { ArrowRight } from 'lucide-react'
+import { GitHubIcon } from '@/components/icons/github-icon'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import GrowthMock from '@/components/mock/GrowthMock.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
@@ -66,7 +67,7 @@ const worksWith = [
 
       <form data-repo class="mx-auto mt-7 flex max-w-[600px] flex-col gap-2 rounded-2xl border border-neutral-300 bg-white p-2 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.18)] focus-within:border-neutral-500 sm:flex-row">
         <label class="flex min-w-0 flex-1 items-center gap-3 pl-3 pr-2 text-left text-[16px]">
-          <img src="/logos/github.svg" alt="" class="size-6 shrink-0" />
+          <GitHubIcon className="size-6 shrink-0 text-neutral-900" />
           <input name="repo" required placeholder="Paste your GitHub repo link" aria-label="GitHub repo link" aria-describedby="repo-note" autocomplete="off" autocapitalize="none" spellcheck="false" class="h-11 min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-500" />
         </label>
         <button class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-neutral-900 px-5 text-[15px] font-medium text-white hover:bg-neutral-800">See it in GitCMS <ArrowRight className="size-4" /></button>

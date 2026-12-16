@@ -3,7 +3,7 @@
 // the one-line category and social links on the left, four link columns on the right,
 // then a directory of agent, site builder, comparison, alternatives and framework pages. The directory
 // is the site-wide internal link to those pages, so keep it complete.
-import { Github } from 'lucide-react'
+import { GitHubIcon } from '@/components/icons/github-icon'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { DiscordIcon } from '@/components/icons/discord-icon'
 import { PRODUCT_CATEGORY } from '@/lib/positioning'
@@ -42,7 +42,7 @@ const directory = [
     <a href="/" class="flex items-center gap-2"><GitCMSLogo className="size-9" /><span class="font-logo text-[32px] font-medium tracking-tight">GitCMS</span></a>
     <p class="mt-5 text-[15px] leading-relaxed text-neutral-600">{PRODUCT_CATEGORY}.</p>
     <div class="mt-6 flex items-center gap-4 text-neutral-500">
-      <a href={SITE_REPOSITORY_URL} aria-label="GitHub" class="transition-colors hover:text-neutral-900"><Github className="size-5" /></a>
+      <a href={SITE_REPOSITORY_URL} aria-label="GitHub" class="transition-colors hover:text-neutral-900"><GitHubIcon className="size-[19px]" /></a>
       <a href={DISCORD_INVITE_URL} aria-label="Discord" class="transition-colors hover:text-neutral-900"><DiscordIcon className="size-5" /></a>
       <a href={X_URL} aria-label="X" class="transition-colors hover:text-neutral-900">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-[18px]"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
