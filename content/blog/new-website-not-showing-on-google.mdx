@@ -1,0 +1,151 @@
+---
+title: "New Website Not Showing on Google? What to Check"
+description: "A new website not showing on Google is often just waiting to be crawled. How long that takes, how to check, and the seven causes that are worth fixing."
+date: "2027-01-05"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - indexing
+  - google-search-console
+  - seo
+  - launch-checklist
+cover:
+  hook: "Not on *Google* yet?"
+  hue: pink
+  scene: ranking
+---
+
+You launched a week ago. You search for your site's name and it is not there. Either Google has not reached it yet, or something on the site is telling Google to stay away.
+
+A new website not showing on Google is normal for the first days. Google's own docs say crawling can take anywhere from a few days to a few weeks. Past that, the cause is usually one of a short list: a leftover `noindex` or robots.txt block, a canonical tag pointing somewhere else, or pages that are empty until JavaScript runs.
+
+Check before you wait. The checks below take ten minutes and tell you which case you are in.
+
+## How do you check whether Google has your site?
+
+Two ways, and the second is the reliable one.
+
+**Search for `site:example.com`.** This lists pages Google has indexed from your domain. It is a rough view, and it can lag.
+
+**Use URL Inspection in Search Console.** Paste a URL into the bar at the top of [Google Search Console](/glossary/google-search-console/). It says whether that exact URL is indexed and, if not, gives a reason. If you have not set it up yet, do that first: [how to set up Google Search Console](/blog/google-search-console-setup/).
+
+## What are the common causes?
+
+| What Search Console says | What it means | Fix |
+| --- | --- | --- |
+| URL is unknown to Google | Google has not found the page | Submit a sitemap, link to the page, request indexing once |
+| Discovered - currently not indexed | Google knows the URL and has not crawled it yet | Usually wait. Add internal links |
+| Crawled - currently not indexed | Google fetched it and chose not to index it | Look at the content. Thin or duplicate pages land here |
+| Blocked by robots.txt | A `Disallow` rule covers the page | Fix robots.txt |
+| Excluded by 'noindex' tag | The page or a response header says `noindex` | Remove the tag or header |
+| Alternate page with proper canonical tag | The canonical tag points at a different URL | Fix the canonical URL |
+| Page with redirect | The URL redirects | Submit the destination URL instead |
+
+## Before you start
+
+You need access to Search Console for the site, a terminal with `curl`, and the URL of one page that should be indexed. Start with the home page.
+
+## Check 1: Is the site blocked in robots.txt?
+
+```bash
+curl -s https://example.com/robots.txt
+```
+
+If you see this, the whole site is blocked:
+
+```txt
+User-agent: *
+Disallow: /
+```
+
+It is a common leftover from staging. Replace it with a file that allows crawling. See [robots.txt for a new website](/blog/robots-txt-for-new-website/).
+
+## Check 2: Is there a noindex tag or header?
+
+Look in the HTML:
+
+```bash
+curl -s https://example.com/ | grep -i "noindex"
+```
+
+And in the response headers:
+
+```bash
+curl -sI https://example.com/ | grep -i "x-robots-tag"
+```
+
+Either one tells search engines to leave the page out. Some hosts add the header to preview URLs on purpose. It should not be on your production domain. The [noindex](/glossary/noindex/) glossary entry explains both forms.
+
+## Check 3: Does the canonical tag point at the right place?
+
+```bash
+curl -s https://example.com/ | grep -i 'rel="canonical"'
+```
+
+The `href` should be the page's own URL on your final domain. If it points at `localhost`, a preview hostname or the home page on every page, Google is being told the real page is somewhere else. This usually traces back to the site URL in your framework config.
+
+## Check 4: Is the content in the HTML?
+
+```bash
+curl -s https://example.com/ | grep -c "a phrase from your page"
+```
+
+A result of `0` means the text is not in the HTML the server sends. The page is built in the browser by JavaScript. Google can render JavaScript, but it adds a step and a delay, and many other crawlers do not render it at all.
+
+Sites built with AI app builders are often single-page apps and hit this. Check what your builder does for crawlers. Some now pre-render pages for search engines or render on the server. See the [launch checklist for AI-built websites](/blog/launch-checklist-ai-built-website/) and the glossary entry on [client-side rendering](/glossary/client-side-rendering/).
+
+## Check 5: Can Google find the page at all?
+
+A page with no links pointing at it and no sitemap entry is invisible. Make sure:
+
+- The page is in your [sitemap](/glossary/sitemap/), and the sitemap is submitted. See [how to submit a sitemap](/blog/submit-sitemap-google-bing/).
+- At least one other page on your site links to it with a normal `<a href>` link.
+
+## Check 6: Is Google indexing a different address?
+
+Search for `site:your-project.vercel.app` or your host's default domain. If your pages show up there, the preview or default hostname got indexed in place of your real domain. Redirect it to the real domain and keep previews out of search: [keep staging and preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/).
+
+## Check 7: Is there enough on the page?
+
+If Search Console says "Crawled - currently not indexed", nothing technical is wrong. Google read the page and did not find it worth keeping. On a new site that often means a page with a headline and two sentences, or many pages that say nearly the same thing.
+
+There is no setting for this. The page needs to say something a searcher would want.
+
+## How long should you wait?
+
+| Situation | What to do |
+| --- | --- |
+| Launched in the last few days, checks pass | Wait. Request indexing for the home page once |
+| Two weeks in, home page indexed, other pages not | Normal for a new site. Add internal links and keep publishing |
+| Two weeks in, nothing indexed, checks pass | Look for links from other sites. A domain with no links anywhere gets crawled slowly |
+| Any time, a check fails | Fix it, redeploy, then request indexing for that URL |
+
+Google says that requesting a recrawl several times for the same URL will not get it crawled any faster. Once is enough. The details are in Google's guide to [asking for a recrawl](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl).
+
+## What helps a new site get picked up?
+
+- A sitemap with accurate URLs and dates.
+- Links from places you already control: your social profiles, your GitHub README, a product directory listing.
+- Internal links from the home page to your most important pages.
+- Pages that answer a specific question in the first paragraph.
+
+For what to watch after this, see [the first 30 days after launch](/blog/first-30-days-after-launch/). The full pre-launch list is in the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### How long does it take for a new website to show up on Google?
+
+Google says crawling can take from a few days to a few weeks. Showing up for your own brand name usually comes first. Showing up for other searches takes longer and depends on the content.
+
+### Why does my site show for site: searches but not for normal searches?
+
+It is indexed, but it does not rank yet for the words you tried. Indexing means Google has the page. Ranking depends on how well the page answers the search compared with other pages.
+
+### Should I keep clicking Request indexing?
+
+No. One request per URL is enough. Repeating it does not speed anything up.
+
+### Does submitting a sitemap guarantee indexing?
+
+No. A sitemap helps Google find your pages. Google still decides which ones to index.
