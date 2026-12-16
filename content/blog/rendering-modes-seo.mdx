@@ -58,7 +58,7 @@ Google processes JavaScript pages in three phases: crawling, rendering and index
 2. **Rendering.** The page goes into a queue. When Google's resources allow, a headless Chromium runs the JavaScript.
 3. **Indexing.** Google indexes what the rendered page contains.
 
-For a CSR page, nothing useful exists until phase 2. Google doesn't promise how long the queue takes. A pre-rendered page skips the wait, because its content is already there in phase 1.
+For a CSR page, nothing useful exists until phase 2. Google says a page may wait there for a few seconds, or longer. A pre-rendered page skips the wait, because its content is already there in phase 1.
 
 Google's own advice is plain. Its [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) guide says server-side or pre-rendering "is still a great idea because it makes your website faster for users and crawlers, and not all bots can run JavaScript".
 
@@ -66,9 +66,9 @@ That last clause covers a lot. Social preview fetchers and many other crawlers r
 
 ### Two traps on client-rendered pages
 
-**A `noindex` you plan to remove with JavaScript.** If the initial HTML carries a `noindex` robots tag, Google skips rendering. The script that would remove the tag never runs.
+**A `noindex` you plan to remove with JavaScript.** If the initial HTML carries a `noindex` robots tag, Google may skip rendering. The script that would remove the tag then never runs.
 
-**Head tags set in the browser.** A title, description or canonical added by JavaScript only exists after rendering. Anything that reads the raw HTML sees the shell's tags, which are usually the same on every page.
+**Head tags set in the browser.** A title, description or canonical added by JavaScript only exists after rendering. Anything that reads the raw HTML sees the shell's tags, which are usually the same on every page. Google's guide also says not to use JavaScript to change a canonical to a different URL than the one in the HTML.
 
 ### What about dynamic rendering?
 
