@@ -64,7 +64,7 @@ anything you couldn't convert.
 
 ## What it does
 
-Agents can rebuild a typical small-business WordPress site in hours. The WordPress export holds the content but not the theme, so an agent that only reads the export guesses at the design and the result looks off. This prompt makes the agent study the live site in a browser, measure its styles, and keep comparing screenshots until each template matches. The parts that matter for search (URLs, redirects, metadata) are spelled out so nothing is lost.
+Agents can rebuild a typical small-business WordPress site in hours. The WordPress export holds the content but not the theme, so an agent that only reads the export guesses at the design and the result looks off. This prompt makes the agent study the live site in a browser, measure its styles, and keep comparing screenshots until each template matches. The parts that matter for search (URLs, redirects, metadata) are spelled out so nothing is lost. For the whole move in order, from export to DNS, follow the [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/).
 
 ## Before you run it
 
@@ -72,4 +72,4 @@ Give your agent a browser. Claude Code, Codex, and Cursor can all use the [Playw
 
 ## After you run it
 
-Open the before/after screenshots and click through every template on a phone and a laptop, then deploy. To give the client back the admin they had in WordPress, [set up GitCMS](/prompts/set-up-gitcms/).
+Open the before/after screenshots and click through every template on a phone and a laptop, then deploy. Before you switch DNS, [test every old URL and its redirect](/blog/site-migration-redirects-astro/). To give the client back the admin they had in WordPress, [set up GitCMS](/prompts/set-up-gitcms/).
