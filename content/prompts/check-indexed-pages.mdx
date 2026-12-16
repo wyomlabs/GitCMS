@@ -1,0 +1,56 @@
+---
+title: 'Check which pages Google has indexed'
+description: 'Have an agent compare your sitemap with what Google has indexed, list the pages that are missing and why, and suggest a fix for each one.'
+category: seo
+agents:
+  - 'ChatGPT'
+  - 'Claude'
+  - 'Claude Code'
+  - 'OpenClaw'
+  - 'Hermes'
+order: 18
+lastReviewed: '2027-01-10'
+---
+
+## The prompt
+
+```text
+On [site name], check which pages Google has indexed. Do not change any content.
+
+1. List the pages in the sitemap, grouped by collection.
+2. For [the blog collection, or: the 30 most recent entries], check whether
+   Google has each page in its index. If a page is not indexed, report the
+   reason Google gives.
+3. For each page that is indexed, note whether it got any impressions in the
+   last 28 days.
+
+Report one table: page, indexed (yes, no, unknown), Google's reason if not,
+impressions, and what you suggest. Group the pages that are not indexed by
+reason, and put the reasons that look like a mistake on the site first
+(noindex, blocked by robots.txt, canonical pointing elsewhere, 404).
+
+Say which pages you could not check and why. Do not rewrite a page that is not
+indexed. Tell me what has to change in the site's code or settings instead.
+```
+
+## How it runs
+
+Run this in an agent connected to GitCMS through MCP (see [AI agents](/agents/)), on a site that has Google Search Console connected. The agent reads the sitemap, asks Search Console about each page, and reads the page's search numbers. It only reads, so nothing needs review.
+
+The index status is Google's last crawl of the page, not a live test. A page you fixed this morning can still show the old status until Google returns.
+
+## What to do with the report
+
+Sort the pages that are not indexed into three groups:
+
+- **Mistakes on the site.** A [noindex](/glossary/noindex/) tag, a [robots.txt](/glossary/robots-txt/) block or a wrong [canonical URL](/glossary/canonical-url/). These are code or host settings. Fix them and redeploy.
+- **Not crawled yet.** Normal on a new site. Check that the page is in the [sitemap](/glossary/sitemap/) and that another page links to it.
+- **Crawled and left out.** Google read the page and chose not to index it. Look at whether the page says enough to stand on its own.
+
+[New website not showing on Google](/blog/new-website-not-showing-on-google/) covers each cause in more detail.
+
+## Tips
+
+- Keep the list short. Search Console limits how many pages can be inspected per day, so check one collection or your most recent entries, not the whole site.
+- Run it two weeks after launch and then once a month. The [first 30 days after launch](/blog/first-30-days-after-launch/) explains when each check is worth doing.
+- Indexed pages with no impressions are a content question, not an indexing one. Follow up with the prompt to [add internal links between posts](/prompts/add-internal-links/).
