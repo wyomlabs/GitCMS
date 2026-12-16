@@ -132,9 +132,9 @@ This is the part of programmatic SEO that is easy to skip. Generating pages is o
 
 ## How did it ship?
 
-As one content task. The registry, the 35 pair pages, the component that draws the table, the method page and the sitemap dates were reviewed and published together, so no page went live pointing at data that was not there yet.
+As one content task. The registry, the 35 pair pages, the component that draws the table, the method page and the sitemap change were reviewed and published together, so no page went live pointing at data that was not there yet.
 
-The same task also added alternatives guides that read from the registry, and it set `lastmod` in the sitemap from real dates.
+The same task also added alternatives guides that read from the registry, and it added `lastmod` dates to the sitemap.
 
 > **Draft note for Waishnav:** Please add what I could not see in the content: how long the fact-checking took, how much an agent drafted and how much you corrected, and anything that broke on the way.
 
@@ -169,6 +169,6 @@ An agent can draft them, and on our site agents do draft content inside tasks th
 
 Enough to answer the questions a buyer asks, and few enough to keep current. We use fifteen. More rows means more to re-check.
 
-### What happens when a product is discontinued?
+### Does this need a database?
 
-Its file is updated or removed, and the pages that depend on it are redirected or rewritten in the same change.
+No. The registry is plain files in the repository, one per product. The site reads them at build time, and editing a fact is an ordinary content change with a diff.
