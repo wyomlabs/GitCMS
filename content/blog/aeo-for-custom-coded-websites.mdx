@@ -1,0 +1,135 @@
+---
+title: "AEO for Custom-Coded Websites: A Practical Guide"
+description: "AEO for custom-coded websites: how answer engines find and quote your pages, and six jobs to do on an Astro, Next.js or AI-built site. No citation promises."
+date: "2026-12-21"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - seo
+  - ai-search
+  - custom-coded-websites
+cover:
+  hook: "*AEO* for coded sites"
+  hue: violet
+  scene: cite
+---
+
+AEO for a custom-coded website comes down to six jobs: let the right crawlers in, serve your content in the HTML, answer real questions in passages that can be quoted alone, describe yourself the same way everywhere, publish machine-readable facts that match the page, and measure the little you can measure. None of it needs a plugin, and most of it is work your repository already makes easy.
+
+[AEO (answer engine optimization)](/glossary/aeo/) is the practice of making pages easy for ChatGPT, Perplexity, Claude and Google's AI results to find, read and quote. This guide is for sites that live in a repository: Astro, Next.js, Hugo, or something a coding agent built for you last month. Each section links to a longer guide when you need the steps.
+
+One thing first. Nobody can promise you a citation, and I won't. What you can do is remove every reason an answer engine has to skip you.
+
+## How do answer engines use your site?
+
+An [answer engine](/glossary/answer-engine/) does not read your website. It runs searches, pulls back a handful of pages, lifts the passages that answer the question, and writes a reply from them. Three consequences follow.
+
+- **It searches first.** Most engines lean on a search index: Google's own for AI Overviews and AI Mode, Bing's or their own crawl for others. A page that isn't indexed can't be retrieved.
+- **It asks more than one question.** The model splits a request into several narrower searches and merges the results. Google calls this [query fan-out](/glossary/query-fan-out/). It is why your Search Console fills up with long, oddly specific questions.
+- **It quotes passages, not pages.** The unit that wins is a paragraph, a table row or a list that answers one question without needing the rest of the page.
+
+Google says the same in its own words: there are [no extra requirements for its AI features](https://developers.google.com/search/docs/appearance/ai-features) beyond being indexed and eligible for a snippet, and no special file or markup to add. That is good news. AEO is mostly SEO done carefully, plus writing that survives being quoted out of context.
+
+## Are custom-coded sites better or worse at AEO?
+
+Both. A coded site starts ahead on output and behind on upkeep.
+
+| | Where coded sites win | Where they lose |
+| --- | --- | --- |
+| HTML | Static or server-rendered pages are complete on the first request | A client-rendered React app can be an empty shell to most AI crawlers |
+| Structure | Headings, tables and lists come straight from Markdown | Nothing stops a page shipping without a title or description |
+| Plumbing | You control `robots.txt`, sitemaps, JSON-LD and `llms.txt` exactly | Nobody installed a plugin, so each of those exists only if someone wrote it |
+| Updates | Content is files, so an agent or a script can fix 200 pages at once | Without an editor, small fixes wait for a developer |
+
+The pattern I see most on AI-built sites: the build looks finished, the Lighthouse score is green, and the page source contains a single empty `div`. Start there.
+
+## The six jobs
+
+### 1. Let the right crawlers in
+
+AI companies run separate crawlers for training, for their search index, and for fetching a page when a user asks. They have different names, and blocking the wrong one removes you from answers without protecting anything. Decide per crawler, on purpose.
+
+The usual choice for a marketing site is to allow the search and user-triggered crawlers and decide separately about the training ones. The full table, with copy-paste files, is in [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+
+### 2. Serve the content in the HTML
+
+Run this against your most important page:
+
+```bash
+curl -s https://example.com/pricing/ | grep -c "a phrase from the page"
+```
+
+If it prints `0`, the words only appear after JavaScript runs. Google renders JavaScript. A [Vercel study of AI crawler traffic](https://vercel.com/blog/the-rise-of-the-ai-crawler) found that the crawlers from OpenAI, Anthropic and Perplexity did not. A page they can't read can't be quoted.
+
+Astro, Hugo and Eleventy output static HTML by default. Next.js does when you use server components or static generation. Many AI site builders produce a client-rendered app unless you ask for something else. The test and the fixes are in [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+
+### 3. Answer real questions in quotable passages
+
+You don't have to guess the questions. Search Console already lists them: filter your queries to seven words or more and you'll see what people, and the models searching for them, typed. On gitcms.dev one of those was "what is the best cms with aeo features?", shown 1,122 times in three months with zero clicks.
+
+Then write for the passage:
+
+- Put the question in a heading, in the words people use.
+- Answer it in the first one or two sentences under that heading.
+- Make the answer stand alone. Name the thing instead of saying "it".
+- Use a table for comparisons and a numbered list for steps.
+
+Finding the questions is covered in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/). The writing patterns, with before and after examples, are in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+
+### 4. Say the same thing about yourself everywhere
+
+Answer engines build their picture of you from many pages. If the homepage calls you a "platform", the docs say "tool" and the footer says "the leading solution", the model has three descriptions to choose from and may write a fourth.
+
+Write one sentence that says what you are and who you're for. Store it once, in a data file, and render it on the homepage, the about page, the footer, your structured data and `llms.txt`. On a coded site this is an import, not a discipline. I wrote up how we do it on this site in [One definition everywhere](/blog/one-definition-everywhere/).
+
+### 5. Publish machine-readable facts that match the page
+
+Two files are worth an hour each.
+
+**JSON-LD** states who published the page, what it is about and when it changed, in a format no model has to interpret. Generate it from the same frontmatter the page renders, so the two can't disagree. See [JSON-LD for answer engines](/blog/json-ld-for-answer-engines/).
+
+**llms.txt** is a Markdown index of your best pages for AI tools. Be realistic about it: Google says its Search doesn't use it, and support elsewhere is uneven. It is cheap to generate at build time and useful to agents that read docs, so I treat it as a nice extra, not a strategy. See [Add llms.txt to an Astro, Next.js or Hugo site](/blog/add-llms-txt-to-astro-nextjs-hugo/).
+
+### 6. Measure what you can
+
+There is no complete report of who quoted you. There are four partial ones: Google's Generative AI performance report in Search Console, Bing's AI Performance report, referrals in your analytics, and AI crawler hits in your server logs.
+
+For scale, on gitcms.dev Google's AI results sent 87 clicks from 7,135 impressions in the 28 days to December 13, 2026. That is a click on roughly one impression in 80. Being shown in an AI answer and getting a visit are different outcomes, and you should plan for the first without counting on the second. [How to measure AI search visibility](/blog/measure-ai-search-visibility/) covers each source and what it leaves out.
+
+## What order should you do this in?
+
+Do the jobs that can make you invisible before the jobs that make you quotable.
+
+1. **Access and rendering (jobs 1 and 2).** A blocked or empty page makes everything else pointless. This takes an afternoon.
+2. **Index status.** Check your key pages in Google Search Console and Bing Webmaster Tools. Fix what isn't indexed.
+3. **Answers (job 3).** Take the ten question searches with the most impressions and give each a direct answer on the page that already shows for it.
+4. **Definition and structured data (jobs 4 and 5).** One sentence, one data file, JSON-LD from frontmatter.
+5. **Measurement (job 6).** Set a baseline now so you can tell later whether anything moved.
+
+If you'd like this as a pass-or-fail list with the commands, use the [AEO audit for coded websites](/blog/aeo-audit-for-coded-websites/).
+
+## Where a CMS fits
+
+A CMS doesn't do AEO for you. Its job is to make step 3 a weekly habit instead of a project: show the searches beside the page, let a person or an agent draft the answer, and have someone review it before it goes live.
+
+That's the part I build. [GitCMS shows Search Console and Bing data beside each entry](/docs/features/seo/) and marks question searches, and connected agents work from the same data. It does not track which AI assistants cite you. If you're choosing a CMS with this in mind, I compared the options in [Best CMS with AEO features](/blog/best-cms-with-aeo-features/).
+
+## FAQ
+
+### Is AEO different from SEO?
+
+Mostly no. Answer engines find pages through search indexes, so a page has to rank to be retrieved. AEO adds two things: writing passages that make sense when quoted alone, and keeping your own description consistent. The comparison is in [AEO vs SEO vs GEO](/blog/aeo-vs-seo-vs-geo/).
+
+### Do I need llms.txt for AEO?
+
+No. Google states that its Search does not use it, and no major answer engine has said it is required. It costs little to generate from your content at build time, so add it after the jobs above, not before.
+
+### Does AEO work on a site built with an AI website builder?
+
+Yes, if the pages are complete in the HTML. Check with `curl` or View Source. If your content only appears after JavaScript runs, switch on static generation or server rendering first. Nothing else in this guide helps until that is fixed.
+
+### How long does AEO take to show results?
+
+It depends on when each engine next crawls and indexes the page, and nobody outside those companies can give you a number. Record your baseline in Search Console and Bing first, then compare the same 28-day window after the change.
