@@ -17,17 +17,34 @@ const {
 } = Astro.props
 // "grow" wears the marker wherever a page's title uses it.
 const titleParts = title.split(/\b(grow)\b/)
+
+// Four months of made-up daily clicks that move the way search traffic does:
+// busy weekdays, quiet weekends, a slump, two spikes, and a climb out of it.
+// The noise is a fixed sequence, so every build draws the same line.
+const DAYS = 119
+const trend = [[0, 16], [20, 25], [34, 34], [46, 22], [58, 19], [74, 37], [88, 50], [98, 46], [118, 80]] as const
+const spikes = new Map([[29, 15], [30, 9], [81, 20], [82, 12], [83, 5]])
+const points = Array.from({ length: DAYS }, (_, day) => {
+  const next = Math.max(1, trend.findIndex(([at]) => at >= day))
+  const [fromDay, from] = trend[next - 1]!
+  const [toDay, to] = trend[next]!
+  const level = from + ((to - from) * (day - fromDay)) / (toDay - fromDay)
+  const weekend = day % 7 >= 5 ? 0.76 : 1
+  const noise = 1 + (((day * 73 + 29) % 31) / 31 - 0.5) * 0.2
+  const value = level * weekend * noise + (spikes.get(day) ?? 0)
+  return `${((day / (DAYS - 1)) * 1200).toFixed(1)},${(300 - value * 3.3).toFixed(1)}`
+}).join(' ')
 ---
 <section class="border-t border-neutral-200 p-3 sm:p-4">
   <div class="relative isolate overflow-hidden rounded-2xl bg-neutral-950 px-6 py-24 text-center text-white">
-    <!-- A quiet rising line under the text. Decoration, not data. -->
+    <!-- A quiet traffic line under the text. Decoration, not data. -->
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[26%] w-full sm:h-[48%]">
       <defs>
         <linearGradient id="cta-growth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCF986" stop-opacity="0.16" /><stop offset="1" stop-color="#DCF986" stop-opacity="0" /></linearGradient>
         <linearGradient id="cta-growth-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCF986" stop-opacity="0.05" /><stop offset="1" stop-color="#DCF986" stop-opacity="0.5" /></linearGradient>
       </defs>
-      <path d="M0 272 C 90 262, 130 274, 210 256 S 330 246, 400 250 S 520 214, 600 218 S 730 186, 800 176 S 910 150, 970 118 S 1110 60, 1200 22 L1200 300 L0 300 Z" fill="url(#cta-growth)" />
-      <path d="M0 272 C 90 262, 130 274, 210 256 S 330 246, 400 250 S 520 214, 600 218 S 730 186, 800 176 S 910 150, 970 118 S 1110 60, 1200 22" fill="none" stroke="url(#cta-growth-line)" stroke-width="2" vector-effect="non-scaling-stroke" />
+      <polygon points={`0,300 ${points} 1200,300`} fill="url(#cta-growth)" />
+      <polyline points={points} fill="none" stroke="url(#cta-growth-line)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
     </svg>
     <h2 class:list={['mx-auto max-w-2xl text-[36px] leading-tight sm:text-[48px]', heading]}>{titleParts.map((part) => part === 'grow' ? <Marker>grow</Marker> : part)}</h2>
     <p class="mx-auto mt-4 max-w-lg text-neutral-400">{description}</p>
