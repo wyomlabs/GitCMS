@@ -2,7 +2,8 @@
 // The app's SEO page, Growth part (apps/web `seo/growth.tsx`): whether search
 // is growing, clicks and impressions with every publish marked on them, what to
 // do next, and what became of each change. Words and colors follow the app's.
-// The chart draws in, the publishes land on it, and the cursor opens one.
+// The chart draws in, the publishes land on it, and the cursor opens two: one
+// that lost clicks, then one that gained them.
 import { ArrowDown, ArrowUp, Check, ChevronDown, Copy, Equal, Lightbulb } from 'lucide-react'
 import AppShell from './AppShell.astro'
 import Cursor from './Cursor.astro'
@@ -10,20 +11,19 @@ import Cursor from './Cursor.astro'
 // Search Console's own two colors, as in the app.
 const CLICKS = '#4285f4'
 const IMPRESSIONS = '#5e35b1'
-const clicks = [86, 92, 84, 97, 104, 99, 112, 131, 126, 148, 162, 171, 189]
+const clicks = [86, 92, 84, 97, 91, 88, 104, 139, 138, 156, 166, 171, 189]
 const impressions = [2900, 3050, 2880, 3200, 3150, 3420, 3380, 3700, 3820, 3760, 4100, 4260, 4480]
 const toPoints = (values: ReadonlyArray<number>, top: number) => values.map((value, index) => `${((index / (values.length - 1)) * 100).toFixed(2)},${(100 - (value / top) * 100).toFixed(2)}`).join(' ')
 const clickLine = toPoints(clicks, 200)
 const impressionLine = toPoints(impressions, 5000)
 
-// Where each publish sits on the chart, and the step it lands on.
+// Where each publish sits on the chart, and the step it lands on. An opened
+// one says what came of it: the cursor reaches it a step before `open`.
 const publishes = [
-  { at: 25, step: 2, count: 1 },
-  { at: 50, step: 3, count: 1 },
-  { at: 75, step: 4, count: 1 },
+  { at: 25, step: 2, open: 6, until: 7, date: 'Oct 6', title: '#52 Shorten the gutter cleaning page', icon: ArrowDown, tone: 'text-red-700', label: 'Lost clicks', words: 'Clicks went from 19 to 12 in the 28 days after.' },
+  { at: 50, step: 3, open: 8, date: 'Oct 28', title: '#57 Add 2026 prices to the cost guide', icon: ArrowUp, tone: 'text-emerald-700', label: 'Gained clicks', words: 'Clicks went from 21 to 48 in the 28 days after.' },
+  { at: 75, step: 4 },
 ]
-const OPEN = 6
-const openAt = 50
 
 const figures = [
   { label: 'Clicks', dot: CLICKS, value: '1,601', change: '+38%', note: '1,118 without brand' },
@@ -34,11 +34,11 @@ const figures = [
 const changes = [
   { page: 'Metal roof cost guide', task: '#57 Add 2026 prices', date: 'Oct 28', icon: ArrowUp, tone: 'text-emerald-700', label: 'Gained clicks', numbers: '21 → 48' },
   { page: 'Emergency roof repair', task: '#61 Answer the search in the intro', date: 'Oct 14', icon: Equal, tone: 'text-neutral-500', label: 'No clear change', numbers: '31 → 33' },
-  { page: 'Gutter cleaning', task: '#52 Shorter page', date: 'Oct 2', icon: ArrowDown, tone: 'text-red-700', label: 'Lost clicks', numbers: '19 → 12' },
+  { page: 'Gutter cleaning', task: '#52 Shorter page', date: 'Oct 6', icon: ArrowDown, tone: 'text-red-700', label: 'Lost clicks', numbers: '19 → 12' },
 ]
 const panel = 'rounded-xl border border-black/[0.08] bg-white'
 ---
-<div data-seq="7" data-final="7" data-ms="450" data-hold="0:300 1:1300 5:900 6:3400 7:1600" class="gm relative h-full text-left text-[12px] text-neutral-800">
+<div data-seq="9" data-final="9" data-ms="450" data-hold="0:300 1:1300 5:900 6:2800 7:900 8:3400 9:1600" class="gm relative h-full text-left text-[12px] text-neutral-800">
   <AppShell active="SEO" crumbs={['SEO', 'Growth']}>
     <div class="flex h-full flex-col gap-3 overflow-hidden px-4 pt-3">
       <section class:list={[panel, 'relative p-4']}>
@@ -75,16 +75,18 @@ const panel = 'rounded-xl border border-black/[0.08] bg-white'
           {publishes.map((publish) => (
             <div class="absolute inset-y-0 w-0" style={`left: ${publish.at}%`} data-at={publish.step}>
               <span class="absolute inset-y-0 border-l border-dashed border-neutral-400/70"></span>
-              <span class="absolute -bottom-[22px] -left-[9px] grid size-[18px] place-items-center rounded-full border border-black/10 bg-neutral-900 text-[10px] font-semibold text-white" data-cursor-at={publish.at === openAt ? OPEN - 1 : undefined}>{publish.count > 1 ? publish.count : <Check className="size-2.5" />}</span>
+              <span class="absolute -bottom-[22px] -left-[9px] grid size-[18px] place-items-center rounded-full border border-black/10 bg-neutral-900 text-[10px] font-semibold text-white" data-cursor-at={publish.open ? publish.open - 1 : undefined}><Check className="size-2.5" /></span>
             </div>
           ))}
           <!-- What a marker says: the publishes of that day, and what came of them. -->
-          <div class="absolute bottom-2 z-10 w-[270px] rounded-lg border border-black/10 bg-white p-3 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.25)]" style={`left: calc(${openAt}% + 12px)`} data-at={OPEN}>
-            <p class="text-[11px] text-neutral-500">Published Oct 28</p>
-            <p class="mt-1 font-semibold text-neutral-900">#57 Add 2026 prices to the cost guide</p>
-            <p class="mt-1.5 flex items-center gap-1 font-medium text-emerald-700"><ArrowUp className="size-3" /> Gained clicks</p>
-            <p class="text-[11px] leading-snug text-neutral-600">Clicks went from 21 to 48 in the 28 days after.</p>
-          </div>
+          {publishes.map((publish) => publish.open && (
+            <div class="absolute bottom-2 z-10 w-[270px] rounded-lg border border-black/10 bg-white p-3 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.25)]" style={`left: calc(${publish.at}% + 12px)`} data-at={publish.open} data-until={publish.until}>
+              <p class="text-[11px] text-neutral-500">Published {publish.date}</p>
+              <p class="mt-1 font-semibold text-neutral-900">{publish.title}</p>
+              <p class:list={['mt-1.5 flex items-center gap-1 font-medium', publish.tone]}><publish.icon className="size-3" /> {publish.label}</p>
+              <p class="text-[11px] leading-snug text-neutral-600">{publish.words}</p>
+            </div>
+          ))}
         </div>
         <div class="mt-7 flex justify-between text-[11px] text-neutral-500"><span>Sep 14</span><span>Dec 13</span></div>
       </section>
