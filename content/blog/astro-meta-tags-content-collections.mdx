@@ -55,7 +55,7 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     ogImage: z.string().startsWith('/').optional(),
-    canonical: z.string().url().optional(),
+    canonical: z.string().startsWith('https://').optional(),
     noindex: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
