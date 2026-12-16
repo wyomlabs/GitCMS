@@ -1,0 +1,229 @@
+---
+title: "Hugo SEO Checklist: Sitemap, Canonicals and Templates"
+description: "A Hugo SEO checklist with the config and template code: baseURL, canonical tags, meta descriptions, the built-in sitemap, robots.txt, Git lastmod and redirects."
+date: "2026-12-31"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - hugo
+  - seo
+  - technical-seo
+  - sitemap
+  - static-site-generator
+cover:
+  hook: "*Hugo* SEO checklist"
+  logos:
+    - src: /ssg-logos/hugo.svg
+  hue: pink
+  scene: files
+---
+
+Hugo does more SEO work by itself than most static site generators. It writes a sitemap on every build with no configuration, and it ships embedded partials for Open Graph, Twitter cards and schema.org markup. What it leaves out is easy to miss. There's no canonical tag, no meta description and no robots.txt until you add them.
+
+This **Hugo SEO checklist** is the setup I'd do on a new site, in order, with the config and template code for each step. Nearly all of it lives in `hugo.toml` and one head partial.
+
+It covers `baseURL`, the head partial, required descriptions, the sitemap, robots.txt, real `lastmod` dates, taxonomy pages, redirects, hreflang and what to check in `public/`.
+
+## What does Hugo handle for SEO, and what's left to you?
+
+| Part | In Hugo | Your work |
+| --- | --- | --- |
+| HTML rendering | Always static | Nothing |
+| Sitemap | Built in, written on every build | Set `baseURL`, exclude pages that shouldn't be listed |
+| robots.txt | Built in, off by default | Turn it on and add a Sitemap line |
+| Canonical tag | Nothing built in | One line with `.Permalink` |
+| Title and description | Nothing built in | Two lines in the head partial |
+| Social and schema tags | Embedded partials | Call them from the head partial |
+| lastmod | From front matter or Git | Turn on Git info, or set `lastmod` by hand |
+
+The same table for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `baseURL`
+
+```toml
+# hugo.toml
+baseURL = 'https://example.com/'
+title = 'Example'
+```
+
+`baseURL` is the deployed address. Hugo builds `.Permalink` from it, and the sitemap and canonical tag both use `.Permalink`. A wrong or empty value puts the wrong domain in every one of them.
+
+Hugo's default URLs end in a slash: `content/posts/hello.md` becomes `/posts/hello/`. Keep that default unless you have a reason to change it, and make sure the host redirects the form without the slash. [Trailing slashes and SEO](/blog/trailing-slash-seo/) covers the host side.
+
+## 2. Build one head partial
+
+Put every head tag in one partial and call it from the base template. Current Hugo versions look for partials in `layouts/_partials/`. Older projects use `layouts/partials/`.
+
+```html
+<!-- layouts/_partials/head.html -->
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{ partial "opengraph.html" . }}
+{{ partial "twitter_cards.html" . }}
+{{ partial "schema.html" . }}
+```
+
+The first three lines are the ones Hugo doesn't write for you: the [title tag](/glossary/title-tag/), the [meta description](/glossary/meta-description/) and the [canonical URL](/glossary/canonical-url/).
+
+The last three are Hugo's embedded partials. They fill Open Graph, Twitter card and schema.org tags from the page's front matter. If your theme still calls them with the older `_internal/` template form, switch to the partial form above. The Hugo docs no longer document the old one.
+
+## 3. Make the description required
+
+Hugo has no content schema, so a post with no description builds without complaint and ships an empty tag. You can make the build fail instead.
+
+```html
+{{ if and .IsPage (not .Description) }}
+  {{ errorf "Missing description: %s" .Path }}
+{{ end }}
+```
+
+`errorf` logs an error and fails the build. Put the check in the head partial. Then add the field to your archetype, so `hugo new` creates it every time:
+
+```yaml
+# archetypes/default.md
+---
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
+description: ""
+date: {{ .Date }}
+draft: true
+---
+```
+
+List pages and the home page have no front matter of their own unless you add an `_index.md`. Add one for each section that should rank, with a title and description.
+
+## 4. Check the built-in sitemap
+
+Hugo writes `sitemap.xml` to the site root on every build. There's nothing to install. The defaults already leave out `changefreq` and `priority`, which is right: Google says it ignores both.
+
+To keep a page out, set this in its front matter:
+
+```yaml
+sitemap:
+  disable: true
+```
+
+A [sitemap](/glossary/sitemap/) should list only pages you want indexed. If a page has `noindex`, give it `sitemap.disable` too.
+
+On a multilingual site Hugo writes one sitemap per language and an index that points at them. Submit the index. To change the XML itself, add your own template at `layouts/sitemap.xml`. The [Hugo sitemap template docs](https://gohugo.io/templates/sitemap/) describe both.
+
+## 5. Turn on robots.txt and add the Sitemap line
+
+Hugo only writes robots.txt when you ask.
+
+```toml
+# hugo.toml
+enableRobotsTXT = true
+```
+
+The built-in file contains one line, `User-agent: *`. It has no Sitemap line, so add your own template:
+
+```text
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+```
+
+Save it as `layouts/robots.txt`. A plain file at `static/robots.txt` also works, but then the domain is typed by hand.
+
+[robots.txt](/glossary/robots-txt/) controls crawling. It doesn't remove a page from search results. For that you need [noindex](/glossary/noindex/).
+
+## 6. Keep drafts and previews out of the index
+
+Hugo leaves drafts, future-dated pages and expired pages out of a normal build. You only get them with flags such as `--buildDrafts`. Check that your deploy command doesn't carry one over from local development.
+
+Preview deployments need their own guard. They're public URLs with real content. Build them with a different environment, for example `HUGO_ENVIRONMENT=preview`, and add this to the head partial:
+
+```html
+{{ if not hugo.IsProduction }}
+<meta name="robots" content="noindex">
+{{ end }}
+```
+
+## 7. Make lastmod true
+
+Hugo fills `.Lastmod` from a list of sources, in order. The default order starts with Git, then the `lastmod` field in front matter, then the page date. Git only counts once you turn it on:
+
+```toml
+# hugo.toml
+enableGitInfo = true
+```
+
+With that set, the sitemap's `lastmod` is the date of the last commit that touched the file. That's accurate for real edits and wrong for bulk changes such as a formatting pass. If you'd rather set the date by hand when it matters, put front matter first:
+
+```toml
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date']
+```
+
+Git dates need the commit history at build time. After the first deploy, open the live sitemap and confirm the dates differ from page to page. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) explains why Google only trusts the field when it's accurate.
+
+## 8. Decide what to do with taxonomy pages
+
+Hugo creates a page for every tag and category. A tag used once produces a page with one link on it. Either write intros for the terms that matter, or turn the pages off:
+
+```toml
+# hugo.toml
+disableKinds = ['taxonomy', 'term']
+```
+
+## 9. Handle redirects at the host
+
+Hugo's `aliases` front matter creates a small page at the old URL. That page has a meta refresh and a canonical tag pointing at the new URL. It works, but it isn't a 301. For a page that moved for good, add a real redirect in the host's config and keep `aliases` as the fallback.
+
+## 10. Add hreflang on multilingual sites
+
+```html
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+```
+
+`.AllTranslations` includes the current page, which matters: each version has to list itself as well as the others. Older templates use `.Language.LanguageCode`, which is deprecated in favor of `.Language.Locale`. The [hreflang](/glossary/hreflang/) entry has the rules.
+
+## 11. Check the build output
+
+```bash
+hugo build
+```
+
+Then open `public/` and check five things:
+
+1. `public/sitemap.xml` uses the production domain in every URL.
+2. `public/robots.txt` exists and has a `Sitemap:` line with a full URL.
+3. The home page, a post and a section page each have one `<title>`, one description and one canonical.
+4. No draft, tag page or `noindex` page is in the sitemap.
+5. `lastmod` values differ between pages.
+
+## What stays content work?
+
+Everything above is config and templates, and you do it once. After that, results come from the content: a title rewritten because the page gets impressions and no clicks, a new post linked from three old ones, a guide refreshed when it slips.
+
+On a Hugo site each of those is a Markdown edit and a commit, which is fine for a developer and a wall for a marketer. I build GitCMS for that gap. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. It works on the content only. Templates, speed and the sitemap stay in your Hugo project.
+
+If that's your situation, see [GitCMS for Hugo](/git-based-cms-for-hugo/) or the [Hugo setup guide](/docs/getting-started/frameworks/hugo/).
+
+## FAQ
+
+### Is Hugo good for SEO?
+
+Yes, as a starting point. Every page is static HTML and the sitemap is automatic. Canonical tags, descriptions and robots.txt are still yours to add.
+
+### Does Hugo generate a sitemap automatically?
+
+Yes. Hugo writes `sitemap.xml` on every build with no configuration. It only needs a correct `baseURL`.
+
+### Does Hugo need an SEO theme or plugin?
+
+No. Hugo has no plugin system, and the head partial in step 2 is six lines. Check what your theme already outputs before you add tags, so nothing appears twice.
+
+### How do I add a meta description in Hugo?
+
+Add `description` to the page's front matter and print `.Description` in a meta tag in the head partial. Step 3 shows how to fail the build when it's missing.
+
+## How this was checked
+
+Config keys and template code follow the Hugo documentation for version 0.172, read in December 2026. The statement that Google ignores `priority` and `changefreq` comes from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
