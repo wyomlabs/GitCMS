@@ -1,0 +1,145 @@
+---
+title: "robots.txt for a New Website: A Safe Starting File"
+description: "A robots.txt for a new website needs three lines: allow crawling and name the sitemap. What to leave out, what it cannot do, and how to check it after deploy."
+date: "2027-01-07"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - robots-txt
+  - seo
+  - launch-checklist
+  - crawling
+cover:
+  hook: "A safe *robots.txt*"
+  hue: teal
+  scene: files
+---
+
+A robots.txt file can keep an entire site out of search with one line, and it is often written once during development and never looked at again. For a launch, simple is safe.
+
+The robots.txt for a new website should allow all crawling and name your sitemap. That is three lines. Add rules only for paths you have a clear reason to keep crawlers out of, and never use it to hide a page from search results, because that is not what it does.
+
+Here is the file, followed by what each line means and the mistakes to check for before you go live.
+
+## What should robots.txt contain on a new site?
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+| Line | Meaning |
+| --- | --- |
+| `User-agent: *` | The rules below apply to every crawler |
+| `Allow: /` | Everything may be crawled |
+| `Sitemap:` | The full URL of your sitemap, on your final domain |
+
+If your site has an API, a search results page or an admin area, add a `Disallow` for each:
+
+```txt
+User-agent: *
+Disallow: /api/
+Disallow: /search
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+That is as far as most small sites need to go.
+
+## Before you start
+
+You need to know your final domain and your sitemap URL. If you have not checked the sitemap yet, see [how to submit a sitemap to Google and Bing](/blog/submit-sitemap-google-bing/).
+
+## Step 1: Put the file at the root
+
+The file has to be reachable at exactly `/robots.txt` on each hostname. A file at `/static/robots.txt` is ignored. Rules also apply per hostname, so `blog.example.com` needs its own file.
+
+| Framework | Where it goes |
+| --- | --- |
+| Astro | `public/robots.txt`, or an endpoint at `src/pages/robots.txt.ts` if you want to build it from config |
+| Next.js (App Router) | `app/robots.ts`, which generates the file, or a static `public/robots.txt` |
+| Plain HTML or other static sites | `robots.txt` in the folder that gets deployed |
+
+Generating the file from config has one advantage: the sitemap URL can come from the same site URL setting as everything else, so it cannot drift.
+
+## Step 2: Check it after deploy
+
+```bash
+curl -i https://example.com/robots.txt
+```
+
+Check three things in the output:
+
+1. The status is `200`.
+2. The content type is `text/plain`. If it is `text/html`, your app is serving a page at that path, which single-page apps with a catch-all route often do.
+3. The body is the file you wrote, with your production domain in the `Sitemap:` line.
+
+Search Console also shows the robots.txt it last fetched for your site, in its settings. Use that to confirm Google sees the same file.
+
+## What robots.txt does not do
+
+This is the part that causes real problems.
+
+**It does not keep a page out of search results.** robots.txt controls crawling, not indexing. Google's [robots.txt introduction](https://developers.google.com/search/docs/crawling-indexing/robots/intro) says a disallowed URL can still appear in results if other pages link to it, shown without a description. To keep a page out of results, let it be crawled and give it a [noindex](/glossary/noindex/) tag.
+
+**It does not protect anything.** The file is public, and well-behaved crawlers follow it by choice. Listing `/admin-secret/` in it tells everyone where to look. Protect private pages with a login.
+
+**It does not remove pages that are already indexed.** Blocking a URL that is in the index stops Google from re-crawling it, so Google never sees that it changed or got a `noindex` tag.
+
+## The mistakes that block a new site
+
+| Mistake | What happens | Fix |
+| --- | --- | --- |
+| `Disallow: /` left from staging | Nothing on the site is crawled | Replace with `Allow: /` |
+| Blocking `/assets/` or `/_next/` | Google cannot load your CSS and JavaScript, so it cannot render pages properly | Remove the rule |
+| Sitemap line with a preview hostname | Crawlers are sent to the wrong site | Build the URL from your production site URL |
+| A relative sitemap path | The line is ignored | Use the full `https://` URL |
+| An HTML page at `/robots.txt` | Crawlers treat the file as invalid | Add a real file, or exclude the path from your catch-all route |
+
+The first one is the most common launch failure there is. Many templates and AI-generated projects ship a blocking robots.txt for development, on the assumption that someone will change it later.
+
+## Should staging have a different robots.txt?
+
+It is tempting to give staging a `Disallow: /` file. Two things go wrong with that. The staging file gets deployed to production by accident. And a disallowed URL can still be indexed from links.
+
+A `noindex` header or access protection on the staging host is the better tool. See [keep staging and preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/).
+
+## What about rules for specific crawlers?
+
+You can address a crawler by name with its own `User-agent` group. Each crawler follows the most specific group that matches it and ignores the rest, so a named group needs its full set of rules:
+
+```txt
+User-agent: *
+Allow: /
+
+User-agent: ExampleBot
+Disallow: /
+```
+
+Which AI crawlers to allow is its own decision, and one to make on purpose, not by copying a list. For launch day, the three-line file is the safe default.
+
+## Where this fits
+
+robots.txt is one row in the [website launch checklist](/blog/website-launch-checklist/). The glossary entry on [robots.txt](/glossary/robots-txt/) has the short definition, and [new website not showing on Google](/blog/new-website-not-showing-on-google/) covers what to check when a page is not indexed.
+
+## Frequently asked questions
+
+### Does a website need a robots.txt file?
+
+No. Without one, crawlers assume everything is allowed. It is still worth having, because it is where crawlers look for your sitemap.
+
+### What happens if robots.txt returns an error?
+
+A missing file (404) is treated as "no restrictions". A server error is different: Google may treat the whole site as off limits until the file can be fetched again.
+
+### Is `Allow: /` required?
+
+No. An empty `Disallow:` or no rules at all mean the same thing. `Allow: /` makes the intent obvious to the next person who reads the file.
+
+### How quickly does Google notice a robots.txt change?
+
+Google generally caches the file for up to 24 hours, so a fix can take a day to be picked up.
