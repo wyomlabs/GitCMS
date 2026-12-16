@@ -1,0 +1,169 @@
+---
+title: "OG Image Size and Tags: A Guide for Coded Sites"
+description: "The OG image size that works everywhere is 1200x630. Which Open Graph tags to add, where they go in the head, and how to set them in Astro and Next.js."
+date: "2027-01-06"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - og-images
+  - open-graph
+  - link-previews
+  - launch-checklist
+cover:
+  hook: "*OG image* size and tags"
+  hue: pink
+  scene: og
+---
+
+You paste your new site's link into a chat and get a bare URL. No title, no image. The page is fine. It is missing the tags that tell other apps how to show it.
+
+The OG image size to use is 1200 by 630 pixels, saved as a PNG or JPG and kept to a few hundred kilobytes. Add it to each page with an `og:image` meta tag that holds an absolute URL, next to `og:title`, `og:description` and `og:url`. That one image and those four tags cover Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage and X.
+
+On a website builder this is a settings screen. On a custom-coded site it is a few lines in your layout, and nothing adds them unless you do.
+
+## What size should an OG image be?
+
+| Property | Use | Why |
+| --- | --- | --- |
+| Dimensions | 1200 x 630 px | The 1.91:1 shape that large link previews use |
+| Format | PNG or JPG | Supported everywhere. SVG is not accepted by the major platforms |
+| File size | A few hundred KB | Some apps skip large images, and previews load faster |
+| Safe area | Keep text away from the edges | Some apps crop to a square or round the corners |
+| URL | Absolute, over HTTPS | Crawlers do not resolve relative paths |
+
+If you only make one image, make this one. A site-wide default at this size is enough to launch with. Per-page images can come later.
+
+## Which Open Graph tags do you need?
+
+[Open Graph](/glossary/open-graph/) is a small set of meta tags in the page's `<head>`. The [protocol](https://ogp.me/) lists four as required: title, type, image and URL. In practice you want six, plus one line for X:
+
+```html
+<meta property="og:title" content="Pricing | Example" />
+<meta property="og:description" content="Plans for teams of every size." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://example.com/pricing/" />
+<meta property="og:image" content="https://example.com/og/pricing.png" />
+<meta property="og:image:alt" content="Example pricing: three plans side by side" />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+| Tag | What it does |
+| --- | --- |
+| `og:title` | The headline in the preview. It can differ from the `<title>` tag |
+| `og:description` | One or two lines under the headline |
+| `og:type` | `website` for most pages, `article` for posts |
+| `og:url` | The page's canonical address |
+| `og:image` | The preview image, as a full URL |
+| `og:image:alt` | A text description of the image |
+| `twitter:card` | Tells X to use the large image layout |
+
+X reads its own `twitter:` tags first and falls back to the Open Graph ones for the title, description and image. So the single `twitter:card` line is usually all you add for it.
+
+You can also add `og:image:width` and `og:image:height`. They let a platform lay out the preview before it has downloaded the image, which helps the first time a link is shared.
+
+## Before you start
+
+You need:
+
+- A 1200 x 630 image in your site's public folder, for example `public/og/default.png`.
+- Your site's final URL set in the framework config, so absolute URLs can be built.
+- A page layout or head component that every page uses.
+
+## Step 1: Add the tags to your layout
+
+Put the tags in the shared layout so every page gets them, with values passed in per page and a fallback to the default image.
+
+In Astro, build the absolute image URL from `Astro.site`:
+
+```astro
+---
+const { title, description, image = "/og/default.png" } = Astro.props;
+const ogImage = new URL(image, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+In Next.js with the App Router, set `metadataBase` once and give each page its image:
+
+```ts
+// app/layout.tsx
+export const metadata = {
+  metadataBase: new URL("https://example.com"),
+  openGraph: {
+    type: "website",
+    images: ["/og/default.png"],
+  },
+  twitter: { card: "summary_large_image" },
+};
+```
+
+Without `metadataBase`, relative image paths have nothing to resolve against, and the build warns you.
+
+## Step 2: Check the HTML that the server sends
+
+Preview crawlers read the raw HTML. Most do not run JavaScript. Check what they see:
+
+```bash
+curl -s https://example.com/pricing/ | grep -E 'og:|twitter:'
+```
+
+You should see every tag, with a full `https://` URL in `og:image`. If the command prints nothing, the tags are added in the browser after the page loads, and no preview crawler will find them. That is the usual cause on single-page apps.
+
+Then check the image itself:
+
+```bash
+curl -sI https://example.com/og/pricing.png | grep -iE "^HTTP|content-type|content-length"
+```
+
+It should return `200`, an image content type and a size well under a megabyte.
+
+## Step 3: Test a real preview
+
+Paste the URL into the apps your audience uses. For Facebook and LinkedIn, their own inspection tools show what was read and let you refresh a stale preview. [Link preview not showing or not updating](/blog/link-preview-not-showing/) covers each tool and the caching behind it.
+
+## Should every page have its own image?
+
+| Page type | Image |
+| --- | --- |
+| Home, pricing, product pages | Hand-made, one each |
+| Blog posts | Generated from the post's title at build time |
+| Docs, legal, utility pages | The site default |
+
+Making an image by hand for every post does not last past the third post. Generate them from the content your site already has. We do this on our own blog and wrote it up in [generate OG images at build time](/blog/generate-og-images-at-build-time/).
+
+If you need one quickly, the [OG image generator](/tools/og-image-generator/) makes a 1200 x 630 PNG in the browser, and the [image compressor](/tools/image-compressor/) can shrink one that is too heavy.
+
+## Common mistakes
+
+- **A relative `og:image` path.** `/og/default.png` works in a browser and fails in a crawler. Use the full URL.
+- **A preview hostname in the URL.** The image tag still points at a `vercel.app` or `pages.dev` address after launch. Fix the site URL in your config.
+- **One title everywhere.** Every page shares the home page's `og:title`. Pass the page's own title into the layout.
+- **A huge image.** A 4 MB screenshot. Resize and compress it.
+- **Text at the edge.** Cropped off where the preview is square.
+
+Link previews are one row in the [website launch checklist](/blog/website-launch-checklist/). The page's [meta description](/glossary/meta-description/) is a separate tag for search results, and the two can share the same text.
+
+## Frequently asked questions
+
+### What is the best OG image size?
+
+1200 by 630 pixels. It matches the wide preview that most platforms show and stays sharp on high-density screens.
+
+### Do I need separate images for X and LinkedIn?
+
+No. Both read `og:image`. Add `twitter:card` with the value `summary_large_image` so X uses the wide layout.
+
+### Can an OG image be an SVG or WebP?
+
+Avoid SVG, because the major platforms do not accept it. WebP support varies between apps. PNG and JPG work everywhere.
+
+### Does the OG image affect search rankings?
+
+Not directly. It affects how a shared link looks, which affects whether people click it.
