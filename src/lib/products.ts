@@ -49,20 +49,14 @@ export function toMatrixProduct(product: Product): MatrixProduct {
   return { id: product.id, name: product.data.name, logo: product.data.logo, checked: product.data.checked, sources: product.data.sources.map((source) => source.url), facts }
 }
 
-/** An audience page's columns: GitCMS at that audience's plan, then what they'd use instead. */
+/** An audience page's columns: GitCMS, then what they'd use instead. */
 export async function useCaseProducts(useCase: UseCase): Promise<[MatrixProduct, ...Array<MatrixProduct>]> {
-  const plan = PLANS.find((item) => item.key === useCase.plan)
-  if (!plan) throw new Error(`No ${useCase.plan} plan for ${useCase.slug}.`)
-  const oneSite = PLANS.find((item) => item.key === useCase.comparison.oneSitePlan)
-  const gitcms = toMatrixProduct(await getGitCMSProduct())
-  const note = plan.includedSites ? `${plan.name} plan: ${plan.includedSites} sites included, $${plan.extraSitePrice} for each one after` : `${plan.name} plan; your site’s hosting is separate`
-  const price = oneSite ? { value: oneSite.priceLabel, note: `${oneSite.name} plan. ${plan.name} at ${plan.priceLabel} covers ${plan.includedSites} sites` } : { value: plan.priceLabel, note }
   const others = await Promise.all(useCase.comparison.others.map(async ({ product: id }) => {
     const product = await findProduct(id)
     if (!product) throw new Error(`use-cases: no product named ${id} in content/products/.`)
     return toMatrixProduct(product)
   }))
-  return [{ ...gitcms, facts: { ...gitcms.facts, price } }, ...others]
+  return [toMatrixProduct(await getGitCMSProduct()), ...others]
 }
 
 const FACT_TEXT: Record<string, string> = { yes: 'Yes', no: 'No', partial: 'Partial', unknown: 'Not documented' }

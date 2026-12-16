@@ -22,7 +22,8 @@ type Point = { title: string; body: string }
 /**
  * What this audience would use instead. Columns and answers come from the
  * checked product entries (`content/products/`); `rows` picks the facts that
- * decide it for them and says each in their words.
+ * decide it for them and says each in their words. Prices are left to the cost
+ * section further down the page.
  */
 export type UseCaseComparison = {
   title: string
@@ -30,8 +31,6 @@ export type UseCaseComparison = {
   rows: ReadonlyArray<{ fact: FactKey; label: string }>
   /** Product ids, each with when it's the better pick. Each has a `/compare/gitcms-vs-<id>/` page. */
   others: ReadonlyArray<{ product: string; when: string }>
-  /** The plan for a single site, when the page's own `plan` is the one for many. */
-  oneSitePlan?: PlanKey
   /** When this audience needs no CMS at all. */
   noCms: string
 }
@@ -139,7 +138,6 @@ export const useCases: ReadonlyArray<UseCase> = [
         { fact: 'searchData', label: 'Search data to bring to the client' },
         { fact: 'mcp', label: 'Your agents can edit content' },
         { fact: 'storage', label: 'Where the client’s content lives' },
-        { fact: 'price', label: 'Price' },
       ],
       others: [
         { product: 'wordpress', when: 'The client needs a shop, memberships or a plugin you can’t replace.' },
@@ -214,14 +212,12 @@ export const useCases: ReadonlyArray<UseCase> = [
         { fact: 'dataFiles', label: 'Menus, hours and settings as forms over your files' },
         { fact: 'scheduling', label: 'Posts go out on a set day' },
         { fact: 'storage', label: 'Where the content lives' },
-        { fact: 'price', label: 'Price' },
       ],
       others: [
         { product: 'wordpress', when: 'The client already knows it, or needs a plugin you can’t replace.' },
         { product: 'squarespace', when: 'A template will do, and the client wants the site, hosting and shop on one bill.' },
         { product: 'decap-cms', when: 'The budget is zero, and you’re happy to host and update the admin page yourself.' },
       ],
-      oneSitePlan: 'team',
       noCms: 'The site changes once a year, and you don’t mind making the edit.',
     },
     promptCategory: 'handoff',
@@ -281,7 +277,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     ],
     comparison: {
       title: 'The other ways to get marketing out of the queue',
-      description: 'A headless CMS or a move back to a builder also gives marketing an editor. Here’s how each handles the work, and what it costs.',
+      description: 'A headless CMS or a move back to a builder also gives marketing an editor. Here’s how each one handles the work.',
       rows: [
         { fact: 'storage', label: 'Where your content lives' },
         { fact: 'review', label: 'Approval before publish' },
@@ -289,7 +285,6 @@ export const useCases: ReadonlyArray<UseCase> = [
         { fact: 'scheduling', label: 'Publish at the announced time' },
         { fact: 'searchData', label: 'Search data beside each page' },
         { fact: 'mcp', label: 'Agents can draft content' },
-        { fact: 'price', label: 'Price' },
       ],
       others: [
         { product: 'contentful', when: 'The same content feeds several apps and regions, and there’s budget for a platform.' },
@@ -364,7 +359,6 @@ export const useCases: ReadonlyArray<UseCase> = [
         { fact: 'scheduling', label: 'Write three, publish one a week' },
         { fact: 'review', label: 'Check a draft before it’s live' },
         { fact: 'mdx', label: 'Works with your MDX components' },
-        { fact: 'price', label: 'Price' },
       ],
       others: [
         { product: 'ghost', when: 'You want a newsletter or paid memberships in the same place as the blog.' },
