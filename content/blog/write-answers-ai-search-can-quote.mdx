@@ -1,0 +1,120 @@
+---
+title: "How to Write Answers AI Search Can Quote"
+description: "Write passages an answer engine can lift and cite: answer in the first 40 words, use question headings, keep each section self-contained. With before and after."
+date: "2026-12-25"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - writing
+  - seo
+  - content
+cover:
+  hook: "Write the *quotable* answer"
+  hue: pink
+  scene: edit
+---
+
+To write an answer AI search can quote, put the answer in the first 40 words under a heading that states the question, and make that passage complete when read alone. Name the subject instead of saying "it", give the specific fact, and save the background for the next paragraph. An answer engine works with passages, so each passage has to carry its own meaning.
+
+None of this is a trick for machines. Google says the same practices that work for Search apply to its AI features. It's what a busy reader wants too: the answer first.
+
+## What makes a passage quotable?
+
+| Pattern | Why it helps | Example |
+| --- | --- | --- |
+| Question as the heading | The passage is labeled with what it answers | "Can a neighbor sign for the delivery?" |
+| Answer in the first sentence | Nothing has to be skipped to reach the point | "No. Someone at the delivery address has to sign." |
+| Subject named in the answer | The sentence still makes sense when lifted out | "Acme delivers on weekdays", not "We do on weekdays" |
+| One question per section | The passage isn't diluted by a second topic | Split "pricing and refunds" into two sections |
+| Specific facts | A number, date or name can be checked and repeated | "within 30 days", not "soon" |
+| Tables for comparisons | Rows and columns keep each value tied to its label | Plans in columns, features in rows |
+
+## Why does the answer have to come first?
+
+Because an answer engine reads in pieces. It breaks a question into several searches, a step Google calls [query fan-out](/glossary/query-fan-out/), then pulls short passages from the pages it finds and writes a reply from them. A passage that opens with two sentences of scene-setting gives it less to work with than one that opens with the answer.
+
+It's also how people read a page they reached from a search. They asked something. The first lines tell them whether this page answers it.
+
+## Before and after
+
+Here's a typical opening on a pricing help page.
+
+**Before**
+
+> **Our approach to refunds**
+>
+> At Acme we believe in treating customers fairly, and over the years we've refined our policies based on feedback. We understand that plans change. That's why we've designed a process that's as simple as possible. It works like this: reach out to our team and we'll take a look.
+
+**After**
+
+> **Can I get a refund on an Acme annual plan?**
+>
+> Yes. Acme refunds annual plans in full within 30 days of purchase. After 30 days, Acme refunds the unused months. Email billing@example.com from the address on the account, and the refund reaches the original payment method in 5 to 10 business days.
+
+What changed:
+
+- The heading is the question a customer would type.
+- The first word is the answer.
+- "Acme" and "annual plan" are named, so the passage works without the rest of the page.
+- "As simple as possible" became the three facts a person needs: the window, the method and the timing.
+- The sentences about beliefs are gone. They answered nothing.
+
+## How long should the answer be?
+
+Aim for 40 to 60 words for the direct answer, then go into detail below it. That's long enough to be complete and short enough to quote whole.
+
+The section can be as long as the topic needs. The rule is about the opening, not the total. Follow the answer with the steps, the exceptions and the example.
+
+## How do I make a section stand alone?
+
+Read the first paragraph under each heading as if it were the only thing on the page. Then fix what breaks:
+
+- **Pronouns with no owner.** "It supports this" means nothing alone. Write "Astro supports content collections".
+- **References to elsewhere.** "As mentioned above" and "see the previous section" point at text the reader may not have.
+- **Undefined terms.** Define a term in a clause the first time each section uses it, or link it to a glossary entry.
+- **Answers that depend on the heading.** "Yes, in most cases" is weak alone. "Yes, most Astro sites can add a CMS without a rebuild" is complete.
+
+## Which questions should I answer?
+
+The ones your site already shows up for. In Search Console, filter for long, question-shaped searches and look at which pages they land on. Those are real questions from real people, and your site is already in the running for them. The steps are in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/).
+
+One from our own data: gitcms.dev shows up for "what cms lets me update content using claude or chatgpt". That is a full question, typed as a sentence. A page that answers it needs a heading that asks it and a first paragraph that answers it, not a feature list the reader has to interpret.
+
+## What should I stop doing?
+
+- **Warm-up intros.** "In today's fast-moving world" delays the answer and says nothing.
+- **Clever headings.** "The elephant in the room" doesn't tell anyone what the section answers. "Does Astro need a database?" does.
+- **Hedging every sentence.** If the answer is "it depends", say what it depends on and give the answer for each case.
+- **Hiding answers in images or tabs.** Text in a screenshot isn't text. Content that loads only after a click may not be in the HTML at all. See [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+- **Writing an answer you can't back.** A confident wrong answer that gets repeated is worse than no answer.
+
+## Can an agent do this for me?
+
+The mechanical part, yes. Rewriting openings so they answer the title's question is a good job for a coding agent or an assistant connected to your CMS, as long as a person reviews the result. Two prompts you can copy:
+
+- [Add direct-answer intros for answer engines](/prompts/add-direct-answer-intros/) rewrites the opening of existing guides.
+- [Answer the questions your site already shows for](/prompts/answer-search-questions/) starts from your search data and adds the missing answers.
+
+Check the facts yourself. An agent can restructure a paragraph. It can't know your refund window unless the page already says it.
+
+Writing quotable answers is one of six jobs in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### What is a direct answer?
+
+A direct answer is a short passage, usually the first 40 to 60 words of a section, that fully answers one question without needing the surrounding text.
+
+### Do question headings help SEO?
+
+They help readers and search engines see what a section answers. They aren't a ranking trick. Use them where the section answers a question, and plain labels where it doesn't.
+
+### Should every page have a FAQ section?
+
+No. Add one when there are real questions the page hasn't answered yet, three to five at most. A FAQ that repeats the page adds nothing.
+
+### Does writing for AI search hurt writing for people?
+
+No. Answer first, be specific and keep sections self-contained: that is good writing for both.
