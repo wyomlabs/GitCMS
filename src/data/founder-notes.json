@@ -1,22 +1,10 @@
 {
   "home": [
     {
-      "text": "at **wyom labs**, my studio, we do two things: we build our own products, like gitcms and devspace, and we ship websites and AI automation for small businesses. for years, the expensive part of a website was **the build**. that’s why everyone reached for wordpress, webflow and drag-and-drop builders. you traded speed, ownership and performance for one thing: an editor your client could actually use."
+      "text": "gitcms started as my own tool for publishing blogs, docs and changelogs from a repo. with **claude code, codex and cursor**, building a site stopped being the hard part. running it and growing it didn’t."
     },
     {
-      "text": "then the build stopped being the hard part. with **claude code, codex and cursor**, a custom site that used to take a week ships in a day. it’s faster than any builder we’ve used, it hosts for free, and it keeps getting better because an agent can keep working on it."
-    },
-    {
-      "text": "honestly? i think **wordpress is turning into legacy tech**, and drag-and-drop builders are a workaround whose reason to exist is gone. nobody needs to drag boxes around when describing the page gets you real code. but those tools did one thing we forgot about: **they gave the client an admin**."
-    },
-    {
-      "text": "that’s **day two**. the week after launch, the email arrives: “can you change our opening hours?” marketing wants to publish a case study. an agent rewrote twenty pages and someone needs to check them. the fastest site you ever shipped quietly turns you into its content operator."
-    },
-    {
-      "text": "gitcms started as my own tool for publishing blogs, docs and changelogs from a repo. it turned out to be the missing piece for this new way of building: **the admin for websites that stay code**. clients and marketers edit visually. agents draft through the same review flow. git stays the source of truth."
-    },
-    {
-      "text": "we run it on our own products, and every marketing site wyom labs ships is handed over with gitcms. that’s the bar: if it isn’t good enough to give our own clients, it doesn’t ship. and if something breaks, you’re emailing the people who wrote the code."
+      "text": "we run it on our own products, and on every marketing site we ship. if something breaks, you’re emailing **the people who wrote the code**."
     }
   ],
   "agencies": [

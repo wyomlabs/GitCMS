@@ -74,6 +74,15 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
     <DemoWindow demo={useCase.workflowDemo} class="mt-5" />
   </Section>
 
+  {useCase.showcase && (
+    <Section id={useCase.showcase.demo}>
+      <SectionHeading eyebrow={useCase.showcase.eyebrow} title={useCase.showcase.title} description={useCase.showcase.body}>
+        <a href={useCase.showcase.href} class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See how it works <ArrowRight className="size-4" /></a>
+      </SectionHeading>
+      <DemoWindow demo={useCase.showcase.demo} class="mt-16" />
+    </Section>
+  )}
+
   <Section>
     <SectionHeading eyebrow="What you get" icon={Sparkles} title={useCase.featuresTitle} />
     <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

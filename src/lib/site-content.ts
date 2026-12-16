@@ -9,6 +9,8 @@ import { PLANS } from '@/lib/pricing-plans'
 export const CATEGORY = EYEBROW_CATEGORY
 
 export const HERO_COPY = homepageData.hero
+/** The homepage's other hero (`home-hero.ts`). */
+export const BUILT_HERO_COPY = homepageData.heroBuilt
 
 export const SUBHEAD: string = homepageData.hero.subhead
 

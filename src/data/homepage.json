@@ -7,6 +7,10 @@
     "subhead": "SEO and AEO for sites built in code. Google shows what to fix, your AI agent drafts it, and you see what every publish did to your clicks.",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
+  "heroBuilt": {
+    "headline": "Your AI agent built the site. Now run and *grow* it.",
+    "subhead": "GitCMS is the CMS for custom-coded and AI-built sites. Your team and your agents edit, review and publish in one place, and everything stays in your repo."
+  },
   "proofPoints": [
     {
       "label": "No migration"
@@ -59,7 +63,7 @@
       "answer": "No. GitCMS reads the Markdown, MDX, JSON and YAML already in your repository. Connect the repo, pick the folders, and your existing pages show up as collections."
     },
     {
-      "question": "Does my client need a GitHub account?",
+      "question": "Does my team need GitHub accounts?",
       "answer": "No. Invite them by email. They see pages, drafts and a Publish button, never branches or commits."
     },
     {
@@ -68,7 +72,7 @@
     },
     {
       "question": "What can AI agents do through GitCMS?",
-      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, nothing goes live until a person approves it."
+      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, a draft waits until you approve it or tell the agent it may publish."
     },
     {
       "question": "How is this different from WordPress?",

@@ -1,0 +1,36 @@
+---
+// For visitors who already use another CMS: the tools people most often come
+// from, each with its comparison with GitCMS and its guide to all the options.
+// Names and logos come from the product entries the comparison pages use.
+import { getCollection } from 'astro:content'
+import { ArrowRight } from 'lucide-react'
+import LogoTile from '@/components/comparison/LogoTile.astro'
+import { card } from '@/components/site/styles'
+import { getComparisons } from '@/lib/content'
+import { slugFromEntryId } from '@/lib/products'
+
+const FEATURED = ['wordpress', 'webflow', 'framer', 'contentful', 'sanity', 'payload', 'decap-cms', 'tinacms']
+const products = new Map((await getCollection('products')).map((product) => [slugFromEntryId(product.id), product.data]))
+const tools = FEATURED.map((slug) => {
+  const product = products.get(slug)
+  if (!product) throw new Error(`No product entry for ${slug}`)
+  return { slug, name: product.name, logo: product.logo }
+})
+const comparisons = (await getComparisons()).length
+const link = 'text-neutral-500 underline-offset-4 hover:text-neutral-900 hover:underline'
+---
+<ul class="grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
+  {tools.map((tool) => (
+    <li class:list={['flex items-center gap-4 p-4', card]}>
+      <LogoTile name={tool.name} logo={tool.logo} />
+      <div class="min-w-0">
+        <p class="text-[16px] font-semibold tracking-tight">{tool.name}</p>
+        <p class="mt-0.5 flex gap-3 text-[14px]"><a href={`/compare/gitcms-vs-${tool.slug}/`} class={link} aria-label={`GitCMS vs ${tool.name}`}>Compare</a><a href={`/alternatives/${tool.slug}/`} class={link} aria-label={`${tool.name} alternatives`}>Alternatives</a></p>
+      </div>
+    </li>
+  ))}
+</ul>
+<p class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px] font-medium">
+  <a href="/compare/" class="inline-flex items-center gap-1.5">All {comparisons} comparisons <ArrowRight className="size-4" /></a>
+  <a href="/prompts/" class="inline-flex items-center gap-1.5">Migrate with a prompt <ArrowRight className="size-4" /></a>
+</p>

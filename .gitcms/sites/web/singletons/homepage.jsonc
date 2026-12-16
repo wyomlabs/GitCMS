@@ -56,6 +56,29 @@
       ]
     },
     {
+      "name": "heroBuilt",
+      "type": "object",
+      "label": "Hero (custom-coded version)",
+      "description": "The homepage's other hero: its headline and subheading. A developer picks which hero shows.",
+      "fields": [
+        {
+          "name": "headline",
+          "type": "text",
+          "label": "Headline",
+          "description": "Wrap one word in *stars* to draw a marker under it.",
+          "required": true,
+          "maxLength": 80
+        },
+        {
+          "name": "subhead",
+          "type": "text",
+          "label": "Subheading",
+          "required": true,
+          "maxLength": 280
+        }
+      ]
+    },
+    {
       "name": "proofPoints",
       "type": "list",
       "label": "Proof points",

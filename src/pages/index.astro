@@ -1,8 +1,8 @@
 ---
-// Homepage — "Day Two". Live app UI in the hero, then agent setup, the Day
-// Two story, change requests, integrations, proof, and what running a site
-// really costs.
-import { ArrowRight, CalendarDays, Check, GitBranch, Inbox, MessageSquareText, Plug, Quote, Rocket, Search, Terminal } from 'lucide-react'
+// The homepage, for startups and solo builders whose site is code: what Google
+// says to fix, setup, the editor, the calendar, proof, who it's for, switching,
+// and pricing. `src/lib/home-hero.ts` picks which of the two heroes it opens with.
+import { ArrowRight, CalendarDays, Inbox, PenLine, Quote, Repeat, Rocket, Search } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
@@ -12,16 +12,15 @@ import { card } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
-import GrowthHero from '@/components/sections/GrowthHero.astro'
+import HomeHero from '@/components/sections/HomeHero.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import SearchLoop from '@/components/sections/SearchLoop.astro'
+import SwitchGrid from '@/components/sections/SwitchGrid.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import ScaleFrame from '@/components/mock/ScaleFrame.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
-import ChangeRequestMock from '@/components/mock/ChangeRequestMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
-import RealCost from '@/components/sections/RealCost.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
 import AudienceCards from '@/components/sections/AudienceCards.astro'
@@ -30,23 +29,11 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
-import { DAY_TWO_REQUESTS, FAQS } from '@/lib/site-content'
-
-const integrations = [
-  { group: 'Frameworks', items: [['Astro', '/ssg-logos/astro.svg'], ['Next.js', '/ssg-logos/nextjs.svg'], ['Nuxt', '/ssg-logos/nuxtjs.svg'], ['SvelteKit', '/ssg-logos/svelte.svg'], ['Hugo', '/ssg-logos/hugo.svg'], ['Eleventy', '/ssg-logos/eleventy.svg']] },
-  { group: 'Hosting and data', items: [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg'], ['Search Console', '/logos/search-console.svg'], ['Bing Webmaster', '/logos/bing.svg'], ['AWS S3', '/logos/amazon-s3.svg']] },
-  { group: 'Agents', items: [['ChatGPT', '/ai-logos/openai-bw.svg'], ['Claude', '/ai-logos/claude-orange.svg'], ['Duet', '/ai-logos/claude-duet.svg'], ['Dots', '/ai-logos/chatgpt-dots.svg'], ['Grok', '/ai-logos/grok-bot.svg'], ['OpenClaw', '/ai-logos/openclaw.svg'], ['Hermes', '/ai-logos/hermes.svg'], ['Muse', '/ai-logos/muse.svg']] },
-] as const
+import { HOME_HERO } from '@/lib/home-hero'
+import { FAQS } from '@/lib/site-content'
 
 // Hosts whose preview deployments GitCMS finds, circling it in the preview card.
 const previewHosts = [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']] as const
-
-const tones: Record<string, string> = {
-  amber: 'bg-amber-500',
-  sky: 'bg-sky-500',
-  emerald: 'bg-emerald-500',
-  orange: 'bg-white border border-neutral-200',
-}
 
 // The FAQ markup matches the questions on the page. The offers are the plans
 // in the pricing table.
@@ -76,7 +63,7 @@ const structuredData = {
 }
 ---
 <MarketingLayout structuredData={structuredData}>
-  <GrowthHero />
+  <HomeHero variant={HOME_HERO} />
 
   <!-- Companies -->
   <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
@@ -105,7 +92,7 @@ const structuredData = {
 
   <!-- How it works -->
   <Section>
-    <SectionHeading eyebrow="How it works" icon={Rocket} title="From repository to client-ready in minutes" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
+    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up with one prompt" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
     <!-- 50/50 so it lines up with cards 02 and 03 below: with 32px padding and
          the same 20px gap as the cards, the terminal starts at card 03's edge. -->
     <div class:list={['mt-16 grid gap-10 p-6 text-left sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-x-5', card]}>
@@ -124,9 +111,9 @@ const structuredData = {
       <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">02</span>
         <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Invite people and agents</h3>
-        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Clients and teammates by email. Agents over MCP, with the same rules.</p>
+        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Teammates by email. Agents over MCP, with the same rules.</p>
         <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor · Client'], ['S', 'bg-sky-500', 'sam@brightside.studio', 'Publisher']].map(([initial, color, email, role]) => (
+          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor'], ['S', 'bg-sky-500', 'sam@acmeroofing.com', 'Publisher']].map(([initial, color, email, role]) => (
             <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
               <span class:list={['grid size-5 place-items-center rounded-full text-[9px] font-semibold text-white', color]}>{initial}</span>{email}<span class="ml-auto text-neutral-400">{role}</span>
             </div>
@@ -167,145 +154,43 @@ const structuredData = {
     </div>
   </Section>
 
-  <!-- Day One → Day Two -->
-  <Section>
-    <SectionHeading eyebrow="After launch" icon={Terminal} title="Agents build the site. Someone still has to run it, and grow it." description="Launch takes an afternoon. Then come the edits, the reviews, and the pages search is asking for. None of them should need your codebase, or you." />
-    <!-- One left-to-right row at a fixed design size; ScaleFrame shrinks it
-         whole on narrow screens, like the hero, instead of restacking it. -->
-    <ScaleFrame width={960} height={224} class="mx-auto mt-16">
-      <div class="grid h-[224px] w-[960px] grid-cols-[230px_auto_1fr_72px_200px] items-center gap-6 text-left">
-        <div class="rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[12px] text-neutral-300">
-          <div class="flex items-center gap-1.5 text-neutral-500"><Terminal className="size-3.5" /> Day one</div>
-          <div class="mt-3"><span class="text-[#DCF986]">❯</span> claude "build our new roofing site"</div>
-          <div class="mt-1 text-neutral-500">Astro · 14 pages · deployed</div>
-          <div class="mt-3 flex items-center gap-1.5 text-emerald-400"><Check className="size-3.5" /> Live at acme-roofing.com</div>
-        </div>
-        <div class="text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">Day<br />two</div>
-        <div class="grid gap-3">
-          {DAY_TWO_REQUESTS.map((request) => (
-            <div class="flex min-w-0 items-center gap-3 rounded-xl border border-neutral-200 bg-white px-3 py-2.5">
-              <span class:list={['grid size-7 place-items-center rounded-full text-[11px] font-semibold text-white', tones[request.tone]]}>
-                {request.avatar === 'agent' ? <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /> : request.avatar}
-              </span>
-              <span class="shrink-0 text-sm font-medium">{request.who}</span>
-              <span class="truncate text-sm text-neutral-500">{request.ask}</span>
-            </div>
-          ))}
-        </div>
-        <svg viewBox="0 0 72 180" class="h-44 w-[72px] text-neutral-400" aria-hidden="true">
-          {[22, 67, 113, 158].map((y) => <path d={`M0 ${y} C 34 ${y}, 30 90, 62 90`} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="rd-flow" />)}
-          <path d="M60 84 L70 90 L60 96" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <div class:list={['p-4', card]}>
-          <div class="flex items-center gap-2"><GitCMSLogo className="size-6" /><span class="font-logo text-lg font-medium">GitCMS</span></div>
-          <div class="mt-3 space-y-1.5 text-[13px]">
-            {[['Draft', 'bg-sky-500'], ['Review', 'bg-violet-500'], ['Published', 'bg-emerald-500']].map(([label, dot]) => (
-              <div class="flex items-center gap-2 rounded-md border border-neutral-200 px-2.5 py-1.5"><span class:list={['size-1.5 rounded-full', dot]}></span>{label}</div>
-            ))}
-          </div>
-          <div class="mt-3 text-[12px] text-neutral-500">Every publish is a commit to your repo.</div>
-        </div>
-      </div>
-    </ScaleFrame>
-  </Section>
-
-  <!-- Product tour -->
+  <!-- The editor -->
   <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={GitBranch} title="One loop, every week" description="Search data shows what to write. People and agents draft it. Someone reviews it. It publishes on the day you planned." />
-    <div class="mt-16 text-left"><ProductTour /></div>
+    <SectionHeading eyebrow="Visual editor" icon={PenLine} title="Your files, in an editor anyone can use" description="Pages, posts and data files open as text and fields. Your team edits, reviews and publishes without opening the repo.">
+      <a href="/features/visual-editor/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See the visual editor <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
   </Section>
 
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
-    <SectionHeading eyebrow="Content calendar" badge="New" icon={CalendarDays} title="Never miss a publish day" description="Give ideas and drafts a date on the calendar. Schedule a reviewed change to go live at a time you choose, and see what’s due on each site’s Home.">
+    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Never miss a publish day" description="Plan ideas and drafts on a calendar, then schedule each change to go live when you choose.">
       <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
       <CalendarMock />
     </AppWindow>
-    <div class="mt-5 grid gap-5 text-left md:grid-cols-3">
-      {[
-        { title: 'A calendar for the work', body: 'Ideas, drafts and reviews carry a planned date. Drag a task from Unplanned onto a day, in a month or a week view.' },
-        { title: 'Publish at a time you choose', body: 'A task in review goes live on the date, time and time zone you pick. On sites that require approval, it publishes only if it was approved first.' },
-        { title: 'A Home that shows what’s due', body: 'Each site opens on the next seven days, and on what needs you: a paused schedule, a publish that didn’t go through, an approval still missing.' },
-      ].map((item, index) => (
-        <div class:list={['p-7', card]}>
-          <span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">0{index + 1}</span>
-          <h3 class="mt-4 text-[20px] font-semibold tracking-tight">{item.title}</h3>
-          <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">{item.body}</p>
-        </div>
-      ))}
-    </div>
-    <p class="mt-6 text-center text-[14px] text-neutral-400">Scheduling works on sites that review before publishing. Agents can plan a date; a person schedules the publish.</p>
   </Section>
 
-  <!-- Change requests -->
-  <Section id="change-requests">
-    <SectionHeading eyebrow="Change requests" badge="New" icon={MessageSquareText} title="Feedback pinned to the page, not buried in email" description="Clients click the thing they want changed. Each pin becomes a change request your coding agent can pick up with one copied prompt. When the fix deploys, GitCMS finds the preview and checks every pin against it." />
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/change-requests/61" height={440} fill class="mt-16">
-      <ChangeRequestMock />
-    </AppWindow>
-    <!-- Chapters of the demo above: each lights up while the demo plays its
-         part and jumps there when picked. Steps match ChangeRequestMock. -->
-    <!-- Chapters, styled like the product tour's steps: numbered, a thin progress line, no card. -->
-    <div data-chapters class="mt-10 grid gap-6 sm:grid-cols-3">
-      {[
-        { title: 'Select element', body: 'Feedback lands on the exact heading, image or button.', from: 0, to: 6 },
-        { title: 'Copy prompt', body: 'Hand open feedback to Claude Code, Codex or Cursor.', from: 7, to: 9 },
-        { title: 'Verify on the preview', body: 'Pins show as changed, still matching, or gone.', from: 10, to: 12 },
-      ].map(({ title, body, from, to }, index) => (
-        <button type="button" data-chapter-from={from} data-chapter-to={to} aria-pressed="false" class="group -m-2 rounded-xl p-2 text-left transition-colors hover:bg-neutral-900/[0.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
-          <span class="block h-0.5 overflow-hidden rounded-full bg-neutral-200 transition-colors group-hover:bg-neutral-300">
-            <span data-chapter-bar class="block h-full w-0 bg-neutral-900"></span>
-          </span>
-          <span class="mt-3 flex items-baseline gap-2 text-[15px] font-medium text-neutral-400 transition-colors group-hover:text-neutral-700 group-aria-pressed:text-neutral-900">
-            <span class="font-mono text-[11px]">0{index + 1}</span>{title}
-          </span>
-          <span class="mt-1 block text-[14px] leading-snug text-neutral-400 transition-colors group-hover:text-neutral-500 group-aria-pressed:text-neutral-600">{body}</span>
-        </button>
-      ))}
-    </div>
-  </Section>
-
-  <!-- Integrations -->
-  <Section>
-    <SectionHeading eyebrow="Integrations" icon={Plug} title="Your stack. Your agents. Your search data." description="GitCMS works with the framework and host you already use. Connect Google Search Console or Bing Webmaster Tools, and the agents you already rely on, like Claude Duet, ChatGPT Dots or OpenClaw, become content agents: they see what ranks, draft the fix, and wait for a person to approve it." />
-    <div class="mt-16 grid gap-5 lg:grid-cols-3">
-      {integrations.map((group) => (
-        <div class:list={['p-7', card]}>
-          <div class="text-[15px] font-medium text-neutral-900">{group.group}</div>
-          <div class:list={['mt-4 grid gap-2', group.items.length > 6 ? 'grid-cols-4' : 'grid-cols-3']}>
-            {group.items.map(([name, logo]) => (
-              <div class="flex flex-col items-center gap-2 rounded-xl border border-neutral-200 py-3.5 text-[11px] text-neutral-500">
-                <img src={logo} alt="" class="size-6" />{name}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </Section>
-
-  <!-- Testimonials -->
+  <!-- Proof: customers, then the founder in a few lines -->
   <!-- Full-bleed so the testimonial strip runs edge to edge. -->
   <Section class="!px-0">
-    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Agencies, writers and startups who moved their sites to code, and run them with GitCMS." />
+    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Startups, writers and agencies who run their sites with GitCMS." />
     <div class="mt-16"><Testimonials /></div>
-  </Section>
-
-  <!-- Founder's note -->
-  <Section id="founder-story">
-    <FounderNote note="home" />
+    <div id="founder-story" class="mt-16 px-6"><FounderNote note="home" /></div>
   </Section>
 
   <!-- The three audiences, one per plan -->
   <Section id="who">
-    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for one person, one team, or every client you run." />
+    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for a team, one person, or every client you run." />
     <div class="mt-16"><AudienceCards /></div>
   </Section>
 
-  <!-- Cost comparator -->
-  <RealCost />
+  <!-- Switching from another CMS -->
+  <Section id="switch">
+    <SectionHeading eyebrow="Switching" icon={Repeat} title="Already using something else?" description="See what you’d gain, what you’d give up, and when to stay put. Every comparison is checked against each product’s own docs and pricing." />
+    <div class="mt-16"><SwitchGrid /></div>
+  </Section>
 
   <!-- Pricing -->
   <Section id="pricing">
@@ -321,47 +206,8 @@ const structuredData = {
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={FAQS} /></div>
   </Section>
 
-  <CtaBand />
+  <CtaBand title="Run and grow your site from one place" />
 </MarketingLayout>
-<script>
-  // Chapter cards under the change requests demo follow its steps.
-  for (const chapters of document.querySelectorAll<HTMLElement>('[data-chapters]')) {
-    const demo = chapters.closest('section')?.querySelector<HTMLElement>('[data-seq]')
-    if (!demo) continue
-    const cards = [...chapters.querySelectorAll<HTMLButtonElement>('[data-chapter-from]')]
-
-    demo.addEventListener('seq:step', (event) => {
-      // Read per step: the Sequencer writes data-durations after this script
-      // runs (it loads later in the layout).
-      const durations = (demo.dataset.durations ?? '').split(',').map(Number)
-      const sum = (from: number, to: number) => durations.slice(from, to).reduce((total, ms) => total + ms, 0)
-      const step = event instanceof CustomEvent ? Number(event.detail) : 0
-      for (const card of cards) {
-        const from = Number(card.dataset.chapterFrom)
-        const to = Number(card.dataset.chapterTo)
-        const bar = card.querySelector<HTMLElement>('[data-chapter-bar]')
-        const active = step >= from && step <= to
-        card.setAttribute('aria-pressed', String(active))
-        if (!bar) continue
-        const total = sum(from, to + 1)
-        const start = active ? sum(from, step) / total : step > to ? 1 : 0
-        const end = active ? sum(from, step + 1) / total : start
-        // Snap to where this step starts, then fill linearly through it.
-        bar.style.transition = 'none'
-        bar.style.width = `${start * 100}%`
-        if (active) {
-          void bar.offsetWidth
-          bar.style.transition = `width ${durations[step] ?? 0}ms linear`
-          bar.style.width = `${end * 100}%`
-        }
-      }
-    })
-    cards.forEach((card) => card.addEventListener('click', () => {
-      demo.dispatchEvent(new CustomEvent('seq:goto', { detail: Number(card.dataset.chapterFrom) }))
-    }))
-  }
-</script>
-
 
 <style>
   /* Logo strip: one copy's width per loop, so the seam never shows. */

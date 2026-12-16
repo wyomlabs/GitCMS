@@ -12,15 +12,6 @@ type Audience = { key: 'solo' | 'startup' | 'agency'; label: string; plan: PlanK
 
 const audiences: ReadonlyArray<Audience> = [
   {
-    key: 'solo',
-    label: 'Solo builders',
-    plan: 'solo',
-    href: '/for-solo-builders/',
-    backdrop: 'from-[#EEF5D2] to-[#DCEDA8]',
-    headline: 'Get found while you build the product',
-    body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
-  },
-  {
     key: 'startup',
     label: 'Startups',
     plan: 'team',
@@ -28,6 +19,15 @@ const audiences: ReadonlyArray<Audience> = [
     backdrop: 'from-[#E1EDFD] to-[#CADDFB]',
     headline: 'Marketing ships without an engineering ticket',
     body: 'Marketing plans the calendar, edits visually and reviews what agents draft. Engineering only sees real code changes.',
+  },
+  {
+    key: 'solo',
+    label: 'Solo builders',
+    plan: 'solo',
+    href: '/for-solo-builders/',
+    backdrop: 'from-[#EEF5D2] to-[#DCEDA8]',
+    headline: 'Get found while you build the product',
+    body: 'Your search data picks the next post, your agent drafts it, and you approve it. The blog, docs and changelog stop being the thing you skip.',
   },
   {
     key: 'agency',

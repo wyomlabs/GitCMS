@@ -36,6 +36,8 @@ export type UseCase = {
   workflowDescription: string
   steps: ReadonlyArray<Point & { soon?: boolean }>
   workflowDemo: DemoName
+  /** One more feature this audience cares about, with its demo. */
+  showcase?: { eyebrow: string; title: string; body: string; href: string; demo: DemoName }
   featuresTitle: string
   features: ReadonlyArray<Point & { soon?: boolean }>
   promptCategory: PromptCategory
@@ -92,6 +94,13 @@ export const useCases: ReadonlyArray<UseCase> = [
       { title: 'Bigger asks arrive pinned', body: 'Clients pin feedback on the page. Your agent picks it up with a copied prompt, and GitCMS checks the fix on the preview deployment.' },
     ],
     workflowDemo: 'search',
+    showcase: {
+      eyebrow: 'Change requests',
+      title: 'Feedback pinned to the page, not buried in email',
+      body: 'Clients click the thing they want changed. Each pin becomes a change request your coding agent can pick up with one copied prompt. When the fix deploys, GitCMS checks every pin against the preview.',
+      href: '/features/change-requests/',
+      demo: 'change-requests',
+    },
     featuresTitle: 'Built for a portfolio of client sites',
     features: [
       { title: 'Every client site, one workspace', body: 'See every site, review and agent at a glance. Use separate workspaces when a client needs full separation.' },

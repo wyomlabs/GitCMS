@@ -1,0 +1,55 @@
+---
+// Opens any public GitHub repository in GitCMS, without an account.
+import { ArrowRight } from 'lucide-react'
+import { GitHubIcon } from '@/components/icons/github-icon'
+import { loginUrl } from '@/lib/start-login'
+
+interface Props {
+  /** Where the box is, for analytics: `hero`, `comparison`. */
+  placement: string
+  /** Which version of that place, when it has more than one. */
+  variant?: string
+  align?: 'center' | 'left'
+  class?: string
+}
+const { placement, variant, align = 'center', class: className = '' } = Astro.props
+---
+<div class:list={['max-w-[600px]', align === 'center' && 'mx-auto text-center', className]}>
+  <form data-repo={placement} data-variant={variant} class="flex flex-col gap-2 rounded-2xl border border-neutral-300 bg-white p-2 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.18)] focus-within:border-neutral-500 sm:flex-row">
+    <label class="flex min-w-0 flex-1 items-center gap-3 pl-3 pr-2 text-left text-[16px]">
+      <GitHubIcon className="size-6 shrink-0 text-neutral-900" />
+      <input name="repo" required placeholder="Paste your GitHub repo link" aria-label="GitHub repo link" aria-describedby="repo-note" autocomplete="off" autocapitalize="none" spellcheck="false" class="h-11 min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-500" />
+    </label>
+    <button class="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-neutral-900 px-5 text-[15px] font-medium text-white hover:bg-neutral-800">See it in GitCMS <ArrowRight className="size-4" /></button>
+  </form>
+  <p id="repo-note" role="status" class="mt-3 text-[14px] text-neutral-500">No account needed for public repos. Private one? <a href={loginUrl('/')} data-analytics-placement={placement} data-analytics-variant={variant} class="font-medium text-neutral-900 underline underline-offset-2">Connect it</a></p>
+</div>
+
+<script>
+  import { preserveAttributionOnAppLinks } from '@/lib/attribution'
+  import { APP_ORIGIN } from '@/lib/start-login'
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-repo]')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      const typed = String(new FormData(form).get('repo') ?? '').trim().replace(/^(https?:\/\/)?(www\.)?github\.com\//i, '').replace(/\.git$/, '')
+      const match = /^([\w.-]+)\/([\w.-]+)/.exec(typed)
+      if (!match) {
+        const note = form.nextElementSibling
+        if (note) note.textContent = 'That isn’t a repo link. Try one like github.com/withastro/starlight.'
+        return
+      }
+      // A link is clicked rather than the address set, so it carries the visit's
+      // attribution like every other link to the app.
+      const link = document.createElement('a')
+      link.href = `${APP_ORIGIN}/${match[1]}/${match[2]}`
+      // Its own event, without the address: a repository's name is the visitor's business.
+      link.dataset.analyticsEvent = 'repo_preview_opened'
+      link.dataset.analyticsPlacement = form.dataset.repo
+      if (form.dataset.variant) link.dataset.analyticsVariant = form.dataset.variant
+      document.body.append(link)
+      preserveAttributionOnAppLinks()
+      link.click()
+    })
+  }
+</script>
