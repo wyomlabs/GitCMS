@@ -31,7 +31,7 @@ Most of it takes an afternoon. The table below is the short version, and each ro
 | Email | Mail from your domain passes SPF and DKIM | [Email DNS records](/blog/email-dns-records-new-domain/) |
 | robots.txt | It allows crawling and names your sitemap | [robots.txt for a new website](/blog/robots-txt-for-new-website/) |
 | Sitemap | It lists every public page on the final domain | [Submit a sitemap](/blog/submit-sitemap-google-bing/) |
-| Canonical URLs | One URL format, used everywhere | [Trailing slashes and canonical URLs](/blog/trailing-slash-canonical-urls/) |
+| Canonical URLs | One URL format, used everywhere | [Canonical URLs for a new site](/blog/canonical-url-setup/) |
 | Previews | Preview and staging URLs stay out of search | [Keep previews out of Google](/blog/keep-preview-deployments-out-of-google/) |
 | Link previews | Sharing the home page shows a title, description and image | [OG image size and tags](/blog/og-image-size-and-tags/) |
 | Favicon | The icon shows in a browser tab | [Favicon checklist](/blog/favicon-checklist/) |
@@ -74,7 +74,7 @@ curl -I https://www.example.com
 
 Each should return a `301` or `308` with a `location` header that points at the final address. A chain of two or three redirects works, but one is cleaner. [www vs non-www](/blog/www-vs-non-www/) covers how to choose and how each host sets the redirect.
 
-Do the same for trailing slashes. If `/pricing` and `/pricing/` both return `200`, pick one and redirect the other. The [canonical URL](/glossary/canonical-url/) on every page should use the format you picked.
+Do the same for trailing slashes. If `/pricing` and `/pricing/` both return `200`, pick one and redirect the other. The [canonical URL](/glossary/canonical-url/) on every page should use the format you picked. The setting for each framework is in [trailing slashes and SEO](/blog/trailing-slash-seo/).
 
 ## Step 3: Set up email on the domain
 
