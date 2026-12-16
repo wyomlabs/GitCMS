@@ -1,0 +1,62 @@
+---
+title: 'Noindex'
+category: seo
+definition: 'Noindex is an instruction, set in a robots meta tag or an X-Robots-Tag response header, that tells search engines not to show a page in their results even though they are allowed to crawl it.'
+description: 'What noindex does, the two ways to set it, how it differs from a robots.txt block, and how it ends up on live pages by mistake.'
+related:
+  - robots-txt
+  - canonical-url
+  - preview-deployment
+  - google-search-console
+  - sitemap
+lastReviewed: '2027-01-10'
+---
+
+## Example
+
+In the page's HTML head:
+
+```html
+<meta name="robots" content="noindex" />
+```
+
+Or as a response header, which also works for files that have no HTML head, such as PDFs:
+
+```text
+X-Robots-Tag: noindex
+```
+
+## What it doesn't do
+
+- It doesn't stop crawling. A crawler has to fetch the page to see the instruction.
+- It doesn't work on a page that [robots.txt](/glossary/robots-txt/) blocks. If the crawler is not allowed to fetch the page, it never reads the tag, and the URL can still appear in results from links alone.
+- It isn't privacy. Anyone with the URL can still open the page. Use a login for pages that must stay private.
+
+## Noindex or robots.txt?
+
+| You want | Use |
+|---|---|
+| A page kept out of search results | `noindex`, and leave it crawlable |
+| Crawlers kept away from a section, such as `/api/` | `Disallow` in robots.txt |
+| One of two similar pages shown in results | A [canonical URL](/glossary/canonical-url/) |
+
+Don't combine `noindex` with a robots.txt block on the same page. The block hides the tag.
+
+## On custom-coded sites
+
+The common mistake is a noindex meant for staging that ships to production. It can come from a layout that sets the tag whenever an environment variable is missing, or from a header rule copied between projects. Hosts also add `X-Robots-Tag: noindex` to [preview deployments](/glossary/preview-deployment/) on their own, which is what you want there.
+
+Check the live site, not the code:
+
+```bash
+curl -sI https://example.com/ | grep -i x-robots-tag
+curl -s https://example.com/ | grep -i 'name="robots"'
+```
+
+Google Search Console lists affected pages under "Excluded by 'noindex' tag" in the Page indexing report. See [keep preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/) for the setup that keeps the tag where it belongs, and [new website not showing on Google](/blog/new-website-not-showing-on-google/) if a live page is missing.
+
+Keep noindex pages out of your [sitemap](/glossary/sitemap/). Listing a page there while telling search engines not to index it sends two opposite signals.
+
+## In GitCMS
+
+GitCMS does not add or remove noindex tags. They come from your site's code and your host. If your site reads a field such as `noindex` from an entry's [frontmatter](/glossary/frontmatter/), editors can set it per page in GitCMS like any other field.
