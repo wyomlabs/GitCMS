@@ -1,95 +1,82 @@
 ---
-title: "Trailing Slashes and Canonical URLs: Settle It Once"
-description: "Trailing slash or no trailing slash: either works if you are consistent. How to pick one URL format, set it in Astro or Next.js, and match canonical tags to it."
+title: "Canonical URLs for a New Site: Set Them Before Launch"
+description: "How to set canonical URLs on a new site: build the tag once in the layout, match it to your redirects, sitemap and og:url, and catch the common mistakes."
 date: "2027-01-07"
 category: guides
 authors:
   - Waishnav
 tags:
   - canonical-urls
-  - trailing-slash
   - seo
   - launch-checklist
 cover:
-  hook: "Trailing *slash* or not?"
+  hook: "One *URL* per page"
   hue: blue
   scene: fork
 ---
 
-Is your pricing page at `/pricing` or `/pricing/`? If your answer is "both work", you have two URLs for one page. Search engines treat them as different addresses, and your analytics does too.
+Your pricing page can be reached at `/pricing`, `/pricing/`, `/pricing?ref=newsletter`, on `www`, without `www`, and on last week's preview hostname. To you that is one page. To a search engine it is six addresses that happen to show the same thing.
 
-With trailing slashes, neither choice is better for search. What matters is that every page has one URL, the other form redirects to it, and your canonical tags, sitemap and internal links all use the same form. Pick the format once, set it in your framework config, and check it before launch.
+A canonical URL is the one address you want search engines to treat as the page. On a new site, set it up before launch: give every page a canonical tag that holds its own full URL on the production domain, build that tag once in the layout, and make your redirects, sitemap and internal links use the same address. The setup takes about fifteen minutes, and the mistakes are easy to spot with `curl`.
 
-This is a small decision that gets expensive to change after pages are indexed. It takes fifteen minutes to settle now.
+## Which duplicates does a canonical URL fix?
 
-## Does the trailing slash matter?
+Some duplicates are better fixed with a redirect. The canonical tag covers the ones a redirect cannot.
 
-| | `/pricing/` (with slash) | `/pricing` (without) |
+| Duplicate | Example | Fix |
 | --- | --- | --- |
-| Rankings | No difference | No difference |
-| Static file layout | `pricing/index.html` | `pricing.html` |
-| What static hosts do by default | Usually serve it directly | Often redirect to the slash form when the file is `pricing/index.html` |
-| Common in | Astro's default build, docs sites | Next.js defaults, app-style sites |
+| `www` and bare domain | `www.example.com/pricing/` | Redirect. See [www vs non-www](/blog/www-vs-non-www/) |
+| `http` and `https` | `http://example.com/pricing/` | Redirect, usually automatic on the host |
+| Trailing slash | `/pricing` and `/pricing/` | Redirect, set in the framework and host |
+| Tracking parameters | `/pricing/?ref=newsletter` | Canonical tag |
+| Preview hostname | `my-site-abc123.vercel.app/pricing/` | Canonical tag, plus [noindex on previews](/blog/keep-preview-deployments-out-of-google/) |
+| Upper and lower case | `/Pricing/` | Lower-case links everywhere, canonical tag as backup |
+| The same post on another site | A copy on a partner blog | Canonical tag on the copy, pointing at yours |
 
-The root is the exception. `https://example.com` and `https://example.com/` are the same URL. The question only applies to paths.
-
-The practical advice: go with whatever your framework and host produce by default. Fighting the default means a redirect on every internal link you get wrong.
+Use a redirect when nobody should ever land on the other address. Use a canonical tag when the other address has to keep working, as with tracking parameters.
 
 ## Before you start
 
-Find out what your site does today. Pick a real page and request both forms:
+You need two decisions made:
+
+- **The production address.** With or without `www`, on `https`.
+- **The path format.** With or without a trailing slash. Either is fine for search. The setting for each framework is in the trailing slash guide from our framework SEO series, at [trailing slashes and SEO](/blog/trailing-slash-seo/).
+
+Then look at what the site sends today:
 
 ```bash
-curl -sI https://example.com/pricing | grep -iE "^HTTP|^location"
-curl -sI https://example.com/pricing/ | grep -iE "^HTTP|^location"
+curl -s https://example.com/pricing/ | grep -o '<link rel="canonical"[^>]*>'
 ```
 
-| Result | State |
-| --- | --- |
-| One returns `200`, the other redirects to it | Good. You have a format. Make everything else match it |
-| Both return `200` | Two URLs for one page. Fix with a redirect or a canonical tag |
-| One returns `404` | Works, but anyone who types the other form gets an error. Add a redirect |
+No output means the page has no canonical tag.
 
-## Step 1: Set the format in your framework
+## Step 1: Set the production site URL in config
 
-**Astro** has a `trailingSlash` option:
+The canonical tag needs the full address, so the site has to know its own domain.
+
+In Astro, that is the `site` option:
 
 ```js
 // astro.config.mjs
 export default defineConfig({
   site: "https://example.com",
-  trailingSlash: "always",
 });
 ```
 
-`"always"` matches Astro's default output, where each page is built as a folder with an `index.html`. Use `"never"` together with `build: { format: "file" }` if you want URLs without the slash. The default value, `"ignore"`, accepts both forms in development, which hides the problem until production.
-
-**Next.js** has the same switch:
+In the Next.js App Router, it is `metadataBase` in the root layout:
 
 ```js
-// next.config.js
-module.exports = {
-  trailingSlash: true,
+// app/layout.js
+export const metadata = {
+  metadataBase: new URL("https://example.com"),
 };
 ```
 
-Without it, Next.js redirects URLs that end in a slash to the form without one. With it, the redirect goes the other way.
+Write the production address here, not a preview URL and not `localhost`. If the value comes from an environment variable, check that the variable is set for production builds.
 
-## Step 2: Check the host's redirect
+## Step 2: Build the canonical tag in the layout
 
-Your host decides what happens to the other form. Run the two `curl` commands again on the deployed site. The form you did not pick should return a `301` or `308` to the one you did.
-
-If both still return `200`, look for the trailing slash setting in your host's config. Vercel has a `trailingSlash` option in `vercel.json`. Other static hosts redirect based on how the files are laid out, which is why matching the framework's default output is the low-effort path.
-
-## Step 3: Make the canonical tag match
-
-Every page should carry a [canonical URL](/glossary/canonical-url/) that is its own address in the chosen format, as a full URL:
-
-```html
-<link rel="canonical" href="https://example.com/pricing/" />
-```
-
-Build it in the layout from the site URL and the current path, so no page can be missed:
+Put the tag in the shared layout or head component so no page can be missed. Build it from the site URL and the current path, and leave the query string out.
 
 ```astro
 ---
@@ -98,7 +85,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <link rel="canonical" href={canonical} />
 ```
 
-Check a few pages:
+In Next.js, set `alternates.canonical` in a page's metadata. A relative value is resolved against `metadataBase`:
+
+```js
+// app/pricing/page.js
+export const metadata = {
+  alternates: { canonical: "/pricing" },
+};
+```
+
+Each page's canonical should be its own URL. A page pointing at itself is normal and is what you want for nearly every page.
+
+## Step 3: Check the built pages
+
+Check the deployed site, not the source:
 
 ```bash
 for path in / /pricing/ /blog/; do
@@ -106,61 +106,69 @@ for path in / /pricing/ /blog/; do
 done
 ```
 
-Each line should show that page's own URL on your final domain, in your chosen format.
+Each line should show:
 
-## Step 4: Make everything else agree
+- That page's own URL, not the home page
+- The production domain, not a preview hostname
+- `https`, and your chosen `www` form
+- Your chosen path format
+- No query string
 
-A canonical tag is a hint. Search engines weigh it with other signals, and it carries more weight when they all agree.
+Then request a page with a parameter added, such as `/pricing/?ref=test`. The canonical tag should still show the clean URL.
+
+## Step 4: Make the other signals agree
+
+Google treats a canonical tag as a hint and weighs it with other signals. It follows the tag more reliably when they all point the same way. Google's guide to [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) lists the methods it considers.
 
 | Signal | Should be |
 | --- | --- |
-| Redirects | The other form redirects to the chosen one |
-| Canonical tags | The chosen form, absolute URL |
-| Sitemap | Only the chosen form |
-| Internal links | Written in the chosen form, so they do not redirect |
+| Redirects | Every other form redirects to the canonical address |
+| Sitemap | Lists only canonical URLs |
+| Internal links | Written as the canonical address, so they never redirect |
 | `og:url` | The same as the canonical URL |
-| hreflang, if you use it | The chosen form |
+| hreflang, if you use it | Canonical URLs only |
 
-Internal links are the ones that drift. A link written as `/pricing` on a site that uses `/pricing/` works, through a redirect, on every click and every crawl. Search your content for links that do not match:
-
-```bash
-grep -rnE '\]\(/[^)#?]*[^/)#?]\)' src/content | head
-```
-
-That finds Markdown links to internal paths that do not end in a slash. Flip the pattern if you chose the other format.
-
-## Other duplicates to check while you are here
-
-- **`www` and non-www.** The same idea at the host level. See [www vs non-www](/blog/www-vs-non-www/).
-- **`index.html` in the URL.** `/pricing/index.html` should not be linked anywhere.
-- **Upper and lower case.** `/Pricing` and `/pricing` are different URLs. Use lower case in every link.
-- **Tracking parameters.** `/pricing/?ref=newsletter` is the same page. The canonical tag should leave the query string out.
+Internal links are the ones that drift, because people type them by hand. A link that goes through a redirect still works, but it tells search engines one address while the canonical tag names another.
 
 ## What canonical mistakes cause real damage?
 
-Two of them, and both are common on AI-built sites:
+Four of them, and the first two are common on AI-built sites:
 
-1. **Every page's canonical points at the home page.** A layout hardcodes the site URL as the canonical. Search engines are told that every page is a copy of the home page.
+1. **Every page's canonical points at the home page.** A layout hardcodes the site URL as the canonical. Search engines are told every page is a copy of the home page.
 2. **The canonical points at a preview or localhost URL.** The site URL in config was never set for production.
+3. **The canonical points at a URL that redirects.** Often a trailing slash mismatch between the tag and the host.
+4. **The canonical points at a page that returns 404 or carries noindex.** The two instructions contradict each other.
 
-Both show up in the `curl` loop above. Google explains how it picks between duplicates in its guide to [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
+The `curl` loop in Step 3 catches all four.
 
-This is one row in the [website launch checklist](/blog/website-launch-checklist/).
+## How do canonical problems show up in Search Console?
 
-## Frequently asked questions
+After launch, the Page indexing report in [Google Search Console](/glossary/google-search-console/) names them:
 
-### Is a trailing slash better for SEO?
+| Status | Meaning |
+| --- | --- |
+| Alternate page with proper canonical tag | This URL points at another one as canonical. Fine if that is what you intended |
+| Duplicate without user-selected canonical | Google found copies and no canonical tag, so it picked one |
+| Duplicate, Google chose different canonical than user | Your tag names one URL and Google preferred another. Check that the other signals agree |
 
-No. Search engines accept either. Mixing both is the problem.
+The third is the one to look into. It usually means redirects, links or the sitemap disagree with the tag.
 
-### Can I change the format after launch?
+This is one row in the [website launch checklist](/blog/website-launch-checklist/). The short definition is in the glossary under [canonical URL](/glossary/canonical-url/).
 
-Yes, with permanent redirects from the old form to the new one and updated canonical tags, sitemap and links. Expect a period of re-crawling. It is easier to decide before launch.
+## FAQ
+
+### Does every page need a canonical tag?
+
+It is the safe default. A page with no duplicates does not strictly need one, but query strings can be added to any URL by anyone who links to you, so a self-referencing tag on every page costs nothing and covers those cases.
 
 ### Do I need a canonical tag if I have redirects?
 
-Yes. Redirects handle the slash. The canonical tag also covers query strings and any other way the same page can be reached.
+Yes. Redirects handle `www`, `https` and the trailing slash. The canonical tag covers query strings and any other way the same page can still be reached.
 
 ### Should the canonical URL be absolute?
 
-Yes. Use the full URL with protocol and host. Relative canonicals are easy to get wrong and are read differently when a page is served from a preview hostname.
+Yes. Use the full URL with protocol and host. A relative canonical is read against whatever hostname served the page, which goes wrong on preview deployments.
+
+### Can a canonical tag point to another website?
+
+Yes. That is how syndicated copies credit the original. The copy carries a canonical tag that names the original URL on the other domain.
