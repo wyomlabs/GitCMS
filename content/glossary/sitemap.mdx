@@ -24,11 +24,11 @@ lastReviewed: '2026-10-10'
 
 ## What belongs in it
 
-Only canonical, indexable pages: no redirects, no `noindex` pages, no duplicate URLs with and without trailing slashes. Point to it from `robots.txt` and submit it in Google Search Console and Bing Webmaster Tools.
+Only canonical, indexable pages: no redirects, no `noindex` pages, no duplicate URLs with and without trailing slashes. Point to it from `robots.txt` and submit it in Google Search Console and Bing Webmaster Tools. If you include `lastmod`, fill it with [real dates from front matter or Git](/blog/sitemap-lastmod/), not the build time.
 
 ## On custom-coded sites
 
-Frameworks generate sitemaps at build time (for example `@astrojs/sitemap` or `next-sitemap`), so every new page appears on the next deploy.
+Frameworks generate sitemaps at build time (for example `@astrojs/sitemap` or `next-sitemap`), so every new page appears on the next deploy. Some need a plugin or a template first; the [static site SEO checklist](/blog/static-site-seo-checklist/) has a table of what each framework generates by itself.
 
 ## In GitCMS
 
