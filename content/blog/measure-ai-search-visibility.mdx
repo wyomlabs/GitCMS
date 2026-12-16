@@ -1,0 +1,139 @@
+---
+title: "How to Measure AI Search Visibility Without Guessing"
+description: "What you can measure about AI search with first-party data: Google's AI report in Search Console, Bing's AI Performance, referrals and crawler logs. And what you can't."
+date: "2026-12-26"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - search-console
+  - analytics
+  - seo
+cover:
+  hook: "Measure *AI search* honestly"
+  hue: teal
+  scene: chart
+---
+
+You can measure AI search visibility with four first-party sources: the Generative AI performance report in Google Search Console, the AI Performance report in Bing Webmaster Tools, referral visits from AI assistants in your analytics, and AI crawler requests in your server logs. Together they show whether you appear and get visits. None of them shows every answer that mentions you, and no tool can.
+
+This guide covers what each source tells you, how to set up a monthly check, and where the numbers stop.
+
+## What can I measure, and where?
+
+| Source | What it shows | What it leaves out |
+| --- | --- | --- |
+| Google Search Console, Generative AI performance report | Clicks, impressions and click-through rate from AI Overviews and AI Mode, by page, country, date and device | The searches themselves. Average position. |
+| Bing Webmaster Tools, AI Performance | Citations of your pages and the grounding queries behind them, across Microsoft Copilot and Bing | Anything outside Microsoft's products |
+| Your analytics, referrals | Visits that arrive from an AI assistant's site | Answers that mentioned you with no click. Visits with no referrer. |
+| Server or CDN logs | Which AI crawlers fetch which pages, and how often | Whether a fetch led to a citation |
+| Manual spot checks | What an assistant says today when asked your questions | Everything you didn't ask. Answers vary between runs. |
+
+Keep each source in its own column. They count different things, so adding them together produces a number that means nothing.
+
+## How do I see AI Overviews and AI Mode traffic in Search Console?
+
+Open Search Console, go to the Performance reports and choose the Generative AI report. Google announced it in June 2026 and finished rolling it out to all properties by the end of August 2026. Details are on [Google's help page for the report](https://support.google.com/webmasters/answer/16984139).
+
+Three things to know before you read it:
+
+- **It only appears when your property has enough AI impressions.** A small or new site may not see it yet.
+- **It has no query dimension.** You see which pages were shown, not which questions triggered them.
+- **It has no position.** The metrics are clicks, impressions and click-through rate.
+
+To give a sense of scale, here is gitcms.dev. In the 28 days to December 13, 2026, Google's AI features showed our pages 7,135 times and sent 87 clicks. The 28 days before that: 5,363 impressions and 70 clicks. The whole site got 659 clicks from Google Search in the same period, so AI features were about 13% of clicks.
+
+That's one small site, not a benchmark. The useful part is the shape: plenty of impressions, a low click-through rate, and a share of traffic that is real but far from the majority.
+
+Since the report has no queries, pair it with the regular Performance report. Filter that one for long, question-shaped searches to see what people are asking. The method is in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/).
+
+## What does Bing's AI Performance report show?
+
+Bing Webmaster Tools has an AI Performance report, in public preview since February 2026. It shows how often your pages are cited in AI answers across Microsoft Copilot and Bing, and the grounding queries the system used to find them. Microsoft's announcement is on the [Bing Webmaster blog](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview).
+
+It's the only first-party report I know of that shows citations and the queries behind them. If you haven't verified your site in Bing Webmaster Tools, this is the reason to. It takes a few minutes and you can import the property from Search Console.
+
+Don't add Bing's numbers to Google's. They're measured differently and over different periods.
+
+## How do I track visits from ChatGPT, Claude and Perplexity?
+
+In your analytics, look at referrals and filter for the assistants' domains:
+
+- `chatgpt.com`
+- `perplexity.ai`
+- `claude.ai`
+- `copilot.microsoft.com`
+- `gemini.google.com`
+
+ChatGPT also adds `utm_source=chatgpt.com` to many of the links it shows, so check your campaign source report as well.
+
+Save this as a segment or a channel group so you can look at it each month. Then look at which landing pages those visits arrive on. That list tells you which pages assistants are sending people to, which is the closest you'll get to a citation report for assistants that don't publish one.
+
+The gap: a visit only counts if someone clicks. An answer that describes your product and satisfies the reader sends nothing. And some apps open links without a referrer, so those visits land in "direct".
+
+## Are AI crawlers reaching my pages?
+
+Search your server or CDN logs for the search and user-triggered agents:
+
+```bash
+grep -E "OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User" access.log \
+  | awk '{print $7}' | sort | uniq -c | sort -rn | head -20
+```
+
+This prints the 20 most-fetched paths. Adjust the field number for your log format. On a static host with no raw logs, check whether your host or CDN has a bot traffic view.
+
+What it tells you:
+
+- **No requests at all** usually means a block. Check [robots.txt](/blog/robots-txt-for-ai-crawlers/) and your host's bot settings.
+- **Requests to pages you didn't expect** show what assistants are being asked about.
+- **`ChatGPT-User` and similar agents** are fetches made because a person asked. Each one is someone's assistant reading your page for them.
+
+A fetch isn't a citation. It shows access, not outcome.
+
+## Should I run prompts by hand?
+
+Yes, in a small and disciplined way. Write down ten questions a customer would ask, where you'd want to be part of the answer. Once a month, ask each one in the assistants your customers use and record three things: were you mentioned, was the description accurate, and which page was linked.
+
+Keep expectations right. Answers change between runs, between accounts and between days. Ten prompts is a sample, not a measurement. What it catches well is the thing no report shows: a wrong description of your product. When you find one, the fix is usually on your own site. See [One definition everywhere](/blog/one-definition-everywhere/).
+
+## What can't be measured?
+
+- **Impressions inside ChatGPT, Claude or Perplexity.** None of them gives site owners a report of how often a page was used in an answer.
+- **Every answer that mentions you.** Third-party trackers work by running a set of prompts on a schedule and counting mentions. That's a sample of prompts someone chose, not what real users asked. It can be useful for trends. It isn't a census.
+- **Why you were or weren't cited.** No report explains the choice.
+
+Be wary of any single "AI visibility score". Ask what prompts it ran, how often, and on which assistants.
+
+For the same reason, GitCMS doesn't claim to track which AI assistants cite your pages. It shows your Search Console and Bing data beside each page, one source at a time, and what happened to a page's clicks after you published a change.
+
+## A monthly check that takes 20 minutes
+
+1. Search Console, Generative AI report: clicks and impressions for the last 28 days against the 28 before. Note the top five pages.
+2. Search Console, Performance report: new question-shaped searches with impressions and no good answer on the page.
+3. Bing Webmaster Tools, AI Performance: citations, and any grounding query you don't have a page for.
+4. Analytics: visits from the assistant domains, and their landing pages.
+5. Ten prompts by hand. Record mentions and accuracy.
+6. Pick one page to improve. Write down what you changed and the date, so next month's numbers have something to be compared with.
+
+Step 6 is the one that matters. Measuring is only useful if it changes what you work on.
+
+Measuring is the last of six jobs in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/). To check the other five in one pass, use the [AEO audit for coded websites](/blog/aeo-audit-for-coded-websites/).
+
+## FAQ
+
+### Can I see which questions triggered an AI Overview for my site?
+
+Not in Google's Generative AI report, which has no query dimension. Bing's AI Performance report does show grounding queries for Microsoft's products.
+
+### Does Google Analytics show AI traffic?
+
+It shows visits referred by AI assistants' sites, such as chatgpt.com and perplexity.ai. Clicks from Google's AI Overviews arrive as ordinary Google organic traffic, so you need Search Console to separate those.
+
+### Is there an "AI rank" I can track?
+
+No. AI answers don't have fixed positions the way search results do. The same question can produce different sources on different runs.
+
+### How often should I check?
+
+Monthly is enough for most sites. The data moves slowly, and a change you publish needs a few weeks before its effect shows.
