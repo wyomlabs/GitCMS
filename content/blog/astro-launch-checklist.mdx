@@ -1,0 +1,174 @@
+---
+title: "Astro Launch Checklist: From Localhost to Live"
+description: "An Astro launch checklist for going live: the site URL, trailing slashes, sitemap, 404 page, draft content, environment variables and the build to run first."
+date: "2027-01-08"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - launch-checklist
+  - deployment
+cover:
+  hook: "*Astro*: localhost to live"
+  hue: orange
+  scene: handoff
+---
+
+Your Astro site runs with `npm run dev`. Going live exposes the settings that development never needed: a site URL, a URL format, a real 404 page, and content that was marked as a draft.
+
+This Astro launch checklist covers the configuration to set before you point a domain at the site. The most important line is `site` in `astro.config.mjs`. Canonical URLs, the sitemap and absolute image URLs are all built from it, and all three are wrong or missing without it.
+
+This is about going live, not about content or on-page SEO. Every item is a setting or a file, and each has a command to check it.
+
+## What does an Astro site need before launch?
+
+| Item | Where | What breaks without it |
+| --- | --- | --- |
+| `site` | `astro.config.mjs` | `Astro.site` is undefined, the sitemap integration cannot run, canonical and OG URLs are wrong |
+| `trailingSlash` | `astro.config.mjs` | Two URLs for every page, or redirects on every link |
+| Sitemap integration | `astro.config.mjs` | No sitemap |
+| `robots.txt` | `public/` | Crawlers get a 404, and nothing names the sitemap |
+| `404.astro` | `src/pages/` | The host's bare error page |
+| Draft filter | Wherever you call `getCollection` | Draft posts are published |
+| Environment variables | Your host's settings | The production build fails or ships without keys |
+| A clean production build | Your terminal | Errors that only appear in `astro build` |
+
+## Before you start
+
+You need an Astro project in a Git repository, a host connected to it, and your final domain decided, including [www or non-www](/blog/www-vs-non-www/).
+
+## Step 1: Set the site URL
+
+```js
+// astro.config.mjs
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://example.com",
+  trailingSlash: "always",
+  integrations: [sitemap()],
+});
+```
+
+Use the exact final address, with `https` and with or without `www` to match your choice. Do not leave a preview hostname here.
+
+## Step 2: Pick the URL format
+
+`trailingSlash: "always"` matches Astro's default build, where each page becomes a folder with an `index.html`. If you prefer URLs without the slash, set `trailingSlash: "never"` and `build: { format: "file" }` together.
+
+Do not leave it on the default, `"ignore"`. The dev server then accepts both forms, and you find the mismatch after launch. More in [trailing slashes and canonical URLs](/blog/trailing-slash-canonical-urls/).
+
+## Step 3: Add the sitemap
+
+```bash
+npx astro add sitemap
+```
+
+The integration writes `sitemap-index.xml` and one or more numbered files into the build output. It needs `site` to be set. Add the index to `public/robots.txt`:
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap-index.xml
+```
+
+## Step 4: Add a 404 page
+
+Create `src/pages/404.astro` using your normal layout. A static build writes it as `404.html`, which static hosts serve with the right status. See [custom 404 page](/blog/custom-404-page/).
+
+## Step 5: Keep drafts out of production
+
+If your content schema has a `draft` field, nothing filters it unless you do. Filter where the collection is read:
+
+```ts
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("blog", ({ data }) => {
+  return import.meta.env.PROD ? data.draft !== true : true;
+});
+```
+
+Apply the same filter everywhere the collection is used: the index page, `getStaticPaths`, the RSS feed and any related-posts list. A draft that is hidden from the index but still built at its URL is still public, and the sitemap will list it.
+
+## Step 6: Set environment variables on the host
+
+Variables in your local `.env` file are not in the repository, so the host does not have them. Add each one in the host's project settings.
+
+Remember the naming rule. Only variables that start with `PUBLIC_` are available in client-side code, and those are visible to anyone. Keep secret keys without the prefix and use them only in server-side code or at build time.
+
+## Step 7: Run the production build locally
+
+```bash
+npx astro check
+npm run build
+npm run preview
+```
+
+`astro check` reports type errors in `.astro` files. `build` writes the site to `dist/`. `preview` serves that folder so you can click through the real output.
+
+Then look at what was built:
+
+```bash
+ls dist | head -20
+grep -o "<loc>[^<]*</loc>" dist/sitemap-0.xml | head
+grep -rl "localhost" dist | head
+```
+
+You want to see `404.html`, `robots.txt` and the sitemap files. The sitemap should list your final domain. The last command should print nothing. Any file it lists has a development URL baked in.
+
+## Step 8: Check the host's build settings
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | The same major version you develop on |
+
+If your site uses server rendering for some routes, you also need the adapter for your host. A fully static site needs no adapter.
+
+## Step 9: Verify the live site
+
+After the domain is connected:
+
+```bash
+curl -s https://example.com/ | grep -o '<link rel="canonical"[^>]*>'
+curl -sI https://example.com/sitemap-index.xml | head -1
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/not-a-real-page/
+```
+
+The canonical should be your final address, the sitemap should return `200` and the last line should print `404`.
+
+## Common Astro launch mistakes
+
+- **`site` missing or still a preview URL.** Everything built from it is wrong.
+- **Internal links without the trailing slash** on a site set to `"always"`. They work through a redirect. Fix the links.
+- **Images that only exist locally.** A path that works in dev can 404 in the build if the file is outside `public/` and is not imported.
+- **A draft filter on the list page only.** The draft's own URL still builds.
+- **Different Node versions** locally and on the host. Pin it.
+
+## Who edits the content after launch?
+
+An Astro site keeps its content in Markdown and data files, which is good for developers and opaque to everyone else. If a client or teammate needs to change text, decide how before you hand over. We wrote about that in [let clients edit an Astro site](/blog/let-clients-edit-astro-site/), and the [Astro setup docs](/docs/getting-started/frameworks/astro/) cover connecting GitCMS to an Astro project.
+
+The framework-independent list is the [website launch checklist](/blog/website-launch-checklist/).
+
+## Frequently asked questions
+
+### What is the site option in Astro for?
+
+It is your deployed URL. Astro uses it to build canonical URLs, the sitemap and any absolute URL made with `Astro.site`.
+
+### Does Astro generate a sitemap by default?
+
+No. Add the official sitemap integration and set `site`.
+
+### Do I need an adapter to deploy Astro?
+
+Not for a static site. You need one only when some routes render on the server.
+
+### Why do my draft posts show up in production?
+
+Astro does not filter drafts for you. Filter the collection wherever it is read, including `getStaticPaths`.
