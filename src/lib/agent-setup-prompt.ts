@@ -4,6 +4,9 @@
  */
 export const SETUP_CLI_COMMAND = 'npx gitcms@latest init'
 
+/** Installs the agent skill that teaches the `gitcms` CLI; `init` prints the same command. */
+export const SKILL_INSTALL_COMMAND = 'npx skills add wyomlabs/GitCMS --skill gitcms'
+
 export const AGENT_SETUP_PROMPT = [
   'Set up GitCMS for this repository so my team can edit its content.',
   `In the repository root, run \`${SETUP_CLI_COMMAND} --yes\`.`,

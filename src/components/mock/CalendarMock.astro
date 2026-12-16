@@ -1,7 +1,7 @@
 ---
 // The Content tasks page's Calendar view (apps/web `task-calendar.tsx`): a
-// month, Monday first, with each task on its date as a chip (stage dot and
-// title; a check once published; red when a planned date has passed), and
+// month, Monday first, with each task on its date as a chip in its stage's
+// colour (a check once published; a red ring when a planned date has passed), and
 // the open tasks without a date in the Unplanned tray.
 //
 // The demo plans one idea the way the app does, by dragging its chip from the
@@ -23,12 +23,13 @@ const { class: className = '' } = Astro.props
 type Stage = 'ideas' | 'draft' | 'review' | 'published'
 type Chip = { id: number; title: string; stage: Stage; overdue?: boolean }
 
-// The app's stage colours (packages/ui `base.css`), as on the board.
-const dot: Record<Stage, string> = {
-  ideas: 'bg-[oklch(0.74_0.175_84)]',
-  draft: 'bg-[oklch(0.65_0.175_234)]',
-  review: 'bg-[oklch(0.6_0.22_292)]',
-  published: 'bg-[oklch(0.66_0.175_160)]',
+// The app's stage colours (packages/ui `base.css`): a chip is filled with its
+// stage's surface, ringed in its border colour and written in its foreground.
+const tone: Record<Stage, string> = {
+  ideas: 'bg-[oklch(0.975_0.048_92)] text-[oklch(0.36_0.095_66)] [--ring:oklch(0.87_0.12_88)]',
+  draft: 'bg-[oklch(0.968_0.032_232)] text-[oklch(0.34_0.095_240)] [--ring:oklch(0.84_0.095_232)]',
+  review: 'bg-[oklch(0.962_0.032_294)] text-[oklch(0.35_0.125_292)] [--ring:oklch(0.84_0.105_294)]',
+  published: 'bg-[oklch(0.965_0.042_162)] text-[oklch(0.34_0.095_162)] [--ring:oklch(0.84_0.105_162)]',
 }
 
 // December 2026 starts on a Tuesday; the grid shows whole weeks, Monday first.
@@ -64,8 +65,7 @@ const DIALOG = 4
 const SCHEDULED = 5
 
 const hairline = 'border-black/[0.06]'
-// A chip is a white card on the calendar's grey: a hairline ring and a soft shadow, no border.
-const chip = 'flex w-full min-w-0 items-start gap-1 rounded-[5px] bg-white px-1 py-[3px] text-left text-[10px] leading-[13px] shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_1px_2px_rgb(0_0_0/0.04)]'
+const chip = 'flex w-full min-w-0 items-start gap-1 rounded-[5px] px-1.5 py-[3px] text-left text-[10px] font-medium leading-[13px] shadow-[0_0_0_1px_var(--ring)]'
 const tab = 'inline-flex items-center gap-1 rounded px-2 py-0.5'
 const tabOn = 'bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0/0.08)]'
 ---
@@ -117,23 +117,21 @@ const tabOn = 'bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0
                 >
                   <span class:list={['grid size-4 place-items-center rounded-full text-[10px] tabular-nums', isToday ? 'bg-neutral-900 font-medium text-white' : outside ? 'text-neutral-300' : 'text-neutral-500']}>{day}</span>
                   {inMonth && placed[day]?.map((task) => (
-                    <span class:list={[chip, task.overdue && 'bg-red-50 shadow-[0_0_0_1px_rgb(239_68_68/0.4)]', task.stage === 'published' && 'opacity-60']}>
-                      {task.stage === 'published' ? <Check className="mt-px size-2.5 shrink-0 text-emerald-600" /> : <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[task.stage]]}></span>}
+                    <span class:list={[chip, tone[task.stage], task.overdue && '[--ring:rgb(239_68_68/0.75)]']}>
+                      {task.stage === 'published' && <Check className="mt-px size-2.5 shrink-0" />}
                       <span class="line-clamp-2 min-w-0">{task.title}</span>
                     </span>
                   ))}
                   {isPlanDay && (
-                    <span data-at={PLANNED} data-fx="collapse" class={chip}>
-                      <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
+                    <span data-at={PLANNED} data-fx="collapse" class:list={[chip, tone[planning.stage]]}>
                       <span class="line-clamp-2 min-w-0">{planning.title}</span>
                     </span>
                   )}
                   {inMonth && day === SCHEDULE_DAY && (
-                    <span data-cursor-at={PLANNED} class={chip}>
-                      <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[scheduling.stage]]}></span>
+                    <span data-cursor-at={PLANNED} class:list={[chip, tone[scheduling.stage]]}>
                       <span class="flex min-w-0 flex-col items-start gap-0.5">
                         <span class="line-clamp-2 min-w-0">{scheduling.title}</span>
-                        <span data-at={SCHEDULED} data-fx="collapse" class="inline-flex items-center gap-0.5 rounded bg-violet-50 px-1 text-[9px] tabular-nums leading-[13px] text-violet-700"><Clock className="size-2.5" /> 9:00 AM</span>
+                        <span data-at={SCHEDULED} data-fx="collapse" class="inline-flex items-center gap-0.5 rounded bg-white/80 px-1 text-[9px] tabular-nums leading-[13px]"><Clock className="size-2.5" /> 9:00 AM</span>
                       </span>
                     </span>
                   )}
@@ -153,14 +151,12 @@ const tabOn = 'bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0
           </div>
           <div class="flex flex-col gap-1 p-1">
             {/* Pressed, it fades in place while its copy is carried; it leaves the tray once dropped. */}
-            <span data-base data-drag-source data-at={DRAG} data-fx="state" data-cursor-at={DRAG - 1} class:list={[chip, 'transition-opacity [&.on]:opacity-35']}>
-              <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
-              <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{planning.id}</span> {planning.title}</span>
+            <span data-base data-drag-source data-at={DRAG} data-fx="state" data-cursor-at={DRAG - 1} class:list={[chip, tone[planning.stage], 'transition-opacity [&.on]:opacity-35']}>
+              <span class="line-clamp-2 min-w-0"><span class="tabular-nums opacity-60">#{planning.id}</span> {planning.title}</span>
             </span>
             {unplanned.map((task) => (
-              <span class={chip}>
-                <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[task.stage]]}></span>
-                <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{task.id}</span> {task.title}</span>
+              <span class:list={[chip, tone[task.stage]]}>
+                <span class="line-clamp-2 min-w-0"><span class="tabular-nums opacity-60">#{task.id}</span> {task.title}</span>
               </span>
             ))}
           </div>
@@ -168,9 +164,8 @@ const tabOn = 'bg-white font-medium text-neutral-900 shadow-[0_1px_2px_rgb(0_0_0
       </div>
 
       <!-- The chip in the hand: the script keeps it under the cursor through the drag step. -->
-      <span data-drag-chip aria-hidden="true" class:list={[chip, 'pointer-events-none absolute left-0 top-0 z-20 opacity-0 shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_10px_20px_-8px_rgb(0_0_0/0.3)] will-change-transform']}>
-        <span class:list={['mt-[3px] size-1.5 shrink-0 rounded-full', dot[planning.stage]]}></span>
-        <span class="line-clamp-2 min-w-0"><span class="tabular-nums text-neutral-400">#{planning.id}</span> {planning.title}</span>
+      <span data-drag-chip aria-hidden="true" class:list={[chip, tone[planning.stage], 'pointer-events-none absolute left-0 top-0 z-20 opacity-0 shadow-[0_0_0_1px_var(--ring),0_10px_20px_-8px_rgb(0_0_0/0.3)] will-change-transform']}>
+        <span class="line-clamp-2 min-w-0"><span class="tabular-nums opacity-60">#{planning.id}</span> {planning.title}</span>
       </span>
 
       <!-- The app's Schedule dialog for the task in review. -->

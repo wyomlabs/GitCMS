@@ -1,9 +1,10 @@
 ---
-// Agentic onboarding: the setup prompt is pasted into a coding agent, which
-// runs `gitcms init`, commits `.gitcms`, and hands back the link that adds
-// the site in GitCMS. CLI lines mirror the gitcms CLI's init output (packages/cli) for a
-// single site at the repository root. The agent tabs only change the
-// terminal's chrome; the prompt is the same for every agent.
+// One coding agent, two jobs, in one terminal. First it sets GitCMS up: the
+// pasted prompt runs `gitcms init`, and the site shows up in GitCMS. Then it
+// works from the same terminal: it asks `gitcms` what search says to fix and
+// leaves a draft for review. CLI lines are shortened from real output of
+// gitcms 0.3.0 (packages/cli) for a single Astro site. The agent tabs only
+// change the terminal's chrome; the prompt is the same for every agent.
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 import ScaleFrame from './ScaleFrame.astro'
@@ -23,6 +24,10 @@ interface Props {
 const { framework = 'astro' } = Astro.props
 const promptHead = 'Set up GitCMS for this repository so my team can edit its content.'
 const collections = ['Pages', 'Services', 'Blog', 'Locations']
+const ask = 'What should we fix first? Draft it for review.'
+const cli = 'npx gitcms@latest'
+// The step the second screen takes over.
+const WORK = 7
 const dim = 'text-neutral-500'
 ---
 <div data-agent-setup class="relative">
@@ -38,7 +43,7 @@ const dim = 'text-neutral-500'
        narrow screens, so the terminal reads the same on a phone, and up to
        the column's edge on wide ones. -->
   <ScaleFrame width={492} height={480} fill>
-  <div data-seq="8" data-final="8" data-ms="1100" data-hold="8:2600" class="relative flex h-full flex-col overflow-hidden rounded-xl bg-[#121212] font-mono text-[11.5px] leading-[1.6] text-neutral-200">
+  <div data-seq={WORK + 6} data-final={WORK + 6} data-ms="1000" data-hold={`6:2600 ${WORK}:700 ${WORK + 1}:1500 ${WORK + 3}:1900 ${WORK + 6}:3400`} class="relative flex h-full flex-col overflow-hidden rounded-xl bg-[#121212] font-mono text-[11.5px] leading-[1.6] text-neutral-200">
     <div class="flex h-9 shrink-0 items-center gap-2 border-b border-white/10 px-3 text-[11px] text-neutral-400">
       <span class="flex gap-1.5"><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span><span class="size-2.5 rounded-full bg-white/15"></span></span>
       <img data-agent-logo src={agents[0].logo} alt="" class="ml-2 size-3.5" />
@@ -46,41 +51,52 @@ const dim = 'text-neutral-500'
       <span>· ~/acme/roofing-site</span>
     </div>
 
-    <div class="min-h-0 flex-1 space-y-2 overflow-hidden px-4 py-3">
+    <!-- Setup -->
+    <div class="min-h-0 flex-1 space-y-2 overflow-hidden px-4 py-3" data-at="0" data-until={WORK} data-fx="collapse">
       <div class="rounded-md bg-white/5 px-2 py-1 text-neutral-300" data-at="2"><span class={dim}>&gt;</span> {promptHead} <span class={dim}>[Pasted text +5 lines]</span></div>
       <div data-at="2" data-fx="fade"><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">{SETUP_CLI_COMMAND} --yes</span>)</div>
       <div class:list={['border-l border-white/10 pl-3', dim]} data-at="3">
-        <div>Mode: single</div>
-        <div>Sites: 1</div>
-        <div class="text-neutral-300">- .gitcms/sites/site/config.jsonc</div>
-        <div>&nbsp; framework: <span class="text-neutral-300">{framework}</span></div>
-        <div>&nbsp; website_url: <span class="text-neutral-300">https://acme-roofing.com</span></div>
-        <div>&nbsp; collections: <span class="text-neutral-300">4 (high)</span></div>
-      </div>
-      <div class:list={['border-l border-white/10 pl-3', dim]} data-at="4">
-        <div class="text-emerald-400">Initialization complete.</div>
+        <div>framework: <span class="text-neutral-300">{framework}</span></div>
+        <div>website_url: <span class="text-neutral-300">https://acme-roofing.com</span></div>
+        <div>collections: <span class="text-neutral-300">4 (high)</span></div>
+        <div>site_data: <span class="text-neutral-300">1 (src/data/navigation.json)</span></div>
+        <div class="mt-1.5 text-emerald-400">Initialization complete.</div>
         <div>- .gitcms/sites/site/config.jsonc (created)</div>
       </div>
-      <div data-at="5"><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">git add .gitcms &amp;&amp; git commit -m "Set up GitCMS" &amp;&amp; git push</span>)</div>
-      <div data-at="6"><span class="text-emerald-400">⏺</span> GitCMS is set up for acme-roofing.com. Open this link to finish adding the site:
-        <span class="text-[#DCF986] underline decoration-[#DCF986]/40 underline-offset-2" data-cursor-at="6">app.gitcms.dev/acme/roofing-site?setup=add</span>
-      </div>
+      <div data-at="4"><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">git add .gitcms &amp;&amp; git commit -m "Set up GitCMS" &amp;&amp; git push</span>)</div>
+      <div data-at="5"><span class="text-emerald-400">⏺</span> Done. Open the link it printed to add acme-roofing.com.</div>
     </div>
 
-    <!-- Input box, like the agent's own composer: the prompt is pasted, then sent. -->
+    <!-- Work: the same terminal, later -->
+    <div class="min-h-0 flex-1 space-y-2 overflow-hidden px-4 py-3" data-at={WORK} data-fx="collapse">
+      <div class="rounded-md bg-white/5 px-2 py-1 text-neutral-300" data-at={WORK + 2}><span class={dim}>&gt;</span> {ask}</div>
+      <div data-at={WORK + 2} data-fx="fade"><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">{cli} search next</span>)</div>
+      <div class:list={['border-l border-white/10 pl-3', dim]} data-at={WORK + 3}>
+        <div class="text-neutral-300">1. src/content/blog/metal-roof-cost.md <span class="text-emerald-400">+24 clicks a month</span></div>
+        <div>&nbsp; &nbsp;Cover “metal roof cost texas” more fully</div>
+        <div>&nbsp; &nbsp;Ranks around 11, where it was shown 5,900 times.</div>
+        <div class="mt-1 text-neutral-300">2. New page: "roof insurance claim texas"</div>
+        <div>&nbsp; &nbsp;Shown 2,300 times, but no page ranks in the top 20.</div>
+      </div>
+      <div data-at={WORK + 4}><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">{cli} task new "Metal roof cost"</span>)</div>
+      <div data-at={WORK + 5}><span class="text-emerald-400">⏺</span> Bash(<span class="text-white">{cli} task submit 57</span>)</div>
+      <div data-at={WORK + 6}><span class="text-emerald-400">⏺</span> I added a 2026 price table to the cost guide. Task <span class="text-[#DCF986]">#57</span> is ready for your review. Nothing is live yet.</div>
+    </div>
+
+    <!-- Input box, like the agent's own composer. -->
     <div class="m-3 mt-0 shrink-0 rounded-lg border border-white/15 px-3 py-2" data-cursor-at="0">
       <span class={dim}>&gt;</span>
       <span class="text-neutral-500" data-at="0" data-until="1" data-fx="collapse">Paste the setup prompt</span>
       <span class="text-neutral-200" data-at="1" data-until="2" data-fx="collapse">{promptHead} <span class={dim}>[Pasted text +5 lines]</span></span>
+      <span class="text-neutral-200" data-type data-at={WORK + 1} data-until={WORK + 2} data-fx="collapse" data-speed="22" data-text={ask}></span>
     </div>
 
-    <!-- The link opens GitCMS with the site already configured from `.gitcms`. -->
-    <div class="absolute inset-x-6 bottom-6 rounded-xl border border-neutral-200 bg-white p-4 font-sans text-neutral-800 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)]" data-at="7">
+    <!-- What the link opens: the site, already configured from `.gitcms`. -->
+    <div class="absolute inset-x-6 bottom-16 rounded-xl border border-neutral-200 bg-white p-4 font-sans text-neutral-800 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.6)]" data-at="6" data-until={WORK}>
       <div class="flex items-center gap-2 text-[13px] font-semibold">
         <GitCMSLogo className="size-5" /> acme-roofing.com is ready
         <span class="ml-auto rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">Site added</span>
       </div>
-      <p class="mt-1 text-[12px] text-neutral-500">Read from <span class="font-mono text-[11px]">.gitcms</span> on main. Invite your client next.</p>
       <div class="mt-3 flex flex-wrap gap-1.5 text-[11.5px]">
         {collections.map((name) => <span class="rounded-md border border-neutral-200 px-2 py-0.5 text-neutral-600">{name}</span>)}
       </div>

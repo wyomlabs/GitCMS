@@ -28,7 +28,7 @@ import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
-import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
+import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND, SKILL_INSTALL_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
 import { DAY_TWO_REQUESTS, FAQS } from '@/lib/site-content'
 
@@ -112,15 +112,22 @@ const structuredData = {
       <div class="min-w-0">
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">01</span>
         <h3 class="mt-4 text-[28px] font-semibold tracking-tight">Hand your agent one prompt</h3>
-        <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">Paste it into Claude Code, Codex, Cursor or any coding agent. It runs <code class="font-mono text-[14px] text-neutral-700">gitcms init</code>, which finds your sites, framework, content folders and website address, then commits the setup.</p>
+        <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">Paste it into Claude Code, Codex, Cursor or any coding agent. It runs the <code class="font-mono text-[14px] text-neutral-700">gitcms</code> CLI to set up your site. Then it can use the same CLI to find what to fix and draft it for your review.</p>
         <ul class="mt-6 space-y-2 text-[15px] text-neutral-600">
-          {['Every site in the repository, monorepos included', 'Collections, media folder and frontmatter format', 'Nothing to migrate: config is a folder in your repo'].map((item) => (
+          {['Finds every site, collection and data file, monorepos too', 'Nothing to migrate: setup is one folder in your repo', 'Tasks, search data and checks from the terminal'].map((item) => (
             <li class="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />{item}</li>
           ))}
         </ul>
         <div class="mt-8 flex flex-col items-start gap-3">
           <CopyButton tone="lime" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" />
           <a href="/docs/getting-started/cli-onboarding/" class="text-[14px] text-neutral-500 hover:text-neutral-900">or run <code class="font-mono text-[12px] text-neutral-700">{SETUP_CLI_COMMAND}</code> yourself →</a>
+        </div>
+        <div class="mt-8 border-t border-neutral-200 pt-5">
+          <p class="text-[15px] text-neutral-600">Already set up? Teach your agent the CLI:</p>
+          <div class="mt-2.5 flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 py-1.5 pl-3 pr-1.5">
+            <code class="min-w-0 flex-1 truncate font-mono text-[13px] text-neutral-900">{SKILL_INSTALL_COMMAND}</code>
+            <CopyButton size="sm" text={SKILL_INSTALL_COMMAND} label="Copy" />
+          </div>
         </div>
       </div>
       <div class="min-w-0"><AgentSetupMock /></div>
