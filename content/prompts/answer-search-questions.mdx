@@ -1,0 +1,41 @@
+---
+title: 'Answer the questions your site already shows for'
+description: 'Find the full-sentence questions people search that your site already appears for, then add a direct answer to the page each one lands on.'
+category: seo
+agents:
+  - 'ChatGPT'
+  - 'Claude'
+  - 'Claude Code'
+  - 'OpenClaw'
+  - 'Hermes'
+order: 16
+lastReviewed: '2026-12-25'
+---
+
+## The prompt
+
+```text
+Using GitCMS, list the question searches [site name] showed up for in the
+last 3 months. For each one, give the page it landed on, impressions and
+average position.
+
+Take the five with the most impressions. For each:
+- If the page it lands on covers the topic, add a section to that page: the
+  question as the heading, then a direct answer in the first 40 to 60 words.
+- If no page covers it, don't write a new page. Add it to a list of ideas
+  with the question and its impressions.
+
+Use only facts the site already states. Don't change titles or URLs. Put
+each page's changes in its own content task and leave it as a draft for my
+review.
+```
+
+## How it runs
+
+Run this in an agent connected to GitCMS through MCP (see [AI agents](/agents/)), on a site with Google Search Console connected. The agent reads the same search data you see on the [SEO page](/docs/features/seo/), where question searches carry a **Question** badge. On sites that use review before publish, the agent drafts inside a content task; a person reviews and publishes. On sites that publish directly, there's no draft step and saves go live on the next deploy, so ask the agent to show you the changes before it saves.
+
+Read each answer before it goes out. The agent can shape a paragraph, but only you know whether the fact in it is still true.
+
+## Why it matters
+
+People ask AI search full questions, and those questions show up in your search data as long, sentence-shaped searches. If your site already appears for one, the cheapest improvement is a section that answers it directly on the page that already ranks. How to find these by hand is in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/), and how to write the answer is in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
