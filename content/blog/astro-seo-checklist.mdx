@@ -1,0 +1,263 @@
+---
+title: "Astro SEO Checklist: Site Config to Structured Data"
+description: "An Astro SEO checklist with the code: site config, canonical tags, sitemap, robots.txt, required titles and descriptions, JSON-LD and what to check after build."
+date: "2026-12-28"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - seo
+  - technical-seo
+  - content-collections
+  - sitemap
+cover:
+  hook: "*Astro* SEO checklist"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: orange
+  scene: review
+---
+
+Astro gives you the hard part of SEO for free: pages are pre-rendered to plain HTML and ship no JavaScript unless you add it. The rest is yours to set up. Astro doesn't write a canonical tag, a sitemap, a robots.txt or a meta description until you tell it to.
+
+This **Astro SEO checklist** is the setup I'd do on a new site, in order, with the code for each step. It takes about an hour. Most of it lives in three files: `astro.config.mjs`, one head component and the content collection schema.
+
+It covers the site URL, one URL per page, the head component, required titles and descriptions, the sitemap, robots.txt, drafts, structured data and what to check in the build output.
+
+## What does Astro handle for SEO, and what's left to you?
+
+| Part | In Astro | Your work |
+| --- | --- | --- |
+| HTML rendering | Static by default | Keep ranking content out of `client:only` components |
+| Sitemap | Official `@astrojs/sitemap` integration | Install it and set `site` |
+| robots.txt | Nothing built in | Add a file or an endpoint |
+| Canonical tag | Nothing built in | One line in the head component |
+| Title and description | Nothing built in | Props on the layout, required in the schema |
+| Structured data | Nothing built in | A JSON-LD script in the layout |
+| Image alt text | `alt` is required on the `Image` component | Write useful alt text |
+
+For the same table across eleven frameworks, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `site` and pick a trailing slash
+
+Two settings in `astro.config.mjs` decide what every URL on the site looks like.
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://example.com',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  integrations: [sitemap()],
+});
+```
+
+`site` is the deployed address. The sitemap integration needs it, and so does any canonical tag you build from `Astro.site`.
+
+`trailingSlash` defaults to `'ignore'`, which lets `/about` and `/about/` both work in dev. Choose `'always'` or `'never'` instead. The Astro docs pair `'always'` with `build.format: 'directory'` and `'never'` with `build.format: 'file'`.
+
+One catch: for pre-rendered pages the host decides which form gets served and which gets redirected. Check that your host agrees with your config. [Trailing slashes and SEO](/blog/trailing-slash-seo/) has the host side.
+
+## 2. Put every head tag in one component
+
+One component, used by every layout, so no page can skip it.
+
+```astro
+---
+// src/components/BaseHead.astro
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og-default.png', noindex = false } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+```
+
+`title` and `description` have no default on purpose. A page that forgets them fails the type check instead of shipping with the site name as its title.
+
+The [canonical URL](/glossary/canonical-url/) is built from the path and `site`, so it's always absolute and always on the production domain. In dev, `Astro.url` is a localhost address. That's why you check this tag in the build output and not in the dev server.
+
+## 3. Make title and description required in the schema
+
+For content that lives in Markdown, the collection schema is where "every post has a description" becomes a rule the build enforces.
+
+```ts
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string().max(60),
+    description: z.string().min(70).max(160),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog };
+```
+
+The length limits are a house rule. Google sets no limit on either field and cuts what doesn't fit. A limit in the schema keeps the [title tag](/glossary/title-tag/) and [meta description](/glossary/meta-description/) short enough to show whole in most results.
+
+[Astro meta tags from content collections](/blog/astro-meta-tags-content-collections/) walks through passing these fields from an entry to the head component.
+
+## 4. Add the sitemap integration
+
+```bash
+npx astro add sitemap
+```
+
+On build it writes `sitemap-index.xml` and `sitemap-0.xml` to the output folder. The index is the file you submit to Google Search Console and name in robots.txt.
+
+Use `filter` to keep pages out that shouldn't be indexed:
+
+```js
+sitemap({
+  filter: (page) => !page.includes('/thank-you/'),
+}),
+```
+
+Leave `changefreq` and `priority` unset. Google says it ignores both. `lastmod` is worth having, but only with real dates. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) shows the `serialize` option that sets it per page.
+
+More options, and the mistakes I see most, are in [Astro sitemap and robots.txt](/blog/astro-sitemap-robots-txt/).
+
+## 5. Add robots.txt
+
+A static file in `public/robots.txt` works. An endpoint is better, because it reads the sitemap URL from `site` and can't go stale.
+
+```ts
+// src/pages/robots.txt.ts
+import type { APIRoute } from 'astro';
+
+const getRobotsTxt = (sitemapURL: URL) => `\
+User-agent: *
+Allow: /
+
+Sitemap: ${sitemapURL.href}
+`;
+
+export const GET: APIRoute = ({ site }) => {
+  const sitemapURL = new URL('sitemap-index.xml', site);
+  return new Response(getRobotsTxt(sitemapURL));
+};
+```
+
+[robots.txt](/glossary/robots-txt/) controls crawling only. To keep a page out of search results, use the `noindex` prop from step 2 and leave the page crawlable.
+
+## 6. Keep drafts out of the build
+
+Astro has no built-in draft handling for content collections. The `draft` field in the schema does nothing until you filter on it.
+
+```ts
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog', ({ data }) => {
+  return import.meta.env.PROD ? data.draft !== true : true;
+});
+```
+
+Use the same filter in `getStaticPaths`. A draft that never becomes a page never reaches the sitemap, because the integration lists generated pages only.
+
+Preview deployments are a separate problem. They're public URLs with real content. Pass `noindex` to the head component when the build isn't production, or protect previews at the host.
+
+## 7. Keep ranking content in the HTML
+
+Astro components render to HTML at build time. Framework components do too, with one exception: a component with `client:only` skips server rendering, so its content isn't in the HTML at all.
+
+That's fine for a dashboard widget. It's a problem for a pricing table or a product description. Use `client:load` or `client:visible` for anything a search engine should read. Both render HTML first and hydrate after.
+
+Pages you render on demand with an adapter are still server-rendered HTML. [How rendering mode affects SEO](/blog/rendering-modes-seo/) covers when that choice matters.
+
+## 8. Add JSON-LD in the layout
+
+```astro
+---
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+```
+
+`set:html` doesn't escape its input, so build the object from your own frontmatter and never from user input. The full version, with `Organization` and `BreadcrumbList`, is in [JSON-LD structured data in Astro](/blog/astro-json-ld-structured-data/).
+
+## 9. Handle redirects at the host
+
+Astro has a `redirects` option, but in a static build with no adapter it writes a page with a meta refresh tag and no status code. For a moved page you want a real 301. Put redirects in the host's config, or use the host's adapter so Astro can write them there.
+
+## 10. Check the build output
+
+```bash
+npx astro build
+```
+
+Then open `dist/` and check five things:
+
+1. `dist/sitemap-index.xml` exists and its URLs use the production domain.
+2. `dist/robots.txt` has a `Sitemap:` line with a full URL.
+3. The home page, a post and a listing page each have one `<title>`, one description and one canonical.
+4. The canonical uses the same trailing slash form as the sitemap.
+5. No draft or thank-you page appears in the sitemap.
+
+To have a coding agent do the whole setup, use the [prompt that adds SEO basics to an Astro site](/prompts/add-seo-basics-to-astro-site/).
+
+## What stays content work?
+
+All ten steps are code, and you do them once. What moves rankings after that is the content: rewriting a title that gets impressions and no clicks, linking new posts from old ones, refreshing a guide that slipped.
+
+On most Astro sites that work stalls, because every change is a commit and the person who should make it doesn't use Git. GitCMS is my answer to that. It reads the same content collections, shows Search Console data beside each entry and flags missing or duplicate titles and descriptions before a change goes live. It doesn't touch rendering, speed or the sitemap. Those stay in your code.
+
+If that's your situation, see [GitCMS for Astro](/git-based-cms-for-astro/) or the [Astro setup guide](/docs/getting-started/frameworks/astro/).
+
+## FAQ
+
+### Is Astro good for SEO?
+
+Yes, as a starting point. Pages are static HTML with little or no JavaScript, which is what crawlers read most easily. Astro still leaves canonicals, the sitemap, robots.txt and meta tags to you.
+
+### Does Astro generate a sitemap automatically?
+
+No. You add the official `@astrojs/sitemap` integration and set `site` in the config. Without `site` the integration has no domain to write.
+
+### Do I need an SEO package for Astro?
+
+No. The head component in step 2 is about fifteen lines and covers what the common packages output. A package is reasonable if you'd rather not maintain those lines.
+
+### Does Starlight need the same setup?
+
+Less of it. Starlight builds a sitemap by itself once `site` is set and takes `title` and `description` from frontmatter. [SEO for docs sites](/blog/docs-site-seo/) covers it.
+
+## How this was checked
+
+Config options and code follow the Astro 7 documentation and the `@astrojs/sitemap` 3.7 reference, read on 16 December 2026. The statement that Google ignores `priority` and `changefreq` comes from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
