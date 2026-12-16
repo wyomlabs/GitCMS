@@ -1,0 +1,80 @@
+---
+title: 'Add SEO basics to an Astro site'
+description: 'Have a coding agent set up the SEO basics on an Astro site: site URL, canonical tags, required titles and descriptions, sitemap, robots.txt and a draft filter.'
+category: seo
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 17
+lastReviewed: '2026-12-16'
+---
+
+## The prompt
+
+```text
+Set up the SEO basics on the Astro site in this repository.
+The production URL is [https://DOMAIN]. URLs should [end / not end] with a
+trailing slash.
+
+Work on a new branch. Don't push to main. Ask me before you install any
+package, and keep what already works: if a step below is already done, say so
+and move on.
+
+1. Config. In the Astro config, set "site" to the production URL. Set
+   trailingSlash to 'always' or 'never' to match the choice above, with
+   build.format 'directory' for 'always' or 'file' for 'never'.
+2. Head component. Create one component that every layout uses for head tags.
+   It takes title and description as required props with no default, plus
+   optional image and noindex props. It renders the title, the meta
+   description, a canonical link built with
+   new URL(Astro.url.pathname, Astro.site), a robots noindex tag when noindex
+   is true, Open Graph title, description, url and image, and a link to
+   /sitemap-index.xml. Replace head tags that layouts write themselves.
+3. Schema. In src/content.config.ts, make title and description required for
+   every collection that becomes pages. Add a draft boolean that defaults to
+   false. Import z from astro/zod. List entries that fail the new schema and
+   leave their text for me to write. Don't invent titles or descriptions.
+4. Sitemap. Ask me, then add the official @astrojs/sitemap integration. Use
+   its filter option to leave out pages that pass noindex. Don't set
+   changefreq or priority.
+5. robots.txt. Add an endpoint at src/pages/robots.txt.ts that allows all
+   crawlers and prints a Sitemap line built from the site value, pointing at
+   sitemap-index.xml. If public/robots.txt exists, show me its rules before
+   you replace it.
+6. Drafts. Filter drafts out of every getCollection call in production,
+   including the ones inside getStaticPaths.
+7. Previews. Pass noindex to the head component when the build isn't a
+   production build. Tell me which environment variable you used to tell.
+
+Then run astro build and check the output folder:
+- sitemap-index.xml exists and every URL starts with the production URL
+- robots.txt has the Sitemap line
+- the home page, one post and one listing page each have exactly one title,
+  one description and one canonical, in the same trailing slash form as the
+  sitemap
+- no draft is in the sitemap
+
+Finish with a list of the files you changed, the entries that still need a
+title or description, and anything you chose not to change and why.
+```
+
+## What it does
+
+It does the code half of the [Astro SEO checklist](/blog/astro-seo-checklist/) in one run and checks the result in the build output, where the canonical and sitemap URLs are real.
+
+It stops short of writing your titles and descriptions. Making the fields required shows you which entries are missing them. What goes in them is content work.
+
+## Before you run it
+
+- Replace the parts in square brackets. Pick the trailing slash form your host already serves, so nothing starts redirecting.
+- Commit or stash your work first, so the agent's branch contains only its changes.
+- If redirects or headers are set at your host, tell the agent. It can't see them from the repository.
+
+## After you run it
+
+Review the branch before you merge it. Open two pages from the output folder and read the head yourself.
+
+Then fill the gaps it listed. [Write meta descriptions](/prompts/write-meta-descriptions/) handles missing descriptions across a collection.
+
+Starting a new site instead of fixing one? [Start an Astro site your client can edit](/prompts/start-client-editable-astro-site/) sets up the content collections this prompt builds on.
