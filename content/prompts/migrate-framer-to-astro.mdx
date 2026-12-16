@@ -77,7 +77,7 @@ each template, and any differences that remain.
 
 Framer has no full-site export like WordPress. You can export CMS collections as CSV, but static pages, layouts, and interactions only exist in the published site. An agent that tries to copy Framer's compiled HTML ends up with unmaintainable `framer-*` div soup and broken `framerusercontent.com` links the day you cancel your plan.
 
-This prompt makes your agent study the live Framer site in a real browser, measure its styles and animations, pull every media asset locally, and rebuild clean Astro components with content separated into collections. It also catches the things teams usually forget until launch day, like Framer's native forms stopping and OG tags disappearing.
+This prompt makes your agent study the live Framer site in a real browser, measure its styles and animations, pull every media asset locally, and rebuild clean Astro components with content separated into collections. It also catches the things teams usually forget until launch day, like Framer's native forms stopping and OG tags disappearing. The [Framer to Astro migration guide](/blog/framer-to-astro-migration/) walks through the whole move, including how to rebuild the motion.
 
 ## Before you run it
 
@@ -86,4 +86,4 @@ This prompt makes your agent study the live Framer site in a real browser, measu
 
 ## After you run it
 
-Open the before/after screenshots, click through every template on a phone and a laptop, verify zero `framerusercontent.com` URLs remain in the repo, and wire up any forms before switching DNS. To give your marketing team visual editing back on top of the new Astro repo, [set up GitCMS](/prompts/set-up-gitcms/).
+Open the before/after screenshots, click through every template on a phone and a laptop, verify zero `framerusercontent.com` URLs remain in the repo, and wire up any forms before switching DNS. If any URL changed, [set up and test the redirects](/blog/site-migration-redirects-astro/) first. To give your marketing team visual editing back on top of the new Astro repo, [set up GitCMS](/prompts/set-up-gitcms/).
