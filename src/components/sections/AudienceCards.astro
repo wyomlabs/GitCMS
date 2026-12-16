@@ -68,7 +68,7 @@ const panel = 'w-full max-w-[250px] rounded-xl bg-white p-3 text-left shadow-[0_
     return (
       <a href={audience.href} class:list={['group flex flex-col overflow-hidden transition-colors hover:border-neutral-300', card]}>
         <div class="relative isolate grid h-[196px] place-items-center border-b border-neutral-200/70 px-6" aria-hidden="true">
-          <Backdrop tone="blue" />
+          <Backdrop />
           {audience.key === 'solo' && (
             <div class={panel}>
               <div class="flex items-center justify-between text-[10.5px] text-neutral-500">

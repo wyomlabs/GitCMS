@@ -1,13 +1,9 @@
 ---
-// The colour behind a product picture, printed with fine dots that fade
+// The light blue behind a product picture, printed with fine dots that fade
 // towards the top. Fills its nearest positioned parent, which must be
 // `isolate`; the picture goes after it.
-interface Props {
-  tone: 'sage' | 'blue'
-}
-const { tone } = Astro.props
 ---
-<div aria-hidden="true" class:list={['backdrop', tone]}></div>
+<div aria-hidden="true" class="backdrop"></div>
 
 <style>
   .backdrop {
@@ -15,21 +11,13 @@ const { tone } = Astro.props
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: var(--color);
+    background: #d8e6fc;
   }
   .backdrop::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, var(--dots) 1px, transparent 1.5px) center / 10px 10px;
+    background: radial-gradient(circle, rgb(43 98 196 / 0.48) 1px, transparent 1.5px) center / 10px 10px;
     mask-image: linear-gradient(rgb(0 0 0 / 0.18), #000 85%);
-  }
-  .sage {
-    --color: #e3e8d6;
-    --dots: rgb(82 106 38 / 0.48);
-  }
-  .blue {
-    --color: #d8e6fc;
-    --dots: rgb(43 98 196 / 0.48);
   }
 </style>
