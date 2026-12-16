@@ -32,7 +32,7 @@ Coding agents changed what a website is made of. A site generated with Claude Co
 That changes the CMS question in four ways:
 
 1. **The site already exists.** You need a CMS that connects to the repository you built, not a platform that asks you to rebuild the site inside its builder.
-2. **Content lives in files.** Moving content into a vendor's database creates a second source of truth that your coding agent can't read or update in the same commit as your code.
+2. **Content lives in files.** Moving content into a vendor's database creates a second source of truth that your coding agent can't read or update in the same commit as your code. If yours is already there, you can [move from a headless CMS to Markdown](/blog/headless-cms-to-markdown-migration/).
 3. **Agents keep editing.** The same agents that built the site—plus chat agents like Claude and ChatGPT—will keep drafting updates. Someone needs to review those changes before they go live, and that person is often not a developer.
 4. **Launching isn't growing.** AI made Day One cheap. What's left is Day Two: knowing which pages are slipping in search, answering questions people actually ask, keeping a publishing schedule, and updating content without opening an IDE every time.
 
@@ -128,7 +128,7 @@ A newer wave of products targets AI-generated repos directly. Tools like OpalSit
 
 ### All-in-one AI website builders vs. a repo-native CMS
 
-If you're searching for a platform that combines **AI website building, CMS, and hosting in one place**, tools like Webflow, Framer, Wix, or hosted AI app builders (such as Lovable, Bolt, or Replit with a built-in database) solve a different problem. They bundle generation, hosting, and visual layout editing into one vendor.
+If you're searching for a platform that combines **AI website building, CMS, and hosting in one place**, tools like Webflow, Framer, Wix, or hosted AI app builders (such as Lovable, Bolt, or Replit with a built-in database) solve a different problem. They bundle generation, hosting, and visual layout editing into one vendor. If your site lives in one of those builders today, see the guide to [migrating an AI-built website to a CMS](/blog/migrate-ai-built-website-to-cms/) and your own repository.
 
 For most marketing sites, blogs, and docs in 2027, adopting WordPress or a drag-and-drop builder means taking on PHP, MySQL, plugin bloat, or platform lock-in just to get an admin screen—a trade that made sense when custom code was slow, not when coding agents build custom sites in hours. Those platforms still have a narrow lane when a site genuinely depends on WooCommerce, memberships, or a client redesigning layouts visually from scratch. Otherwise, keeping your Astro or Next.js repo and attaching a repo-native CMS gives you better speed, full ownership, and a codebase your agents can keep improving.
 
