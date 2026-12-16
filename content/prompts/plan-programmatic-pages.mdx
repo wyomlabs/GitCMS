@@ -1,0 +1,63 @@
+---
+title: 'Plan programmatic pages from a data collection'
+description: 'Have an agent read a data collection, decide which entries or pairs deserve their own page, and draft a small first batch for review instead of generating them all.'
+category: seo
+agents:
+  - 'ChatGPT'
+  - 'Claude'
+  - 'Claude Code'
+  - 'OpenClaw'
+  - 'Hermes'
+order: 17
+lastReviewed: '2027-01-09'
+---
+
+## The prompt
+
+```text
+On [site name], I want to build pages from the [collection] collection, one
+page per [entry / pair of entries]. Plan this before writing anything.
+
+1. Read the data
+- Read the collection's schema and every entry. For each entry, count the
+  fields that are filled in and note which have a source and a checked date.
+- List entries that are missing too much to support a page, and say what is
+  missing.
+
+2. Decide which pages should exist
+- List the candidate pages. For each, write one sentence on what a visitor
+  would learn there that they could not learn on any other candidate page.
+  If you cannot write that sentence, drop the candidate.
+- Check the sitemap and existing collections for pages that already cover a
+  candidate. Do not propose a page that competes with one we have.
+- If search data is connected, check which candidates match searches we
+  already appear for, and quote the numbers with their period. Do not invent
+  search volumes.
+
+3. Propose the template
+- Which parts come from data fields, and which part is written per page.
+- Title and description patterns that are not one sentence with a name
+  swapped in.
+- The hub page that links to every page, and how pages link to each other.
+
+4. Draft a first batch
+- Pick the [5] strongest candidates. Create one content task and draft those
+  pages in it, with the written part based only on facts in the entries.
+  Mark anything you could not confirm.
+- Do not draft the rest yet.
+
+Report: the candidates you kept and dropped with reasons, entries that need
+more data, the template, and the drafts for review.
+```
+
+## How it runs
+
+Run this in an agent connected to GitCMS through MCP (see [AI agents](/agents/)). On sites that use review before publish, the agent drafts inside a content task and submits it for review; a person publishes. On sites that publish directly, there's no draft step and saves go live on the next deploy, so ask the agent to show you the changes before it saves.
+
+The agent plans and drafts content. The template that turns a collection into pages is code, so a developer or a coding agent still has to build that part. [Programmatic SEO for static sites](/blog/programmatic-seo-static-sites/) shows how.
+
+## Tips
+
+- Keep the first batch small. Publish it, see whether the pages get indexed, then run the prompt again for the next batch.
+- The "one sentence" rule in step 2 is the filter that matters. It is the same test described in [programmatic SEO and thin content](/blog/programmatic-seo-thin-content/).
+- If many entries are missing data, fix the data first. Pages built on gaps will all need rewriting later.
