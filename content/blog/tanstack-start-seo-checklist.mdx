@@ -1,0 +1,314 @@
+---
+title: "TanStack Start SEO Checklist: Head, Prerender, Sitemap"
+description: "A TanStack Start SEO checklist with the code: the route head option, canonical links, prerendering and the built-in sitemap, robots.txt and JSON-LD scripts."
+date: "2027-01-03"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - tanstack-start
+  - seo
+  - technical-seo
+  - sitemap
+  - prerendering
+cover:
+  hook: "*TanStack Start* SEO"
+  logos:
+    - src: /ssg-logos/tanstack-start.svg
+  hue: indigo
+  scene: review
+---
+
+TanStack Start renders routes on the server by default, and every route has a `head` option for its title, meta tags, links and scripts. Prerendering and a sitemap are two options on the Vite plugin. That's most of the list already.
+
+What Start doesn't do is decide anything for you. No route gets a description or a canonical unless its `head` returns one, and robots.txt is a file you add.
+
+This **TanStack Start SEO checklist** covers the setup in order: `HeadContent` in the root, a title and description per route, canonical links, prerendering, the sitemap, robots.txt, `noindex`, JSON-LD and what to check in the build. Code targets TanStack Start 1.0 with React.
+
+## What does TanStack Start handle for SEO, and what's left to you?
+
+| Part | In TanStack Start | Your work |
+| --- | --- | --- |
+| HTML rendering | Server-side rendering by default | Prerender content routes |
+| Title and description | Route `head` option | Return both from every route |
+| Canonical tag | `links` in the route `head` | Add it per route |
+| Sitemap | Built into the Vite plugin | Turn it on and set `host` |
+| robots.txt | Nothing built in | A file in `public/` |
+| Structured data | `scripts` in the route `head` | Describe your page types |
+
+For the same table across eleven frameworks, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Check that the root renders `HeadContent`
+
+Route `head` options do nothing until the root document renders them. The component that does it is `HeadContent`, and it belongs inside the `<head>` element.
+
+```tsx
+// src/routes/__root.tsx (excerpt)
+import { HeadContent, Scripts } from '@tanstack/react-router';
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+```
+
+The starter templates include it. If you built the root by hand and your tags never show up, this is the first place to look.
+
+## 2. Give every route a title and description
+
+Static routes return fixed values:
+
+```tsx
+// src/routes/pricing.tsx
+import { createFileRoute } from '@tanstack/react-router';
+
+export const Route = createFileRoute('/pricing')({
+  head: () => ({
+    meta: [
+      { title: 'Pricing | Acme' },
+      {
+        name: 'description',
+        content: 'Plans for teams of every size, billed monthly or yearly.',
+      },
+    ],
+  }),
+  component: PricingPage,
+});
+```
+
+Routes built from data read what the loader returned:
+
+```tsx
+// src/routes/posts/$postId.tsx
+import { createFileRoute } from '@tanstack/react-router';
+import { getPost } from '../../lib/posts';
+
+export const Route = createFileRoute('/posts/$postId')({
+  loader: async ({ params }) => {
+    const post = await getPost(params.postId);
+    return { post };
+  },
+  head: ({ loaderData }) => ({
+    meta: [
+      { title: loaderData.post.title },
+      { name: 'description', content: loaderData.post.excerpt },
+      { property: 'og:title', content: loaderData.post.title },
+      { property: 'og:description', content: loaderData.post.excerpt },
+      { property: 'og:type', content: 'article' },
+    ],
+  }),
+  component: PostPage,
+});
+```
+
+Note that the title is an entry in the `meta` array, not a separate key.
+
+Start has no title template. If you want the brand on every [title tag](/glossary/title-tag/), add it with a small helper function and call it in each `head`.
+
+Make the title and description required where the content is defined. A post with no [meta description](/glossary/meta-description/) should fail the build.
+
+## 3. Add a canonical link per route
+
+```tsx
+head: ({ params }) => ({
+  links: [
+    {
+      rel: 'canonical',
+      href: `https://example.com/posts/${params.postId}`,
+    },
+  ],
+}),
+```
+
+Write the full production URL. Keep the domain in one constant so a staging build can't leak its own address into a [canonical URL](/glossary/canonical-url/).
+
+Use the same URL form everywhere: with or without the final slash, matching what your router and host serve. [Trailing slashes and SEO](/blog/trailing-slash-seo/) explains how to test which form that is.
+
+## 4. Turn on prerendering and the sitemap
+
+Both are options on the Start plugin in `vite.config.ts`. Add them to the plugin call you already have.
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+
+export default defineConfig({
+  plugins: [
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+      },
+      sitemap: {
+        enabled: true,
+        host: 'https://example.com',
+      },
+    }),
+  ],
+});
+```
+
+`prerender` builds routes to static HTML. With `crawlLinks` on, Start follows the links in each page to find more pages.
+
+`sitemap` writes a [sitemap](/glossary/sitemap/) at build time from the pages that crawl discovers. `host` is the production address.
+
+Two things follow from "discovers":
+
+- A page that nothing links to isn't found. It won't be prerendered and won't be in the sitemap. Link every page you want indexed from somewhere.
+- The docs don't state the output file name. Their robots.txt example points at `/sitemap.xml`. Confirm the name in your build output before you reference it.
+
+Server rendering without prerendering is fine for SEO too. The page is still complete HTML. [How rendering mode affects SEO](/blog/rendering-modes-seo/) covers when each is the better choice.
+
+### When you need full control of the sitemap
+
+Write it as a server route. This is also how you add `lastmod` from your own data.
+
+```ts
+// src/routes/sitemap[.]xml.ts
+import { createFileRoute } from '@tanstack/react-router';
+import { getAllPosts } from '../lib/posts';
+
+const site = 'https://example.com';
+
+export const Route = createFileRoute('/sitemap.xml')({
+  server: {
+    handlers: {
+      GET: async () => {
+        const posts = await getAllPosts();
+
+        const urls = posts
+          .map(
+            (post) =>
+              `  <url><loc>${site}/posts/${post.id}</loc><lastmod>${post.updatedAt}</lastmod></url>`,
+          )
+          .join('\n');
+
+        const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${site}/</loc></url>
+${urls}
+</urlset>`;
+
+        return new Response(sitemap, {
+          headers: { 'Content-Type': 'application/xml' },
+        });
+      },
+    },
+  },
+});
+```
+
+Use one approach or the other, not both. For dates, see [sitemap lastmod with real dates](/blog/sitemap-lastmod/).
+
+## 5. Add robots.txt
+
+A file in `public/` is served at the site root.
+
+```text
+# public/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+[robots.txt](/glossary/robots-txt/) controls crawling. It doesn't keep a page out of search results.
+
+## 6. Keep private routes out of the index
+
+Add a robots meta tag in the route's `head`:
+
+```tsx
+head: () => ({
+  meta: [
+    { title: 'Thank you | Acme' },
+    { name: 'robots', content: 'noindex' },
+  ],
+}),
+```
+
+Leave the route crawlable. Google has to fetch the page to see a [noindex](/glossary/noindex/) tag.
+
+Preview deployments need the same tag on every route, or a password at the host. The root route's `head` is the place to add it for non-production builds.
+
+## 7. Add JSON-LD
+
+The `head` option takes a `scripts` array. A JSON-LD block is a script with a `type` and its JSON as `children`.
+
+```tsx
+head: ({ loaderData }) => ({
+  meta: [{ title: loaderData.post.title }],
+  scripts: [
+    {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: loaderData.post.title,
+        datePublished: loaderData.post.publishedAt,
+        dateModified: loaderData.post.updatedAt,
+      }),
+    },
+  ],
+}),
+```
+
+Build the object from your own content fields. [Structured data](/glossary/structured-data/) has to describe what's visible on the page.
+
+## 8. Check the built HTML
+
+Build the app, serve the output and read the raw response.
+
+```bash
+npm run build
+```
+
+Then check the home page, one data-driven route and one listing page with View Source:
+
+1. One title per page, different on each.
+2. A description on every page.
+3. A canonical with the production domain that points at the page itself.
+4. The sitemap exists, at the name your robots.txt gives, and lists the same URLs.
+5. `/robots.txt` loads.
+
+If a nested route shows its parent's title or two descriptions, check how the two `head` options combine in the page source and move the tag to the child.
+
+## What stays content work?
+
+The eight steps are code, done once. What changes results after launch is content: titles that get seen and not clicked, new pages with no links pointing at them, guides that fell out of date.
+
+GitCMS covers that side only. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. Routing, rendering and the sitemap stay in your Start code.
+
+If your content lives in the repository, see [GitCMS for TanStack Start](/git-based-cms-for-tanstack-start/).
+
+## FAQ
+
+### Is TanStack Start good for SEO?
+
+Yes. Routes are server-rendered by default, head tags are part of the route definition, and prerendering and a sitemap are built in. You still write every title, description and canonical.
+
+### Does TanStack Start generate a sitemap?
+
+Yes, when you enable the `sitemap` option on the Vite plugin and set `host`. It lists the pages the build can reach by following links.
+
+### Where do meta tags go in TanStack Start?
+
+In the `head` option of each route. The root document renders them through the `HeadContent` component.
+
+### Does this work for TanStack Router without Start?
+
+The `head` option comes from the router, so the tags work. Without Start there's no server rendering, so they only exist after JavaScript runs.
+
+## How this was checked
+
+Options and code follow the TanStack Start 1.0 documentation, including its [SEO guide](https://tanstack.com/start/latest/docs/framework/react/guide/seo), read in December 2026. Google's position on pre-rendering is in its [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
