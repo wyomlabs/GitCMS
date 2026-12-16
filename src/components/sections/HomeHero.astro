@@ -65,15 +65,16 @@ const worksWith = [
     </div>
 
     <div class="border-t border-neutral-200 px-6 pb-12 pt-10 text-center lg:px-16">
-      {launchPricingOpen && (
-        <a href="/pricing/" data-launch-only class={eyebrow}>
+      {launchPricingOpen ? (
+        <a href="/pricing/" class={eyebrow}>
           <span class={badge}>v2</span> Lock in launch pricing <ArrowRight className="size-3" />
         </a>
+      ) : (
+        <a href={HERO_COPY.announcementHref} class={eyebrow}>
+          {HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}
+          {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
+        </a>
       )}
-      <a href={HERO_COPY.announcementHref} data-launch-after hidden={launchPricingOpen} class={eyebrow}>
-        {HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}
-        {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
-      </a>
       <h1 class:list={['mx-auto mt-4 max-w-4xl text-balance text-[44px] leading-[1.06] text-[#242424]', variant === 'built' ? 'sm:text-[56px]' : 'sm:text-[68px]', heading]}>{headline.map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</h1>
       <p class="mx-auto mt-5 max-w-[700px] text-balance text-[17px] leading-[1.55] text-[#737373] sm:text-[19px]">{pitch.subhead}</p>
 

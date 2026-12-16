@@ -12,7 +12,6 @@ import DiscordSupportButton from '@/components/site/DiscordSupportButton.astro'
 import DemoButton from '@/components/site/DemoButton.astro'
 import type { SeoOptions } from '@/lib/seo'
 import { frame } from '@/components/site/styles'
-import { LAUNCH_PRICING, launchPricingOpen } from '@/lib/launch-pricing'
 
 interface Props extends SeoOptions {
   structuredData?: unknown
@@ -27,15 +26,6 @@ interface Props extends SeoOptions {
       <SiteFooter />
     </div>
   </div>
-  <!-- Ends the launch offer on time, even when the site isn't rebuilt that day. -->
-  {launchPricingOpen && (
-    <script is:inline define:vars={{ endsAt: LAUNCH_PRICING.endsAt }}>
-      if (Date.now() >= Date.parse(endsAt)) {
-        for (const element of document.querySelectorAll('[data-launch-only]')) element.hidden = true
-        for (const element of document.querySelectorAll('[data-launch-after]')) element.hidden = false
-      }
-    </script>
-  )}
   <DemoButton />
   <DiscordSupportButton />
   <Sequencer />
