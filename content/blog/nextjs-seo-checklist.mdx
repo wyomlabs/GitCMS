@@ -1,0 +1,298 @@
+---
+title: "Next.js SEO Checklist for the App Router"
+description: "A Next.js SEO checklist for the App Router: metadataBase, per-page titles and canonicals, sitemap.ts, robots.ts, JSON-LD and what to check in the built HTML."
+date: "2026-12-29"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - nextjs
+  - seo
+  - technical-seo
+  - app-router
+  - sitemap
+cover:
+  hook: "*Next.js* SEO checklist"
+  logos:
+    - src: /ssg-logos/nextjs.svg
+  hue: lime
+  scene: review
+---
+
+Next.js renders HTML on the server by default, so crawlers get real content without running JavaScript. What it leaves to you is the head of each page and two files at the site root: the sitemap and robots.txt. Neither file exists until you write it.
+
+This **Next.js SEO checklist** covers the App Router in Next.js 16. It's the setup I'd do on a new project, in order, with the code for each step.
+
+It covers `metadataBase`, a title template, a canonical on every page, trailing slashes, `sitemap.ts`, `robots.ts`, `noindex`, streaming metadata, JSON-LD and what to check in the built HTML.
+
+One warning first: metadata set in a layout is inherited. A canonical in the root layout becomes the canonical of every page that doesn't set its own.
+
+## What does Next.js handle for SEO, and what's left to you?
+
+| Part | In Next.js | Your work |
+| --- | --- | --- |
+| HTML rendering | Server Components render on the server by default | Keep ranking content out of client-only data fetching |
+| Title and description | Metadata API: `metadata` or `generateMetadata` | Set both on every page |
+| Canonical tag | `alternates.canonical` in metadata | Set it per page, never once in the root layout |
+| Sitemap | `app/sitemap.ts` file convention | List the URLs yourself |
+| robots.txt | `app/robots.ts` file convention | Write the rules and the sitemap URL |
+| Trailing slash | `trailingSlash` option, off by default | Pick one form and keep it |
+| Structured data | Nothing built in | A JSON-LD script in the page |
+
+For the same table across eleven frameworks, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `metadataBase` and a title template
+
+Both go in the root layout, once.
+
+```tsx
+// app/layout.tsx
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://example.com'),
+  title: {
+    template: '%s | Acme',
+    default: 'Acme',
+  },
+  description: 'What Acme does, in one sentence.',
+};
+```
+
+`metadataBase` is the production address. Next.js uses it to turn relative values such as `/blog/my-post` into full URLs in canonical, Open Graph and alternate tags.
+
+The `template` adds the brand to every child page's [title tag](/glossary/title-tag/), so a page only sets its own part. `default` is the fallback for pages that set no title. Treat any page that shows the default as a bug.
+
+## 2. Give every page its own title, description and canonical
+
+Static pages export a `metadata` object. Pages built from data export `generateMetadata`.
+
+```tsx
+// app/blog/[slug]/page.tsx
+import type { Metadata } from 'next';
+import { getPost } from '@/lib/posts';
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  return {
+    title: post.title,
+    description: post.description,
+    alternates: { canonical: `/blog/${slug}` },
+  };
+}
+```
+
+`params` is a Promise in current versions, so await it.
+
+Set `alternates.canonical` here, on the page. Next.js merges metadata from the layouts above a page, and a page that doesn't define `alternates` inherits the layout's value. That's how sites end up with every [canonical URL](/glossary/canonical-url/) pointing at the home page.
+
+The merge is shallow. A page that sets `openGraph` replaces the layout's whole `openGraph` object, not single fields in it.
+
+Both exports work only in Server Components. A page file that starts with `'use client'` can't export metadata. Move the interactive part into a child component and keep the page on the server.
+
+Make `description` required wherever your content is defined, so a post can't ship without a [meta description](/glossary/meta-description/).
+
+## 3. Pick a trailing slash
+
+By default Next.js redirects `/about/` to `/about`. To use the slash form instead, set one option:
+
+```js
+// next.config.js
+module.exports = {
+  trailingSlash: true,
+};
+```
+
+Either form is fine. What matters is that the canonical, the sitemap and your internal links all use the same one. [Trailing slashes and SEO](/blog/trailing-slash-seo/) compares the setting across frameworks and covers the host's part.
+
+## 4. Write `app/sitemap.ts`
+
+Next.js serves this file at `/sitemap.xml`. It doesn't discover your routes. You return the list.
+
+```ts
+// app/sitemap.ts
+import type { MetadataRoute } from 'next';
+import { getAllPosts } from '@/lib/posts';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
+
+  return [
+    { url: 'https://example.com' },
+    { url: 'https://example.com/pricing' },
+    ...posts.map((post) => ({
+      url: `https://example.com/blog/${post.slug}`,
+      lastModified: post.updatedAt,
+    })),
+  ];
+}
+```
+
+List canonical, indexable pages only. A [sitemap](/glossary/sitemap/) is easy to forget when you add a new section, so build it from the same data source as the routes.
+
+`lastModified` should be the date the content changed. Don't pass `new Date()`, which tells Google every page changed just now. Google ignores `changeFrequency` and `priority`, so leave them out. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) covers where to get an honest date.
+
+## 5. Write `app/robots.ts`
+
+```ts
+// app/robots.ts
+import type { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: '*',
+      allow: '/',
+      disallow: '/private/',
+    },
+    sitemap: 'https://example.com/sitemap.xml',
+  };
+}
+```
+
+[robots.txt](/glossary/robots-txt/) controls crawling. It doesn't remove a page from search results. That's the next step.
+
+## 6. Keep private pages out of the index
+
+For a page that should stay out of search, set `robots` in its metadata:
+
+```tsx
+export const metadata: Metadata = {
+  robots: { index: false },
+};
+```
+
+Next.js writes a [noindex](/glossary/noindex/) meta tag for it. Don't also block the page in robots.txt. Google has to crawl the page to see the tag.
+
+Preview deployments need the same care. They're public URLs with real content. Send `noindex` on every non-production build, or protect previews at the host.
+
+## 7. Know what streaming metadata does
+
+When a page renders on demand, Next.js can send the first HTML before `generateMetadata` finishes. The tags then arrive later in the response instead of in the initial `<head>`.
+
+Next.js makes an exception for crawlers that can't run JavaScript. It detects them by user agent, waits for the metadata and puts it in the `<head>`. The list is the `htmlLimitedBots` option, and you can override it.
+
+Pre-rendered pages aren't affected. Their metadata is in the initial HTML. If you check an on-demand page with `curl`, you may see the tags in a different place than a browser shows. The [generateMetadata reference](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) documents the behavior.
+
+## 8. Keep ranking content in the server HTML
+
+Server Components render to HTML on the server. Client Components are pre-rendered to HTML too, so `'use client'` alone doesn't hide content.
+
+What does hide it is fetching in the browser. Text that loads in an effect after the page mounts isn't in the HTML response. Google can still find it when it renders the page, but that happens in a later pass, and Google's own guide notes that not every bot runs JavaScript.
+
+Fetch anything that should rank in a Server Component. [How rendering mode affects SEO](/blog/rendering-modes-seo/) explains the tradeoffs between static, server and client rendering.
+
+## 9. Add JSON-LD
+
+Render it as a script tag in the page component.
+
+```tsx
+export default async function Page({ params }: Props) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+  };
+
+  return (
+    <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+      <h1>{post.title}</h1>
+    </article>
+  );
+}
+```
+
+The `replace` call escapes `<` so a string in your data can't close the script tag. [Structured data](/glossary/structured-data/) has to match what's visible on the page.
+
+## 10. Add hreflang if you have more than one language
+
+Language versions go in the same `alternates` object as the canonical:
+
+```tsx
+alternates: {
+  canonical: '/en/pricing',
+  languages: {
+    en: '/en/pricing',
+    de: '/de/pricing',
+    'x-default': '/en/pricing',
+  },
+},
+```
+
+Every version has to list itself and all the others. The [hreflang](/glossary/hreflang/) entry has the rules.
+
+## 11. Check the limits of a static export
+
+With `output: 'export'` there's no Next.js server, so redirects, rewrites and headers in `next.config.js` don't apply, and neither does ISR. Redirects and the `X-Robots-Tag` header move to your host's config.
+
+After the build, open the `out` folder and confirm `sitemap.xml` and `robots.txt` are there. If either is missing, add it as a static file in `public/`.
+
+## 12. Check the built HTML
+
+Run a production build and look at the response a crawler gets.
+
+```bash
+npx next build
+npx next start
+curl -s http://localhost:3000/blog/my-post | grep -E -o '<title>[^<]*|rel="canonical"[^>]*'
+```
+
+Check these on the home page, one post and one listing page:
+
+1. One title, and it isn't the template's default.
+2. One description, different on each page.
+3. A canonical with the production domain that points at the page itself.
+4. `/sitemap.xml` lists the post, in the same URL form as the canonical.
+5. `/robots.txt` names the sitemap with a full URL.
+
+To hand the setup to a coding agent, use the [prompt that adds SEO basics to a Next.js site](/prompts/add-seo-basics-to-nextjs-site/).
+
+## What stays content work?
+
+Every step above is code, done once. After launch, what changes results is content: a title that gets impressions and no clicks, a new post nobody linked to, a guide that went stale.
+
+On a Next.js site those fixes usually wait for a developer, because the content sits in the repository. GitCMS handles that side only. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links before a change is reviewed. Rendering, speed and the sitemap stay in your code.
+
+If that's your situation, see [GitCMS for Next.js](/git-based-cms-for-nextjs/) or the [Next.js setup guide](/docs/getting-started/frameworks/nextjs/).
+
+## FAQ
+
+### Is Next.js good for SEO?
+
+Yes, as a foundation. Pages are server-rendered or pre-rendered, so the HTML is complete when a crawler asks for it. Titles, canonicals, the sitemap and robots.txt are still yours to write.
+
+### Does Next.js generate a sitemap automatically?
+
+No. `app/sitemap.ts` is a file convention that serves whatever list you return at `/sitemap.xml`. It doesn't crawl your routes.
+
+### Why does every page on my Next.js site have the same canonical?
+
+The root layout probably sets `alternates.canonical`. Pages inherit layout metadata unless they set the field themselves. Remove it from the layout and set it per page.
+
+### Do I need a package like next-seo with the App Router?
+
+No. The Metadata API covers titles, descriptions, canonicals, Open Graph and robots tags. JSON-LD is a script tag you render yourself.
+
+### Does this apply to the Pages Router?
+
+The checklist is the same, but the APIs differ. The Pages Router sets head tags with `next/head` and has no `sitemap.ts` or `robots.ts` convention.
+
+## How this was checked
+
+APIs and behavior follow the Next.js 16 documentation for the App Router, read in December 2026. The note that not every bot runs JavaScript comes from Google's [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
