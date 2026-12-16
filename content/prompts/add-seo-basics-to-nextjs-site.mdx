@@ -1,0 +1,76 @@
+---
+title: 'Add SEO basics to a Next.js site'
+description: 'Have a coding agent set up SEO basics in the Next.js App Router: metadataBase, title template, canonical URLs, sitemap.ts, robots.ts and noindex on previews.'
+category: seo
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 18
+lastReviewed: '2026-12-16'
+---
+
+## The prompt
+
+```text
+Set up the SEO basics on the Next.js site in this repository. It uses the App
+Router. The production URL is [https://DOMAIN]. URLs should [end / not end]
+with a trailing slash.
+
+Work on a new branch. Don't push to main. Don't install packages: everything
+below is built into Next.js. If a step is already done, say so and move on.
+
+1. Root metadata. In app/layout, export a metadata object with metadataBase
+   set to the production URL, a title object with a default and a template
+   such as '%s | [SITE NAME]', and a default description.
+2. Static pages. Give every page that should rank its own metadata export
+   with a title, a description and alternates.canonical set to the page's
+   path. List pages that have no real description yet and leave the text for
+   me. Don't invent it.
+3. Dynamic routes. For each dynamic route, add generateMetadata that reads
+   the same data the page reads and returns title, description and
+   alternates.canonical. Remember that params is a Promise.
+4. Trailing slash. Set trailingSlash in the Next.js config only if URLs
+   should end with a slash. Make canonical paths and sitemap URLs use the
+   same form.
+5. Sitemap. Add app/sitemap.ts that returns every indexable URL as a full
+   production URL: static pages plus every entry of each dynamic route. Set
+   lastModified only where the content has a real updated date. Leave it out
+   otherwise. Don't use the current time.
+6. robots. Add app/robots.ts that allows all crawlers, disallows only paths
+   that must not be crawled, and sets sitemap to the full URL of
+   /sitemap.xml.
+7. Previews. Outside production, make the root metadata return
+   robots: { index: false }. Tell me which environment variable you used to
+   tell production from preview.
+8. Rendering. List the routes that render only on the client, where the main
+   text isn't in the server HTML. Don't change them. Report them.
+
+Then run the production build, start it, and fetch the home page, one dynamic
+page, /sitemap.xml and /robots.txt. Check that each page has exactly one
+title, one description and one canonical in the response HTML, and that the
+canonical matches the URL in the sitemap.
+
+Finish with a list of the files you changed, the pages that still need a
+description, and anything you chose not to change and why.
+```
+
+## What it does
+
+It does the code half of the [Next.js SEO checklist](/blog/nextjs-seo-checklist/) with the Metadata API and the `sitemap.ts` and `robots.ts` file conventions, so there's no SEO package to maintain.
+
+Step 8 is report-only on purpose. Moving a client-rendered route to the server is a design decision, and you should make it.
+
+## Before you run it
+
+- Replace the parts in square brackets.
+- This prompt is for the App Router. A site still on the Pages Router sets head tags differently, so say so and ask the agent to adapt.
+- If the site uses static export, ask the agent to confirm that the sitemap and robots files appear in the export folder. I haven't verified that behavior against the docs.
+
+## After you run it
+
+Review the branch. Open the page source in a browser for one dynamic page and confirm the title and canonical are the ones for that entry, not the defaults.
+
+Then write the missing descriptions. If your content lives in Markdown or MDX files, [write meta descriptions](/prompts/write-meta-descriptions/) fills them across a collection.
+
+Starting fresh? [Start a Next.js site your client can edit](/prompts/start-client-editable-nextjs-site/) keeps content in files from the first commit. To check any site against the same list, run the [SEO basics audit](/prompts/audit-site-seo-basics/).
