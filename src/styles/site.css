@@ -30,9 +30,9 @@
   --color-wash-line: #b3cdf6;
 }
 
-/* The same blue behind text, such as GitCMS's column in a table: dots faint enough to read over. */
+/* The same blue behind text, such as GitCMS's column in a table: lighter, with dots that barely show, so small text stays easy to read. */
 @utility wash-dots {
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-wash-dot) 20%, transparent) 1px, transparent 1.5px) 0 0 / 10px 10px var(--color-wash);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-wash-dot) 9%, transparent) 1px, transparent 1.5px) 0 0 / 10px 10px color-mix(in srgb, var(--color-wash) 65%, white);
 }
 
 @theme inline {

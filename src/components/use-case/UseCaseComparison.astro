@@ -44,7 +44,7 @@ const label = 'sticky left-0 z-10 w-[150px] bg-white py-4 pl-5 pr-3 align-top te
                 return (
                   <td class:list={[cell, product === gitcms && gitcmsCell]}>
                     <CellContent value={fact.value} />
-                    {fact.note && <p class:list={['mt-1 text-[14px] leading-snug', product === gitcms ? 'text-neutral-600' : 'text-neutral-500']}>{fact.note}</p>}
+                    {fact.note && <p class:list={['mt-1 text-[14px] leading-snug', product === gitcms ? 'text-neutral-700' : 'text-neutral-500']}>{fact.note}</p>}
                   </td>
                 )
               })}

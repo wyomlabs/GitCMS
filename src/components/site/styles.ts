@@ -17,8 +17,8 @@ export const eyebrow = 'inline-flex w-fit items-center gap-1.5 rounded-full bord
  */
 export const siteSurface = 'bg-wash'
 export const siteSwatch = 'bg-wash-line'
-/** GitCMS's column in comparison tables and cards: the homepage's light blue and dots, the dots faint enough to read over. */
-export const gitcmsColumn = 'wash-dots border-wash-line [&_.text-neutral-400]:text-neutral-500'
+/** GitCMS's column in comparison tables and cards: the homepage's light blue and dots, lightened so text reads easily over them. */
+export const gitcmsColumn = 'wash-dots border-wash-line/60 [&_.text-neutral-400]:text-neutral-500 [&_.text-neutral-500]:text-neutral-600'
 /** The same column's cells in a real table, with blue row lines: the row's own grey line cuts across the blue. */
 export const gitcmsCell = `${gitcmsColumn} border-b [tbody>tr:last-child>&]:border-b-0`
 export const badge = 'inline-flex h-3.5 items-center rounded-full bg-[#DCF986] px-1.5 text-[10px] font-semibold leading-none text-neutral-900'
