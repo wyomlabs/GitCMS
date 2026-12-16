@@ -1,0 +1,58 @@
+---
+title: 'AI Overviews and AI Mode'
+category: seo
+definition: 'AI Overviews are AI-written summaries with source links that Google shows in its search results. AI Mode is Google Search’s conversational view, where each reply is an AI answer built from several searches.'
+description: 'What Google’s AI Overviews and AI Mode are, how a page gets included, how to measure them in Search Console, and how to opt out.'
+related:
+  - answer-engine
+  - aeo
+  - query-fan-out
+  - google-search-console
+  - structured-data
+lastReviewed: '2026-12-26'
+---
+
+## What are AI Overviews and AI Mode?
+
+Both are generative AI features inside Google Search. An AI Overview is a summary that appears on a regular results page for some searches, with links to the pages it drew on. AI Mode is a separate view where you ask a question, get an AI-written answer with links, and can keep asking follow-ups.
+
+## How they differ
+
+| | AI Overviews | AI Mode |
+| --- | --- | --- |
+| Where it appears | On the normal results page | In its own tab or view in Search |
+| When it appears | When Google decides a summary helps | Whenever the user chooses it |
+| Shape | One summary above or among the results | A conversation with follow-up questions |
+| Typical question | Short to medium searches | Longer, multi-part questions |
+
+Both can use [query fan-out](/glossary/query-fan-out/): Google runs several related searches behind one question and combines what it finds.
+
+## How a page gets included
+
+Google's guidance is short. A page has to be indexed and eligible to show a snippet in Search. There are no extra technical requirements, no special file and no special markup. See [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features).
+
+In practice that means the ordinary work applies: content in the HTML, a clear answer near the top, and pages that are crawlable and linked.
+
+## How to measure them
+
+Search Console has a Generative AI performance report under Performance. It shows clicks, impressions and click-through rate for AI Overviews and AI Mode, by page, country, date and device. It doesn't show the searches. It appears once a property has enough AI impressions. More in [How to measure AI search visibility](/blog/measure-ai-search-visibility/).
+
+## How to opt out
+
+- **Snippet controls.** `nosnippet`, `max-snippet` and `data-nosnippet` limit what Google may show from a page, in AI features and in regular results alike.
+- **Search Console.** Google points site owners to the Search generative AI control in Search Console for these features.
+- **Not robots.txt.** `Google-Extended` doesn't affect Search. Blocking `Googlebot` removes the page from Search altogether. See [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+
+## FAQ
+
+### Do AI Overviews use structured data?
+
+Google says structured data isn't required for its generative AI features.
+
+### Are clicks from AI Overviews counted in Search Console?
+
+Yes. They're included in the regular Performance totals, and the Generative AI report shows them separately.
+
+### Is AI Mode the same as Gemini?
+
+No. AI Mode is part of Google Search. Gemini is Google's separate assistant app.
