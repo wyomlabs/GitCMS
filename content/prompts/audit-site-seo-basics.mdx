@@ -1,0 +1,74 @@
+---
+title: 'Audit a site''s SEO basics'
+description: 'Have a coding agent build your site, read the HTML it produces and report on ten SEO basics, from canonical tags to the sitemap, before it changes anything.'
+category: seo
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 16
+lastReviewed: '2026-12-16'
+---
+
+## The prompt
+
+```text
+Audit the SEO basics of the site in this repository. Report only. Do not
+change, install or commit anything.
+
+The production URL is [https://DOMAIN].
+
+1. Find the framework and its version, then run the production build.
+2. Read the built HTML in the output folder, not the source and not the dev
+   server. Pick the home page, one article or docs page, one listing page and
+   one page in each extra language if the site has more than one.
+3. Check each item below and mark it pass, fail or not applicable. Quote the
+   line from the built file as evidence.
+
+   a. Production URL: the framework's site URL setting is [https://DOMAIN],
+      with no localhost or preview address anywhere in the output.
+   b. Pre-rendered HTML: the main text of each sampled page is in the HTML
+      file itself, not added later by JavaScript.
+   c. One URL form: internal links, canonical tags and the sitemap all use the
+      same trailing slash form. Name the framework setting that controls it.
+   d. Sitemap: it exists, uses full production URLs, and lists no redirects,
+      drafts, noindex pages or 404 pages. Say where lastmod comes from, and
+      flag it if every page has the build time.
+   e. robots.txt: it exists at the root, blocks nothing that should rank, and
+      has a Sitemap line with a full URL.
+   f. Title and description: every sampled page has exactly one title and one
+      meta description. List duplicates, and any page that falls back to the
+      site name.
+   g. Canonical: every sampled page has one canonical tag, with an absolute
+      URL that matches the page's own address in the sitemap.
+   h. Structured data: list the JSON-LD on each sampled page, and whether it
+      parses and matches what the page shows.
+   i. Drafts and previews: say how drafts are kept out of the production build,
+      and whether preview or staging builds get noindex.
+   j. hreflang, if the site has more than one language: each version lists
+      itself and every other version, with full URLs, and they point back.
+
+4. Finish with a table: check, result, evidence, the file to change and the
+   smallest fix. Order the fails by how many pages they affect.
+5. Stop there and wait. I'll tell you which fixes to make.
+```
+
+## What it does
+
+It runs the ten checks from the [static site SEO checklist](/blog/static-site-seo-checklist/) against the files your build produces. Reading the output matters, because dev servers use localhost addresses and some frameworks write the sitemap only in production builds.
+
+The prompt asks for evidence on every line, so you can verify a result yourself by opening the same file.
+
+## Before you run it
+
+- Replace `[https://DOMAIN]` with the address the site is deployed at.
+- Make sure the build runs on your machine. If it needs environment variables, set them first.
+- The audit covers what's in the repository. Redirects and headers set at the host aren't visible to it, so check those separately.
+
+## After you run it
+
+Read the table and pick the fixes you want. Ask for them one at a time, on a branch, and rebuild after each.
+
+For an Astro or Next.js site, the setup prompts cover most fails in one run: [add SEO basics to an Astro site](/prompts/add-seo-basics-to-astro-site/) and [add SEO basics to a Next.js site](/prompts/add-seo-basics-to-nextjs-site/).
+
+Fails on check f are content work, not code. Use [write meta descriptions](/prompts/write-meta-descriptions/) for missing or duplicate descriptions, and [add internal links between posts](/prompts/add-internal-links/) once the basics pass.
