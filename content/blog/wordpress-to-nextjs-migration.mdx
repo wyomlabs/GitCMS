@@ -278,7 +278,7 @@ What editors lose is the plugin shelf. In WordPress, a new feature was an instal
 
 ## What goes wrong most often?
 
-- **Raw HTML in old posts.** WordPress content often has HTML mixed into it. `react-markdown` ignores raw HTML by default. Convert those blocks to Markdown, or render them with a plugin you trust.
+- **Raw HTML in old posts.** WordPress content often has HTML mixed into it. `react-markdown` doesn't render raw HTML by default, so the tags show up as text on the page. Convert those blocks to Markdown, or render them with a plugin you trust.
 - **Dates that shift by a day.** A date without a time zone can land on the previous day. Format dates in UTC when you display them.
 - **Images still on the old server.** Any `wp-content/uploads` link will break when WordPress is switched off.
 - **Pages, not only posts.** The export includes pages. Rebuild the important ones as real routes with their own layouts, not as blog posts.
