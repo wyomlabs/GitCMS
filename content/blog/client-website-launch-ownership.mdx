@@ -1,0 +1,132 @@
+---
+title: "Client Website Launch: Who Owns the Domain and Repo"
+description: "Before a client website launch, decide who owns the domain, DNS, hosting, repository and Search Console. An ownership table and the handoff steps for each."
+date: "2027-01-08"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - client-handoff
+  - agencies
+  - launch-checklist
+cover:
+  hook: "Who *owns* the site?"
+  hue: teal
+  scene: handoff
+---
+
+The site is built and the client is happy. Then, a year later, the domain lapses because it was registered on your card, or the client wants to change developers and the repository is in your personal GitHub account.
+
+For a client website launch, the client should own every account the site depends on: the domain, DNS, hosting, the repository, Search Console and analytics. You get access to each, at the level the work needs. Set it up that way before launch, because moving ownership later means transfers, downtime risk and awkward emails.
+
+This applies whether you are a freelancer, a small agency, or the one technical friend who built it.
+
+## Who should own what?
+
+| Asset | Owner | Your access | Why it matters |
+| --- | --- | --- | --- |
+| Domain registration | Client | Delegate or shared login | Whoever holds the domain holds the site and the email |
+| DNS | Client | Admin on the zone | A DNS change can take the site and email down |
+| Hosting account | Client's team or account | Member or collaborator | Billing and deploys continue if you part ways |
+| Code repository | Client's GitHub organization | Write or admin | The code is the thing they paid for |
+| Search Console | Client's Google account, verified by DNS | Full user | Search history stays with the business |
+| Analytics | Client's account | Editor | Same reason |
+| Email and forms | Client's account | As needed | Leads go to them, not through you |
+| Third-party keys and billing | Client's accounts | As needed | Nothing stops when your card expires |
+
+The pattern is the same in every row. The client's account is the owner, and you are invited in.
+
+## Before you start
+
+Have this conversation before you write code, or at the latest before launch. You need from the client:
+
+- An email address that belongs to the business, not to one employee who might leave. Something like `web@clientdomain.com` works well.
+- Someone on their side who can click "accept" on invitations.
+- A password manager or other safe place where they will keep the logins.
+
+## Step 1: The domain
+
+The client registers the domain in their own account, or you walk them through it on a call. If you already bought it for them, start a transfer to their account now. Registrars place a lock on newly registered or transferred domains for a period, so do not leave this for launch week.
+
+Turn on auto-renew and check that the card on file is theirs.
+
+## Step 2: DNS
+
+DNS usually lives at the registrar. Ask for delegate access or a login that can edit records. You will need it for the website records, for [Search Console verification](/blog/google-search-console-setup/) and for [email records](/blog/email-dns-records-new-domain/).
+
+Write down every record you add and why. A year from now, nobody will remember what a TXT record full of random characters is for.
+
+## Step 3: The repository
+
+Create a GitHub organization for the client, owned by their account, and put the repository there. If the repository already exists under your account, GitHub lets you transfer it to another owner from the repository's settings. Issues, history and stars move with it, and the old URL redirects.
+
+After a transfer, reconnect anything that was linked to the old location: the hosting project, any GitHub Apps and deploy hooks.
+
+Keep yourself on the organization as a member with the access the work needs.
+
+## Step 4: Hosting
+
+Create the hosting project under a team or account the client owns, and connect it to the repository in their organization. Most hosts can also transfer an existing project between accounts or teams. Check the host's docs for what moves with it, because environment variables and domains sometimes need to be set again.
+
+Put the billing on the client's card from day one. A site that goes down because your trial ended is a bad way to be remembered.
+
+## Step 5: Search Console and analytics
+
+Verify Search Console with a DNS record under the client's Google account, then add yourself as a user. Because the verification is a DNS record and the owner is their account, removing you later changes nothing.
+
+Do the same for analytics: their account, your access.
+
+## Step 6: Content editing
+
+Decide who changes the words after launch. If the answer is "the client emails me", say so and price it. If the client should edit the site themselves, they need a way that does not involve the code editor.
+
+For a site that deploys from a repository, that means an editor on top of the content files, with a review step if you want to see changes before they go live. We wrote about the options in [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/), and the [client handoff docs](/docs/getting-started/client-handoff/) describe how it works in GitCMS. There is also a page for [agencies](/for-agencies/) on running this across several client sites.
+
+## Step 7: Write the handoff note
+
+One page, stored somewhere the client controls. It should say:
+
+| Section | What goes in it |
+| --- | --- |
+| Accounts | Each service, the owner's login email and who else has access |
+| How the site deploys | Which branch goes live and how long it takes |
+| How to change content | Where to go and who approves |
+| DNS records | Each record and what it is for |
+| Renewals | What renews when and on which card |
+| Who to call | You, and what to do if you are unavailable |
+
+A [website handoff](/glossary/website-handoff/) without this note is a handoff that comes back to you as a support request.
+
+## What if the client does not want to own any of it?
+
+Some clients ask you to "just handle everything". You can, as a managed service, with two conditions. The domain is still registered in their name. And your agreement says what happens to the accounts if the relationship ends. Everything else can sit with you if you are both clear that it is a service they pay for.
+
+Owning a client's domain yourself is the one arrangement to refuse. It creates a dispute waiting to happen, however good the relationship is today.
+
+## What goes wrong most often?
+
+- **The domain is in the developer's account.** It expires, or the developer becomes unreachable.
+- **The repository is in a personal account.** The client cannot add a second developer.
+- **Search Console is verified with the developer's HTML tag.** It breaks when the next developer rebuilds the site. DNS verification under the client's account does not.
+- **Deploys depend on one person's access token.** That person leaves and deploys stop.
+- **Nobody has the handoff note.** Every question becomes an investigation.
+
+This post is the ownership side of the [website launch checklist](/blog/website-launch-checklist/). The technical side starts with [connecting the custom domain](/blog/connect-custom-domain-dns/).
+
+## Frequently asked questions
+
+### Who should own a client's domain name?
+
+The client, always. Register it in their account with their payment method. You can have delegate access to manage it.
+
+### Should a client's website be in my GitHub account or theirs?
+
+Theirs. Create an organization the client owns and work in it as a member. It makes adding or changing developers a permissions change, not a transfer.
+
+### Can I transfer a repository to a client later?
+
+Yes. GitHub supports transferring a repository to another owner. Plan to reconnect hosting and integrations afterwards. Starting in the client's organization avoids that work.
+
+### What should a website handoff include?
+
+Ownership of every account, access for the people who need it, a way to edit content, and a one-page note that explains how the site deploys and what renews when.
