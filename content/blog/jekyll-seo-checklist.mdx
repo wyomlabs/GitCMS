@@ -23,7 +23,7 @@ Jekyll SEO comes down to two plugins and a handful of settings. `jekyll-seo-tag`
 
 This **Jekyll SEO checklist** goes through the setup in order, with the config for each step. Most of it lives in `_config.yml` and one line in your layout.
 
-It covers `url` and `baseurl`, the plugins, the `{% raw %}{% seo %}{% endraw %}` tag, front matter, the sitemap, robots.txt, permalinks, drafts, `lastmod` dates and what changes when the site builds on GitHub Pages.
+It covers `url` and `baseurl`, the plugins, the `{% seo %}` tag, front matter, the sitemap, robots.txt, permalinks, drafts, `lastmod` dates and what changes when the site builds on GitHub Pages.
 
 ## What does Jekyll handle for SEO, and what's left to you?
 
@@ -87,7 +87,7 @@ One line, inside the head of your default layout:
 </head>
 ```
 
-`{% raw %}{% seo %}{% endraw %}` outputs the [title tag](/glossary/title-tag/), the [meta description](/glossary/meta-description/), the [canonical URL](/glossary/canonical-url/), Open Graph tags, a Twitter card and JSON-LD. Remove any hand-written title or description from the layout first, or the page ends up with two.
+`{% seo %}` outputs the [title tag](/glossary/title-tag/), the [meta description](/glossary/meta-description/), the [canonical URL](/glossary/canonical-url/), Open Graph tags, a Twitter card and JSON-LD. Remove any hand-written title or description from the layout first, or the page ends up with two.
 
 If the layout builds its own title, keep it and switch the plugin's off:
 
@@ -108,7 +108,7 @@ last_modified_at: 2026-12-20
 ---
 ```
 
-The tag reads `title`, `description`, `image` and `author` from each page. A page with no `description` falls back to the site description from `_config.yml`. That means every such page shares one description, which is worse than it sounds. Search engines tend to ignore descriptions that repeat across pages.
+The tag reads `title`, `description`, `image` and `author` from each page. A page with no `description` falls back to the site description from `_config.yml`. That means every such page shares one description, and a shared description tells a searcher nothing about the page in front of them.
 
 Jekyll has no schema to make a field required. The practical check is a search of the built site for pages that carry the site-wide description.
 
