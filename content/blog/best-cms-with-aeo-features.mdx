@@ -30,7 +30,7 @@ A disclosure up front: I build GitCMS. I've tried to be direct about where each 
 
 When a CMS vendor bolts an AI text generator onto a rich-text box and markets it as an "AI CMS" or "AEO platform," it usually produces the opposite of what gets cited: padded, generic paragraphs disconnected from real search queries and full of filler that both readers and answer engines skip.
 
-What actually makes a CMS strong for AEO is less flashy and far more practical.
+What actually makes a CMS strong for AEO is less flashy and far more practical. (For the work on the site itself, beyond the CMS, see [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).)
 
 ## Five things that actually matter for AEO at the CMS layer
 
@@ -48,13 +48,13 @@ Sloppy structure quietly kills both SEO and AEO: missing or truncated titles and
 
 ### 4. Consistent entity definitions and structured data
 
-Answer engines learn who you are by comparing descriptions across your homepage, docs, comparisons, and `/llms.txt` ([what is llms.txt?](/glossary/llms-txt/)). Storing canonical product definitions, FAQs, pricing facts, and navigation in structured JSON, YAML, or TOML site data—editable visually without touching code—prevents contradictory copy from drifting across dozens of pages.
+Answer engines learn who you are by comparing descriptions across your homepage, docs, comparisons, and `/llms.txt` ([what is llms.txt?](/glossary/llms-txt/)). Storing canonical product definitions, FAQs, pricing facts, and navigation in structured JSON, YAML, or TOML site data—editable visually without touching code—prevents contradictory copy from drifting across dozens of pages. Here is [how we keep one definition everywhere](/blog/one-definition-everywhere/) on gitcms.dev.
 
 ### 5. Repeatable agent workflows (not one-off prompts)
 
 If three people prompt three chatbots to "optimize this post for AEO," you get inconsistent structure, invented claims, and AI fluff. Defining reusable **AI Skills** inside your CMS—for refreshing slipping posts, checking on-page structure, answering uncovered search questions, and stripping filler—makes every connected agent follow the same bar.
 
-**One honest boundary:** no CMS guarantees rankings or AI citations, and a CMS is not an AI citation-monitoring dashboard. If you want to track how often ChatGPT or Perplexity mentions your brand, pair your CMS with a dedicated monitoring tool rather than expecting your CMS to fake it.
+**One honest boundary:** no CMS guarantees rankings or AI citations, and a CMS is not an AI citation-monitoring dashboard. If you want to track how often ChatGPT or Perplexity mentions your brand, pair your CMS with a dedicated monitoring tool rather than expecting your CMS to fake it. What you can see with your own data is in [how to measure AI search visibility](/blog/measure-ai-search-visibility/).
 
 ## Best CMS options for AEO and AI search at a glance
 
