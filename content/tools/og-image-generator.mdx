@@ -1,0 +1,45 @@
+---
+title: Free OG Image Generator (1200 x 630)
+description: Make a 1200 x 630 Open Graph image in your browser. Add a headline, a logo and a color, check how the link preview looks, and download a PNG. No upload.
+tool: og-image-generator
+order: 7
+---
+
+## How to make an OG image
+
+1. Type the headline you want on the image. Keep it to a few words so it stays readable at small sizes.
+2. Pick a background color and, if you have one, add your logo.
+3. Check the preview, then download the PNG and add it to your site's public folder.
+
+## Where the image goes
+
+Point your page's `og:image` tag at the file with a full URL:
+
+```html
+<meta property="og:image" content="https://example.com/og/home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+[OG image size and tags](/blog/og-image-size-and-tags/) lists the other tags a page needs.
+
+## Why 1200 x 630
+
+It is the wide shape that Facebook, LinkedIn, Slack, Discord and X use for large link previews, and it stays sharp on high-density screens. One image at this size covers all of them.
+
+## Frequently asked questions
+
+### Is my logo uploaded?
+
+No. The image is drawn in your browser, so your files never leave your device.
+
+### What format does it download?
+
+PNG. If the file is larger than you want, run it through the [image compressor](/tools/image-compressor/).
+
+### My preview still shows the old image. Why?
+
+Platforms cache previews. See [link preview not showing or not updating](/blog/link-preview-not-showing/) for how to refresh each one.
+
+### Can I make an image for every blog post this way?
+
+You can, but it gets slow past a few posts. For a blog, generate the images from each post's fields when the site builds. See [generate OG images at build time](/blog/generate-og-images-at-build-time/).
