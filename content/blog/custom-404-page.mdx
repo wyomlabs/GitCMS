@@ -48,7 +48,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://example.com/this-page-does-not-
 
 ## What is a soft 404?
 
-A soft 404 is a page that tells the visitor "not found" while telling the crawler "OK". The content is an error, and the status is `200`.
+A [soft 404](/glossary/soft-404/) is a page that tells the visitor "not found" while telling the crawler "OK". The content is an error, and the status is `200`.
 
 It matters because search engines trust the status. If every mistyped URL returns `200`, they may crawl and try to index an endless set of URLs that all show the same error text. Search Console reports these as "Soft 404" in the Pages report.
 
