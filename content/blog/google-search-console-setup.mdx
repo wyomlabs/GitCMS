@@ -1,0 +1,154 @@
+---
+title: "How to Set Up Google Search Console for a New Site"
+description: "Set up Google Search Console for a new site: choose a Domain property, verify it with a DNS TXT record, submit your sitemap and check that the home page is indexed."
+date: "2027-01-05"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - google-search-console
+  - seo
+  - launch-checklist
+  - dns
+cover:
+  hook: "Set up *Search Console*"
+  hue: blue
+  scene: ranking
+---
+
+Your site is live on its own domain. Google will find it eventually, but you have no way to see what it found, which pages it indexed, or which searches show your site. Google Search Console is the free tool that tells you.
+
+To set up Google Search Console, add your site as a Domain property, verify it with one TXT record in your DNS, then submit your sitemap. The whole thing takes about ten minutes plus the wait for DNS.
+
+Do it on launch day. Search Console starts collecting data when the property is added, and Google says the data starts to appear within a few days.
+
+## Which property type should you choose?
+
+Search Console offers two property types when you add a site. They cover different amounts of your site and verify in different ways.
+
+| | Domain property | URL-prefix property |
+| --- | --- | --- |
+| You enter | `example.com` | `https://www.example.com/` |
+| Covers | Every subdomain, both `http` and `https`, every path | Only URLs that start with the exact prefix |
+| Verification | DNS record only | HTML file, HTML tag, Google Analytics, Google Tag Manager or DNS |
+| Good fit | Any site where you can edit DNS | Sites where you cannot edit DNS, or one section of a larger site |
+
+Choose the Domain property if you can. It puts `www` and non-www, and any subdomains, in one place. With URL-prefix you need a separate property for each variation. Google documents both in its [guide to adding a property](https://support.google.com/webmasters/answer/34592).
+
+## Before you start
+
+You need:
+
+- A Google account. For a business or client site, use an account the owner controls, not your personal one.
+- A site that loads on its final domain. See [connect a custom domain](/blog/connect-custom-domain-dns/) if it does not yet.
+- The login for your DNS provider.
+- The URL of your [sitemap](/glossary/sitemap/), usually `https://example.com/sitemap.xml`.
+
+## Step 1: Add the property
+
+1. Open [Google Search Console](https://search.google.com/search-console) and sign in.
+2. Open the property menu at the top left and choose **Add property**.
+3. Under **Domain**, enter the bare domain with no protocol and no path: `example.com`.
+4. Select **Continue**.
+
+Search Console now shows a TXT record that looks like this:
+
+```txt
+google-site-verification=AbCdEf123456...
+```
+
+Copy it. Leave the window open.
+
+## Step 2: Add the TXT record to your DNS
+
+At your DNS provider, create a new record:
+
+| Field | Value |
+| --- | --- |
+| Type | TXT |
+| Name / Host | `@` (the root domain). Some providers want this left blank |
+| Value | The full `google-site-verification=...` string |
+| TTL | The default |
+
+Add it next to any TXT records that already exist. A domain can have many TXT records, and this one does not replace your SPF record or anything else.
+
+Check that it is visible:
+
+```bash
+dig +short example.com TXT
+```
+
+You should see the `google-site-verification` line in the output.
+
+## Step 3: Verify
+
+Back in Search Console, select **Verify**. If it fails, the record has not spread yet. Wait a few minutes and try again. You do not need to start over, because Search Console keeps the same token.
+
+Once it passes, **leave the TXT record in place**. Google re-checks ownership from time to time, and removing the record removes your access.
+
+## Step 4: Submit your sitemap
+
+1. In the left menu, open **Sitemaps**.
+2. Enter the sitemap URL and select **Submit**.
+
+The status should change to **Success** after Google fetches it. A "Couldn't fetch" status right after submitting is common on new sites and often clears on its own within a day. [How to submit a sitemap to Google and Bing](/blog/submit-sitemap-google-bing/) covers the errors that do not clear.
+
+## Step 5: Inspect the home page
+
+Paste your home page URL into the search bar at the top. This is the URL Inspection tool. It tells you whether the page is in Google's index and, if it is not, why.
+
+For a new site you will see "URL is not on Google". Select **Request indexing** once. Google's docs say crawling can take from a few days to a few weeks, and that asking again for the same URL does not make it faster.
+
+Use **Test live URL** on the same screen to see the page as Google fetches it. If the rendered page is blank or missing its main content, your site depends on [client-side rendering](/glossary/client-side-rendering/) and that is the thing to fix first.
+
+## Step 6: Give the right people access
+
+Open **Settings**, then **Users and permissions**. Add teammates or a client with the lowest level that does the job:
+
+- **Owner** can add and remove users and change settings.
+- **Full** can see all data and take most actions.
+- **Restricted** can view most data.
+
+For client work, the client's account should be the verified owner. You can be added as a full user and removed later without anything breaking. More on that in [who owns the domain, hosting and repo](/blog/client-website-launch-ownership/).
+
+## What should you expect in the first week?
+
+| When | What you see |
+| --- | --- |
+| Day 0 | Property verified, sitemap submitted, reports empty |
+| A few days in | The Pages report lists discovered URLs. The Performance report may still be empty |
+| After that | Impressions appear for your brand name first, then for other searches |
+
+An empty Performance report on a new site does not mean something is broken. It means nobody has seen your pages in search yet. If the Pages report still shows nothing indexed after a couple of weeks, work through [new website not showing on Google](/blog/new-website-not-showing-on-google/).
+
+## Troubleshooting
+
+**Verification keeps failing.** Check that the record is on the root domain, not on `www`, and that the value has no extra quotes or spaces. Run the `dig` command above. If the record is not in the output, Google cannot see it either.
+
+**You cannot edit DNS.** Add a URL-prefix property with your exact final address and verify with the HTML tag method. Put the tag in your site's `<head>` and deploy.
+
+**The sitemap is rejected as "not on this property".** The sitemap lists URLs on a different host, often a preview domain or the other `www` variant. Fix the site URL in your framework config and redeploy.
+
+## Where this fits
+
+Search Console setup is one step in the [website launch checklist](/blog/website-launch-checklist/). The same verified site can be imported into Bing in a few clicks. See [Bing Webmaster Tools and IndexNow](/blog/bing-webmaster-tools-indexnow/).
+
+If you manage content with GitCMS, you can connect Search Console to it as well, so the searches each page gets show up next to the entry. The [SEO docs](/docs/features/seo/) explain how.
+
+## Frequently asked questions
+
+### Is Google Search Console free?
+
+Yes. It only needs a Google account and proof that you control the site.
+
+### Do I need Search Console for Google to index my site?
+
+No. Google can find and index a site without it. Search Console lets you see what happened and submit a sitemap, which helps a new site with few links get discovered.
+
+### Can I add both a Domain property and a URL-prefix property?
+
+Yes. They can exist side by side. Most sites only need the Domain property.
+
+### How long does verification take?
+
+The check itself is instant. The wait is for your DNS record to become visible, which is usually minutes and sometimes a few hours.
