@@ -1,0 +1,58 @@
+---
+title: 'Redirect map'
+category: seo
+definition: 'A redirect map is a list that pairs every old URL of a website with the address it should lead to on the new site. Redirect rules are written from it, and tested against it, during a migration.'
+description: 'What a redirect map is, where its URLs come from, how to fill it in, and how it is used to write and test redirects in a site migration.'
+related:
+  - 301-redirect
+  - website-migration
+  - sitemap
+  - google-search-console
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+A redirect map is usually a spreadsheet or a CSV file with two columns:
+
+```csv
+old,new
+/2023/05/hello-world/,/blog/hello-world/
+/feed/,/rss.xml
+/about-us/,/about/
+/contact/,/contact/
+```
+
+The last row has the same address in both columns. It needs no redirect, but keeping it means the page gets tested with the rest.
+
+## Where the old URLs come from
+
+- The old site's [sitemap](/glossary/sitemap/).
+- Pages that get clicks in [Google Search Console](/glossary/google-search-console/) but aren't in the sitemap.
+- Redirects the old platform already holds from an earlier redesign.
+- URLs the platform creates by itself: feeds, archives, tag and author pages.
+
+## How to fill in the new column
+
+- **The page keeps its address.** Write the same path.
+- **The page moved.** Write the new path in its final form, with or without the trailing slash the new site uses.
+- **The page is gone.** Write the closest page that answers the same need. If there is none, leave the row out and let the URL return 404.
+
+Google's guide to moving a site lists this as its own step: "Prepare a URL mapping from the current URLs to their corresponding new format."
+
+## Common mistakes
+
+- Building the map from the new site's URLs, not the old one's.
+- Leaving out URLs that only exist in other sites' links, such as old dated paths.
+- Destinations that themselves redirect, which creates a chain.
+- Throwing the map away after launch. It's the test list for every later check.
+
+## On custom-coded sites
+
+Keep the map in the repository beside the site. A short script turns it into your host's redirect file, and another requests every old URL on a preview deployment to confirm each one lands where the map says. Both scripts are in [301 redirects for a site migration to Astro](/blog/site-migration-redirects-astro/). Each row that changes address becomes one [301 redirect](/glossary/301-redirect/).
+
+The map is one item on the [website migration SEO checklist](/blog/website-migration-seo-checklist/).
+
+## In GitCMS
+
+GitCMS does not build a redirect map. With Search Console connected, it shows each page's clicks and index status, which helps you spot a URL the map missed after launch.
