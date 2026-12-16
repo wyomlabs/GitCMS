@@ -1,0 +1,154 @@
+---
+title: "Trailing Slashes and SEO: Pick One, Then Enforce It"
+description: "Trailing slashes and SEO: why /about and /about/ count as two URLs, the setting for each framework in one table, and how to make your host enforce one form."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - seo
+  - technical-seo
+  - canonical-url
+  - astro
+  - nextjs
+cover:
+  hook: "*Trailing slash*, settled"
+  hue: blue
+  scene: fork
+---
+
+A trailing slash doesn't help or hurt rankings. Google treats `/about` and `/about/` as two separate URLs and has no preference between them. The trouble starts when a site serves both, because then links, canonicals and the sitemap can each name a different one.
+
+So the fix for **trailing slash SEO** problems is boring: pick one form, make the framework emit it everywhere, and make the host redirect the other.
+
+This guide covers what Google says, which form to pick, the setting in nine frameworks, the host's part and a two-line test. It's one step of the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## Does a trailing slash affect SEO?
+
+Not by itself. Google's guidance on the subject says each URL is treated "separately (and equally)", whether or not it ends in a slash. The post is old and still stands: [To slash or not to slash](https://developers.google.com/search/blog/2010/04/to-slash-or-not-to-slash).
+
+What affects SEO is duplication. If both forms return a page, you have two URLs with the same content. Google usually works out which one to index, but you've left the choice to Google, and signals such as links get split between the two while it decides.
+
+The home page is the exception. `https://example.com` and `https://example.com/` are the same URL, so there's nothing to fix there.
+
+## Should you use a trailing slash or not?
+
+Use whichever your framework and host produce with the least configuration.
+
+- A build that writes `about/index.html` maps naturally to `/about/`.
+- A build that writes `about.html` maps naturally to `/about`.
+- A server-rendered framework has no files, so follow its default.
+
+Fighting the default means more config and more places for the two forms to drift apart. If the site is already live and indexed, keep the form Google has indexed. Changing it means a redirect for every URL on the site.
+
+## Where is the trailing slash setting in each framework?
+
+| Framework | Setting | Default | What to know |
+| --- | --- | --- | --- |
+| Astro | `trailingSlash`, with `build.format` | `'ignore'`, with `'directory'` | Pair `'always'` with `'directory'`, or `'never'` with `'file'` |
+| Next.js | `trailingSlash` in `next.config.js` | `false`, and `/about/` redirects to `/about` | `true` flips the redirect |
+| Nuxt | `site.trailingSlash` from Nuxt SEO, plus the `NuxtLink` default | `false` | The first changes canonicals and the sitemap, the second changes links |
+| SvelteKit | `export const trailingSlash` | `'never'` | `'always'` adds it, and the docs advise against `'ignore'` |
+| Hugo | `uglyURLs` | `false`, so URLs end in a slash | `true` gives `/posts/my-post.html` |
+| Jekyll | `permalink` | Post URLs end in `.html` | `pretty` is the only built-in style that ends in a slash |
+| Eleventy | `permalink` per template | Output is a folder, so URLs end in a slash | Change it per template or in a directory data file |
+| Docusaurus | `trailingSlash` | Not set | Set it to `true` or `false` yourself, the docs single out GitHub Pages |
+| MkDocs | `use_directory_urls` | `true`, so URLs end in a slash | `false` gives `/api-guide.html` |
+
+Each framework guide shows the setting in context: [Astro](/blog/astro-seo-checklist/), [Next.js](/blog/nextjs-seo-checklist/), [Nuxt](/blog/nuxt-seo-checklist/), [SvelteKit](/blog/sveltekit-seo-checklist/), [Hugo](/blog/hugo-seo-checklist/), [Jekyll](/blog/jekyll-seo-checklist/), [Eleventy](/blog/eleventy-seo-checklist/), [Docusaurus](/blog/docusaurus-seo-checklist/) and [MkDocs](/blog/mkdocs-seo-checklist/).
+
+Two of these deserve a closer look.
+
+### Astro: two settings and the host
+
+```js
+// astro.config.mjs
+export default defineConfig({
+  site: 'https://example.com',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+});
+```
+
+`trailingSlash` controls how Astro matches URLs in dev and for pages rendered on demand. `build.format` controls whether the build writes `about/index.html` or `about.html`. They have to agree.
+
+For pre-rendered pages there's a third party. The Astro docs say trailing slashes on those pages "are handled by the hosting platform". Your config can say `'always'` while the host happily serves `/about` too.
+
+### Nuxt: canonicals and links are separate
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  site: { url: 'https://example.com', trailingSlash: true },
+  experimental: {
+    defaults: { nuxtLink: { trailingSlash: 'append' } },
+  },
+});
+```
+
+`site.trailingSlash` changes the canonical tag and the sitemap. It doesn't change what `NuxtLink` renders. Set both, or the site's own links will disagree with its canonicals.
+
+## What does the host have to do?
+
+The framework decides which form it emits. The host decides what happens when someone requests the other one. There are three possible answers:
+
+1. **Redirect** to the chosen form. This is what you want.
+2. **Serve the same page** at both. This is the duplicate.
+3. **Return a 404** for the other form. Clean for search engines, harsh for anyone who typed the URL.
+
+Most static hosts have a setting for this, often named after trailing slashes or clean URLs. Find it and set it on purpose. Server-rendered frameworks such as Next.js and SvelteKit do the redirect themselves.
+
+Then test it. Two requests tell you everything:
+
+```bash
+curl -sI https://example.com/pricing | grep -i -E '^(HTTP|location)'
+curl -sI https://example.com/pricing/ | grep -i -E '^(HTTP|location)'
+```
+
+One should return `200`. The other should return a `301` or `308` with a `location` header that points at the first. If both return `200`, the host is serving duplicates.
+
+## Which parts of the site have to agree?
+
+Once the form is chosen, five places need to use it:
+
+- **Internal links.** A link to the other form costs a redirect on every click and every crawl.
+- **The canonical tag.** A [canonical URL](/glossary/canonical-url/) that redirects is a common mistake.
+- **The sitemap.** List the final URLs only. A [sitemap](/glossary/sitemap/) full of redirects wastes the crawl.
+- **hreflang and Open Graph URLs.** They're easy to forget because nobody looks at them.
+- **Redirect targets.** A redirect that lands on the wrong form becomes a chain of two.
+
+Google's page on [consolidating duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) ranks the signals. Redirects and `rel="canonical"` are strong. Sitemap inclusion is weak. Use all three and make them say the same thing.
+
+## One more reason: relative links
+
+If a page is reachable at both `/docs/intro` and `/docs/intro/`, a relative link such as `./setup` resolves to two different places. From the first it goes to `/docs/setup`. From the second it goes to `/docs/intro/setup`. One of them is a 404.
+
+That's a broken-link bug caused by the same duplication, and it's often the first symptom people notice.
+
+## What stays content work?
+
+Enforcing the form is code and host config. Keeping links in that form is ongoing, because every new post adds links written by hand.
+
+That's the part GitCMS covers. It checks internal links in each entry against the site's live URLs before a change is reviewed. The redirect, the canonical tag and the sitemap stay in your code and your host.
+
+## FAQ
+
+### Is it better for SEO to have a trailing slash or not?
+
+Neither. Google states no preference. Consistency is what matters: one form in links, canonicals and the sitemap, with a redirect from the other.
+
+### Does Google treat /page and /page/ as the same URL?
+
+No. They're separate URLs that may or may not have the same content. Only the root of a domain is the same with and without the slash.
+
+### Should I use a redirect or a canonical tag to fix it?
+
+Both. The redirect means only one form can be loaded. The canonical covers anything the redirect misses, such as URLs with tracking parameters.
+
+### Will changing the trailing slash on a live site hurt rankings?
+
+It changes every URL on the site, so Google has to process a redirect for each page. With clean 301 redirects that usually settles, but expect some movement while it does. Don't change it without a reason.
+
+## How this was checked
+
+Framework settings and defaults come from each framework's own documentation, read in December 2026: Astro 7, Next.js 16, Nuxt 4 with Nuxt SEO 6, SvelteKit 3, Hugo 0.172, Jekyll 4.4, Eleventy 3, Docusaurus 3.10 and MkDocs 1.6. Statements about Google come from the two Google Search Central pages linked above.
