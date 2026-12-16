@@ -1,0 +1,56 @@
+---
+title: 'Run an AEO audit with your coding agent'
+description: 'Have a coding agent check whether AI crawlers can reach and read your site, whether pages answer up front, and whether JSON-LD and llms.txt are in place.'
+category: seo
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 17
+lastReviewed: '2026-12-27'
+---
+
+## The prompt
+
+```text
+Audit this site for AI search readiness. The live site is at [site URL].
+Don't change any files yet. Report first.
+
+Check each of these and mark it pass, fail or can't tell, with the evidence:
+
+1. robots.txt: fetch the live file. Are OAI-SearchBot, Claude-SearchBot,
+   PerplexityBot, Googlebot or Bingbot blocked?
+2. Fetch the homepage with the user agent "OAI-SearchBot". Is the status 200?
+3. Sitemap: does /sitemap.xml exist, is it generated at build time, and does
+   it include the most recent page?
+4. Rendering: fetch three important pages with curl. Is the main text in the
+   HTML, or added by JavaScript?
+5. Links: are navigation and in-text links <a href> elements?
+6. Openings: for the five most important pages, does the first paragraph
+   answer the question in the title?
+7. Headings: do the H2s say what each section answers?
+8. Definition: compare how the homepage, the Organization JSON-LD, llms.txt
+   and the footer describe the company. Quote each one.
+9. JSON-LD: which page types have it, is it in the server HTML, and does
+   every value match the visible page?
+10. llms.txt: does it exist, and is it generated from content or written by
+    hand?
+11. Dates: do the visible date, dateModified and sitemap lastmod agree, and
+    are any of them set to the build time?
+
+End with a table of the checks, then a list of fixes in priority order:
+blockers first (1, 2, 4), then content (6, 7), then the rest. For each fix,
+name the file you would change. Wait for my go-ahead before changing anything.
+```
+
+## How it runs
+
+Run this in a coding agent opened in the site's repository, with permission to run `curl` against the live site. The agent reads the templates and config, fetches the live pages, and reports. It makes no changes until you say so.
+
+Checks 6 and 7 are content, not code. If the site's content is edited through GitCMS, fix those there, or with an agent connected to GitCMS through MCP (see [AI agents](/agents/)), so the changes go through a draft and a review. The prompt for that is [Add direct-answer intros for answer engines](/prompts/add-direct-answer-intros/).
+
+Two things the agent can't check from the repository: whether Search Console and Bing Webmaster Tools are verified, and what your host's bot settings are. Look at those yourself.
+
+## Why it matters
+
+Most of what decides whether AI search can use a site is mechanical: access, rendering, markup. Those are quick for an agent to check and easy to get wrong without noticing, because the site looks fine in a browser. Each check is explained in [AEO audit for coded websites](/blog/aeo-audit-for-coded-websites/).
