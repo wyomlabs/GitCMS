@@ -61,6 +61,24 @@ You need:
 
 Keep WordPress running until the new site has been live for a few weeks. It's your reference and your rollback.
 
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory every URL | Agent drafts, you approve | The agent reads the sitemap. You add archives, feeds and the permalink setting |
+| 2. Export the content | You export, agent converts | [Convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/) |
+| 3. Create the project, load the content | Agent | [Migrate a WordPress site to Astro](/prompts/migrate-wordpress-to-astro/) |
+| 4. Keep every URL the same | Agent drafts, you approve | Compare the new routes with your URL list |
+| 5. Rebuild the theme | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 6. Redirect what can't stay | Agent drafts, you approve | You decide where each old URL lands |
+| 7. Replace what plugins did | You decide, agent wires it up | You pick each service and create the accounts |
+| 8. Check, then switch DNS | Agent runs the URL checks, you do the rest | You submit the test forms and change DNS yourself |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
 ## Step 1: Inventory every URL
 
 Do this before touching any code. The URL list is what you'll check the new site against.
@@ -253,7 +271,7 @@ Not if URLs, titles, descriptions and content stay the same and changed URLs get
 
 ### How long does a WordPress to Astro migration take?
 
-It depends on the theme more than the post count. Converting posts is a single command. Rebuilding templates and checking them against the old site is where the hours go, and custom page-builder layouts take the longest.
+It depends on the theme more than the post count. Converting posts is a single command. Rebuilding templates and checking them against the old site is where the hours go, and custom page-builder layouts take the longest. To size your own site before you start, see [what a website migration costs and how long it takes](/blog/website-migration-cost/).
 
 ### Can I keep WordPress as the editor and use Astro for the front end?
 
@@ -262,6 +280,14 @@ Yes. That's headless WordPress: Astro fetches posts from the WordPress REST API 
 ### What happens to my WordPress plugins?
 
 They don't come with you. Each one that affects visitors needs a replacement: forms, search, comments, SEO tags, redirects. List them before you start and decide per plugin.
+
+### Will we lose visual editing if we leave WordPress?
+
+You lose the page builder, not the editor. Nobody drags a new layout together in Astro, so new layouts come from a developer or a coding agent. Editing what's already on a page stays visual once a Git-based CMS sits on the repository: editors change text, images and fields in the browser, and their changes land as commits to the same Markdown files.
+
+### Can marketing still publish without a developer?
+
+Yes, if you set it up before launch. With a Git-based CMS, a marketer writes and publishes a post from the browser, with no Git and no code editor. In GitCMS you choose for each site whether edits publish directly or wait for a review. A developer only steps in when the layout has to change.
 
 ### Should I migrate to Astro or Next.js?
 
