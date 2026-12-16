@@ -2,6 +2,7 @@
 // Closing call to action: sign up, or hand the setup prompt to an agent.
 import { ArrowRight } from 'lucide-react'
 import CopyButton from './CopyButton.astro'
+import Marker from './Marker.astro'
 import { heading } from './styles'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { loginUrl } from '@/lib/start-login'
@@ -14,10 +15,21 @@ const {
   title = 'Run and grow the site your agent built',
   description = 'Connect the repository behind your site. Nothing is migrated, and nothing about your stack changes.',
 } = Astro.props
+// "grow" wears the marker wherever a page's title uses it.
+const titleParts = title.split(/\b(grow)\b/)
 ---
 <section class="border-t border-neutral-200 p-3 sm:p-4">
-  <div class="rounded-2xl bg-neutral-950 px-6 py-24 text-center text-white">
-    <h2 class:list={['mx-auto max-w-2xl text-[36px] leading-tight sm:text-[48px]', heading]}>{title}</h2>
+  <div class="relative isolate overflow-hidden rounded-2xl bg-neutral-950 px-6 py-24 text-center text-white">
+    <!-- A quiet rising line under the text. Decoration, not data. -->
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[26%] w-full sm:h-[48%]">
+      <defs>
+        <linearGradient id="cta-growth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCF986" stop-opacity="0.16" /><stop offset="1" stop-color="#DCF986" stop-opacity="0" /></linearGradient>
+        <linearGradient id="cta-growth-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCF986" stop-opacity="0.05" /><stop offset="1" stop-color="#DCF986" stop-opacity="0.5" /></linearGradient>
+      </defs>
+      <path d="M0 272 C 90 262, 130 274, 210 256 S 330 246, 400 250 S 520 214, 600 218 S 730 186, 800 176 S 910 150, 970 118 S 1110 60, 1200 22 L1200 300 L0 300 Z" fill="url(#cta-growth)" />
+      <path d="M0 272 C 90 262, 130 274, 210 256 S 330 246, 400 250 S 520 214, 600 218 S 730 186, 800 176 S 910 150, 970 118 S 1110 60, 1200 22" fill="none" stroke="url(#cta-growth-line)" stroke-width="2" vector-effect="non-scaling-stroke" />
+    </svg>
+    <h2 class:list={['mx-auto max-w-2xl text-[36px] leading-tight sm:text-[48px]', heading]}>{titleParts.map((part) => part === 'grow' ? <Marker>grow</Marker> : part)}</h2>
     <p class="mx-auto mt-4 max-w-lg text-neutral-400">{description}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a href={loginUrl('/')} class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#DCF986] px-5 text-sm font-semibold text-neutral-950 hover:bg-[#d4f47a]">Connect your site <ArrowRight className="size-4" /></a>
