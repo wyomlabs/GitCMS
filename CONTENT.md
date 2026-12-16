@@ -1,6 +1,6 @@
 ## Who we are
 
-GitCMS is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+GitCMS is the agent-first CMS for growing custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 
 That sentence is the canonical definition (`src/data/positioning.json`, re-exported by `src/lib/positioning.ts`). Reuse it verbatim in `positioning.json`, structured data (JSON-LD), `llms.txt`, the footer, and the homepage or about page. Do not paste it verbatim into blog intros or comparison posts—explain GitCMS naturally in the reader's context instead.
 
@@ -19,8 +19,8 @@ This worldview should bleed through conviction posts naturally. It should never 
 Every page can pick its own angle, but these stay fixed:
 
 - **Definition:** the sentence above.
-- **Category:** the agent-first CMS for custom-coded and AI-built websites. Don't say "control plane": nobody searches for it and non-engineers don't know it.
-- **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. The headline is "Your agent built the site. Now your team can run and grow it."
+- **Category:** the agent-first CMS for growing custom-coded and AI-built websites. Don't say "control plane": nobody searches for it and non-engineers don't know it.
+- **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. Lead with growth: the homepage headline is "The CMS built for growth", and the story under it is that Google already tells you what to fix, your agent drafts the fix, and you see what each publish did to your clicks. "Growing" in the category means helping a site get more from search and AI answers, so back it with the loop below, never with a promise of results.
 - **The loop (product & landing pages).** On marketing, audience, and feature pages, tell the full sequence: search data says what to work on → it gets a day on the calendar → a person or an agent drafts it → someone reviews it → it publishes. Do not force all four steps into conviction posts or head-to-head comparisons where the reader only asked one question.
 - **Four pillars (product & feature pages).** File every feature under one:
   - **Search data decides what's next** — Google Search Console and Bing beside each page, opportunities turned into planned work.
@@ -39,10 +39,10 @@ Every page can pick its own angle, but these stay fixed:
 
 ## Audience
 
-Primary:
-- **Agencies and freelancers** building client sites with Astro, Next.js, or similar frameworks, increasingly with Claude Code, Codex, or Cursor. Their pain is the handoff: clients need to edit after launch, and the agency doesn't want to be the bottleneck or go back to WordPress.
-- **Solo builders** — solo founders and one-person teams who built their own site, often with a coding agent. Their pain is that publishing slips: the blog, docs, and changelog are what get skipped when the product needs them, and every edit means opening the codebase. Say "solo builders", not "indie hackers".
+Primary, in this order when a page speaks to everyone. Agencies pay the most, so give them their own section rather than a mention:
 - **Startups and companies** whose website is code. Their pain is that every website change becomes an engineering ticket, and AI agents now make changes nobody reviews.
+- **Solo builders** — solo founders and one-person teams who built their own site, often with a coding agent. Their pain is that publishing slips: the blog, docs, and changelog are what get skipped when the product needs them, and every edit means opening the codebase. Say "solo builders", not "indie hackers".
+- **Agencies and freelancers** building client sites with Astro, Next.js, or similar frameworks, increasingly with Claude Code, Codex, or Cursor. Their pain is the handoff: clients need to edit after launch, and the agency doesn't want to be the bottleneck or go back to WordPress.
 
 Secondary:
 - **Client editors** — local business owners, marketers, writers. They want a boring, safe visual CMS and should never need Git or an agent.

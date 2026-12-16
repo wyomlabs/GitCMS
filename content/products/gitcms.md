@@ -2,7 +2,7 @@
 name: GitCMS
 logo: /brand/gitcms-logo.svg
 category: Git-based CMS
-summary: The agent-first CMS for custom-coded and AI-built websites, editing the files in your site's repository.
+summary: The agent-first CMS for growing custom-coded and AI-built websites, editing the files in your site's repository.
 checked: '2026-12-12'
 sources:
   - url: https://gitcms.dev/docs/

@@ -4,10 +4,10 @@
 
 <h1 align="center">GitCMS</h1>
 
-<p align="center"><strong>The agent-first CMS for custom-coded and AI-built websites.</strong></p>
+<p align="center"><strong>The agent-first CMS for growing custom-coded and AI-built websites.</strong></p>
 
 <p align="center">
-  <a href="https://gitcms.dev/">GitCMS</a> is the agent-first CMS for custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
+  <a href="https://gitcms.dev/">GitCMS</a> is the agent-first CMS for growing custom-coded and AI-built websites. It gives your team, your clients, and AI agents one place to plan, edit, review, and publish website changes, guided by your own search data, while everything stays in your site's repository.
 </p>
 
 <p align="center">
