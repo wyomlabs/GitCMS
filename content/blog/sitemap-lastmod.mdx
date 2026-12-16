@@ -1,0 +1,269 @@
+---
+title: "Sitemap lastmod: Real Dates in Astro, Next.js and Hugo"
+description: "Google uses sitemap lastmod only when it's accurate. How Astro, Next.js, Hugo, Jekyll, Eleventy, Zola and Docusaurus fill it, and how to feed it real dates."
+date: "2027-01-01"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - seo
+  - sitemap
+  - technical-seo
+  - astro
+  - nextjs
+  - hugo
+cover:
+  hook: "Make *lastmod* true"
+  hue: violet
+  scene: files
+---
+
+Sitemap `lastmod` should hold the date of a page's last meaningful change, and it has to be true. Google says it uses the value only if it's "consistently and verifiably" accurate. A sitemap where every page carries today's build date fails that test.
+
+Most static sites get this wrong by accident. The framework has no idea when a page last changed, so it either leaves **sitemap lastmod** out or stamps the build time on everything.
+
+This guide covers what Google does with the field, the two honest sources for the date, and the setting or code that fills it in Astro, Next.js, Hugo, Jekyll, Eleventy, Zola and Docusaurus.
+
+## What does Google do with lastmod?
+
+Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) says three things about it.
+
+- Google uses `lastmod` if it's "consistently and verifiably" accurate, for example by comparing it with the page's actual last change.
+- The value "should reflect the date and time of the last significant update to the page." A change to the main content, the structured data or the links counts. A new copyright year doesn't.
+- The same page says Google ignores `priority` and `changefreq`.
+
+So `lastmod` is the only optional [sitemap](/glossary/sitemap/) field worth your time. The format is a date such as `2026-12-20`. If you add a time, it needs a time zone offset, or Google treats the value as invalid.
+
+## Why do build-time dates fail?
+
+A static site rebuilds every page on every deploy. If the sitemap takes its date from the build, every URL gets the same date, and that date moves each time anything is deployed.
+
+That's the opposite of consistent and verifiable. Google can see that the pages didn't change. A field that's wrong for most URLs gives it no reason to trust the field for the ones that did change.
+
+Leaving `lastmod` out is better than filling it with the build time. Filling it with real dates is better than both.
+
+## Where does each framework get lastmod?
+
+| Framework | Default | How to make it real |
+| --- | --- | --- |
+| Astro | No `lastmod` | Set it per page in the `serialize` option |
+| Next.js | Whatever your `app/sitemap.ts` returns | Return the content's own date, never `new Date()` |
+| Hugo | Front matter and page date | Turn on `enableGitInfo`, or set `lastmod` by hand |
+| Jekyll | Post date | Set `last_modified_at` in front matter |
+| Eleventy | Whatever your template prints | Print an `updated` field, or a Git date |
+| Zola | The page's front matter dates | Set `updated` in front matter |
+| Docusaurus | No `lastmod` | Set `lastmod: 'date'` in the sitemap options |
+| MkDocs | Not confirmed | Read the built `sitemap.xml` |
+
+The MkDocs row is honest uncertainty. MkDocs writes a sitemap by itself, and a Git date plugin exists for page footers. I couldn't confirm from the documentation whether that plugin also sets the sitemap date. Build your site and read `sitemap.xml` before you rely on it.
+
+## Which source should the date come from?
+
+There are two honest sources, and each has a weakness.
+
+**A front matter field.** You add `updated` (or your framework's name for it) and change it when you make a real edit. It's exact, because a person decided the change mattered. Its weakness is that people forget.
+
+**The last Git commit.** The framework asks Git when the file last changed. Nobody has to remember anything. Its weakness is that Git can't tell a rewrite from a typo fix, and a bulk formatting commit marks every page as changed on the same day.
+
+My preference is front matter first, Git as the fallback. Hugo supports that order directly. In the other frameworks, pick the one your team will keep accurate.
+
+## Astro
+
+The sitemap integration has a `lastmod` option, but it takes one date for the whole site. For a date per page, use `serialize`. It runs once for every entry before the file is written.
+
+The config file can't import content collections, so read the dates from the Markdown files. This sketch uses the `gray-matter` package to parse front matter.
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+
+const site = 'https://example.com';
+const blogDir = './src/content/blog';
+
+// Map each post URL to its updatedDate, or pubDate if it was never updated.
+const lastmodByUrl = new Map(
+  fs
+    .readdirSync(blogDir)
+    .filter((file) => /\.mdx?$/.test(file))
+    .map((file) => {
+      const { data } = matter(fs.readFileSync(path.join(blogDir, file), 'utf8'));
+      const slug = file.replace(/\.mdx?$/, '');
+      const date = new Date(data.updatedDate ?? data.pubDate);
+      return [`${site}/blog/${slug}/`, date.toISOString()];
+    }),
+);
+
+export default defineConfig({
+  site,
+  trailingSlash: 'always',
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const lastmod = lastmodByUrl.get(item.url);
+        if (lastmod) item.lastmod = lastmod;
+        return item;
+      },
+    }),
+  ],
+});
+```
+
+Change the URL pattern to match your routes. Pages that aren't in the map get no `lastmod`, which is the right result for them.
+
+More sitemap options are in [Astro sitemap and robots.txt](/blog/astro-sitemap-robots-txt/), and the rest of the setup is in the [Astro SEO checklist](/blog/astro-seo-checklist/).
+
+## Next.js
+
+In the App Router you write the sitemap yourself, so the date is whatever you return.
+
+```ts
+// app/sitemap.ts
+import type { MetadataRoute } from 'next';
+import { getAllPosts } from '@/lib/posts';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
+
+  return [
+    { url: 'https://example.com/' },
+    ...posts.map((post) => ({
+      url: `https://example.com/blog/${post.slug}`,
+      lastModified: post.updatedAt ?? post.publishedAt,
+    })),
+  ];
+}
+```
+
+The trap is `lastModified: new Date()`. It's easy to copy from a starter, and it stamps the build or request time on every URL. Leave `lastModified` off a route when you don't know its real date.
+
+`getAllPosts` stands for however your site loads content. The [Next.js SEO checklist](/blog/nextjs-seo-checklist/) covers the rest of the sitemap file.
+
+## Hugo
+
+Hugo fills `.Lastmod` from a list of sources and uses the first one that has a value. The default list starts with Git, then the `lastmod` front matter field, then the page date. Git is skipped until you turn it on.
+
+```toml
+# hugo.toml
+enableGitInfo = true
+
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date']
+```
+
+The `frontmatter` block is optional. This one puts a hand-set `lastmod` ahead of Git, so you can pin the date on a page when a commit shouldn't count. The built-in sitemap picks the result up with no template changes. See the [Hugo SEO checklist](/blog/hugo-seo-checklist/).
+
+## Jekyll
+
+`jekyll-sitemap` chooses the date in this order:
+
+1. The file's modified time, if the `jekyll-last-modified-at` plugin is installed.
+2. `last_modified_at` in the page's front matter.
+3. The post's date.
+
+```yaml
+---
+title: "How we moved our docs to Jekyll"
+last_modified_at: 2026-12-20
+---
+```
+
+The plugin in the first option doesn't run on GitHub Pages, so the front matter field is the portable choice. See the [Jekyll SEO checklist](/blog/jekyll-seo-checklist/).
+
+## Eleventy
+
+Eleventy has no built-in sitemap. The date is whatever your sitemap template prints, so print a field you control.
+
+```xml
+<lastmod>{{ (item.data.updated or item.date).toISOString() }}</lastmod>
+```
+
+`updated` is a front matter field of your own. `item.date` is the page date, which you should also set by hand. Without it, Eleventy can fall back to the file's creation date, and the docs warn that this can reset on a CI server.
+
+Eleventy can read Git too, with `date: git Last Modified` in front matter. It has three catches:
+
+- It replaces the page date itself, so post order follows the last commit.
+- The docs call it "a bit resource intensive" and suggest limiting it to CI.
+- A file that isn't committed yet gets the current time.
+
+The full template is in the [Eleventy SEO checklist](/blog/eleventy-seo-checklist/).
+
+## Zola
+
+Zola doesn't read Git. The sitemap date comes from front matter, so `updated` is the field to maintain.
+
+```toml
++++
+title = "How we moved our docs to Zola"
+date = 2026-11-02
+updated = 2026-12-20
++++
+```
+
+After a build, compare a page that has `updated` with one that doesn't in `public/sitemap.xml`. See the [Zola SEO checklist](/blog/zola-seo-checklist/).
+
+## Docusaurus
+
+The sitemap plugin leaves `lastmod` out by default. Turn it on in the preset options:
+
+```js
+// docusaurus.config.js
+export default {
+  presets: [
+    [
+      'classic',
+      {
+        sitemap: {
+          lastmod: 'date',
+        },
+      },
+    ],
+  ],
+};
+```
+
+`'date'` writes `YYYY-MM-DD`, and `'datetime'` writes a full timestamp. The plugin only adds the tag to routes where it knows a date, such as docs and blog pages.
+
+Docusaurus reads those dates from Git. Its docs note that last-update times need the full Git history, so a CI job that fetches only the latest commit gives wrong dates. Set your CI checkout to fetch the whole history. See the [Docusaurus SEO checklist](/blog/docusaurus-seo-checklist/).
+
+## How do you check that the dates are real?
+
+Check the deployed sitemap, not the local one. CI is where Git dates and file dates go wrong.
+
+1. Open the live `sitemap.xml` and scan the `lastmod` column. If every value is the same, the dates come from the build.
+2. Pick a page you haven't touched in months. Its date should be months old.
+3. Deploy a change to one page. Only that page's date should move.
+4. Check the format. A date alone is fine. A time needs an offset.
+
+## Who updates the date when a non-developer edits?
+
+This is where the front matter approach breaks down in practice. A marketer rewrites an intro, and the `updated` field stays where it was, because it's hidden in a file they never open.
+
+Make the date a visible field in whatever your editors use, next to the title and description. In GitCMS it's one more field in the entry, and the person or agent who changes the page changes the date in the same draft. GitCMS doesn't write your sitemap. That stays in your code. It reads the sitemap for [internal link suggestions](/docs/features/sitemaps-internal-links/).
+
+For everything else a sitemap needs, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## FAQ
+
+### Does Google use lastmod in sitemaps?
+
+Yes, with a condition. Google's documentation says it uses the value if it's consistently and verifiably accurate. It ignores `priority` and `changefreq`.
+
+### What date format should lastmod use?
+
+W3C Datetime. A plain date such as `2026-12-20` works. If you include a time, add a time zone offset, or Google treats the value as invalid.
+
+### Should lastmod change when I fix a typo?
+
+No. Google's guidance is that the value should reflect the last significant update, such as a change to the main content, structured data or links.
+
+### Is it better to leave lastmod out than to guess?
+
+Yes. A missing value tells Google nothing. A wrong value on every page tells it the field can't be trusted.
+
+## How this was checked
+
+Framework behavior follows each project's documentation, read in December 2026: Astro's sitemap integration 3.7, Next.js 16, Hugo 0.172, Jekyll 4.4 with `jekyll-sitemap`, Eleventy 3, Zola 0.23 and Docusaurus 3.10. Quotes about Google come from the Search Central page linked above.
