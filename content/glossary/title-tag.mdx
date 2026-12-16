@@ -1,0 +1,53 @@
+---
+title: 'Title tag'
+category: seo
+definition: 'A title tag is the title element in a page''s HTML head. Browsers show it on the tab, and search engines usually use it as the clickable headline of a result.'
+description: 'What a title tag is, how Google picks the title it shows in results, and how to set one per page on a custom-coded site.'
+related:
+  - meta-description
+  - seo
+  - frontmatter
+  - canonical-url
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+```html
+<head>
+  <title>Emergency Plumber in Austin, Open 24/7 | Lone Star Plumbing</title>
+</head>
+```
+
+## What it's used for
+
+- The headline of the page in search results, which Google calls the title link
+- The text on the browser tab and in bookmarks
+- The default title when the page is shared, if no `og:title` is set
+
+It's the first thing a searcher reads about the page, so it does more for clicks than any other tag.
+
+## How Google picks the title it shows
+
+The title element is the main source, but not the only one. Google's [title link documentation](https://developers.google.com/search/docs/appearance/title-link) lists others it may use, including the main heading on the page and the `og:title` tag.
+
+Google is most likely to swap your title for something else when the title is empty, repeated across many pages, stuffed with keywords or doesn't match what the page is about.
+
+## How long should it be?
+
+Google sets no length limit. It cuts the title to fit the width of the device. Most teams aim for 50 to 60 characters so the whole title shows in most results. Treat that as a house rule, not a Google rule.
+
+## Writing a good one
+
+- Put the main topic first, the brand last
+- Write a different title for every page
+- Say what the page is: a guide, a checklist, a price list
+- Keep it close to the page's main heading, so Google has no reason to rewrite it
+
+## On custom-coded sites
+
+No framework writes titles for you. The title usually lives in a page's [frontmatter](/glossary/frontmatter/) as a `title` field, and the layout renders it into the head beside the [meta description](/glossary/meta-description/).
+
+Two mistakes are common. The first is a layout that falls back to the site name, so every page without a title gets the same one. The second is a title template that adds the brand to a title that already ends with it.
+
+The fix for the first is to make the field required in the content schema, so the build fails when a title is missing. [Astro meta tags from content collections](/blog/astro-meta-tags-content-collections/) shows that setup. The [static site SEO checklist](/blog/static-site-seo-checklist/) covers where the title sits among the other things to set up once.
