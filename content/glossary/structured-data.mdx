@@ -2,13 +2,19 @@
 title: 'Structured data (JSON-LD)'
 category: seo
 definition: 'Structured data is machine-readable information about a page, usually written as JSON-LD using schema.org types, that tells search and answer engines what the page describes.'
-description: 'What structured data and JSON-LD are, which schema.org types matter for marketing sites, and how to add them.'
+description: 'What structured data and JSON-LD are, how JSON-LD differs from microdata, which schema.org types matter for marketing sites, and how to add and test them.'
 related:
   - seo
   - aeo
+  - answer-engine
   - meta-description
-lastReviewed: '2026-10-10'
+  - llms-txt
+lastReviewed: '2026-12-24'
 ---
+
+## What is JSON-LD?
+
+JSON-LD (JavaScript Object Notation for Linked Data) is a format for writing structured data as a block of JSON inside a `<script type="application/ld+json">` tag. It describes the page, such as its author, dates, product or questions, using the shared vocabulary at schema.org. It sits apart from the visible HTML, and Google recommends it over the other formats.
 
 ## Example
 
@@ -24,6 +30,18 @@ lastReviewed: '2026-10-10'
 </script>
 ```
 
+`@context` names the vocabulary. `@type` says what kind of thing is being described. The rest are that type's properties.
+
+## JSON-LD vs microdata vs RDFa
+
+| Format | Where it lives | Good for |
+| --- | --- | --- |
+| JSON-LD | One script block, separate from the content | Most sites. Easy to generate from data. |
+| Microdata | Attributes on your HTML tags (`itemscope`, `itemprop`) | Older templates that already use it |
+| RDFa | Attributes on your HTML tags (`typeof`, `property`) | Rare on marketing sites |
+
+All three express the same schema.org types. JSON-LD is the one to choose for new work.
+
 ## Types worth using on marketing sites
 
 | Type | Use it for |
@@ -37,8 +55,34 @@ lastReviewed: '2026-10-10'
 
 ## Why it matters
 
-Structured data can enable rich results in Google and gives answer engines unambiguous facts about your entity. It doesn't replace good content, but it removes guesswork.
+Structured data can make a page eligible for rich results in Google and gives search and [answer engines](/glossary/answer-engine/) unambiguous facts about your entity. It doesn't replace good content, but it removes guesswork.
+
+For AI search specifically, keep expectations level. Google says structured data isn't required for its generative AI features and that there's no special markup for them. Add it for accuracy and for regular search results.
 
 ## On custom-coded sites
 
-Generate JSON-LD from the same data your page renders (frontmatter fields, FAQ lists), so the two can't drift apart.
+Generate JSON-LD from the same data your page renders (frontmatter fields, FAQ lists), so the two can't drift apart. Render it in the HTML the server sends, not with client-side JavaScript. The code for Astro, Next.js and Hugo is in [JSON-LD for answer engines](/blog/json-ld-for-answer-engines/).
+
+## How to test it
+
+- View the page source and search for `application/ld+json`.
+- Run the URL through Google's [Rich Results Test](https://search.google.com/test/rich-results).
+- Check syntax in the [Schema Markup Validator](https://validator.schema.org/).
+
+## FAQ
+
+### What does JSON-LD stand for?
+
+JavaScript Object Notation for Linked Data.
+
+### Is structured data the same as schema markup?
+
+In everyday use, yes. "Schema markup" usually means structured data written with schema.org types, and JSON-LD is the most common format for it.
+
+### Is JSON-LD a ranking factor?
+
+No. It can make a page eligible for rich results, which changes how the result looks, but Google doesn't use it as a ranking signal by itself.
+
+### Does JSON-LD have to match the page?
+
+Yes. Every value in the markup should also be visible to a reader on the page.
