@@ -1,0 +1,57 @@
+---
+title: 'hreflang'
+category: seo
+definition: 'hreflang is an attribute that tells search engines which language or regional version of a page to show to which searcher.'
+description: 'What hreflang is, the rules that make search engines accept it, and how to generate it from the content on a static or custom-coded site.'
+related:
+  - canonical-url
+  - sitemap
+  - seo
+  - title-tag
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+Every language version of the page carries the same set of tags:
+
+```html
+<link rel="alternate" hreflang="en" href="https://example.com/pricing/" />
+<link rel="alternate" hreflang="de" href="https://example.com/de/pricing/" />
+<link rel="alternate" hreflang="fr-CA" href="https://example.com/fr-ca/pricing/" />
+<link rel="alternate" hreflang="x-default" href="https://example.com/pricing/" />
+```
+
+## What it does
+
+It doesn't make a page rank. It tells the search engine that several pages are versions of each other, so a German searcher gets the German page and not the English one.
+
+## Three ways to declare it
+
+Google's [localized versions documentation](https://developers.google.com/search/docs/specialty/international/localized-versions) treats these as equivalent. Pick one.
+
+- `link` tags in the HTML head, as in the example
+- HTTP headers, for files with no head such as PDFs
+- Entries in the [sitemap](/glossary/sitemap/)
+
+## The rules
+
+- **Each version lists itself.** The English page includes its own `en` tag as well as the others.
+- **Links must go both ways.** If the English page points at the German one and the German page doesn't point back, Google ignores the tags.
+- **Use full URLs,** including `https://` and the domain.
+- **Use valid codes.** A language code such as `en` or `de`, with an optional region such as `en-GB`. A region alone isn't valid.
+- **Add `x-default`** for the page to show when no language matches.
+
+## hreflang and canonical
+
+Each language version should have a [canonical URL](/glossary/canonical-url/) that points to itself. A German page whose canonical points to the English page tells search engines the German page is a duplicate, and the hreflang tags stop making sense.
+
+## On custom-coded sites
+
+Hand-written tags drift. A page gets translated, the new version lists the others, and nobody updates the old ones. The fix is to generate the tags from the content: for each page, find its translations and print one tag for each, in the same layout that prints the canonical.
+
+Most frameworks have a helper for this. Hugo exposes a page's translations to templates, Docusaurus adds the tags by itself for sites that use its i18n, and Astro has URL helpers in `astro:i18n`. [Astro i18n SEO](/blog/astro-i18n-seo/) has the full setup for Astro, and the [static site SEO checklist](/blog/static-site-seo-checklist/) shows where hreflang fits among the other steps.
+
+## In GitCMS
+
+GitCMS keeps the translations of an entry together, which is what a layout needs in order to print the tags. The tags themselves are written by the site's code. See [localization](/docs/features/localization-i18n/).
