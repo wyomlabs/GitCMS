@@ -1,0 +1,227 @@
+---
+title: "MkDocs SEO Checklist: site_url, Sitemap and Meta Tags"
+description: "A MkDocs SEO checklist with the config: site_url for canonicals and the sitemap, page titles and descriptions with Material, robots.txt, redirects and checks."
+date: "2027-01-02"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - mkdocs
+  - seo
+  - documentation
+  - technical-seo
+  - sitemap
+cover:
+  hook: "*MkDocs* SEO checklist"
+  logos:
+    - src: /ssg-logos/mkdocs.svg
+  hue: blue
+  scene: review
+---
+
+**MkDocs SEO** starts with one setting. Add `site_url` to `mkdocs.yml` and MkDocs writes a canonical link on every page and full URLs in the sitemap it already builds. Leave it out and the sitemap holds bare paths with no domain, and pages get no canonical at all.
+
+After that, the list is short. Give each page a title and a description, add a robots.txt, decide how redirects work, and read the build output once.
+
+This checklist goes through those steps in order, with the config for each. It notes where plain MkDocs stops and where Material for MkDocs adds what's missing.
+
+## What does MkDocs handle for SEO, and what's left to you?
+
+| Part | In MkDocs | Your work |
+| --- | --- | --- |
+| HTML rendering | Static HTML for every page | Nothing |
+| Sitemap | Built in, `sitemap.xml` on every build | Set `site_url` so the URLs are absolute |
+| Canonical tag | Added once `site_url` is set | Set `site_url` |
+| robots.txt | Nothing built in | Add `docs/robots.txt` |
+| Page title | From nav, front matter or the first heading | Check they're unique |
+| Meta description | `site_description` for the site, per page with Material | Write one per page |
+| Custom head tags | Through a theme override | Add the override file |
+| Redirects | Nothing built in | A plugin or host rules |
+
+The same comparison for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## Where MkDocs stands today
+
+A short note on versions, because it affects what you can rely on. MkDocs 1.6.1 is the current stable release, and there has been no 1.x release since August 2024. Material for MkDocs is in maintenance mode. Its team has said fixes continue until May 2027 and is building a successor, Zensical, which reads `mkdocs.yml`.
+
+Everything in this checklist works on MkDocs 1.6 with Material 9. The config keys below are the stable ones.
+
+## 1. Set `site_url`
+
+```yaml
+# mkdocs.yml
+site_name: Example Docs
+site_url: https://docs.example.com/
+site_description: Guides and API reference for the Example platform.
+```
+
+`site_url` is the full address the docs are served from, including any subpath such as `https://example.com/docs/`.
+
+It does two jobs. The theme adds a [canonical URL](/glossary/canonical-url/) to each page, and the `loc` values in `sitemap.xml` become absolute. A sitemap needs full URLs, so without this setting the file isn't usable.
+
+## 2. Keep one URL per page
+
+`use_directory_urls` is `true` by default. A file at `docs/api-guide.md` is served at `/api-guide/`, with a trailing slash. Setting it to `false` gives `/api-guide.html`.
+
+Either is fine for search engines. Changing it later changes every URL on the site, so decide once. With directory URLs, check that your host redirects `/api-guide` to `/api-guide/` and doesn't serve both. [Trailing slashes and SEO](/blog/trailing-slash-seo/) explains why that matters and how hosts differ.
+
+## 3. Give every page a title and a description
+
+MkDocs picks the page title from the first place it finds one: the title in `nav`, then `title` in the page's front matter, then the first level 1 heading, then the file name. The theme puts it in the [title tag](/glossary/title-tag/) next to the site name.
+
+Two habits keep titles useful:
+
+- Don't let two pages share a nav label such as "Overview". Search results show them as identical.
+- Start each page with one level 1 heading that says what the page covers.
+
+Descriptions need more care. Plain MkDocs has one, `site_description`, and the built-in themes repeat it on every page. Material for MkDocs reads a `description` from each page's front matter:
+
+```md
+---
+title: Install the CLI
+description: Install the Example CLI on macOS, Linux and Windows, check the version and sign in for the first time.
+---
+
+# Install the CLI
+```
+
+Pages without the field fall back to `site_description`, so a missing one doesn't fail the build. You have to look for them. Step 9 has a command for that.
+
+A [meta description](/glossary/meta-description/) doesn't affect ranking directly. It's often the text under your result, so it affects who clicks.
+
+## 4. Check the sitemap
+
+There's nothing to install. `mkdocs build` writes `sitemap.xml` and a compressed `sitemap.xml.gz` to the output folder.
+
+Open `site/sitemap.xml` after a build and check three things:
+
+1. Every `loc` starts with your production domain.
+2. Pages you don't want indexed aren't listed. A page left out of `nav` is still built and still public.
+3. The `lastmod` values. If every page shows the build date, the dates carry no information. Google uses `lastmod` only when it's consistently accurate.
+
+Then submit `https://docs.example.com/sitemap.xml` in Search Console. Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) covers the format and limits.
+
+## 5. Add robots.txt
+
+MkDocs copies any non-Markdown file in `docs/` to the output as is. Create `docs/robots.txt`:
+
+```text
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.example.com/sitemap.xml
+```
+
+If the docs live under a subpath such as `example.com/docs/`, this file lands at `/docs/robots.txt`, where crawlers don't look. [robots.txt](/glossary/robots-txt/) only counts at the root of the host, so the main site's file has to name the docs sitemap.
+
+## 6. Add custom head tags with an override
+
+For anything the theme doesn't output, such as a per-page noindex or structured data, extend the theme. With Material:
+
+```yaml
+# mkdocs.yml
+theme:
+  name: material
+  custom_dir: overrides
+```
+
+```html
+<!-- overrides/main.html -->
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% if page and page.meta and page.meta.robots %}
+    <meta name="robots" content="{{ page.meta.robots }}">
+  {% endif %}
+{% endblock %}
+```
+
+Now a page can opt out of search results from its front matter:
+
+```md
+---
+robots: noindex
+---
+```
+
+Use [noindex](/glossary/noindex/) for pages that must stay reachable but shouldn't rank, such as an old changelog or a draft API. Don't block the same page in robots.txt, or crawlers never see the tag.
+
+The same `extrahead` block is where a JSON-LD script goes if you add [structured data](/glossary/structured-data/).
+
+## 7. Turn on social cards if you use Material
+
+Material's `social` plugin generates a share image for each page from its title and description.
+
+```yaml
+plugins:
+  - search
+  - social
+```
+
+Once you add a `plugins` list, the defaults no longer apply. Keep `search` in it.
+
+Share images don't change rankings. They change how a docs link looks when someone pastes it into a chat.
+
+## 8. Plan redirects before you move pages
+
+Docs get reorganized, and every moved page is a URL that other sites and search results still point at. MkDocs has nothing built in. The `mkdocs-redirects` plugin maps old files to new ones:
+
+```yaml
+plugins:
+  - search
+  - redirects:
+      redirect_maps:
+        'setup.md': 'getting-started/install.md'
+```
+
+The plugin writes a small HTML page at the old address that forwards the visitor. That's a redirect page and not a 301 status code. If your host supports redirect rules, use those for moves that matter and keep the plugin for the rest.
+
+## 9. Build strictly and read the output
+
+```bash
+mkdocs build --strict
+```
+
+`--strict` turns warnings into errors, so a broken internal link stops the build.
+
+Then check the output folder:
+
+```bash
+# Pages still using the site-wide description
+grep -rl 'content="Guides and API reference for the Example platform."' site --include='*.html'
+
+# Pages with no canonical link
+grep -rL 'rel="canonical"' site --include='*.html'
+```
+
+The first command lists pages that need their own description. The second should print only files you expect, such as `404.html`.
+
+## What stays content work?
+
+The nine steps are config, and they're done once. Docs earn search traffic from what's on the pages: titles that match what people type, descriptions that say what a page answers, and links between related pages.
+
+That work belongs to whoever writes the docs, and they aren't always comfortable with Git and YAML. I build GitCMS for that gap. It edits the same Markdown files in your repository, shows Search Console data beside each page and flags missing descriptions, duplicate titles and broken internal links before a change is published. The sitemap, the theme and the build stay yours. [GitCMS for MkDocs](/git-based-cms-for-mkdocs/) has the details.
+
+If you're still choosing a docs tool, [SEO for docs sites](/blog/docs-site-seo/) compares what MkDocs, Docusaurus, Starlight, Fumadocs and VuePress generate.
+
+## FAQ
+
+### Is MkDocs good for SEO?
+
+It has the basics. Pages are static HTML, a sitemap is built in and canonicals appear once `site_url` is set. Per-page descriptions and custom head tags need Material or a theme override.
+
+### Does MkDocs generate a sitemap?
+
+Yes, on every build, as `sitemap.xml` and `sitemap.xml.gz`. Set `site_url`, or the URLs in it have no domain.
+
+### How do I add a meta description in MkDocs?
+
+Set `site_description` in `mkdocs.yml` for the site. For each page, use Material for MkDocs and add `description` to the page's front matter.
+
+### Does MkDocs create robots.txt?
+
+No. Add `docs/robots.txt` and MkDocs copies it to the site root. Include a `Sitemap:` line with the full sitemap URL.
+
+## How this was checked
+
+Settings and behavior follow the MkDocs 1.6 user guide and the Material for MkDocs 9 documentation, read in December 2026. The release and maintenance notes come from the MkDocs release history and the Material team's own announcements, read the same month. The `lastmod` statement comes from Google's sitemap documentation, linked above.
