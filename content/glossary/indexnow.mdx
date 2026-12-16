@@ -1,0 +1,36 @@
+---
+title: 'IndexNow'
+category: seo
+definition: 'IndexNow is an open protocol that lets a website tell participating search engines, such as Bing, that a URL was added, updated or deleted, so they can crawl it without waiting to find the change on their own.'
+description: 'What IndexNow is, which search engines use it, how the key file and submission work, and how it differs from a sitemap.'
+related:
+  - sitemap
+  - google-search-console
+  - robots-txt
+  - seo
+lastReviewed: '2027-01-05'
+---
+
+## How it works
+
+You host a small text file on your site that contains a key. When a page changes, your site sends one HTTP request with the URL and the key. The search engine checks that the key file exists on your host, then queues the URL for crawling. Engines that take part share submissions with each other, so one request is enough.
+
+## Example
+
+```bash
+curl "https://api.indexnow.org/indexnow?url=https://example.com/blog/new-post/&key=YOUR_KEY"
+```
+
+A `200` response means the URL was received. Up to 10,000 URLs can go in one POST request.
+
+## What it doesn't do
+
+IndexNow does not guarantee that a URL gets indexed, and it does not affect ranking. It only shortens the time before a crawler looks. Google is not on IndexNow's list of participating engines, so it does nothing for Google. It also does not replace a [sitemap](/glossary/sitemap/): the sitemap is the full list of pages, and IndexNow is a note about one change.
+
+## On custom-coded sites
+
+Nothing sends IndexNow requests for you unless your host or a plugin does. Add the key file to your public folder and run the submission as a step after each deploy, with only the URLs that changed. The steps are in [Bing Webmaster Tools and IndexNow](/blog/bing-webmaster-tools-indexnow/).
+
+## In GitCMS
+
+GitCMS does not send IndexNow requests. Publishing content commits it to your repository, your host builds and deploys, and a submission step in that deploy can notify search engines.
