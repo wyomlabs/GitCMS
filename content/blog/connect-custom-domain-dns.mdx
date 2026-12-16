@@ -1,0 +1,136 @@
+---
+title: "Connect a Custom Domain: DNS Records for Each Host"
+description: "Connect a custom domain to Vercel, Netlify, Cloudflare Pages or GitHub Pages. The DNS records each host needs for the root domain and www, and how to check."
+date: "2027-01-04"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - dns
+  - custom-domain
+  - launch-checklist
+  - deployment
+cover:
+  hook: "Point your *domain* at it"
+  hue: teal
+  scene: files
+---
+
+You bought a domain, and your site lives on a URL that ends in `vercel.app`, `netlify.app`, `pages.dev` or `github.io`. To connect a custom domain you do two things: tell the host about the domain, then add DNS records that send visitors there.
+
+The records differ by host and by which address you are pointing. The root domain (`example.com`) usually needs an A record or an ALIAS record. The `www` subdomain needs a CNAME. The table below has the values for each host, taken from their own docs.
+
+Add the domain in the host's dashboard before you touch DNS. Every host on this page asks for that order.
+
+## Which DNS records does each host need?
+
+| Host | Root domain (`example.com`) | `www` subdomain |
+| --- | --- | --- |
+| Vercel | A record, with the IP shown in the project's domain settings | CNAME, with the target shown in the project's domain settings |
+| Netlify | ALIAS, ANAME or flattened CNAME to `apex-loadbalancer.netlify.com`. If your DNS provider has none of those, an A record to `75.2.60.5` | CNAME to your site's `netlify.app` hostname |
+| Cloudflare Pages | The domain must use Cloudflare nameservers. Cloudflare then creates the record for you | CNAME to your project's `pages.dev` hostname |
+| GitHub Pages | Four A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | CNAME to `your-username.github.io` |
+
+Hosts change these values from time to time. Treat the dashboard as the source of truth and this table as a map of what to expect.
+
+## Before you start
+
+You need:
+
+- A site that is already deployed on the host's default URL.
+- The login for wherever the domain's DNS is managed. That is your registrar unless you moved the nameservers somewhere else.
+- A decision on your final address: [www or non-www](/blog/www-vs-non-www/). You will connect both and redirect one.
+
+If the domain already receives email, do not delete its MX or TXT records while you work. You are adding records for the website, not replacing the zone.
+
+## Why the root domain and www need different records
+
+A CNAME record says "this name is an alias for that other name". DNS rules do not allow a CNAME on the root of a domain, because the root also has to hold other records such as MX.
+
+So `www.example.com` can be a CNAME that points at your host, and `example.com` needs either a fixed IP address in an A record or a provider-specific record that behaves like a CNAME at the root. Providers call that ALIAS, ANAME or CNAME flattening. The [DNS records](/glossary/dns-records/) glossary entry has the short version of each type.
+
+## Vercel
+
+1. Open the project, go to **Settings**, then **Domains**, and add both `example.com` and `www.example.com`.
+2. Vercel shows the record to create for each one: an A record for the root domain and a CNAME for `www`. The CNAME target is specific to your project, so copy it from the dashboard.
+3. Create those records at your DNS provider.
+4. Back in Vercel, set one of the two domains to redirect to the other.
+
+You can also read the expected records from the CLI with `vercel domains verify example.com --project your-project`. Vercel issues the certificate on its own once the DNS check passes, usually within a few minutes. Details are in [Vercel's custom domain docs](https://vercel.com/docs/domains/set-up-custom-domain).
+
+## Netlify
+
+1. Open the site, go to **Domain management**, and add your domain. Adding either the root domain or `www` adds both.
+2. For `www`, create a CNAME that points at your site's default hostname, such as `your-site.netlify.app`.
+3. For the root domain, create an ALIAS, ANAME or flattened CNAME to `apex-loadbalancer.netlify.com`. If your provider supports none of those, create an A record to `75.2.60.5`.
+
+With DNS managed outside Netlify, Netlify recommends making `www` the primary domain. A CNAME lets its network route each visitor, which a single fixed IP cannot do as well. See [Netlify's external DNS docs](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/).
+
+## Cloudflare Pages
+
+1. Open the Pages project, go to **Custom domains**, and add the domain.
+2. For a subdomain such as `www`, you can keep DNS anywhere. Create a CNAME to `your-project.pages.dev`.
+3. For the root domain, the domain has to be a zone on Cloudflare, using Cloudflare's nameservers. Cloudflare then creates the record itself.
+
+Do step 1 first. If you create the CNAME by hand without adding the domain to the project, visitors get a 522 error. See [Cloudflare's custom domain docs](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+
+## GitHub Pages
+
+1. In the repository, go to **Settings**, then **Pages**, and enter the custom domain. Do this before changing DNS.
+2. For the root domain, create four A records, one for each IP in the table above. If your provider supports IPv6, add the four AAAA records from GitHub's docs as well.
+3. For `www`, create a CNAME to `your-username.github.io`. Leave the repository name out.
+4. Once the check passes, tick **Enforce HTTPS**.
+
+If you set up both the root domain and `www`, GitHub Pages redirects to whichever one you entered as the custom domain. GitHub also recommends verifying the domain on your account so nobody else can claim it. See [GitHub's custom domain docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## How to check that it worked
+
+Ask DNS what it returns:
+
+```bash
+dig +short example.com A
+dig +short www.example.com CNAME
+```
+
+The first should print the IP address or addresses from your host. The second should print the hostname you pointed `www` at.
+
+Then check the site itself:
+
+```bash
+curl -I https://example.com
+curl -I https://www.example.com
+```
+
+One should return `200`. The other should return a `301` or `308` with a `location` header pointing at the first.
+
+## Troubleshooting
+
+**The old site, or nothing, still loads.** DNS answers are cached. GitHub's docs say changes can take up to 24 hours to spread. Check with `dig` from a different network before you change anything again.
+
+**The browser shows a certificate warning.** The host issues the certificate after it sees the right DNS records. Give it a few minutes. If it is still failing after an hour, look for a leftover A or AAAA record from a previous host. Two sets of records for one name send some checks to the wrong place.
+
+**Your DNS is on Cloudflare and the site is hosted elsewhere.** Start with the record set to "DNS only". A proxied record puts Cloudflare between the visitor and your host, and that can get in the way of the host's certificate check.
+
+**The domain shows as "already in use".** It is attached to another project or account on the same host. Remove it there first.
+
+## What to do next
+
+A domain that resolves is step one of the [website launch checklist](/blog/website-launch-checklist/). Next, make sure all four versions of the address end up in one place, then [set up Google Search Console](/blog/google-search-console-setup/) with a DNS record in the same zone you just edited.
+
+## Frequently asked questions
+
+### How long does it take for a custom domain to start working?
+
+Often a few minutes, sometimes hours. It depends on how long the previous records were cached. GitHub's docs give 24 hours as the upper bound.
+
+### Do I need to change nameservers to connect a domain?
+
+Usually not. Adding records at your current DNS provider is enough on Vercel, Netlify and GitHub Pages. The exception on this page is a root domain on Cloudflare Pages, which needs Cloudflare's nameservers.
+
+### Can I connect the same domain to two hosts?
+
+No. One name resolves to one place. You can put different subdomains on different hosts, such as the site on `www` and docs on `docs`.
+
+### Will connecting a domain break my email?
+
+Not if you only add the website records. Email depends on MX and TXT records in the same zone. Leave those alone, and see [email DNS records for a new domain](/blog/email-dns-records-new-domain/) if you still need to set them up.
