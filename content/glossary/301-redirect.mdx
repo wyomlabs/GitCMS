@@ -1,0 +1,62 @@
+---
+title: '301 redirect'
+category: seo
+definition: 'A 301 redirect is a server response that says a page has moved permanently to a new address, so browsers load the new page and search engines index the new address in place of the old one.'
+description: 'What a 301 redirect is, how it differs from 302 and 308, how to check one, and the mistakes that cost traffic in a site migration.'
+related:
+  - redirect-map
+  - website-migration
+  - canonical-url
+  - sitemap
+  - static-hosting
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+A rule in a Netlify or Cloudflare Pages `_redirects` file:
+
+```text
+/about-us/  /about/  301
+```
+
+Check it from a terminal:
+
+```bash
+curl -sI https://www.example.com/about-us/ | grep -i -E "^(HTTP|location)"
+```
+
+A working redirect prints the status and the new address:
+
+```text
+HTTP/2 301
+location: /about/
+```
+
+## 301, 302 and 308
+
+| Status | Meaning | Use it for |
+| --- | --- | --- |
+| 301 | Moved permanently | A page whose address changed for good |
+| 308 | Permanent redirect | The same. Some hosts, such as Vercel, send 308 for a permanent rule |
+| 302 or 307 | Temporary | A page that will come back to its old address |
+
+For a site move, Google's documentation recommends "HTTP permanent redirects if possible, such as 301 and 308".
+
+## Common mistakes
+
+- **A temporary status by accident.** Some hosts default to 302 when a rule has no status. Write the status on every rule.
+- **Chains.** `/a` goes to `/b`, which goes to `/c`. Point every old URL at its final address in one step.
+- **Everything to the home page.** Send a removed page to the closest match, or let it return 404.
+- **A meta refresh in place of a redirect.** A static Astro build without an adapter writes an HTML page with a refresh tag, not a 301.
+- **Removing them too early.** Google's guidance is to keep redirects "generally at least 1 year".
+
+## On custom-coded sites
+
+A static site has no server code to answer with a 301, so the rules live with your host: a `_redirects` file on Netlify and Cloudflare Pages, `vercel.json` on Vercel. The file sits in your repository and deploys with the site. [301 redirects for a site migration to Astro](/blog/site-migration-redirects-astro/) has the format for each host and a script that tests every rule.
+
+The list the rules are written from is the [redirect map](/glossary/redirect-map/).
+
+## In GitCMS
+
+GitCMS does not create or manage redirects. They stay in your host's redirect file in the repository, so a change to them has the same commit history as the rest of the site.
