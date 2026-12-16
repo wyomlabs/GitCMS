@@ -7,6 +7,7 @@ import { getEntry } from 'astro:content'
 import { ArrowRight, Braces, FileCode2, FileText, Folder, GitBranch, Quote, RefreshCw, Sparkles, TrendingUp, UserRound } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
+import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
@@ -77,17 +78,19 @@ const faqs = builder.faqs
         <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
       </div>
     </div>
-    <AppWindow url={`${builder.name} · acme-roofing`} height={460} fill class="mt-16">
-      <BuilderSessionMock
-        agent={{ name: builder.name, logo: builder.logo }}
-        prompt="Make the copy editable for my client. Keep the design exactly the same."
-        work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Moved navigation and footer into data/site.json', builder.autoSync ? 'Synced to GitHub' : 'Saved to GitHub']}
-        reply="Done. The site looks the same. Add the repository in GitCMS and Jess can edit the headline, prices and FAQs."
-        sync={builder.autoSync ? 'Synced from GitHub' : 'Pulled from GitHub'}
-        previewUrl="Preview · /"
-        alignToThirds
-      />
-    </AppWindow>
+    <Stage class="mt-16">
+      <AppWindow url={`${builder.name} · acme-roofing`} height={460} fill>
+        <BuilderSessionMock
+          agent={{ name: builder.name, logo: builder.logo }}
+          prompt="Make the copy editable for my client. Keep the design exactly the same."
+          work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Moved navigation and footer into data/site.json', builder.autoSync ? 'Synced to GitHub' : 'Saved to GitHub']}
+          reply="Done. The site looks the same. Add the repository in GitCMS and Jess can edit the headline, prices and FAQs."
+          sync={builder.autoSync ? 'Synced from GitHub' : 'Pulled from GitHub'}
+          previewUrl="Preview · /"
+          alignToThirds
+        />
+      </AppWindow>
+    </Stage>
     <ol class="mt-8 grid gap-5 lg:grid-cols-3">
       {steps.map(({ icon: Icon, title, body }, index) => (
         <li class:list={['flex flex-col p-6 sm:p-7', card]}>

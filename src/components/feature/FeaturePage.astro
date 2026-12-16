@@ -6,6 +6,7 @@
 import { ArrowRight, CircleAlert, FolderGit2, GitBranch, Quote, Sparkles, Users, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
+import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
@@ -37,7 +38,7 @@ const audiences = feature.audiences.map((audience) => ({ ...audience, useCase: g
         <p class="mt-6 text-[13.5px] text-[#898989]">{feature.seeAlso.text} <a href={feature.seeAlso.href} class="font-medium text-neutral-900 underline-offset-4 hover:underline">{feature.seeAlso.label}</a></p>
       )}
     </SectionHeading>
-    <DemoWindow demo={feature.demo} class="mt-16" />
+    <Stage class="mt-16"><DemoWindow demo={feature.demo} /></Stage>
   </Section>
 
   <Section>

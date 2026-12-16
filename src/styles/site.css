@@ -23,6 +23,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The site's light blue, on its own or printed with dots (`Backdrop.astro`). */
+@theme {
+  --color-wash: #d8e6fc;
+  --color-wash-dot: rgb(43 98 196);
+  --color-wash-line: #b3cdf6;
+}
+
+/* The same blue behind text, such as GitCMS's column in a table: dots faint enough to read over. */
+@utility wash-dots {
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-wash-dot) 20%, transparent) 1px, transparent 1.5px) 0 0 / 10px 10px var(--color-wash);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

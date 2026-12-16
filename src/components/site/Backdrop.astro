@@ -11,13 +11,13 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: #d8e6fc;
+    background: var(--color-wash);
   }
   .backdrop::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle, rgb(43 98 196 / 0.48) 1px, transparent 1.5px) center / 10px 10px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-wash-dot) 48%, transparent) 1px, transparent 1.5px) center / 10px 10px;
     mask-image: linear-gradient(rgb(0 0 0 / 0.18), #000 85%);
   }
 </style>

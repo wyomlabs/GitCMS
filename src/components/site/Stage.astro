@@ -1,0 +1,14 @@
+---
+// A page's main demo on the site's light blue dots, as the homepage shows it.
+// For the demo under a page's heading; the ones further down sit on the grey.
+import Backdrop from './Backdrop.astro'
+
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+---
+<div class:list={['relative isolate overflow-hidden rounded-2xl p-3 sm:p-8 lg:p-12', className]}>
+  <Backdrop />
+  <slot />
+</div>

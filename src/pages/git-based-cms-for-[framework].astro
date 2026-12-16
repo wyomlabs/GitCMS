@@ -2,6 +2,7 @@
 import { ArrowRight, Quote } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
+import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
@@ -42,7 +43,7 @@ const others = frameworkList
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </div>
-    <DemoWindow demo="editor" dataFile={showcase.footerFile} class="mt-16" />
+    <Stage class="mt-16"><DemoWindow demo="editor" dataFile={showcase.footerFile} /></Stage>
   </Section>
 
   <FrameworkShowcase framework={framework} />

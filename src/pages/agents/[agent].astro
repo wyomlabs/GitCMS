@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, ClipboardCheck, Quote, ShieldCheck, Sparkles,
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
+import Stage from '@/components/site/Stage.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
@@ -54,24 +55,26 @@ const others = directoryAgentList
         <CopyButton text={MCP_CONNECTOR_URL} label="Copy connector URL" copiedLabel="Connector URL copied" />
       </div>
     </div>
-    {agent.family === 'coding'
-      ? (
-        <AppWindow url={`${agent.name} · acme-roofing`} height={460} fill class="mt-16">
-          <BuilderSessionMock
-            agent={{ name: agent.name, logo: agent.logoPath }}
-            prompt="Make the copy editable for my client and set up GitCMS. Keep the design exactly the same."
-            work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Ran npx gitcms@latest init --yes', 'Pushed .gitcms/ and content/ to main']}
-            reply="Done. The site looks the same, and Jess can now edit the headline, prices and FAQs in GitCMS."
-            sync="git pull · 1 commit"
-            previewUrl="localhost:4321"
-          />
-        </AppWindow>
-      )
-      : (
-        <AppWindow url={chatUrls[agent.slug] ?? `${agent.name} · GitCMS connector`} height={460} fill class="mt-16">
-          <div class="h-full"><AgentChatMock scenario="seo" agent={agent.slug === 'claude' ? undefined : { name: agent.name, logo: agent.logoPath }} /></div>
-        </AppWindow>
-      )}
+    <Stage class="mt-16">
+      {agent.family === 'coding'
+        ? (
+          <AppWindow url={`${agent.name} · acme-roofing`} height={460} fill>
+            <BuilderSessionMock
+              agent={{ name: agent.name, logo: agent.logoPath }}
+              prompt="Make the copy editable for my client and set up GitCMS. Keep the design exactly the same."
+              work={['Read 6 components with hardcoded copy', 'Moved hero, pricing and FAQs into content/pages/home.md', 'Ran npx gitcms@latest init --yes', 'Pushed .gitcms/ and content/ to main']}
+              reply="Done. The site looks the same, and Jess can now edit the headline, prices and FAQs in GitCMS."
+              sync="git pull · 1 commit"
+              previewUrl="localhost:4321"
+            />
+          </AppWindow>
+        )
+        : (
+          <AppWindow url={chatUrls[agent.slug] ?? `${agent.name} · GitCMS connector`} height={460} fill>
+            <div class="h-full"><AgentChatMock scenario="seo" agent={agent.slug === 'claude' ? undefined : { name: agent.name, logo: agent.logoPath }} /></div>
+          </AppWindow>
+        )}
+    </Stage>
   </Section>
 
   <Section id="seo">

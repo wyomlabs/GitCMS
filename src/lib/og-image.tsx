@@ -58,8 +58,8 @@ const FAINT = '#8a8a84'
 const BORDER = '#e2e2dc'
 const LIME = '#DCF986'
 const LIME_STROKE = '#B5D74E'
-/** GitCMS's column, the site's `gitcmsColumn` wash (#E1EDFD at 70%) on white. */
-const GITCMS_TINT = '#EAF2FE'
+/** GitCMS's column, the site's light blue (`--color-wash`). */
+const GITCMS_TINT = '#D8E6FC'
 
 const assetCache = new Map<string, string>()
 

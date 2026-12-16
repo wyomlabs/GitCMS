@@ -11,14 +11,16 @@ export const eyebrow = 'inline-flex w-fit items-center gap-1.5 rounded-full bord
 // Whole-pixel height: a fractional one (13.33px from the text size) rounds
 // off-center against the 16px label beside it at 1x.
 /**
- * The demo customer site (Acme Roofing) inside mockups wears the blog covers'
- * blue wash (src/lib/blog-cover/palette.ts, `hues.blue`), so the product art
- * and the covers share one palette. `siteSwatch` is its placeholder tiles.
+ * The demo customer site (Acme Roofing) inside mockups wears the site's
+ * light blue (`--color-wash`), without the dots: those are the page's, not the
+ * customer's. `siteSwatch` is its placeholder tiles.
  */
-export const siteSurface = 'bg-gradient-to-b from-[#E1EDFD] to-[#CADDFB]'
-export const siteSwatch = 'bg-[#B5D0F8]'
-/** GitCMS's column in comparison tables and cards: the same blue wash, lighter so it reads as a tint, not a block. */
-export const gitcmsColumn = 'bg-[#E1EDFD]/70'
+export const siteSurface = 'bg-wash'
+export const siteSwatch = 'bg-wash-line'
+/** GitCMS's column in comparison tables and cards: the homepage's light blue and dots, the dots faint enough to read over. */
+export const gitcmsColumn = 'wash-dots border-wash-line [&_.text-neutral-400]:text-neutral-500'
+/** The same column's cells in a real table, with blue row lines: the row's own grey line cuts across the blue. */
+export const gitcmsCell = `${gitcmsColumn} border-b [tbody>tr:last-child>&]:border-b-0`
 export const badge = 'inline-flex h-3.5 items-center rounded-full bg-[#DCF986] px-1.5 text-[10px] font-semibold leading-none text-neutral-900'
 /**
  * Typeface for page and section headings: 'brand' is the GitCMS serif

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Check, Minus, X } from 'lucide-react'
 import defaultMdxComponents from 'fumadocs-ui/mdx'
 import { cn } from '@/lib/utils'
-import { gitcmsColumn } from '@/components/site/styles'
+import { gitcmsCell, gitcmsColumn } from '@/components/site/styles'
 import { PRICE_SUMMARY } from '@/lib/positioning'
 
 /**
@@ -233,7 +233,7 @@ export function FeatureTable({
               <th className="px-4 py-4 align-middle leading-snug text-[15px] font-semibold uppercase tracking-widest text-neutral-500 first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
                 Capability
               </th>
-              <th className={`${gitcmsColumn} px-4 py-4 align-middle leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
+              <th className={`${gitcmsCell} px-4 py-4 align-middle leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
                 <span className="flex items-center gap-2 text-[16px] font-semibold text-neutral-900">
                   <img src="/brand/gitcms-logo.svg" alt="" className="size-5" />
                   GitCMS
@@ -262,7 +262,7 @@ export function FeatureTable({
                     </p>
                   )}
                 </td>
-                <td className={`${gitcmsColumn} px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
+                <td className={`${gitcmsCell} px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8`}>
                   <CellContent value={row.gitcms} />
                 </td>
                 <td className="px-4 py-4 align-top leading-snug first:pl-6 last:pr-6 sm:first:pl-8 sm:last:pr-8">
@@ -375,12 +375,12 @@ export function AlternativePick({
     <section
       className={cn(
         'alternative-pick not-prose overflow-hidden rounded-2xl border bg-white',
-        pick ? 'border-[#B5D0F8] shadow-xl shadow-neutral-900/[0.05]' : 'border-neutral-200',
+        pick ? 'border-wash-line shadow-xl shadow-neutral-900/[0.05]' : 'border-neutral-200',
       )}
     >
       {/* The pick reads as a line across the card, not a badge squeezed into the rail. */}
       {pick && (
-        <p className={cn('flex items-start gap-2 border-b border-[#B5D0F8]/60 px-6 py-2.5 text-[13.5px] font-medium leading-snug text-brand sm:px-10', gitcmsColumn)}>
+        <p className={cn('flex items-start gap-2 border-b border-wash-line/60 px-6 py-2.5 text-[13.5px] font-medium leading-snug text-brand sm:px-10', gitcmsColumn)}>
           <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-brand" />
           {pick}
         </p>

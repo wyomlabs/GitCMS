@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { gitcmsColumn } from '@/components/site/styles'
+import { gitcmsCell } from '@/components/site/styles'
 import { formatDate } from '@/lib/format-date'
 import { factGroups, factRows, GITCMS_PRODUCT_ID, type ProductFacts } from '@/lib/product-facts'
 import { CellContent } from './mdx-components'
@@ -82,7 +82,7 @@ export function ProductMatrix({ products }: { products: ReadonlyArray<MatrixProd
               <tr className="border-b border-neutral-200">
                 <th className={cn(cell, stickyLabel, 'align-middle text-[13px] font-semibold uppercase tracking-widest text-neutral-400')}>Feature</th>
                 {products.map((product) => (
-                  <th key={product.id} scope="col" className={cn(cell, 'align-middle', product.id === GITCMS_PRODUCT_ID && gitcmsColumn)}>
+                  <th key={product.id} scope="col" className={cn(cell, 'align-middle', product.id === GITCMS_PRODUCT_ID && gitcmsCell)}>
                     <span className="flex items-center gap-2">
                       <img src={product.logo} alt="" className="size-6 shrink-0 object-contain" />
                       <span className="text-[16px] font-semibold text-neutral-900">{product.name}</span>
@@ -97,7 +97,7 @@ export function ProductMatrix({ products }: { products: ReadonlyArray<MatrixProd
                   {/* A cell per column, so GitCMS's tint runs unbroken through group headings. */}
                   <tr className="border-b border-neutral-100">
                     <th scope="colgroup" className={cn(cell, stickyLabel, 'whitespace-nowrap pb-2 pt-7 text-[12px] font-semibold uppercase tracking-widest text-neutral-400')}>{group}</th>
-                    {products.map((product) => <td key={product.id} className={cn(cell, product.id === GITCMS_PRODUCT_ID && gitcmsColumn)} />)}
+                    {products.map((product) => <td key={product.id} className={cn(cell, product.id === GITCMS_PRODUCT_ID && gitcmsCell)} />)}
                   </tr>
                   {factRows.filter((row) => row.group === group).map((row) => (
                     <tr key={row.key} className="border-b border-neutral-100 last:border-b-0">
@@ -105,7 +105,7 @@ export function ProductMatrix({ products }: { products: ReadonlyArray<MatrixProd
                       {products.map((product) => {
                         const fact = product.facts[row.key]
                         return (
-                          <td key={product.id} className={cn(cell, product.id === GITCMS_PRODUCT_ID && gitcmsColumn)}>
+                          <td key={product.id} className={cn(cell, product.id === GITCMS_PRODUCT_ID && gitcmsCell)}>
                             <CellContent value={fact.value} />
                             {fact.note && <p className="mt-1 text-[13.5px] leading-snug text-neutral-500">{fact.note}</p>}
                           </td>

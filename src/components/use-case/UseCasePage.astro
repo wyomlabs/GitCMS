@@ -6,6 +6,7 @@ import { getCollection } from 'astro:content'
 import { ArrowRight, CircleAlert, Quote, Sparkles, Terminal, Wallet, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
+import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
@@ -41,7 +42,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </SectionHeading>
-    <DemoWindow demo={useCase.heroDemo} class="mt-16" />
+    <Stage class="mt-16"><DemoWindow demo={useCase.heroDemo} /></Stage>
   </Section>
 
   <Section>
