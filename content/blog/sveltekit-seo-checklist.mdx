@@ -1,0 +1,291 @@
+---
+title: "SvelteKit SEO Checklist: Head Tags, Prerender, Sitemap"
+description: "A SvelteKit SEO checklist with the code: head tags from load data, a canonical on every page, prerendering, trailing slashes and a sitemap endpoint you write."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - sveltekit
+  - svelte
+  - seo
+  - technical-seo
+  - sitemap
+cover:
+  hook: "*SvelteKit* SEO checklist"
+  logos:
+    - src: /ssg-logos/svelte.svg
+  hue: orange
+  scene: editor
+---
+
+SvelteKit server-renders every page by default, which is the part of SEO that's hard to add later. Everything else is manual. There's no metadata API, no sitemap helper and no robots.txt helper. You write head tags in `<svelte:head>` and the sitemap as an endpoint.
+
+That sounds like more work than it is. This **SvelteKit SEO checklist** comes to one layout, one endpoint, one static file and two exported constants.
+
+It covers head tags from `load` data, canonicals, trailing slashes, prerendering, the sitemap endpoint, robots.txt, structured data and what to check in the build. Code targets SvelteKit 3 and notes where SvelteKit 2 differs.
+
+## What does SvelteKit handle for SEO, and what's left to you?
+
+| Part | In SvelteKit | Your work |
+| --- | --- | --- |
+| HTML rendering | Server-side rendering by default | Leave `ssr` on, prerender content routes |
+| Title and description | `<svelte:head>` element | Return both from `load`, render them in the root layout |
+| Canonical tag | Nothing built in | One line in the root layout |
+| Sitemap | Nothing built in | A `+server.js` endpoint |
+| robots.txt | Nothing built in | A file in `static/` |
+| Trailing slash | `trailingSlash` option, `'never'` by default | Choose once in the root layout |
+| Structured data | Nothing built in | A JSON-LD script in the head |
+
+For the same table across eleven frameworks, see the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Return SEO data from `load`
+
+The SvelteKit docs suggest one pattern for head tags: each page's `load` function returns its SEO data, and the root layout renders it. No page can forget the tags, because the layout owns them.
+
+```js
+// src/routes/blog/[slug]/+page.server.js
+import { getPost } from '$lib/posts';
+
+export async function load({ params }) {
+  const post = await getPost(params.slug);
+
+  return {
+    post,
+    seo: {
+      title: post.title,
+      description: post.description,
+    },
+  };
+}
+```
+
+Make `title` and `description` required where your content is defined. A post without a [meta description](/glossary/meta-description/) should fail the build.
+
+## 2. Render the head tags in the root layout
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+  import { page } from '$app/state';
+
+  let { children } = $props();
+
+  const site = 'https://example.com';
+</script>
+
+<svelte:head>
+  <title>{page.data.seo?.title ?? 'Acme'}</title>
+  {#if page.data.seo?.description}
+    <meta name="description" content={page.data.seo.description} />
+  {/if}
+  <link rel="canonical" href={site + page.url.pathname} />
+</svelte:head>
+
+{@render children()}
+```
+
+The fallback title is there so the layout never renders an empty tag. Treat any page that shows it as a bug. Each page needs its own [title tag](/glossary/title-tag/).
+
+The [canonical URL](/glossary/canonical-url/) uses a fixed `site` value plus the path. Don't build it from `page.url.origin`. During prerendering the origin is a placeholder, not your domain.
+
+## 3. Pick a trailing slash
+
+SvelteKit's default is `'never'`: `/about/` redirects to `/about`. To use the slash form, export one constant from the root layout.
+
+```js
+// src/routes/+layout.js
+export const trailingSlash = 'always';
+```
+
+The third value, `'ignore'`, serves both forms. The SvelteKit docs advise against it, because two URLs for one page is bad for SEO.
+
+If you change the setting, change the canonical in step 2 and the sitemap in step 5 to match. [Trailing slashes and SEO](/blog/trailing-slash-seo/) covers the host's part.
+
+## 4. Prerender the pages that should rank
+
+Server rendering already gives crawlers full HTML. Prerendering builds that HTML once, so content pages are fast and need no server.
+
+For a fully static site, export this from the root layout:
+
+```js
+// src/routes/+layout.js
+export const prerender = true;
+```
+
+For a mixed site, export it only from the content routes.
+
+SvelteKit finds pages to prerender by following links from your entry points. A dynamic route that nothing links to gets missed. List its pages with `entries`:
+
+```js
+// src/routes/blog/[slug]/+page.server.js
+import { getAllPosts } from '$lib/posts';
+
+export async function entries() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
+```
+
+A fully static site also needs the static adapter. In SvelteKit 3 the adapter is set in `vite.config.js`:
+
+```js
+// vite.config.js
+import { sveltekit } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-static';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [sveltekit({ adapter: adapter() })],
+});
+```
+
+On SvelteKit 2 the same adapter goes in `svelte.config.js`.
+
+The option to keep away from content pages is `export const ssr = false`. It sends an empty shell and builds the page in the browser. [How rendering mode affects SEO](/blog/rendering-modes-seo/) explains why that's a risk.
+
+## 5. Write the sitemap endpoint
+
+A [sitemap](/glossary/sitemap/) in SvelteKit is a route that returns XML.
+
+```js
+// src/routes/sitemap.xml/+server.js
+import { getAllPosts } from '$lib/posts';
+
+export const prerender = true;
+
+const site = 'https://example.com';
+
+export async function GET() {
+  const posts = await getAllPosts();
+
+  const urls = [
+    { loc: `${site}/` },
+    { loc: `${site}/pricing` },
+    ...posts.map((post) => ({
+      loc: `${site}/blog/${post.slug}`,
+      lastmod: post.updatedAt,
+    })),
+  ];
+
+  const body = urls
+    .map((u) => {
+      const lastmod = u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : '';
+      return `  <url><loc>${u.loc}</loc>${lastmod}</url>`;
+    })
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${body}
+</urlset>`;
+
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/xml' },
+  });
+}
+```
+
+Build the list from the same source as your routes, so a new post can't be left out. List canonical, indexable pages only.
+
+`lastmod` should be the date the content changed, in `YYYY-MM-DD` form. Skip `priority` and `changefreq`. Google says it ignores both in its [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) covers where an honest date comes from.
+
+## 6. Add robots.txt
+
+Files in `static/` are served from the site root.
+
+```text
+# static/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+[robots.txt](/glossary/robots-txt/) controls crawling only. To keep a page out of search results, render a [noindex](/glossary/noindex/) meta tag for it and leave it crawlable. The simplest way is one more field on the `seo` object:
+
+```svelte
+{#if page.data.seo?.noindex}
+  <meta name="robots" content="noindex" />
+{/if}
+```
+
+Use the same field for preview deployments, or protect them at the host.
+
+## 7. Add JSON-LD
+
+Svelte treats a script tag in markup as code, so JSON-LD goes through `{@html}`.
+
+```svelte
+<!-- src/routes/blog/[slug]/+page.svelte -->
+<script>
+  let { data } = $props();
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: data.post.title,
+    description: data.post.description,
+    datePublished: data.post.publishedAt,
+    dateModified: data.post.updatedAt,
+  };
+
+  const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+  const jsonLd = `<script type="application/ld+json">${json}</${'script'}>`;
+</script>
+
+<svelte:head>
+  {@html jsonLd}
+</svelte:head>
+```
+
+The closing tag is split so the compiler doesn't read it as the end of the component's own script block. The `replace` call stops a string in your data from closing the tag early.
+
+`{@html}` doesn't escape anything, so build the object from your own content fields. [Structured data](/glossary/structured-data/) has to match what's on the page.
+
+## 8. Check the built HTML
+
+```bash
+npm run build
+npm run preview
+```
+
+Open the home page, a post and a listing page with View Source. Check:
+
+1. One title per page, and it isn't the fallback.
+2. A description that differs between pages.
+3. A canonical on your production domain, in the slash form from step 3.
+4. `/sitemap.xml` lists the same URLs in the same form.
+5. `/robots.txt` loads and names the sitemap.
+
+If a page's source shows an empty body, `ssr` is off for that route.
+
+## What stays content work?
+
+The eight steps are code, done once. After that the work is content: rewriting titles that get impressions and no clicks, linking new posts from old ones, updating guides that slipped.
+
+On a SvelteKit site with Markdown content, each of those is a commit. GitCMS covers that side only. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. Rendering, speed and the sitemap endpoint stay in your code.
+
+If your content lives in the repository, see [GitCMS for Svelte and SvelteKit](/git-based-cms-for-svelte/).
+
+## FAQ
+
+### Is SvelteKit good for SEO?
+
+Yes, as a base. Pages are server-rendered by default and can be prerendered with one line. The head tags, sitemap and robots.txt are yours to write.
+
+### Does SvelteKit generate a sitemap?
+
+No. There's no built-in sitemap. You write a `+server.js` endpoint like the one in step 5, or add a community package that does the same.
+
+### Where do meta tags go in SvelteKit?
+
+In a `<svelte:head>` element. The pattern the docs suggest is to return SEO data from each page's `load` function and render it once in the root layout.
+
+### Is plain Svelte without SvelteKit bad for SEO?
+
+A Svelte app with no server rendering sends an empty shell. Indexing then depends on the crawler running JavaScript. SvelteKit exists partly to fix that.
+
+## How this was checked
+
+Options and patterns follow the SvelteKit 3 documentation, including its [SEO page](https://svelte.dev/docs/kit/seo), read in December 2026. The statement about `priority` and `changefreq` comes from Google's sitemap documentation linked above.
