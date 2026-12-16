@@ -250,7 +250,7 @@ export const features: ReadonlyArray<Feature> = [
       { question: 'Does scheduling work on every site?', answer: 'It works on sites that use review before publish, because a schedule publishes a reviewed draft. A site set to direct publish commits each save straight away, so there is nothing to schedule.' },
       { question: 'What is the difference between a planned date and a schedule?', answer: 'A planned date is a target on the calendar and triggers nothing. A schedule is a publish time for a task in review, and GitCMS acts on it.' },
       { question: 'What happens if someone edits the draft after it’s scheduled?', answer: 'The schedule pauses. GitCMS only publishes the version that was scheduled, so you confirm the new one with one click.' },
-      { question: 'Can an AI agent schedule a publish?', answer: 'No. Agents can create tasks, draft, submit for review and plan a date. Scheduling and publishing are for people with permission to publish.' },
+      { question: 'Can an AI agent schedule a publish?', answer: 'Yes, when you say so. It shows you what would go live and is told to ask before scheduling it, and it works with your own permission to publish. On sites that require approval, nothing publishes until someone approves it.' },
       { question: 'How exact is the time?', answer: 'GitCMS checks every minute and publishes at the time you set, in the time zone you chose. The page is live once your host finishes its build.' },
       { question: 'Which plans include it?', answer: 'Every paid plan. The Preview plan can’t save or publish, so it can’t schedule.' },
     ],

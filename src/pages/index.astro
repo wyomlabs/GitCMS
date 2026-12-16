@@ -12,6 +12,7 @@ import { card } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
+import AgencyBand from '@/components/sections/AgencyBand.astro'
 import HomeHero from '@/components/sections/HomeHero.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import SearchLoop from '@/components/sections/SearchLoop.astro'
@@ -190,6 +191,11 @@ const structuredData = {
   <Section id="switch">
     <SectionHeading eyebrow="Switching" icon={Repeat} title="Already using something else?" description="See what you’d gain, what you’d give up, and when to stay put. Every comparison is checked against each product’s own docs and pricing." />
     <div class="mt-16"><SwitchGrid /></div>
+  </Section>
+
+  <!-- Agencies: their own pitch, before the prices -->
+  <Section id="agencies">
+    <AgencyBand />
   </Section>
 
   <!-- Pricing -->

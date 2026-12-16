@@ -75,6 +75,10 @@
       "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, a draft waits until you approve it or tell the agent it may publish."
     },
     {
+      "question": "Can I manage all my client sites in one place?",
+      "answer": "Yes. Every client site sits in one workspace with its own content and reviews, and you choose which sites each person can open. The Agency plan is $79 a month for five sites and as many people as you need, then $10 for each extra site."
+    },
+    {
       "question": "How is this different from WordPress?",
       "answer": "WordPress is your admin, your runtime and your database. GitCMS is only the admin: your site stays plain code and files you own, built and hosted however you like."
     },

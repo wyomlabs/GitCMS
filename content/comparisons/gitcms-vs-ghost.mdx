@@ -72,7 +72,7 @@ AI coding agents (Claude Code, Codex, Cursor) work natively with files in a repo
 
 Ghost has an Admin API, and you can connect agents to it with integrations. But an agent working through it writes straight into the live publication's database.
 
-GitCMS has an **MCP app** for ChatGPT, Claude, and other MCP clients—paired with reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). Agents read and edit entries and site data, draft inside content tasks, and submit for review. With review before publish, approval is always enforced: an agent can never bypass review, schedule, or publish on its own. GitCMS sells no AI credits; you bring the agent you already use.
+GitCMS has an **MCP app** for ChatGPT, Claude, and other MCP clients—paired with reusable **AI Skills** (including **11 starter SEO workflows** for title rewrites, blog refreshers, and internal linking). Agents read and edit entries and site data, draft inside content tasks, and submit for review. With review before publish, drafts wait in a task, and you can require an approval that no agent can skip. GitCMS sells no AI credits; you bring the agent you already use.
 
 ## Search, SEO, and answer-engine growth
 
@@ -236,7 +236,7 @@ No. Ghost stores posts in a MySQL database using its Lexical JSON format. Leavin
 
 ### Can GitCMS schedule blog posts like Ghost?
 
-Yes. GitCMS includes a Content Calendar with drag-to-plan and timezone-aware scheduled publishing. On review sites, approval is always enforced so neither teammates nor AI agents can schedule or publish without human sign-off.
+Yes. GitCMS includes a Content Calendar with drag-to-plan and timezone-aware scheduled publishing. Turn on required approval and nothing publishes, scheduled or not, until a reviewer approves it. That holds for teammates and AI agents alike.
 
 ### When should I keep Ghost instead of moving my blog into my main repo?
 

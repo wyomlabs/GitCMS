@@ -1,0 +1,34 @@
+---
+// For visitors who build sites for clients: what an agency gets from GitCMS
+// and what it costs per client, beside its workspace of client sites.
+import { ArrowRight, Check } from 'lucide-react'
+import AppWindow from '@/components/mock/AppWindow.astro'
+import FleetMock from '@/components/mock/FleetMock.astro'
+import Backdrop from '@/components/site/Backdrop.astro'
+import { badge, card, h2, primaryButton } from '@/components/site/styles'
+import { PLANS } from '@/lib/pricing-plans'
+
+const agency = PLANS.find((plan) => plan.key === 'agency')
+if (!agency?.includedSites) throw new Error('The Agency plan and its included sites are required')
+const perSite = Math.round(agency.monthlyPrice / agency.includedSites)
+const points = [
+  'Clients edit their own pages, without calling you',
+  'You review changes and choose what goes live',
+  'Search data shows what to pitch them next month',
+]
+---
+<div class:list={['grid overflow-hidden lg:grid-cols-[1fr_1.1fr]', card]}>
+  <div class="p-7 sm:p-10 lg:py-14">
+    <span class="text-[15px] text-neutral-500">For agencies and freelancers</span>
+    <h2 class:list={['mt-3 sm:!text-[42px]', h2]}>Run every client site from one place</h2>
+    <ul class="mt-6 space-y-3 text-[16px] text-neutral-700">
+      {points.map((point) => <li class="flex items-start gap-2.5"><Check className="mt-1 size-4 shrink-0 text-emerald-600" />{point}</li>)}
+    </ul>
+    <p class="mt-7 text-[16px] text-neutral-900"><span class="font-semibold">${agency.monthlyPrice} a month covers {agency.includedSites} client sites.</span> <span class="text-neutral-500">That’s about ${perSite} each.</span></p>
+    <a href="/for-agencies/" class:list={['mt-6', primaryButton]}>See GitCMS for agencies <ArrowRight className="size-4" /></a>
+  </div>
+  <div class="relative isolate flex items-end pl-6 pt-8 sm:pl-10 sm:pt-12 max-lg:order-first">
+    <Backdrop />
+    <div class="aspect-[620/318] w-full overflow-hidden rounded-tl-xl"><AppWindow url="app.gitcms.dev/brightside-studio" width={620} height={282} fill progress={false}><FleetMock /></AppWindow></div>
+  </div>
+</div>

@@ -64,7 +64,7 @@ Publishing is a separate permission from editing. In **Workspace Settings → Me
 - Give the people who approve content the **Reviewer** role.
 - Grant **publish access** only to the people who should make things live.
 
-Agents don't need publish access at all. In review-before-publish mode, the GitCMS MCP tools let an agent create tasks, draft, and submit for review. There is no publish action for agents; a person always makes the final call.
+Agents don't need to publish anything to be useful. In review-before-publish mode, an agent creates a task, drafts in it, and submits it for review. If you ask it to publish, GitCMS has it show you what would go live and tells it to wait for your yes. For a hard stop, require approval: then no agent can publish until a reviewer has approved.
 
 ## Step 4: Connect your agent
 
@@ -96,7 +96,7 @@ Someone with publish access publishes the approved task. GitCMS commits it to yo
 
 ### Can an AI agent publish to my site without approval?
 
-Not when the site uses review before publish. Agents can draft and submit tasks for review, but publishing is a human action in GitCMS. Turn on required approval and a reviewer has to approve the latest version first.
+Not if you turn on required approval: a reviewer has to approve the latest version first, and no agent can skip that. Without it, an agent on a review-before-publish site drafts, submits for review, and is told to ask you before it publishes.
 
 ### Does the reviewer need to understand Git?
 

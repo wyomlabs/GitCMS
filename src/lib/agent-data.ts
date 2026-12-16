@@ -89,7 +89,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Can the agent publish to my live site?',
     answer:
-      'Not on sites that use review before publish. Agents can create content tasks, draft, edit, and submit for review; publishing is a human action in GitCMS. Sites that use direct publish commit saves straight to the default branch, for agents too.',
+      'Only if you let it, and only if your own account may publish. On sites with review before publish, it drafts in a task, shows you what would go live, and is told to ask you before publishing. Require approval on a site and no agent can publish without one. On sites that use direct publish, every save goes live, for agents too.',
   },
   {
     question: 'Does the agent get access to my repository?',
