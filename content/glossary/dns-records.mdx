@@ -1,0 +1,49 @@
+---
+title: 'DNS records'
+category: deploy
+definition: 'DNS records are the entries in a domain’s DNS zone that tell the internet where to send its traffic: which server hosts the website, which servers receive its email, and which services may act for it.'
+description: 'What DNS records are, the record types a website launch uses (A, AAAA, CNAME, ALIAS, MX, TXT), and how to check them.'
+related:
+  - deployment
+  - static-hosting
+  - cdn
+  - google-search-console
+lastReviewed: '2027-01-04'
+---
+
+## The record types a launch uses
+
+| Type | Points a name at | Typical use |
+| --- | --- | --- |
+| A | An IPv4 address | The root domain to your host |
+| AAAA | An IPv6 address | The same, over IPv6 |
+| CNAME | Another hostname | `www` to your host |
+| ALIAS / ANAME | Another hostname, at the root | The root domain, where the provider supports it |
+| MX | A mail server | Receiving email |
+| TXT | A piece of text | Ownership checks, SPF, DKIM and DMARC |
+
+A root domain cannot hold a CNAME, which is why hosts ask for an A record or an ALIAS there and a CNAME for `www`.
+
+## Example
+
+A site on a static host with `www` redirecting to the root might have:
+
+```txt
+example.com       A      203.0.113.10
+www.example.com   CNAME  your-site.example-host.app
+example.com       TXT    "google-site-verification=..."
+```
+
+Check any record from a terminal with `dig +short example.com A`.
+
+## What they don't do
+
+DNS records only say where traffic goes. They do not move the site, issue the HTTPS certificate, or set redirects. Your host does those once the records point at it. Changes also take time to spread, because resolvers cache old answers for as long as the record's TTL allows.
+
+## On custom-coded sites
+
+You create the records yourself at the registrar or DNS provider, using values from your host's dashboard. See [connect a custom domain](/blog/connect-custom-domain-dns/) for the records each host needs and [email DNS records](/blog/email-dns-records-new-domain/) for mail.
+
+## In GitCMS
+
+GitCMS does not manage DNS or hosting. It edits content in your repository, and your host deploys the result to whatever your DNS records point at.
