@@ -1,0 +1,178 @@
+---
+title: "Website Launch Checklist for Custom-Coded Sites"
+description: "A website launch checklist for custom-coded and AI-built sites: domain and DNS, HTTPS, robots.txt, sitemap, Search Console, link previews and what can wait."
+date: "2027-01-04"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - launch-checklist
+  - custom-coded-websites
+  - seo
+  - dns
+cover:
+  hook: "The *launch* checklist"
+  hue: orange
+  scene: files
+---
+
+Your site works on localhost and on a preview URL. Launching it means pointing a real domain at it and making sure search engines, link previews and email all see the right thing on day one.
+
+This website launch checklist covers the setup a custom-coded or AI-built site needs before you announce it: a domain that resolves on one address with HTTPS, a robots.txt and sitemap that match that address, Search Console verified, and a link preview that looks right when someone shares the URL. A website builder does most of this for you. When you own the code, each item is yours.
+
+Most of it takes an afternoon. The table below is the short version, and each row links to a guide with the exact steps.
+
+## What is on a website launch checklist?
+
+| Area | Done when | Guide |
+| --- | --- | --- |
+| Domain and DNS | The domain loads your production site over HTTPS | [Connect a custom domain](/blog/connect-custom-domain-dns/) |
+| One address | `www` and the bare domain end up at the same place with one redirect | [www vs non-www](/blog/www-vs-non-www/) |
+| Email | Mail from your domain passes SPF and DKIM | [Email DNS records](/blog/email-dns-records-new-domain/) |
+| robots.txt | It allows crawling and names your sitemap | [robots.txt for a new website](/blog/robots-txt-for-new-website/) |
+| Sitemap | It lists every public page on the final domain | [Submit a sitemap](/blog/submit-sitemap-google-bing/) |
+| Canonical URLs | One URL format, used everywhere | [Trailing slashes and canonical URLs](/blog/trailing-slash-canonical-urls/) |
+| Previews | Preview and staging URLs stay out of search | [Keep previews out of Google](/blog/keep-preview-deployments-out-of-google/) |
+| Link previews | Sharing the home page shows a title, description and image | [OG image size and tags](/blog/og-image-size-and-tags/) |
+| Favicon | The icon shows in a browser tab | [Favicon checklist](/blog/favicon-checklist/) |
+| 404 page | A missing URL returns status 404 and a useful page | [Custom 404 page](/blog/custom-404-page/) |
+| Search Console | The domain is verified and the sitemap is submitted | [Set up Google Search Console](/blog/google-search-console-setup/) |
+
+## Before you start
+
+You need:
+
+- A site that builds and deploys from your repository to a host such as Vercel, Netlify, Cloudflare Pages or GitHub Pages.
+- A domain you control, and a login for wherever its DNS is managed.
+- A terminal with `curl`, to check what the server sends back.
+
+Pick your final address now: `https://example.com` or `https://www.example.com`. Every later step refers to it.
+
+## Step 1: Point the domain at your host
+
+Add the domain in your host's dashboard first, then create the [DNS records](/glossary/dns-records/) it asks for at your DNS provider. The order matters on some hosts. Cloudflare Pages, for example, returns an error page if the DNS record exists before the domain is added to the project.
+
+Each host uses different records for the bare domain and for `www`. [Connect a custom domain](/blog/connect-custom-domain-dns/) lists them for the four hosts above.
+
+Check that it worked:
+
+```bash
+curl -I https://example.com
+```
+
+You want a `200` status, or a single redirect to your final address. If you get a certificate error, the host has not finished issuing the certificate yet. Wait a few minutes and try again.
+
+## Step 2: Settle on one address
+
+Your site can answer on four addresses: `http` and `https`, with and without `www`. Three of them should redirect to the fourth.
+
+```bash
+curl -I http://example.com
+curl -I http://www.example.com
+curl -I https://www.example.com
+```
+
+Each should return a `301` or `308` with a `location` header that points at the final address. A chain of two or three redirects works, but one is cleaner. [www vs non-www](/blog/www-vs-non-www/) covers how to choose and how each host sets the redirect.
+
+Do the same for trailing slashes. If `/pricing` and `/pricing/` both return `200`, pick one and redirect the other. The [canonical URL](/glossary/canonical-url/) on every page should use the format you picked.
+
+## Step 3: Set up email on the domain
+
+If you will send mail from the domain, even only replies to a contact form, add the mail records before launch. That means MX records to receive mail, and SPF and DKIM so that what you send is not treated as spam.
+
+This is separate from the website and uses the same DNS zone. [Email DNS records for a new domain](/blog/email-dns-records-new-domain/) has the records and how to test them.
+
+## Step 4: Check robots.txt and the sitemap
+
+Open `https://example.com/robots.txt`. It should exist, allow crawling, and name the sitemap with a full URL on your final address:
+
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+The most common launch mistake is a `Disallow: /` left over from staging. One line blocks the whole site.
+
+Then open the [sitemap](/glossary/sitemap/). Every URL in it should start with your final address, not `localhost`, a preview hostname or the other `www` variant. On Astro and Next.js this usually comes from one site URL setting in the config, so check that setting if the URLs are wrong.
+
+## Step 5: Check titles, descriptions and link previews
+
+View the source of your home page and two other pages. Each needs:
+
+- A unique `<title>`.
+- A [meta description](/glossary/meta-description/) written for that page.
+- A `<link rel="canonical">` with the final address.
+- [Open Graph](/glossary/open-graph/) tags, including an `og:image` with an absolute URL.
+
+AI-built sites often ship with the same title on every page, or a placeholder left by the template. Search for the template's default text across the repository before launch.
+
+Then paste the URL into a chat app and look at the preview. If the image is missing, [OG image size and tags](/blog/og-image-size-and-tags/) explains what each platform reads.
+
+## Step 6: Check the small things people notice
+
+- **Favicon.** Open the site in a new tab. A default framework icon is a sign the site was not finished. See the [favicon checklist](/blog/favicon-checklist/).
+- **404 page.** Visit a URL that does not exist. It should show a helpful page and return status `404`, not `200`. See [custom 404 page](/blog/custom-404-page/).
+- **Forms.** Submit every form once and confirm where the message lands.
+- **Mobile.** Open the site on a real phone, not only a resized browser window.
+
+## Step 7: Keep preview URLs out of search
+
+Your host gives every branch and pull request its own URL. Most hosts mark those as `noindex`, but a staging site on a custom subdomain often is not covered.
+
+```bash
+curl -I https://staging.example.com | grep -i x-robots-tag
+```
+
+If nothing comes back, that address can be indexed. [Keep staging and preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/) covers the fix on each host.
+
+## Step 8: Verify the site in Search Console
+
+Add the domain to [Google Search Console](/glossary/google-search-console/) as a Domain property, verify it with a DNS record, and submit the sitemap. Google says data starts to appear within a few days of adding a property, so do this on launch day, not a month later.
+
+[Set up Google Search Console](/blog/google-search-console-setup/) walks through it. Bing takes five more minutes because it can import the verified site from Search Console. See [Bing Webmaster Tools and IndexNow](/blog/bing-webmaster-tools-indexnow/).
+
+## What can wait until after launch?
+
+Not everything needs to be done before you share the link.
+
+| Can wait a week | Why |
+| --- | --- |
+| Structured data beyond the basics | It helps how results look, not whether pages get crawled |
+| Per-page OG images | One good default image covers the launch |
+| Bing Webmaster Tools | Import it once Search Console is verified |
+| Internal linking between posts | You need more than a few pages first |
+| Performance tuning | Measure the live site first, then fix what is slow |
+
+Google's own [SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) is a good read for this stage. For what to look at once the site is live, see [the first 30 days after launch](/blog/first-30-days-after-launch/).
+
+## Who changes the content after launch?
+
+One question the checklist above does not answer is who edits the site next month. If the answer is "whoever can open the code editor", every typo fix becomes a developer task.
+
+Decide this before you hand the site over. Either the content stays in code and you stay on call, or you move it into files that an editor can change. We wrote about that in [how to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/). For client work, [who owns the domain, hosting and repo](/blog/client-website-launch-ownership/) matters as much.
+
+## Run the checklist with an agent
+
+If you build with Claude Code, Codex or Cursor, the agent can run most of these checks for you. The [pre-launch check prompt](/prompts/run-pre-launch-check/) asks it to read your config, fetch the live URLs and report what fails.
+
+There are also versions of this checklist for [AI-built sites](/blog/launch-checklist-ai-built-website/), [Astro](/blog/astro-launch-checklist/) and [Next.js](/blog/nextjs-launch-checklist/).
+
+## Frequently asked questions
+
+### How long does it take to launch a custom-coded website?
+
+The setup in this checklist takes a few hours if the site already builds and deploys. DNS changes are the part you cannot rush. GitHub's docs say they can take up to 24 hours to spread, though it is often much faster.
+
+### Do I need Search Console before I launch?
+
+No, but add it on launch day. Verification needs the domain to resolve, and Search Console only collects data from the day the property is added.
+
+### What is the most common launch mistake?
+
+A robots.txt or `noindex` tag left over from staging that blocks the live site. The second is a sitemap or canonical tag that still points at a preview hostname. Both take one `curl` command to catch.
+
+### Does a static site need a different checklist?
+
+No. The same items apply to static and server-rendered sites. A static site makes some of them easier, because robots.txt, the sitemap and the 404 page are plain files in the build output.
