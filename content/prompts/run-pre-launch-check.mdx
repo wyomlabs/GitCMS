@@ -1,0 +1,70 @@
+---
+title: 'Run a pre-launch check on your site'
+description: 'Have a coding agent check a site before launch: site URL, redirects, robots.txt, sitemap, canonical and Open Graph tags, 404 status and leftover placeholders.'
+category: seo
+agents:
+  - 'Claude Code'
+  - 'Codex'
+  - 'Cursor'
+order: 16
+lastReviewed: '2027-01-08'
+---
+
+## The prompt
+
+```text
+Run a pre-launch check on this site. The final address is [https://example.com].
+The deployed URL to test is [the live or preview URL]. Do not change any files
+until I approve the fixes.
+
+1. Read the config
+- Find the framework and its site URL setting (Astro `site`, Next.js
+  `metadataBase`, or equivalent). Report its value and whether it matches the
+  final address.
+- Report the trailing slash setting and what the build outputs.
+- List every environment variable the code reads, and flag any secret that is
+  exposed to client-side code.
+
+2. Search the code
+- Find placeholder text, template defaults, "lorem ipsum", TODOs in visible
+  copy, and the framework's default favicon.
+- Find hardcoded localhost, preview or staging URLs.
+- Find pages that share the same title or description, or have none.
+
+3. Test the deployed URL with curl
+- All four entry points (http and https, with and without www) should end at
+  the final address with one redirect each. Show status and location.
+- /robots.txt: status, content type, body. Flag any Disallow that blocks the
+  site and check the Sitemap line.
+- The sitemap: status, number of URLs, and any URL that is not on the final
+  address or does not return 200. Sample up to 20.
+- For the home page and three other pages: title, meta description, canonical,
+  og:title, og:description, og:image, og:url, twitter:card. Flag missing tags,
+  relative URLs and wrong hosts. Fetch each og:image and report status, type
+  and size.
+- A URL that does not exist should return 404, not 200 or a redirect.
+- /favicon.ico should return an image.
+- Check response headers and HTML for noindex on production pages.
+- Check that the main text of the home page is present in the raw HTML.
+
+4. Report
+- One table: check, result (pass, fail, could not check), evidence, fix.
+- Then the fixes you propose, smallest first, with the file each one touches.
+- Say plainly what you could not check and why.
+```
+
+## How it runs
+
+Run this in a coding agent with access to the repository and a shell, such as Claude Code, Codex or Cursor. It reads your config and source, then uses `curl` against the deployed URL. It needs no GitCMS connection.
+
+The prompt asks for a report first. Read it before you approve changes, because some fails are choices. A site that uses `www` on purpose is not wrong.
+
+## What it checks
+
+It covers the items in the [website launch checklist](/blog/website-launch-checklist/) that can be tested from a terminal: the address and its redirects, crawl files, tags, status codes and leftovers from the template. It does not check DNS ownership, Search Console or email, which need accounts the agent does not have.
+
+## Tips
+
+- Run it against a preview URL first, then again on the real domain after launch. Preview deployments return `noindex` by design, so expect that one check to fail there.
+- If the site is client-rendered, the tag checks will fail on the raw HTML. That is a real finding, not a tool problem. See [new website not showing on Google](/blog/new-website-not-showing-on-google/).
+- Keep the report. It is a good start for the handoff note in [who owns the domain, hosting and repo](/blog/client-website-launch-ownership/).
