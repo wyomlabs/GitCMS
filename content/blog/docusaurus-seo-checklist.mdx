@@ -1,0 +1,260 @@
+---
+title: "Docusaurus SEO Checklist: Sitemap, Versions, Meta Tags"
+description: "A Docusaurus SEO checklist with the config: url and trailingSlash, front matter, the sitemap plugin, robots.txt, noindex for old versions and structured data."
+date: "2027-01-02"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - docusaurus
+  - seo
+  - technical-seo
+  - documentation
+  - sitemap
+cover:
+  hook: "*Docusaurus* SEO checklist"
+  logos:
+    - src: /ssg-logos/docusaurus.svg
+  hue: lime
+  scene: review
+---
+
+Docusaurus does most of the SEO setup for you. It pre-renders every route to static HTML, adds a title, description and canonical link to each page, and writes a sitemap in production builds. The gaps are specific to docs sites: old versions that duplicate the current one, tag pages, a missing robots.txt and descriptions nobody wrote.
+
+This **Docusaurus SEO checklist** goes through the settings in order, with the config for each. Nearly all of it lives in `docusaurus.config.js` and page front matter.
+
+It covers `url` and `trailingSlash`, front matter, the home page, the sitemap plugin, robots.txt, versioned docs, unlisted pages, structured data and what to check in `build/`.
+
+## What does Docusaurus handle for SEO, and what's left to you?
+
+| Part | In Docusaurus | Your work |
+| --- | --- | --- |
+| HTML rendering | Static HTML for every route | Nothing |
+| Title, description, canonical | Added automatically | Write `title` and `description` in front matter |
+| Sitemap | Built into the classic preset, production builds only | Turn on `lastmod`, drop tag pages |
+| robots.txt | Nothing built in | Add `static/robots.txt` |
+| hreflang | Automatic when i18n is configured | Nothing |
+| Old doc versions | Indexed like any other page | Set `noIndex` on versions you no longer maintain |
+| Trailing slash | Left to the host unless you set it | Set `trailingSlash` explicitly |
+| Structured data | Breadcrumbs on docs pages | Add the rest with `headTags` |
+
+The same table for eleven frameworks is in the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## 1. Set `url`, `baseUrl` and `trailingSlash`
+
+```js
+// docusaurus.config.js
+export default {
+  title: 'Example Docs',
+  tagline: 'One sentence about the product.',
+  url: 'https://docs.example.com',
+  baseUrl: '/',
+  trailingSlash: false,
+};
+```
+
+`url` and `baseUrl` build every [canonical URL](/glossary/canonical-url/) and every sitemap entry. Get them wrong and both point at the wrong address.
+
+`trailingSlash` is undefined by default, which leaves the URL form to your host. Set it to `true` or `false` so the canonical, the sitemap and the internal links all agree. This matters most on GitHub Pages, where the Docusaurus docs tell you to set it explicitly. [Trailing slashes and SEO](/blog/trailing-slash-seo/) explains the host side.
+
+## 2. Write a title and description on every doc
+
+```md
+---
+title: Install the CLI
+description: Install the Example CLI on macOS, Linux or Windows and check that it runs.
+slug: /install
+---
+```
+
+Docusaurus turns `title` into the [title tag](/glossary/title-tag/) and `description` into the [meta description](/glossary/meta-description/) and the Open Graph description. The front matter `title` can differ from the page's visible heading.
+
+A doc with no `description` gets one made from its opening text. That's often a sentence such as "This page describes how to". Write the description yourself on any page you want clicked.
+
+Docusaurus has no setting that makes `description` required. A script in CI that fails when a doc's front matter lacks it takes about ten lines and saves the review.
+
+## 3. Fix the home page
+
+The home page is a React page, so it has no front matter. Its title and description are props on the `Layout` component in `src/pages/index.js`.
+
+```jsx
+<Layout
+  title="Example Docs"
+  description="Guides and API reference for the Example platform.">
+```
+
+The classic starter ships with placeholder text here. Search the file for it before launch. The home page is usually the page with the most impressions, and a placeholder description is what shows under it.
+
+Set the default social image while you're in the config:
+
+```js
+themeConfig: {
+  image: 'img/social-card.png',
+},
+```
+
+## 4. Configure the sitemap plugin
+
+The classic preset includes `@docusaurus/plugin-sitemap`. It writes `sitemap.xml` in production builds only, so you won't see it under `npm start`.
+
+```js
+// docusaurus.config.js
+presets: [
+  [
+    'classic',
+    {
+      sitemap: {
+        lastmod: 'date',
+        changefreq: null,
+        priority: null,
+        ignorePatterns: ['/tags/**'],
+        filename: 'sitemap.xml',
+      },
+    },
+  ],
+],
+```
+
+- `lastmod` is off by default. `'date'` adds the last change date to routes that have one.
+- `changefreq` and `priority` default to `weekly` and `0.5`. Setting them to `null` removes them. Google says it ignores both.
+- `ignorePatterns` keeps tag pages out of the [sitemap](/glossary/sitemap/). If `baseUrl` isn't `/`, include it in the pattern.
+
+By default the dates come from Git, and Docusaurus needs the full history to read them. Set your CI checkout to fetch all commits. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) has the background.
+
+## 5. Add robots.txt
+
+Docusaurus doesn't write one. Add a static file:
+
+```text
+# static/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.example.com/sitemap.xml
+```
+
+The Sitemap line needs the full URL, typed by hand, so update it if the domain changes.
+
+[robots.txt](/glossary/robots-txt/) controls crawling. The Docusaurus SEO docs make the same point: it doesn't stop a page from being indexed. For that you need [noindex](/glossary/noindex/).
+
+## 6. Take old versions out of the index
+
+Versioned docs are the biggest SEO problem on a Docusaurus site. Each version is a full copy of the docs at its own URLs. Search engines see several near-identical pages for every topic, and an old version can outrank the current one.
+
+Mark the versions you no longer maintain:
+
+```js
+// docusaurus.config.js
+presets: [
+  [
+    'classic',
+    {
+      docs: {
+        versions: {
+          '1.0.0': { noIndex: true },
+          '2.0.0': { noIndex: true },
+        },
+      },
+    },
+  ],
+],
+```
+
+Every page of those versions gets a `noindex` tag. Readers can still open them from the version menu. The sitemap plugin leaves out pages that carry a `noindex` directive.
+
+Keep the current version and any version with real users indexed. If two maintained versions both rank, that's fine. They serve different readers.
+
+## 7. Use `unlisted` and `draft` for pages in progress
+
+Two front matter flags control what reaches production.
+
+```md
+---
+unlisted: true
+---
+```
+
+- `draft: true` pages exist in development only. They aren't in the production build.
+- `unlisted: true` pages are built and reachable by direct link. They're hidden from navigation, marked not to be indexed and left out of the sitemap.
+
+For one page that should stay public but out of search, add the tag in the Markdown file:
+
+```md
+<head>
+  <meta name="robots" content="noindex" />
+</head>
+```
+
+To keep a whole deployment out of search, such as a staging copy, set `noIndex: true` at the top level of the config. That also stops the sitemap from being generated.
+
+## 8. Add structured data
+
+Docusaurus adds breadcrumb markup to docs pages. For site-wide [structured data](/glossary/structured-data/), use `headTags`:
+
+```js
+// docusaurus.config.js
+headTags: [
+  {
+    tagName: 'script',
+    attributes: { type: 'application/ld+json' },
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Example',
+      url: 'https://example.com',
+      logo: 'https://example.com/img/logo.png',
+    }),
+  },
+],
+```
+
+Don't add `FAQPage` markup hoping for a rich result. Google stopped showing FAQ rich results in 2026.
+
+## 9. Let i18n handle hreflang
+
+If the site uses Docusaurus i18n, each page gets alternate links for its other locales with no extra config. Check one built page to confirm the links point at the right domain. The [hreflang](/glossary/hreflang/) entry has the rules they need to follow.
+
+## 10. Check the build output
+
+```bash
+npm run build
+```
+
+Then open `build/` and check six things:
+
+1. `build/sitemap.xml` exists and uses the production domain.
+2. No `/tags/` page and no old-version page is in the sitemap.
+3. `build/robots.txt` has a `Sitemap:` line with a full URL.
+4. A doc page has one `<title>`, one description and one canonical, in the slash form you chose.
+5. A page from an old version has a `noindex` tag.
+6. The home page has your description, not the starter's.
+
+## What stays content work?
+
+The config above is done once. Docs keep ranking because someone keeps them current: descriptions written for the page, new guides linked from the ones people already land on, pages updated when the product changes.
+
+On most teams the people who know what the docs should say aren't the ones who commit to the repository. I build GitCMS for that gap. It shows Search Console data beside each entry and checks title and description length, duplicates, missing alt text, heading order and broken internal links. It works on the Markdown only. The theme, speed and the sitemap stay in your Docusaurus project.
+
+If that's your situation, see [GitCMS for Docusaurus](/git-based-cms-for-docusaurus/) or the [Docusaurus setup guide](/docs/getting-started/frameworks/docusaurus/). For how Docusaurus compares with Starlight and MkDocs on these points, see [SEO for docs sites](/blog/docs-site-seo/).
+
+## FAQ
+
+### Is Docusaurus good for SEO?
+
+Yes. It pre-renders static HTML and adds titles, descriptions and canonical links by itself. The [Docusaurus SEO docs](https://docusaurus.io/docs/seo) list what's automatic. Versions and robots.txt need your attention.
+
+### Does Docusaurus generate a sitemap?
+
+Yes, with the classic preset. The sitemap plugin writes `sitemap.xml` at the site root, in production builds only.
+
+### How do I noindex old versions in Docusaurus?
+
+Set `noIndex: true` for each old version under `docs.versions` in the preset options. Step 6 has the config.
+
+### Why is my Docusaurus sitemap missing in development?
+
+The sitemap plugin works on the build output, so it's inactive under `npm start`. Run `npm run build` and look in `build/`.
+
+## How this was checked
+
+Config options follow the Docusaurus 3.10 documentation, read in December 2026. The statement that Google ignores `priority` and `changefreq` comes from Google's [sitemap documentation](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
