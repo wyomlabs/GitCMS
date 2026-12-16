@@ -1,0 +1,104 @@
+---
+// The hero's demo: one weekly run. The agent reads the site's search data and
+// rules, drafts two fixes and stops. The person approves one and sends the
+// other back, so the last word on screen is theirs.
+// Designed at 548×540, the width the hero card shows (see index.astro).
+import { Check, CornerDownRight, FileText, ScrollText, TrendingUp } from 'lucide-react'
+import Cursor from './Cursor.astro'
+
+// The request is there from the start, so the panel never opens empty.
+const WORK = 1
+const DRAFTS = 4
+const APPROVE = 5
+const SEND_BACK = 6
+const NOTE = 7
+const DONE = 8
+
+const prompt = 'Check acme-roofing.com and draft the two fixes worth most. Don’t publish.'
+const work = [
+  { icon: TrendingUp, label: 'Read your Google search data', result: '3 pages worth fixing' },
+  { icon: ScrollText, label: 'Read your writing rules', result: 'CONTENT.md' },
+  { icon: FileText, label: 'Drafted in GitCMS', result: 'Live site unchanged' },
+]
+const drafts = [
+  { title: 'Metal roof cost guide', why: '“metal roof cost texas” ranks 11', change: 'Adds a 2026 price table' },
+  { title: 'Emergency roof repair', why: '“24 hour roofer austin” ranks 9', change: 'Answers the search in the intro' },
+]
+const note = 'Say 60 minutes, not 90.'
+const base = 'inline-flex h-7 items-center gap-1 rounded-md px-2.5 text-[12px] font-medium'
+---
+<div
+  data-seq={DONE}
+  data-final={DONE}
+  data-ms="900"
+  data-hold={`0:400 ${WORK}:500 ${WORK + 1}:500 ${WORK + 2}:600 ${DRAFTS}:1500 ${APPROVE}:1300 ${SEND_BACK}:1500 ${DONE}:3800`}
+  class="relative flex h-[540px] w-[548px] max-w-none flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-neutral-50 text-left text-[13px] text-neutral-800"
+>
+  <div class="flex items-center gap-2 border-b border-black/[0.07] bg-white px-5 py-3.5">
+    <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" />
+    <span class="font-semibold text-neutral-900">Weekly site check</span>
+    <span class="ml-auto text-[12px] text-neutral-400">Monday, 9:00</span>
+  </div>
+
+  <div class="flex min-h-0 flex-1 flex-col p-5">
+    <div class="ml-auto flex min-h-[52px] w-[340px] items-center rounded-xl rounded-br-sm bg-neutral-200/70 px-3.5 py-2 leading-snug text-neutral-900">
+      {prompt}
+    </div>
+
+    <ul class="mt-4 space-y-2">
+      {work.map((row, index) => (
+        <li class="flex items-center gap-2.5" data-at={WORK + index}>
+          <row.icon className="size-3.5 text-neutral-400" />
+          {row.label}
+          <span class="ml-auto flex items-center gap-1.5 text-[12px] text-neutral-500">{row.result} <Check className="size-3.5 text-emerald-600" /></span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-5 flex items-center gap-3 text-[12px] font-semibold text-neutral-900" data-at={DRAFTS}>
+      Your call <span class="h-px flex-1 bg-neutral-200"></span>
+    </div>
+    <div class="mt-3 space-y-2.5">
+      {drafts.map((draft, index) => (
+        <div class="rounded-xl border border-black/[0.07] bg-white p-3.5" data-at={DRAFTS}>
+          <div class="flex items-center gap-3">
+            <div class="min-w-0">
+              <p class="truncate font-semibold text-neutral-900">{draft.title}</p>
+              <p class="mt-0.5 truncate text-[12px] text-neutral-500">{draft.why}</p>
+            </div>
+            <div class="ml-auto flex shrink-0 gap-1.5">
+              {index === 0 ? (
+                <>
+                  <span class:list={[base, 'border border-neutral-200 text-neutral-600']} data-at={DRAFTS} data-until={APPROVE + 1} data-fx="collapse">Send back</span>
+                  <span class:list={[base, 'bg-neutral-900 text-white']} data-at={DRAFTS} data-until={APPROVE + 1} data-fx="collapse" data-cursor-at={APPROVE}>Approve</span>
+                  <span class:list={[base, 'bg-emerald-600 text-white']} data-at={APPROVE + 1} data-fx="collapse"><Check className="size-3.5" /> Approved</span>
+                </>
+              ) : (
+                <>
+                  <span class:list={[base, 'border border-neutral-200 text-neutral-600']} data-at={DRAFTS} data-until={SEND_BACK + 1} data-fx="collapse" data-cursor-at={SEND_BACK}>Send back</span>
+                  <span class:list={[base, 'bg-neutral-900 text-white']} data-at={DRAFTS} data-until={SEND_BACK + 1} data-fx="collapse">Approve</span>
+                  <span class:list={[base, 'bg-amber-100 text-amber-900']} data-at={SEND_BACK + 1} data-fx="collapse">Sent back</span>
+                </>
+              )}
+            </div>
+          </div>
+          <p class="mt-2.5 flex items-center gap-1.5 border-t border-neutral-100 pt-2.5 text-[12px] text-neutral-600">
+            <CornerDownRight className="size-3.5 shrink-0 text-neutral-400" />
+            {index === 0 ? draft.change : (
+              <>
+                <span data-at={DRAFTS} data-until={NOTE} data-fx="collapse">{draft.change}</span>
+                <span class="font-medium text-neutral-900" data-type data-at={NOTE} data-fx="collapse" data-speed="34" data-text={note}></span>
+              </>
+            )}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-auto flex items-center gap-2 text-[12.5px] text-neutral-600" data-at={DONE}>
+      <span class="size-1.5 rounded-full bg-[#9BC53D]"></span>
+      One goes live. One goes back to Claude with your note.
+    </p>
+  </div>
+  <Cursor />
+</div>

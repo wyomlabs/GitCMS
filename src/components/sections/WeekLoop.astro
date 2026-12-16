@@ -1,0 +1,63 @@
+---
+// One week with a connected agent, as five steps that each say whose turn it
+// is. The person's steps wear the lime tint, so the hand-offs read at a glance.
+// The searches and figures match the SEO demos elsewhere on the page.
+import { ArrowRight, Check } from 'lucide-react'
+import { card } from '@/components/site/styles'
+
+const steps = [
+  { key: 'find', when: 'Monday', who: 'agent', title: 'Finds what’s worth fixing', body: 'It reads your Google or Bing data and picks pages with the most to gain.' },
+  { key: 'draft', when: 'Monday', who: 'agent', title: 'Drafts the change', body: 'It follows your writing rules and works in a draft. The live page stays as it is.' },
+  { key: 'decide', when: 'Tuesday', who: 'you', title: 'Read it and decide', body: 'See exactly what changed. Edit it, approve it, or send it back.' },
+  { key: 'publish', when: 'Thursday', who: 'you', title: 'Pick the day it ships', body: 'Publish now or schedule it. Either way it’s a commit in your repo.' },
+  { key: 'measure', when: '28 days later', who: 'agent', title: 'Checks if it worked', body: 'It compares clicks before and after, and reports drops as plainly as gains.' },
+] as const
+---
+<ol class:list={['grid overflow-hidden text-left divide-neutral-200 max-xl:divide-y xl:grid-cols-5 xl:divide-x', card]}>
+  {steps.map((step) => (
+    <li class:list={['flex flex-col p-6', step.who === 'you' && 'bg-[#DCF986]/25']}>
+      <div class="flex items-center justify-between gap-2 text-[13px]">
+        <span class="text-neutral-500">{step.when}</span>
+        {step.who === 'you'
+          ? <span class="rounded-full bg-[#DCF986] px-2 py-0.5 text-[12px] font-semibold text-neutral-900">You</span>
+          : <span class="rounded-full border border-neutral-200 bg-white px-2 py-0.5 text-[12px] font-medium text-neutral-600">Your agent</span>}
+      </div>
+      <h3 class="mt-5 text-[18px] font-semibold leading-snug tracking-tight">{step.title}</h3>
+      <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{step.body}</p>
+      <div class="mt-6 text-[12px] xl:mt-auto xl:pt-8">
+        <div class="flex h-[92px] flex-col justify-center rounded-xl border border-neutral-200 bg-white px-3.5">
+          {step.key === 'find' && (
+            <>
+              <p class="truncate font-medium text-neutral-900">metal roof cost texas</p>
+              <p class="mt-1 text-neutral-500">Ranks 11 · seen 5,900 times</p>
+            </>
+          )}
+          {step.key === 'draft' && (
+            <>
+              <p class="truncate font-medium text-neutral-900">Metal roof cost guide</p>
+              <p class="mt-1 flex items-center gap-1.5 text-neutral-500"><span class="size-1.5 rounded-full bg-sky-500"></span>Draft, ready to read</p>
+            </>
+          )}
+          {step.key === 'decide' && (
+            <>
+              <p class="truncate text-red-700/80 line-through">Roofs vary in price.</p>
+              <p class="mt-1 truncate rounded bg-emerald-50 px-1 -mx-1 text-emerald-800">$9 to $16 per sq ft.</p>
+            </>
+          )}
+          {step.key === 'publish' && (
+            <>
+              <p class="font-medium text-neutral-900">Thu 17 Dec, 9:00</p>
+              <p class="mt-1 flex items-center gap-1.5 text-neutral-500"><Check className="size-3.5 text-emerald-600" />Approved by you</p>
+            </>
+          )}
+          {step.key === 'measure' && (
+            <>
+              <p class="flex items-center gap-1.5 font-medium tabular-nums text-neutral-900">21 <ArrowRight className="size-3 text-neutral-400" /> 48 clicks</p>
+              <p class="mt-1 text-neutral-500">Against the 28 days before</p>
+            </>
+          )}
+        </div>
+      </div>
+    </li>
+  ))}
+</ol>

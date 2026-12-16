@@ -1,0 +1,39 @@
+---
+// How much an agent may do, as three levels the site's owner picks from. The
+// levels are what GitCMS enforces or tells agents: token access, review before
+// publish, and publishing only once a person has said it may.
+import { Check, Minus } from 'lucide-react'
+import { card } from '@/components/site/styles'
+
+const abilities = ['Reads your site and search data', 'Drafts changes for review', 'Publishes or schedules']
+const levels = [
+  { name: 'Look, don’t touch', can: 1, body: 'It tells you what it would fix. You do the work, or ask for a draft.', how: 'Connect it with a read-only token' },
+  { name: 'Draft, then wait', can: 2, body: 'It does the writing and stops. Nothing goes live until a person publishes it.', how: 'Turn on review before publish', start: true },
+  { name: 'Go ahead', can: 3, body: 'For routine work you trust it with. It shows what will go live, then publishes when you say so.', how: 'Say yes in the chat, or give standing permission in CONTENT.md' },
+]
+---
+<div class="grid gap-5 text-left lg:grid-cols-3">
+  {levels.map((level) => (
+    <div class:list={['flex flex-col p-7', card, level.start && 'ring-2 ring-[#B5D74E]']}>
+      <!-- The dial: one bar per thing it may do. -->
+      <div class="flex gap-1.5" aria-hidden="true">
+        {abilities.map((_, index) => <span class:list={['h-1.5 flex-1 rounded-full', index < level.can ? 'bg-[#B5D74E]' : 'bg-neutral-200']}></span>)}
+      </div>
+      <div class="mt-6 flex items-center gap-2.5">
+        <h3 class="text-[22px] font-semibold tracking-tight">{level.name}</h3>
+        {level.start && <span class="rounded-full bg-[#DCF986] px-2 py-0.5 text-[12px] font-semibold text-neutral-900">Start here</span>}
+      </div>
+      <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">{level.body}</p>
+      <ul class="mb-7 mt-6 space-y-2.5 text-[15px]">
+        {abilities.map((ability, index) => (
+          <li class:list={['flex items-center gap-2.5', index < level.can ? 'text-neutral-900' : 'text-neutral-400']}>
+            {index < level.can ? <Check className="size-4 shrink-0 text-emerald-600" /> : <Minus className="size-4 shrink-0 text-neutral-300" />}
+            {ability}{index >= level.can && <span class="sr-only"> (not allowed)</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-auto border-t border-neutral-200 pt-5 text-[14px] text-neutral-500">{level.how}</p>
+    </div>
+  ))}
+</div>
+<p class="mx-auto mt-8 max-w-2xl text-center text-[15px] leading-relaxed text-neutral-500">Need a hard stop? Require approval on a site and no agent can skip it. Sites set to publish right away put every save live, so start those with a read-only token.</p>

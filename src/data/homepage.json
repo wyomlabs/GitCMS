@@ -1,23 +1,48 @@
 {
   "hero": {
     "announcementBadge": "New",
-    "announcementLabel": "Search data and a content calendar",
-    "announcementHref": "#seo",
+    "announcementLabel": "Search data your agent can act on",
+    "announcementHref": "#controls",
     "headlineSubjects": [
-      { "name": "Claude Code", "logo": "/ai-logos/claude-orange.svg" },
-      { "name": "Codex", "logo": "/ai-logos/openai-bw.svg" },
-      { "name": "Lovable", "logo": "/ai-logos/lovable.svg" },
-      { "name": "Cursor", "logo": "/ai-logos/cursor.svg" },
-      { "name": "Bolt", "logo": "/ai-logos/bolt.svg" },
-      { "name": "Emergent", "logo": "/ai-logos/emergent.png" },
-      { "name": "Antigravity", "logo": "/ai-logos/antigravity.svg" },
-      { "name": "OpenCode", "logo": "/ai-logos/opencode.svg" },
-      { "name": "Pi", "logo": "/ai-logos/pi.svg" },
-      { "name": "Your AI agent" }
+      {
+        "name": "Claude",
+        "logo": "/ai-logos/claude-orange.svg"
+      },
+      {
+        "name": "ChatGPT",
+        "logo": "/ai-logos/openai-bw.svg"
+      },
+      {
+        "name": "Codex",
+        "logo": "/ai-logos/openai-bw.svg"
+      },
+      {
+        "name": "Gemini",
+        "logo": "/ai-logos/gemini.svg"
+      },
+      {
+        "name": "Cursor",
+        "logo": "/ai-logos/cursor.svg"
+      },
+      {
+        "name": "Grok Bot",
+        "logo": "/ai-logos/grok-bot.svg"
+      },
+      {
+        "name": "OpenClaw",
+        "logo": "/ai-logos/openclaw.svg"
+      },
+      {
+        "name": "Hermes",
+        "logo": "/ai-logos/hermes.svg"
+      },
+      {
+        "name": "Your AI agent"
+      }
     ],
-    "headline": "built the site.",
-    "headlineMuted": "Now you can run and *grow* it.",
-    "subhead": "Building a site in code is cheap now. Running and growing it isn’t. GitCMS gives your team, clients and AI agents one place to edit, review and schedule changes, with your Google and Bing search data showing what to publish next.",
+    "headline": "can grow your site.",
+    "headlineMuted": "You keep the *final say*.",
+    "subhead": "SEO autopilots decide for you. GitCMS is the CMS that hands your own agent the controls: search data, content and rules, for any site that lives in a Git repo. It drafts. You decide what goes live.",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
   "proofPoints": [
@@ -80,8 +105,16 @@
       "answer": "Anything that builds from files in Git: Astro, Next.js, Nuxt, SvelteKit, Hugo, Eleventy and more, hosted on Vercel, Netlify, Cloudflare or your own server. GitCMS never sits between your visitors and your site."
     },
     {
-      "question": "What can AI agents do through GitCMS?",
-      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, nothing goes live until a person approves it."
+      "question": "Does GitCMS write the content for me?",
+      "answer": "Your agent does. GitCMS gives it your search data, content, rules and a place to draft. You use the Claude, ChatGPT or other agent you already pay for, so we don’t sell AI credits or cap your articles."
+    },
+    {
+      "question": "Can my agent publish without asking me?",
+      "answer": "Only if you let it. With review before publish, it drafts and waits, and it publishes only once you’ve told it that it may. Require approval on a site and no agent can skip it. On a site set to publish right away, its saves go live, so give it a read-only token there until you trust it."
+    },
+    {
+      "question": "How is this different from an SEO autopilot like Outrank or RomeoSEO?",
+      "answer": "They bring the writer and run the plan for you. GitCMS opens the same steps to your own agent, so you choose the model, change the rules and decide what ships. They also do things we don’t: keyword volumes, backlinks and tracking AI mentions."
     },
     {
       "question": "How is this different from WordPress?",

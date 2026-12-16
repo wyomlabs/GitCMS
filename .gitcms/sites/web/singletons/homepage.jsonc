@@ -35,7 +35,7 @@
           "name": "headlineSubjects",
           "type": "list",
           "label": "Headline (rotating names)",
-          "description": "Who built the site, shown one at a time before the headline, in this order. Search engines and screen readers read the first name without a logo, so keep one generic, like “Your AI agent”.",
+          "description": "The agents people connect, shown one at a time before the headline, in this order. Search engines and screen readers read the first name without a logo, so keep one generic, like “Your AI agent”.",
           "required": true,
           "itemLabel": "{name}",
           "fields": [

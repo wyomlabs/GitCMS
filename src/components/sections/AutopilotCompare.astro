@@ -1,0 +1,39 @@
+---
+// GitCMS plus an agent against two SEO tools that bring their own writer.
+// Every competitor cell comes from their own pages, listed under the table;
+// re-check them and the date together. It says what GitCMS doesn't do.
+import { card, gitcmsColumn } from '@/components/site/styles'
+
+const columns = ['GitCMS + your agent', 'RomeoSEO', 'Outrank']
+const rows = [
+  { label: 'Price per site', cells: ['From $15/mo, plus your agent’s plan', '$69/mo', '$99/mo'] },
+  { label: 'Who writes', cells: ['The agent you choose', 'Their agent', 'Their models'] },
+  { label: 'Article limit', cells: ['None from us', '30 a month', '30 a month'] },
+  { label: 'Before it’s live', cells: ['You choose: read, draft or publish', 'Sent as a draft or pull request', 'Publishes by default; you can turn it off'] },
+  { label: 'Keyword volumes', cells: ['No', 'Yes', 'Yes'] },
+  { label: 'Backlinks', cells: ['No', 'On the $499 plan', 'Yes, by exchange'] },
+  { label: 'Tracks AI mentions', cells: ['No', 'Yes', 'On backlink plans'] },
+]
+const sources = [['RomeoSEO pricing', 'https://romeoseo.com/pricing'], ['Outrank pricing', 'https://outrank.so/pricing'], ['Outrank FAQ', 'https://outrank.so/faq']]
+---
+<div class:list={['overflow-x-auto text-left', card]}>
+  <table class="w-full min-w-[760px] table-fixed text-[15px]">
+    <thead>
+      <tr>
+        <th class="w-[19%]"><span class="sr-only">What</span></th>
+        {columns.map((column, index) => <th scope="col" class:list={['px-5 py-5 text-left text-[16px] font-semibold', index === 0 && gitcmsColumn]}>{column}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class="border-t border-neutral-200 align-top">
+          <th scope="row" class="px-6 py-4 text-left font-normal text-neutral-500">{row.label}</th>
+          {row.cells.map((cell, index) => <td class:list={['px-5 py-4', index === 0 ? [gitcmsColumn, 'font-medium text-neutral-900'] : 'text-neutral-600']}>{cell}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<p class="mt-4 text-center text-[14px] text-neutral-500">
+  Checked 16 December 2026: {sources.map(([label, href], index) => <>{index > 0 && ', '}<a href={href} rel="nofollow noopener" target="_blank" class="underline underline-offset-2 hover:text-neutral-900">{label}</a></>)}.
+</p>

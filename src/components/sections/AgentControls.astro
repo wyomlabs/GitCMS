@@ -1,0 +1,60 @@
+---
+// What an agent gets from GitCMS, one tool per card, as the commands it runs
+// over MCP. Commands are real; the output is the demo site's, shortened.
+import { card } from '@/components/site/styles'
+
+type Line = { text: string; tone?: 'dim' | 'good' | 'warn' }
+const controls: ReadonlyArray<{ title: string; body: string; command: string; lines: ReadonlyArray<Line> }> = [
+  {
+    title: 'Your search data',
+    body: 'A ranked list of pages to fix and pages to write, from your own Google and Bing accounts.',
+    command: 'gitcms search next',
+    lines: [{ text: '1  metal-roof-cost     ranks 11' }, { text: '2  emergency-repair    ranks 9' }, { text: '3  New page: roof insurance claim' }],
+  },
+  {
+    title: 'Your rules',
+    body: 'One file says how you write and what not to claim. Every agent reads it first. You can edit it any time.',
+    command: 'cat CONTENT.md',
+    lines: [{ text: 'Write like a roofer talks.' }, { text: 'Take prices from pricing.json.' }, { text: 'Never promise an insurance payout.' }],
+  },
+  {
+    title: 'Your playbooks',
+    body: 'Start with ready-made SEO skills. Change the steps, delete them, or write your own.',
+    command: 'ls skills/',
+    lines: [{ text: 'search-opportunities  title-rewrite' }, { text: 'blog-refresher  internal-linking' }, { text: 'questions-to-pages  unslop' }],
+  },
+  {
+    title: 'A safe place to draft',
+    body: 'Each job is a task with its own draft and preview. Your live site doesn’t change while it works.',
+    command: 'gitcms task new "Metal roof cost"',
+    lines: [{ text: '#57 Metal roof cost' }, { text: 'Stage: draft' }, { text: 'Live site: unchanged', tone: 'good' }],
+  },
+  {
+    title: 'A check before you look',
+    body: 'It catches cut-off titles, broken links and missing share images, so your agent can fix them first.',
+    command: 'gitcms check metal-roof-cost.mdx',
+    lines: [{ text: '! Title is cut off in search results', tone: 'warn' }, { text: '✓ Internal links work', tone: 'good' }, { text: '✓ Share image set', tone: 'good' }],
+  },
+  {
+    title: 'A straight answer on results',
+    body: 'Clicks in the 28 days after each change against the 28 before. Losses are listed too.',
+    command: 'gitcms search results',
+    lines: [{ text: 'metal-roof-cost   21 → 48 clicks', tone: 'good' }, { text: 'gutter-cleaning   19 → 14 clicks', tone: 'warn' }, { text: 'Compared with the rest of the site', tone: 'dim' }],
+  },
+]
+const tones = { dim: 'text-neutral-500', good: 'text-emerald-400', warn: 'text-amber-300' }
+---
+<div class="grid gap-5 text-left md:grid-cols-2 lg:grid-cols-3">
+  {controls.map((control) => (
+    <div class:list={['flex min-w-0 flex-col p-3', card]}>
+      <div class="overflow-hidden rounded-xl bg-neutral-950 px-4 py-4 font-mono text-[12.5px] leading-[1.75] text-neutral-300" aria-hidden="true">
+        <p class="truncate text-white"><span class="text-[#DCF986]">❯</span> {control.command}</p>
+        <div class="mt-2">{control.lines.map((line) => <p class:list={['truncate whitespace-pre', line.tone && tones[line.tone]]}>{line.text}</p>)}</div>
+      </div>
+      <div class="p-4 pb-5">
+        <h3 class="text-[20px] font-semibold tracking-tight">{control.title}</h3>
+        <p class="mt-2 text-[16px] leading-relaxed text-neutral-500">{control.body}</p>
+      </div>
+    </div>
+  ))}
+</div>
