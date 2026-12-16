@@ -1,0 +1,289 @@
+---
+title: "Astro i18n SEO: hreflang, Canonicals and Sitemaps"
+description: "Astro i18n SEO in practice: locale URLs, hreflang link tags built with astro:i18n helpers, one canonical per language and hreflang entries in the sitemap."
+date: "2027-01-03"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - i18n
+  - hreflang
+  - seo
+  - technical-seo
+cover:
+  hook: "*hreflang* in Astro"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: teal
+  scene: signpost
+---
+
+**Astro i18n SEO** comes down to four things. Each language gets its own URL. Each page lists every language version of itself with hreflang tags, including itself. Each version has a canonical that points at itself. And the sitemap lists all of them.
+
+Astro's `i18n` config handles the URLs. It doesn't write hreflang tags or canonicals. You build those in the layout, and the helpers in `astro:i18n` do most of the work.
+
+This guide covers the config and the URL shape it gives you, a hreflang component for sites where every page is translated, a second pattern for content collections with translated slugs, canonicals, the sitemap option and the mistakes that make Google ignore the tags.
+
+## What does Astro handle for multilingual SEO?
+
+| Part | In Astro | Your work |
+| --- | --- | --- |
+| Locale URLs | `i18n` config and folders under `src/pages/` | Choose whether the default language has a prefix |
+| URL helpers | `astro:i18n` functions | Use them for every cross-language link |
+| hreflang link tags | Nothing built in | A component in the layout |
+| Canonical per language | Nothing built in | The same canonical line as any Astro site |
+| hreflang in the sitemap | `i18n` option of `@astrojs/sitemap` | Add the locale map |
+| `lang` attribute | Nothing built in | Set it from `Astro.currentLocale` |
+
+## Set up the locales and the URL shape
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+export default defineConfig({
+  site: 'https://example.com',
+  trailingSlash: 'always',
+  i18n: {
+    locales: ['en', 'es', 'fr'],
+    defaultLocale: 'en',
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  integrations: [sitemap()],
+});
+```
+
+`prefixDefaultLocale` decides what the default language's URLs look like.
+
+| Setting | English pricing page | Spanish pricing page |
+| --- | --- | --- |
+| `prefixDefaultLocale: false` | `/pricing/` | `/es/pricing/` |
+| `prefixDefaultLocale: true` | `/en/pricing/` | `/es/pricing/` |
+
+Both are fine for search engines. What hurts is changing it after launch, because every default-language URL moves. If you start with a prefix, also decide what the bare `/` does. The `routing.redirectToDefaultLocale` option controls whether Astro redirects it.
+
+Pages live in matching folders: `src/pages/pricing.astro` for the default language and `src/pages/es/pricing.astro` for Spanish.
+
+## Build hreflang tags with the `astro:i18n` helpers
+
+[hreflang](/glossary/hreflang/) tags tell search engines which URL to show to which language. Google's rules for them are strict, so the component has to get four things right:
+
+- Every version lists itself as well as the others.
+- The links are reciprocal. If English lists Spanish, Spanish lists English.
+- Every URL is a full URL with the domain.
+- An `x-default` entry names the fallback for everyone else.
+
+If every page exists in every language at the same path, one component covers the site.
+
+```astro
+---
+// src/components/HreflangLinks.astro
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+
+const locales = ['en', 'es', 'fr'];
+const defaultLocale = 'en';
+
+// "/es/pricing/" becomes "pricing"
+const current = Astro.currentLocale ?? defaultLocale;
+const path = Astro.url.pathname
+  .replace(new RegExp(`^/${current}(/|$)`), '/')
+  .replace(/^\/|\/$/g, '');
+---
+
+{locales.map((locale) => (
+  <link rel="alternate" hreflang={locale} href={getAbsoluteLocaleUrl(locale, path)} />
+))}
+<link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(defaultLocale, path)} />
+```
+
+`getAbsoluteLocaleUrl` builds the full address from `site`, the locale and the path. It follows your `prefixDefaultLocale` and trailing slash settings, so the tags match the real URLs without string work on your side.
+
+Because every page loops over the same list, self-reference and reciprocity come for free. On the Spanish pricing page the output is:
+
+```html
+<link rel="alternate" hreflang="en" href="https://example.com/pricing/" />
+<link rel="alternate" hreflang="es" href="https://example.com/es/pricing/" />
+<link rel="alternate" hreflang="fr" href="https://example.com/fr/pricing/" />
+<link rel="alternate" hreflang="x-default" href="https://example.com/pricing/" />
+```
+
+Add the component to the head, next to the canonical tag.
+
+## What if slugs are translated or pages are missing?
+
+The component above breaks when the Spanish post lives at `/es/blog/guia-de-precios/` and the English one at `/blog/pricing-guide/`. It also breaks when a post has no French version, because it would link to a page that doesn't exist.
+
+For content collections, give each set of translations a shared key and build the list from entries that exist.
+
+```ts
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    translationKey: z.string(),
+  }),
+});
+
+export const collections = { blog };
+```
+
+Files sit in one folder per language: `src/content/blog/en/pricing-guide.md` and `src/content/blog/es/guia-de-precios.md`, both with `translationKey: pricing-guide`. Their entry ids are `en/pricing-guide` and `es/guia-de-precios`.
+
+In the post route, find the siblings and build the links:
+
+```astro
+---
+import { getCollection } from 'astro:content';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+
+const { post } = Astro.props;
+const all = await getCollection('blog');
+
+const alternates = all
+  .filter((entry) => entry.data.translationKey === post.data.translationKey)
+  .map((entry) => {
+    const [locale, ...rest] = entry.id.split('/');
+    return {
+      locale,
+      href: getAbsoluteLocaleUrl(locale, `blog/${rest.join('/')}`),
+    };
+  });
+
+const fallback = alternates.find((alt) => alt.locale === 'en') ?? alternates[0];
+---
+
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.locale} href={alt.href} />
+))}
+<link rel="alternate" hreflang="x-default" href={fallback.href} />
+```
+
+Pass `alternates` to the layout as a prop, or render these tags through a named slot in the head. Only versions that exist are listed, and the current page is always among them.
+
+## Give each language its own canonical
+
+Each language version is its own page, so its canonical points at itself.
+
+```ts
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+```
+
+This is the same line as on a single-language site, and it already does the right thing. The mistake is "simplifying" it so every translation points at the English page. That tells search engines the Spanish page is a copy, and they can drop it.
+
+A [canonical URL](/glossary/canonical-url/) answers "which URL is this page". hreflang answers "which other pages are this page in another language". They don't replace each other.
+
+Set the document language in the layout as well:
+
+```astro
+<html lang={Astro.currentLocale ?? 'en'}>
+```
+
+## Add hreflang to the sitemap
+
+Google accepts hreflang in three places: link tags, HTTP headers or the sitemap. They're equivalent. Head tags are enough. If you also want them in the sitemap, the integration has an option:
+
+```js
+sitemap({
+  i18n: {
+    defaultLocale: 'en',
+    locales: {
+      en: 'en',
+      es: 'es',
+      fr: 'fr',
+    },
+  },
+}),
+```
+
+The keys are your Astro locale codes. The values are the hreflang values to print. Use region codes such as `en-US` or `fr-CA` only if you target regions, and use the same values as in the head tags.
+
+Each sitemap entry then carries its alternates:
+
+```xml
+<url>
+  <loc>https://example.com/es/pricing/</loc>
+  <xhtml:link rel="alternate" hreflang="en" href="https://example.com/pricing/" />
+  <xhtml:link rel="alternate" hreflang="es" href="https://example.com/es/pricing/" />
+  <xhtml:link rel="alternate" hreflang="fr" href="https://example.com/fr/pricing/" />
+</url>
+```
+
+The integration pairs pages by their path under each locale prefix. With translated slugs, check the output before you trust it, or keep hreflang in the head only. [Astro sitemap and robots.txt](/blog/astro-sitemap-robots-txt/) covers the other sitemap options.
+
+## What are Google's rules for hreflang?
+
+From Google's page on [localized versions of your pages](https://developers.google.com/search/docs/specialty/international/localized-versions):
+
+- "Each language version must list itself as well as all other language versions."
+- "If two pages don't both point to each other, the tags will be ignored."
+- URLs must be fully qualified, with the protocol and domain.
+- Values are a language code, optionally followed by a region code. `es` is valid. `es-MX` is valid. `mx` alone is a country and isn't.
+- `x-default` marks the page for users whose language matches none of the versions.
+
+## Mistakes that break multilingual SEO in Astro
+
+**Relative hreflang URLs.** `getRelativeLocaleUrl` is for navigation links. For hreflang, use `getAbsoluteLocaleUrl`, which needs `site` to be set.
+
+**No self-reference.** A language switcher that lists "the other languages" is good for visitors. The hreflang list has to include the current page too.
+
+**hreflang to a redirect.** If your host redirects `/es/pricing` to `/es/pricing/`, the tags must use the final form. Set `trailingSlash` and let the helpers follow it.
+
+**Fallback pages treated as translations.** With Astro's `fallback` option, an untranslated page can show the fallback language's content at the localized URL. That's an English page under `/es/`. Leave such pages out of hreflang lists and the sitemap, or mark them [noindex](/glossary/noindex/).
+
+**Redirecting by browser language.** Sending every visitor from `/` to a language based on their browser also sends crawlers there, and it stops people from reading the version they chose. Google's guidance for multilingual sites advises against automatic redirects. Link to the other languages and let people pick.
+
+**Translated pages with untranslated meta tags.** A Spanish page with an English title and description is the most common gap, and no build step catches it.
+
+## Check the build output
+
+```bash
+npx astro build
+grep -o '<link rel="alternate"[^>]*>' dist/es/pricing/index.html
+grep -o '<link rel="canonical"[^>]*>' dist/es/pricing/index.html
+```
+
+Read the first result against the rules: the page itself is listed, every URL is absolute, and `x-default` is present. Then open one of the listed URLs and confirm it lists this page back. The canonical should be the Spanish URL.
+
+## What stays content work?
+
+The tags only say that translations exist. The translations still have to be written and kept in step: when the English pricing page changes, the Spanish one is out of date until someone updates it, title and description included.
+
+That's hard to track in a folder of Markdown files. GitCMS reads Astro's `i18n` config, groups the language versions of an entry and lets an editor switch between them, which makes a stale translation easier to spot. It doesn't write hreflang tags. Those stay in your layout. [Manage translations](/docs/features/localization-i18n/) describes how the grouping works.
+
+For the single-language setup this builds on, see the [Astro SEO checklist](/blog/astro-seo-checklist/). The [static site SEO checklist](/blog/static-site-seo-checklist/) covers other frameworks.
+
+## FAQ
+
+### Does Astro add hreflang tags automatically?
+
+No. Astro's i18n routing creates the localized URLs and gives you helper functions. The link tags are a small component you add to the head.
+
+### Should the default language have a URL prefix in Astro?
+
+Either works. No prefix keeps existing URLs unchanged when you add a second language. A prefix makes every language look the same. Choose before launch and don't switch later.
+
+### Do I need hreflang in both the head and the sitemap?
+
+No. Google treats link tags, HTTP headers and sitemap entries as equivalent. Pick one. If you use two, they have to agree.
+
+### What should x-default point to in Astro?
+
+The page you want shown to people whose language you don't cover. On most sites that's the default-language version of the same page.
+
+### Should translated pages canonical to the original language?
+
+No. Each translation canonicals to itself. Pointing them at the original tells search engines the translation is a duplicate.
+
+## How this was checked
+
+Config options and helper functions follow the Astro 7 internationalization guide and the `astro:i18n` reference, and the sitemap option follows the `@astrojs/sitemap` 3.7 reference, read in December 2026. Quoted rules come from Google Search Central's page on localized versions, linked above.
