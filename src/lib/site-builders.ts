@@ -25,6 +25,8 @@ export type SiteBuilder = {
   autoSync: boolean
   /** How commits made outside the builder come back in, per its docs. */
   syncBack: string
+  /** What the builder does for SEO itself, per its docs. GitCMS never claims this part. */
+  ownSeo: string
   faqs: Array<SiteBuilderFaq>
 }
 
@@ -33,11 +35,16 @@ export const siteBuilders: Array<SiteBuilder> = [
     slug: 'lovable',
     name: 'Lovable',
     logo: '/ai-logos/lovable.svg',
-    stack: 'React apps built with Vite, Tailwind and shadcn/ui',
+    stack: 'React sites with Tailwind and shadcn/ui',
     connect: 'Connect GitHub in Lovable and it creates a repository for the project.',
     autoSync: true,
     syncBack: 'Lovable syncs its active branch both ways, so commits pushed to it, including GitCMS publishes, appear in Lovable.',
+    ownSeo: 'Lovable makes your pages readable to search engines, and its SEO review can fix metadata, sitemaps and structured data.',
     faqs: [
+      {
+        question: 'Does GitCMS replace Lovable’s SEO tools?',
+        answer: 'No, they cover different work. Lovable’s SEO review checks the technical side of one project, such as metadata, the sitemap and structured data, and Lovable fixes it in the code. GitCMS is for the content work that comes after: it shows Google and Bing searches beside each page, puts the pages worth fixing on a calendar, and keeps every change as a draft your client or team can approve.',
+      },
       {
         question: 'Do GitCMS edits show up in Lovable?',
         answer: 'Yes. Lovable syncs your project’s active branch with GitHub in both directions. When a change is published in GitCMS, it’s a commit on that branch, and Lovable pulls it in, so your next prompt builds on the client’s latest copy.',
@@ -72,7 +79,12 @@ export const siteBuilders: Array<SiteBuilder> = [
     connect: 'Connect GitHub in Bolt to link the project to a new private repository, or import one you already have.',
     autoSync: true,
     syncBack: 'Bolt checks GitHub for changes made outside Bolt every 30 seconds and pulls them in.',
+    ownSeo: 'Bolt builds the pages. Ask it for a sitemap, and for a title and description on every page.',
     faqs: [
+      {
+        question: 'Will GitCMS fix my Bolt site’s SEO?',
+        answer: 'It handles the content side: which pages are close to page one, what their titles and descriptions say, and which questions they should answer. How pages are rendered and whether there’s a sitemap is code, so ask Bolt for those. If search engines can’t read a page, better copy won’t help, so check that first.',
+      },
       {
         question: 'Do GitCMS edits show up in Bolt?',
         answer: 'Yes. Bolt checks the linked GitHub repository for changes made outside Bolt every 30 seconds and pulls them in. A change published in GitCMS is a commit to that repository, so it lands in your Bolt project.',
@@ -107,7 +119,12 @@ export const siteBuilders: Array<SiteBuilder> = [
     connect: 'Connect GitHub in Emergent and use Save to GitHub to put the project in a new or existing repository.',
     autoSync: false,
     syncBack: 'Emergent doesn’t watch GitHub for new commits, so pull the repository into your Emergent workspace before you build again.',
+    ownSeo: 'Emergent has an Enable SEO switch under Manage Publishing → Domain, which helps search engines read your pages.',
     faqs: [
+      {
+        question: 'Will GitCMS fix my Emergent site’s SEO?',
+        answer: 'It handles the content side: which pages are close to page one, what their titles and descriptions say, and which questions they should answer. For search engines to read the pages at all, turn on Enable SEO in Emergent first. It’s under Manage Publishing, in the Domain tab.',
+      },
       {
         question: 'Do GitCMS edits show up in Emergent?',
         answer: 'Not by themselves. Emergent saves your project to GitHub and can pull a repository into a workspace, but it doesn’t watch GitHub for new commits. Before you build again in Emergent, pull the repository in, so you start from your client’s latest copy.',
@@ -155,9 +172,9 @@ export function getBuilderDirectoryLinks(): Array<{ label: string; href: string;
 }
 
 export function getSiteBuilderTitle(builder: SiteBuilder) {
-  return `A CMS for ${builder.name} Sites: Let Clients Edit Without ${builder.name}`
+  return `CMS for ${builder.name}: SEO, Blog, and Client Edits`
 }
 
 export function getSiteBuilderDescription(builder: SiteBuilder) {
-  return `Built your site with ${builder.name}? One prompt moves its copy into files, and GitCMS gives clients a visual editor for them. ${builder.autoSync ? `Edits sync back into ${builder.name}.` : `You pull their edits into ${builder.name}.`}`
+  return `Grow the site you built with ${builder.name}. Clients edit copy and blog posts visually, your agent drafts SEO fixes from Google search data, and you review them.`
 }

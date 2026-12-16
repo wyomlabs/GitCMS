@@ -1,0 +1,35 @@
+---
+// Three prompts for a site's search work, each with what the agent answers.
+// Copy comes from lib/seo-prompts.ts.
+import CopyButton from '@/components/site/CopyButton.astro'
+import { card } from '@/components/site/styles'
+import { SEO_PROMPTS_NOTE, type SeoPrompt } from '@/lib/seo-prompts'
+
+interface Props {
+  prompts: ReadonlyArray<SeoPrompt>
+  /** Who answers; without one, "Your agent". */
+  agent?: { name: string; logo: string }
+  class?: string
+}
+const { prompts, agent, class: className = '' } = Astro.props
+---
+<div class={className}>
+  <ol class="grid gap-5 text-left lg:grid-cols-3">
+    {prompts.map((item, index) => (
+      <li class:list={['flex flex-col p-7', card]}>
+        <h3 class="flex items-center gap-2.5 text-[19px] font-semibold tracking-tight text-neutral-900">
+          <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 text-[12px] font-semibold text-white">{index + 1}</span>
+          {item.title}
+        </h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-neutral-500">{item.body}</p>
+        <div class="mt-5 rounded-2xl rounded-br-md bg-neutral-100 px-4 py-3 text-[15px] leading-relaxed text-neutral-800">{item.prompt}</div>
+        <div class="mb-6 mt-4 flex gap-2.5">
+          {agent && <img src={agent.logo} alt="" class="mt-1 size-4 shrink-0 object-contain" />}
+          <p class="text-[15px] leading-relaxed text-neutral-600"><span class="font-medium text-neutral-900">{agent?.name ?? 'Your agent'}:</span> {item.reply}</p>
+        </div>
+        <CopyButton size="sm" text={item.prompt} label="Copy prompt" class="mt-auto self-start" />
+      </li>
+    ))}
+  </ol>
+  <p class="mx-auto mt-6 max-w-2xl text-center text-[14px] leading-relaxed text-neutral-500">{SEO_PROMPTS_NOTE}</p>
+</div>

@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const jekyll: FrameworkShowcase = {
-  seoDescription: 'A CMS for Jekyll sites: edit _posts, collections and _data files visually, with dated filenames handled for you. Works with GitHub Pages, no plugin needed.',
+  seoDescription: 'A CMS for Jekyll sites: edit _posts and _data visually, and see which old posts are losing Google clicks so you can refresh them. Works with GitHub Pages.',
   lead: 'GitCMS edits the `_posts`, collections and `_data` files in your Jekyll repository. Anyone can publish a post without learning dated filenames, front matter or Git, and GitHub Pages builds it as usual.',
   footerFile: '_data/footer.yml',
   entry: { collection: 'Posts', title: 'Winter opening hours' },

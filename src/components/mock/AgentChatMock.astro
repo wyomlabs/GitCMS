@@ -6,43 +6,75 @@
 // editor beside the chat as an MCP App, and every `edit` lands in it as a
 // highlighted change. The take ends on a click on Open review, which the
 // product tour follows into the review.
-import { ArrowUp, Check, ChevronDown, ExternalLink, LoaderCircle, Plus, Tag, Clock, X } from 'lucide-react'
+import { AlignLeft, ArrowUp, Check, ChevronDown, ExternalLink, LoaderCircle, Plus, Search, Tag, Clock, X } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import Cursor from './Cursor.astro'
 
+// The agent drafts in a content task; both demos use the same one, #57.
+const SCENARIOS = {
+  pricing: {
+    prompt: 'Update our pricing to the Q4 rates and mention 24/7 emergency service everywhere it applies.',
+    find: { name: 'bash', detail: 'grep -rl "$219" /sites/acme-roofing/content', result: '6 files' },
+    task: 'Q4 pricing update',
+    slug: '57-q4-pricing-update',
+    edits: [{ file: 'pages/pricing.mdx', result: '2 fields' }, { file: 'services/*.mdx', result: '5 entries' }],
+    reply: 'Drafted on 6 pages in task #57. Nothing is live yet; Jess can review it in GitCMS.',
+    count: '6 pages',
+    entry: { collection: 'Pages', title: 'Pricing', heading: 'What a repair costs', body: 'Every repair starts with a free inspection and a written quote.', added: 'Storm damage? Crews answer 24/7, across Austin.' },
+    fields: [
+      { icon: Tag, label: 'Starting price', before: '$219', after: '$249' },
+      { icon: Clock, label: 'Emergency service', before: 'Weekdays, 8am to 6pm', after: '24/7, holidays included' },
+    ],
+  },
+  seo: {
+    prompt: 'Which of our pages is closest to page one on Google? Draft the fix and leave it for my review.',
+    find: { name: 'bash', detail: 'gitcms search next /sites/acme-roofing', result: 'Ranks 11' },
+    task: 'Metal roof cost guide',
+    slug: '57-metal-roof-cost-guide',
+    edits: [{ file: 'blog/metal-roof-cost.mdx', result: '2 fields' }, { file: 'blog/metal-roof-cost.mdx', result: 'Intro' }],
+    reply: 'Your cost guide ranks 11 for “metal roof cost texas”. I drafted a clearer title and a direct answer in task #57. Nothing is live yet.',
+    count: '1 page',
+    entry: { collection: 'Blog', title: 'Metal roof cost guide', heading: 'How much does a metal roof cost?', body: 'It depends on the roof’s size, its pitch and the metal you pick.', added: 'In Texas, most homes pay $14,000 to $27,000 in 2026.' },
+    fields: [
+      { icon: Search, label: 'Title', before: 'Metal roofs', after: 'Metal roof cost in Texas (2026)' },
+      { icon: AlignLeft, label: 'Description', before: 'All about metal roofs.', after: 'Prices by size, metal and pitch.' },
+    ],
+  },
+} as const
+
 interface Props {
   class?: string
-  prompt?: string
+  /** What the agent is asked to do: a price change across pages, or the next SEO fix. */
+  scenario?: keyof typeof SCENARIOS
   /** The agent in the chat; defaults to Claude. `model` and `accent` style the composer. */
   agent?: { name: string; logo: string; model?: string; accent?: string }
 }
 const {
   class: className = '',
-  prompt = 'Update our pricing to the Q4 rates and mention 24/7 emergency service everywhere it applies.',
+  scenario = 'pricing',
   agent = { name: 'Claude', logo: '/ai-logos/claude-orange.svg', model: 'Opus 5.5', accent: '#d97757' },
 } = Astro.props
+const { prompt, find, task: taskTitle, slug, edits, reply, count, entry, fields } = SCENARIOS[scenario]
 
 // Step the message is sent; everything in the thread follows it. Tool calls
 // run one per step, so `data-ms` is the pace of the agent's work.
 const sent = 3
-const task = '/sites/acme-roofing/tasks/57-q4-pricing-update'
+const task = `/sites/acme-roofing/tasks/${slug}`
 const tools = [
-  { name: 'bash', detail: 'grep -rl "$219" /sites/acme-roofing/content', result: '6 files' },
-  { name: 'gitcms', detail: 'task new /sites/acme-roofing "Q4 pricing update"', result: '#57' },
+  find,
+  { name: 'gitcms', detail: `task new /sites/acme-roofing "${taskTitle}"`, result: '#57' },
   { name: 'open_site', detail: 'acme-roofing.com', result: 'Opened' },
-  { name: 'edit', detail: `${task}/content/pages/pricing.mdx`, result: '2 fields' },
-  { name: 'edit', detail: `${task}/content/services/*.mdx`, result: '5 entries' },
+  ...edits.map(({ file, result }) => ({ name: 'edit', detail: `${task}/content/${file}`, result })),
   { name: 'gitcms', detail: `task submit ${task}`, result: 'In review' },
-] as const
+]
 const at = (index: number) => sent + 1 + index
 // The app opens with `open_site`; the two edits and the submit land in it.
 const openAt = at(2)
-const priceAt = at(3)
-const serviceAt = at(4)
+const fieldsAt = at(3)
+const bodyAt = at(4)
 const submitAt = at(5)
 const replyAt = at(6)
 const finalStep = replyAt + 1
-const reply = 'Drafted on 6 pages in task #57. Nothing is live yet; Jess can review it in GitCMS.'
 const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
 ---
 <div data-seq={finalStep} data-final={finalStep} data-ms="650" data-hold={`${sent - 1}:700 ${sent}:500 ${openAt}:900 ${finalStep}:2200`} class:list={['relative flex h-full bg-[#faf9f5] text-[12.5px] text-neutral-800', className]}>
@@ -64,8 +96,8 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
       <div class="leading-snug" data-type data-at={replyAt} data-fx="fade" data-speed="9" data-text={reply}></div>
       <div class="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2" data-at={finalStep}>
         <span class="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700"><span class="size-1.5 rounded-full bg-violet-500"></span>#57</span>
-        <span class="text-[11.5px] font-medium text-neutral-900">Q4 pricing update</span>
-        <span class="text-[11px] text-neutral-500">· 6 pages</span>
+        <span class="text-[11.5px] font-medium text-neutral-900">{taskTitle}</span>
+        <span class="text-[11px] text-neutral-500">· {count}</span>
         <span data-cursor-at={finalStep} class="ml-auto rounded-md bg-neutral-900 px-2 py-1 text-[11px] font-medium text-white">Open review</span>
       </div>
     </div>
@@ -98,7 +130,7 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
         <X className="size-3.5 text-neutral-400" />
       </div>
       <div class="flex h-9 shrink-0 items-center gap-1.5 border-b border-black/[0.07] px-4 text-[11px] text-neutral-500">
-        <span>Pages</span><span class="text-neutral-300">›</span><span class="text-neutral-900">Pricing</span>
+        <span>{entry.collection}</span><span class="text-neutral-300">›</span><span class="text-neutral-900">{entry.title}</span>
         <!-- The task chip: a draft while Claude edits, In review once it submits. -->
         <span class="ml-auto inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700">
           <span class="size-1.5 rounded-full bg-violet-500"></span>#57
@@ -108,28 +140,27 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
         </span>
       </div>
       <div class="flex-1 overflow-hidden px-5 py-4">
-        <h3 class="font-logo text-[24px] leading-tight tracking-tight text-neutral-900">Pricing</h3>
+        <h3 class="font-logo text-[24px] leading-tight tracking-tight text-neutral-900">{entry.title}</h3>
         <dl class="mt-3 grid grid-cols-[118px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
-          <dt class="flex items-center gap-1.5 text-neutral-500"><Tag className="size-3.5" /> Starting price</dt>
-          <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">
-            <span data-at="0" data-until={priceAt + 1} data-fx="collapse">$219</span>
-            <span class={changed} data-at={priceAt + 1} data-fx="collapse">$249</span>
-          </dd>
-          <dt class="flex items-center gap-1.5 text-neutral-500"><Clock className="size-3.5" /> Emergency service</dt>
-          <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">
-            <span data-at="0" data-until={priceAt + 1} data-fx="collapse">Weekdays, 8am to 6pm</span>
-            <span class={changed} data-at={priceAt + 1} data-fx="collapse">24/7, holidays included</span>
-          </dd>
+          {fields.map(({ icon: Icon, label, before, after }) => (
+            <>
+              <dt class="flex items-center gap-1.5 text-neutral-500"><Icon className="size-3.5" /> {label}</dt>
+              <dd class="rounded-md border border-black/[0.07] bg-neutral-50 px-2 py-1.5 text-neutral-700">
+                <span data-at="0" data-until={fieldsAt + 1} data-fx="collapse">{before}</span>
+                <span class={changed} data-at={fieldsAt + 1} data-fx="collapse">{after}</span>
+              </dd>
+            </>
+          ))}
         </dl>
         <div class="mt-4 border-t border-black/[0.07] pt-3 font-logo text-[13px] leading-relaxed text-neutral-700">
-          <p class="font-sans text-[12.5px] font-semibold text-neutral-900">What a repair costs</p>
-          <p class="mt-1">Every repair starts with a free inspection and a written quote.
-            <span class={changed} data-at={serviceAt + 1} data-fx="fade">Storm damage? Crews answer 24/7, across Austin.</span>
+          <p class="font-sans text-[12.5px] font-semibold text-neutral-900">{entry.heading}</p>
+          <p class="mt-1">{entry.body}
+            <span class={changed} data-at={bodyAt + 1} data-fx="fade">{entry.added}</span>
           </p>
         </div>
-        <div class="mt-4 flex w-fit items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-2.5 py-1.5 text-[10.5px] text-neutral-500 shadow-[0_1px_2px_rgb(0_0_0/0.04)]" data-at={serviceAt + 1}>
+        <div class="mt-4 flex w-fit items-center gap-1.5 rounded-lg border border-black/[0.07] bg-white px-2.5 py-1.5 text-[10.5px] text-neutral-500 shadow-[0_1px_2px_rgb(0_0_0/0.04)]" data-at={bodyAt + 1}>
           <Check className="size-3 text-emerald-600" />
-          <span>Saved to task #57 · 6 pages changed</span>
+          <span>Saved to task #57 · {count} changed</span>
         </div>
       </div>
     </div>

@@ -38,5 +38,5 @@ export function getFrameworkShowcase(framework: FrameworkInfo) {
 }
 
 export function getFrameworkLandingTitle(framework: FrameworkInfo) {
-  return `${framework.name} CMS for Teams, Clients, and AI Agents`
+  return `${framework.name} CMS for SEO, Teams, and AI Agents`
 }

@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const astro: FrameworkShowcase = {
-  seoDescription: 'A CMS for Astro sites: clients edit content collections, MDX and data files visually, with review before publish. No package or /admin route to add.',
+  seoDescription: 'A CMS for Astro sites: clients edit content collections and MDX visually, and Google and Bing search data shows you and your agents what to fix next.',
   lead: 'GitCMS edits the content collections, MDX and data files your Astro site already builds from. Clients get a visual editor, you keep the repository, and there’s no package to install or `/admin` route to host.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Services', title: 'Emergency roof repair' },

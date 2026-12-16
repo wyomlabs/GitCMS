@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const docusaurus: FrameworkShowcase = {
-  seoDescription: 'A CMS for Docusaurus: edit docs, blog posts and authors.yml visually, with admonitions and tabs as blocks and review before publish. Keep your own site.',
+  seoDescription: 'A CMS for Docusaurus: edit docs, blog posts and authors.yml visually, see the questions people search, and let agents draft the answers for review.',
   lead: 'GitCMS edits the docs, blog and `authors.yml` in your Docusaurus repository. Support and product fix a page in a visual editor, engineers approve it, and your sidebars, versions and plugins stay in code.',
   footerFile: 'data/footer.json',
   entry: { collection: 'Docs', title: 'Rate limits' },

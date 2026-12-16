@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const tanstackStart: FrameworkShowcase = {
-  seoDescription: 'A CMS for TanStack Start sites: edit Markdown, MDX and JSON from your repository visually, with review before publish. No database, API or admin route.',
+  seoDescription: 'A CMS for TanStack Start sites: edit Markdown, MDX and JSON visually, see the Google searches behind each page, and let agents draft the next fix.',
   lead: 'GitCMS edits the Markdown, MDX and JSON your route loaders already read. Your team writes in a visual editor, every save is a commit, and your app gets no new dependency.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Changelog', title: 'Bulk export' },

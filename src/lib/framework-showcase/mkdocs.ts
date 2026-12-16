@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const mkdocs: FrameworkShowcase = {
-  seoDescription: 'A CMS for MkDocs and Material for MkDocs: let your team edit Markdown docs visually, with macros kept as written and review before publish. No Node.js.',
+  seoDescription: 'A CMS for MkDocs and Material: edit Markdown docs visually, see what readers search on Google, and let agents draft the missing answers for review.',
   lead: 'GitCMS edits the Markdown in your MkDocs `docs/` folder. Your whole team can fix a page in a visual editor, `mkdocs.yml` stays with you, and there’s nothing to install in your Python environment.',
   footerFile: 'data/footer.yml',
   entry: { collection: 'How to', title: 'Rotate an API key' },

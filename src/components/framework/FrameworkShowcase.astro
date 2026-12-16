@@ -7,8 +7,9 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
+import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
-import { card } from '@/components/site/styles'
+import { card, heading } from '@/components/site/styles'
 import InlineCode from '@/components/feature/InlineCode.astro'
 import CollectionDemo from './CollectionDemo.astro'
 import DataDemo from './DataDemo.astro'
@@ -17,6 +18,7 @@ import MarkdownDemo from './MarkdownDemo.astro'
 import Points from './Points.astro'
 import SetupCard from './SetupCard.astro'
 import SectionIntro from './SectionIntro.astro'
+import { seoPrompts } from '@/lib/seo-prompts'
 import { promptText } from '@/lib/prompt-text'
 import { getFrameworkShowcase, type FrameworkInfo } from '@/lib/framework-data'
 import { getEntry } from 'astro:content'
@@ -62,10 +64,12 @@ const alsoIncluded = [
   <Points points={showcase.data.points} />
 </Section>
 
-<Section>
-  <SectionIntro eyebrow="Search data" icon={Search} title={showcase.seo.title} description={showcase.seo.description} />
+<Section id="seo">
+  <SectionIntro eyebrow="SEO and AEO" icon={Search} title={showcase.seo.title} description={showcase.seo.description} />
   <DemoWindow demo="search" class="mt-16" />
   <Points points={showcase.seo.points} />
+  <h3 class:list={['mb-8 mt-20 text-center text-[28px]', heading]}>Or ask your agent to do it</h3>
+  <SeoPrompts prompts={seoPrompts()} />
 </Section>
 
 <Section id="product">

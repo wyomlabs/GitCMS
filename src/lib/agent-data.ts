@@ -120,7 +120,7 @@ const PERSONAL_FAQS = (name: string): ReadonlyArray<AgentFaq> => [
   },
 ]
 
-export const agentList: ReadonlyArray<AgentInfo> = [
+const AGENTS: ReadonlyArray<AgentInfo> = [
   {
     slug: 'chatgpt',
     name: 'ChatGPT',
@@ -129,9 +129,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     family: 'assistant',
     support: 'guided',
     guidedProviderId: 'chatgpt',
-    heroTitle: 'Let ChatGPT update your website. You decide what goes live.',
+    heroTitle: 'Run your website’s SEO with ChatGPT.',
     description:
-      'Connect GitCMS to ChatGPT and draft website changes in conversation, with the GitCMS editor inside the chat and a review step before anything is published.',
+      'Connect ChatGPT to your website’s CMS and search data. It finds the pages close to page one on Google, drafts the fix, and you decide what goes live.',
     whatIs:
       'ChatGPT is OpenAI’s AI assistant. With developer mode turned on, it can connect to apps built on the Model Context Protocol (MCP), so it can use tools from products like GitCMS inside a conversation.',
     whyGitcms:
@@ -194,9 +194,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     family: 'assistant',
     support: 'guided',
     guidedProviderId: 'claude',
-    heroTitle: 'Turn Claude into a website content teammate.',
+    heroTitle: 'Run your website’s SEO with Claude.',
     description:
-      'Connect GitCMS to Claude so it can draft and edit website content on your real site, inside the same workflow your team reviews and publishes.',
+      'Give Claude your Google Search Console data and your website’s CMS in one connector. It finds what to fix, drafts it, and you decide what goes live.',
     whatIs:
       'Claude is Anthropic’s AI assistant, available on the web, desktop, and mobile. Custom connectors let Claude use remote MCP servers, so it can work with tools from products like GitCMS during a conversation.',
     whyGitcms:
@@ -258,9 +258,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#4285F4',
     family: 'assistant',
     support: 'self-managed',
-    heroTitle: 'Let Gemini draft for your website, with your team’s review.',
+    heroTitle: 'Run your website’s SEO with Gemini.',
     description:
-      'Add GitCMS to Gemini as a custom app so it can read your site’s content, draft changes in a content task, and leave them for a person to review and publish.',
+      'Add GitCMS to Gemini as a custom app. It reads what people search to find you, drafts updates to your pages, and leaves them for your review.',
     whatIs:
       'Gemini is Google’s AI assistant, on the web and in its mobile apps. Custom apps let Gemini use remote MCP servers, so it can work with tools from products like GitCMS during a chat or a longer task.',
     whyGitcms:
@@ -331,7 +331,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Built it with Claude Code? Hand it off with GitCMS.',
     description:
-      'Use Claude Code to make your site client-editable and set up GitCMS, then connect it over MCP so content changes go through review like everyone else’s.',
+      'A CMS for sites built with Claude Code. Clients edit visually, Claude Code drafts SEO fixes from your Google search data, and people review every draft.',
     whatIs:
       'Claude Code is Anthropic’s agentic coding tool. It runs in your terminal and editor, reads and edits your codebase, runs commands, and can connect to MCP servers to use external tools.',
     whyGitcms:
@@ -402,7 +402,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Ship the site with Codex. Let your team run it with GitCMS.',
     description:
-      'Use Codex to prepare your repository and set up GitCMS, then connect Codex over MCP so its content changes arrive as reviewable drafts.',
+      'A CMS for sites built with Codex. Your team edits visually, Codex turns your Google and Bing search data into page updates, and people review them.',
     whatIs:
       'Codex is OpenAI’s coding agent. It works in your terminal, editor, and the cloud, reads and changes code across a repository, and can use MCP servers for external tools.',
     whyGitcms:
@@ -467,7 +467,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Build in Cursor. Give everyone else GitCMS.',
     description:
-      'Use Cursor’s agent to make your site client-editable and set up GitCMS, then connect Cursor over MCP so content changes go through review.',
+      'A CMS for sites built in Cursor. Clients and marketers edit visually, Cursor’s agent drafts SEO and content updates, and the team reviews them.',
     whatIs:
       'Cursor is an AI code editor. Its agent can plan and make changes across a codebase, run commands, and use MCP servers to work with external tools.',
     whyGitcms:
@@ -527,7 +527,7 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     support: 'self-managed',
     heroTitle: 'Build the site with Antigravity. Let your team run it with GitCMS.',
     description:
-      'Use Antigravity to prepare your repository and set up GitCMS, then connect it over MCP so its content changes arrive as reviewable drafts.',
+      'A CMS for sites built with Antigravity. Your team edits visually, Antigravity drafts page updates from your search data, and people review them.',
     whatIs:
       'Antigravity is Google’s coding agent, available as a desktop app, an IDE and a CLI. Its agents plan and change code across a repository, and it connects to outside tools through MCP servers.',
     whyGitcms:
@@ -594,9 +594,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#D97757',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let Claude Duet keep your website moving.',
+    heroTitle: 'Let Claude Duet run your website’s SEO.',
     description:
-      'Connect GitCMS to Claude so Claude Duet can check your site and draft changes for your team to review.',
+      'Connect your website to Claude Duet through GitCMS, so it can check your search data every week, pick a page to fix, and draft it for your review.',
     whatIs:
       'Claude Duet is Anthropic’s proactive agent for work. You message it like a person, and it can also start on its own: it checks your connected apps every few hours, runs tasks on a schedule, and asks when it needs a decision.',
     whyGitcms:
@@ -665,9 +665,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#141414',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Put a ChatGPT dot to work on your website.',
+    heroTitle: 'Put a ChatGPT dot on your website’s SEO.',
     description:
-      'Add GitCMS to ChatGPT as a plugin so your dot can check your site and draft changes for a person to review.',
+      'Add GitCMS to ChatGPT as a plugin, so your dot can check your search data on a schedule and draft page updates for a person to review.',
     whatIs:
       'Dots are OpenAI’s always-on agents in ChatGPT. Your dot has its own computer and browser in the cloud, so it stays available when your computer is off. It works through the plugins on your account, on request or on a schedule.',
     whyGitcms:
@@ -736,9 +736,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#EF4444',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let OpenClaw keep your website fresh, with review.',
+    heroTitle: 'Let OpenClaw run your website’s SEO.',
     description:
-      'Connect OpenClaw to GitCMS with a scoped token so it can draft website updates in the background while people approve what goes live.',
+      'Connect OpenClaw to your website’s CMS and search data. It finds pages to improve on a schedule, drafts the updates, and people review them.',
     whatIs:
       'OpenClaw is an open-source personal AI agent you run yourself. It works across your chat apps and tools, can run tasks on a schedule, and can use MCP servers.',
     whyGitcms:
@@ -770,9 +770,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#171717',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Give Hermes a governed path to your website.',
+    heroTitle: 'Let Hermes run your website’s SEO.',
     description:
-      'Connect Hermes to GitCMS with a scoped token so its website work arrives as reviewable drafts, not loose copy.',
+      'Give Hermes your website’s search data and a CMS to work in. It finds pages losing clicks, drafts the refresh, and leaves it for your review.',
     whatIs:
       'Hermes is an open-source, self-hosted AI agent that runs tasks with tools and can connect to MCP servers.',
     whyGitcms:
@@ -804,9 +804,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#374151',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Bring Grok Bot into your publishing workflow.',
+    heroTitle: 'Let Grok Bot run your website’s SEO.',
     description:
-      'Connect an MCP-capable Grok Bot setup to GitCMS with a scoped token and keep its website suggestions inside a reviewed workflow.',
+      'Connect an MCP-capable Grok Bot to your website’s CMS. It reads your Google and Bing search data, drafts SEO updates, and leaves them for review.',
     whatIs:
       'Grok Bot setups run agents on xAI’s Grok models. When your setup supports remote MCP servers with a bearer token, it can use GitCMS’s content tools.',
     whyGitcms:
@@ -838,9 +838,9 @@ export const agentList: ReadonlyArray<AgentInfo> = [
     accentColor: '#0866FF',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Give Muse a governed path to your website.',
+    heroTitle: 'Let Muse run your website’s SEO.',
     description:
-      'Connect a Muse environment that supports MCP to GitCMS so proposed website changes enter a visible review workflow.',
+      'Connect an MCP-capable Muse setup to your website’s CMS. It reads your search data, drafts SEO updates, and leaves them for a person to review.',
     whatIs:
       'Muse is a personal AI agent. Some Muse environments expose MCP configuration for remote tools; others document custom connectors through APIs and CLIs.',
     compatibilityNote:
@@ -869,6 +869,22 @@ export const agentList: ReadonlyArray<AgentInfo> = [
   },
 ]
 
+/** What people ask about an agent and search work, first on every agent page. */
+function seoFaqs({ name, family }: AgentInfo): ReadonlyArray<AgentFaq> {
+  return [
+    {
+      question: `Can ${name} do SEO for my website?`,
+      answer: `Once it’s connected to GitCMS, it can do the content side: find pages close to page one or losing clicks, rewrite titles and descriptions, answer the questions people search, and draft new pages. ${family === 'coding' ? `Technical fixes, such as rendering or speed, are code changes ${name} makes in your repository as usual.` : 'Technical fixes, such as rendering or speed, stay with your developer or coding agent.'} It can’t promise rankings.`,
+    },
+    {
+      question: `Does ${name} need its own Google Search Console connector?`,
+      answer: 'No. Connect Google Search Console or Bing Webmaster Tools to GitCMS once, and every agent you connect to GitCMS can read that data beside the pages it’s about. It needs a paid plan.',
+    },
+  ]
+}
+
+export const agentList: ReadonlyArray<AgentInfo> = AGENTS.map((agent) => ({ ...agent, faqs: [...seoFaqs(agent), ...agent.faqs] }))
+
 export const agentsBySlug: Readonly<Record<string, AgentInfo>> =
   Object.fromEntries(agentList.map((agent) => [agent.slug, agent]))
 
@@ -894,7 +910,10 @@ export function getAgentsByFamily(family: AgentFamily) {
 }
 
 export function getAgentLandingTitle(agent: AgentInfo) {
-  return `${agent.name} + GitCMS — Connect ${agent.name} to Your Website CMS`
+  // Coding agents' pages are found by "cms for claude code"; the others by what the agent can do.
+  return agent.family === 'coding'
+    ? `CMS for ${agent.name}: SEO, Content, and Client Edits — GitCMS`
+    : `Run Your Website SEO with ${agent.name}: CMS Connector — GitCMS`
 }
 
 export function getAgentLandingDescription(agent: AgentInfo) {

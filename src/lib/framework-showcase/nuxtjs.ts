@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const nuxtjs: FrameworkShowcase = {
-  seoDescription: 'A CMS for Nuxt sites: edit Nuxt Content’s Markdown, front matter and data files visually, with MDC components kept as written and review before publish.',
+  seoDescription: 'A CMS for Nuxt sites: edit Nuxt Content’s Markdown and data files visually, see what people search on Google, and let agents draft what to fix next.',
   lead: 'GitCMS edits the Markdown and data files Nuxt Content already turns into pages. Clients get a visual editor, your Vue components and queries stay in code, and there’s no module to install.',
   footerFile: 'data/footer.yml',
   entry: { collection: 'Work', title: 'Harbour Hotel' },

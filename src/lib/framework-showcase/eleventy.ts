@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const eleventy: FrameworkShowcase = {
-  seoDescription: 'A CMS for Eleventy (11ty) sites: edit Markdown, front matter and _data files visually, with Nunjucks and Liquid kept as written and review before publish.',
+  seoDescription: 'A CMS for Eleventy (11ty) sites: edit Markdown and _data files visually, see the Google searches behind each page, and let agents draft the next fix.',
   lead: 'GitCMS edits the Markdown, front matter and `_data` files in your Eleventy input folder. Your templates, filters and data cascade stay yours, and nothing is added to the build.',
   footerFile: 'src/_data/footer.json',
   entry: { collection: 'Talks', title: 'Designing for print' },

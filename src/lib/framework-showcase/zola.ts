@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const zola: FrameworkShowcase = {
-  seoDescription: 'A CMS for Zola sites: edit pages, TOML front matter and data files visually, with shortcodes kept as written and review before publish. No /admin to host.',
+  seoDescription: 'A CMS for Zola sites: edit pages, TOML front matter and data files visually, see the searches behind each post, and let agents draft the next fix.',
   lead: 'GitCMS edits the Markdown, TOML front matter and data files in your Zola repository. You get a place to write that isn’t a code editor, and the site is still one binary and a folder of files.',
   footerFile: 'data/footer.toml',
   entry: { collection: 'Notes', title: 'A quieter home server' },

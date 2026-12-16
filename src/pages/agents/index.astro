@@ -1,16 +1,18 @@
 ---
-import { ArrowRight, Bot, Quote, Terminal, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
+import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import ConnectGrid from '@/components/agents/ConnectGrid.astro'
 import { card, heading, primaryButton } from '@/components/site/styles'
 import { AGENT_FAMILY_DESCRIPTIONS, AGENT_FAMILY_LABELS, SHARED_AGENT_FAMILIES, SHARED_AGENT_FAQS, getAgentsByFamily } from '@/lib/agent-data'
 import { MCP_CONNECTOR_URL } from '@/lib/mcp'
+import { seoPrompts } from '@/lib/seo-prompts'
 import { faqStructuredData } from '@/lib/structured-data'
 
 const steps = [
@@ -20,12 +22,12 @@ const steps = [
 ]
 ---
 <MarketingLayout
-  title="GitCMS for AI Agents — Draft, Review, and Publish Safely"
-  description="Connect ChatGPT, Claude, Gemini, and proactive agents like Claude Duet and ChatGPT Dots to your website. Agents draft changes; people review and publish."
+  title="CMS for AI Agents: SEO and Content, Reviewed by You — GitCMS"
+  description="Connect ChatGPT, Claude, Gemini, or a proactive agent to your website. It reads your search data, finds pages to fix, and drafts them for people to review."
   structuredData={faqStructuredData(SHARED_AGENT_FAQS)}
 >
   <Section first>
-    <SectionHeading level={1} eyebrow="Agents and MCP" icon={Bot} title="Give every agent a safe way to work on your website" description="Connect the AI tools you already use to research, draft and propose changes. GitCMS gives every change, from an agent or a person, the same review and publishing rules.">
+    <SectionHeading level={1} eyebrow="Agents and MCP" icon={Bot} title="Put your agent to work on growing your website" description="Connect the AI tools you already use. They read your Google and Bing search data, find the pages worth fixing, and draft the changes, under the same review and publishing rules as your team.">
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="#connect" class={primaryButton}>Connect an agent <ArrowRight className="size-4" /></a>
         <CopyButton text={MCP_CONNECTOR_URL} label="Copy connector URL" copiedLabel="Connector URL copied" />
@@ -46,6 +48,11 @@ const steps = [
         </div>
       ))}
     </div>
+  </Section>
+
+  <Section id="seo">
+    <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title="Three things to ask any agent" description="Paste these into the agent you connect. It works from your own search data, so it fixes pages people are already looking for." />
+    <SeoPrompts prompts={seoPrompts()} class="mt-16" />
   </Section>
 
   <Section id="product">
@@ -72,5 +79,5 @@ const steps = [
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={SHARED_AGENT_FAQS} /></div>
   </Section>
 
-  <CtaBand title="Keep the agent. Add the control plane." description="Agents draft through GitCMS, people review, and every published change is a commit in your repository." />
+  <CtaBand title="Keep the agent you have. Grow the site you have." description="Agents draft through GitCMS, people review, and every published change is a commit in your repository." />
 </MarketingLayout>

@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const nextjs: FrameworkShowcase = {
-  seoDescription: 'A CMS for Next.js sites: marketing edits MDX posts, pricing and menus visually, with review before publish. No admin route, database or API to add.',
+  seoDescription: 'A CMS for Next.js sites: marketing edits MDX, pricing and menus visually, and search data shows your team and agents which page to fix next. No API.',
   lead: 'GitCMS edits the MDX and data files your Next.js app already reads. Marketing gets a visual editor, engineers keep the repository, and there’s no database, API or `/admin` route to run.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Blog', title: 'Usage-based billing is here' },

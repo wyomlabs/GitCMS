@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Quote, ShieldCheck, Sparkles, Terminal, Workflow } from 'lucide-react'
+import { ArrowRight, Quote, ShieldCheck, Sparkles, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
@@ -10,6 +10,7 @@ import AppWindow from '@/components/mock/AppWindow.astro'
 import AgentChatMock from '@/components/mock/AgentChatMock.astro'
 import BuilderSessionMock from '@/components/mock/BuilderSessionMock.astro'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
+import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import LinkGrid from '@/components/sections/LinkGrid.astro'
 import ConnectionMethods from '@/components/agents/ConnectionMethods.astro'
 import { card, eyebrow, h1, heading, primaryButton, sub } from '@/components/site/styles'
@@ -22,6 +23,7 @@ import {
 } from '@/lib/agent-data'
 import { AI_PROVIDERS } from '@/lib/ai-providers'
 import { MCP_CONNECTOR_URL } from '@/lib/mcp'
+import { seoPrompts } from '@/lib/seo-prompts'
 import { faqStructuredData } from '@/lib/structured-data'
 
 export function getStaticPaths() {
@@ -65,9 +67,14 @@ const others = directoryAgentList
       )
       : (
         <AppWindow url={chatUrls[agent.slug] ?? `${agent.name} · GitCMS connector`} height={460} fill class="mt-16">
-          <div class="h-full"><AgentChatMock agent={agent.slug === 'claude' ? undefined : { name: agent.name, logo: agent.logoPath }} /></div>
+          <div class="h-full"><AgentChatMock scenario="seo" agent={agent.slug === 'claude' ? undefined : { name: agent.name, logo: agent.logoPath }} /></div>
         </AppWindow>
       )}
+  </Section>
+
+  <Section id="seo">
+    <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title={`How ${agent.name} helps your site get found`} description={`GitCMS gives ${agent.name} your Google and Bing search data next to the pages it’s about, so it works on what people already search, in search results and in AI answers.`} />
+    <SeoPrompts prompts={seoPrompts({ routine: agent.family === 'personal' })} agent={{ name: agent.name, logo: agent.logoPath }} class="mt-16" />
   </Section>
 
   <Section>
@@ -119,7 +126,7 @@ const others = directoryAgentList
   </Section>
 
   <Section>
-    <SectionHeading eyebrow="Example prompts" icon={Sparkles} title={`What you can ask ${agent.name} to do`} />
+    <SectionHeading eyebrow="Example prompts" icon={Sparkles} title={`What else you can ask ${agent.name} to do`} />
     <div class="mt-16 grid gap-5 md:grid-cols-3">
       {agent.prompts.map((prompt) => (
         <div class:list={['flex flex-col p-7', card]}>

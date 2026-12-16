@@ -36,7 +36,7 @@ const others = frameworkList
     <div class="text-center">
       <span class={eyebrow}><img src={framework.logo} alt="" class="size-3.5" /> GitCMS for {framework.name}</span>
       <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>{pageTitle}</h1>
-      <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={showcase.lead} /></p>
+      <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={`${showcase.lead} Google and Bing data shows which page to work on next.`} /></p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href={loginUrl('/')} class={primaryButton}>Connect your {framework.name} site <ArrowRight className="size-4" /></a>
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />

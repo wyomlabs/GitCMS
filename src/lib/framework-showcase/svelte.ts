@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const svelte: FrameworkShowcase = {
-  seoDescription: 'A CMS for SvelteKit sites: edit Markdown, mdsvex pages and JSON data visually, with Svelte components kept as written and review before publish.',
+  seoDescription: 'A CMS for SvelteKit sites: edit Markdown, mdsvex and JSON visually, see which pages are close to page one of Google, and let agents draft the fix.',
   lead: 'GitCMS edits the Markdown and JSON your SvelteKit site loads from its own repository. Whoever runs the site gets a visual editor, and your app doesn’t gain a dependency, an API call or an admin route.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Recipes', title: 'Rye sourdough' },

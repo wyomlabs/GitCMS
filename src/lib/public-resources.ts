@@ -3,6 +3,7 @@ import { agentList, getAgentLandingDescription, getAgentLandingTitle } from '@/l
 import { savedCode, type CodeFile, type ShowcaseSection } from '@/lib/framework-showcase'
 import { frameworkList, getFrameworkLandingTitle, getFrameworkShowcase } from '@/lib/framework-data'
 import { features } from '@/lib/features'
+import { seoPrompts, seoPromptsMarkdown } from '@/lib/seo-prompts'
 import { getSiteBuilderDescription, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
 import { alternativeOptions, competitorLogo, findProduct, getGitCMSProduct, headlineRows, headlineTextRows, pairProducts, slugFromEntryId, toMatrixProduct, withFactsTable, type FactMark } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
@@ -231,6 +232,8 @@ function agentBody(agent: (typeof agentList)[number]) {
   return [
     agent.description,
     '',
+    ...seoPromptsMarkdown(`How ${agent.name} helps your site get found`, seoPrompts({ routine: agent.family === 'personal' })),
+    '',
     `## What is ${agent.name}?`,
     '',
     agent.whatIs,
@@ -348,6 +351,8 @@ async function frameworkBody(framework: (typeof frameworkList)[number]) {
     ...section(showcase.markdown, [{ ...showcase.markdown.file, code: savedCode(showcase.markdown.file) }]),
     ...section(showcase.data, [{ ...showcase.data.file, code: savedCode(showcase.data.file) }]),
     ...section(showcase.seo),
+    ...seoPromptsMarkdown('Or ask your agent to do it', seoPrompts()),
+    '',
     `## ${showcase.start.title}`,
     '',
     ...showcase.start.paths.map((path) => `- **${path.title}:** ${path.body} Prompts: ${path.prompts.map((slug) => `/prompts/${slug}/`).join(', ')}`),
@@ -381,6 +386,10 @@ function builderBody(builder: (typeof siteBuilders)[number]) {
     `3. Clients edit in GitCMS; every save is a commit. ${builder.syncBack}`,
     '',
     `${builder.name} usually builds ${builder.stack}.`,
+    '',
+    ...seoPromptsMarkdown(`Get your ${builder.name} site found`, seoPrompts()),
+    '',
+    builder.ownSeo,
     '',
     '## FAQ',
     '',
@@ -686,7 +695,7 @@ export async function getPublicResources(): Promise<Array<PublicResource>> {
       og: { type: 'files', logo: builder.logo, name: builder.name, files: 'data' },
       ogCopy: {
         eyebrow: 'AI site builders',
-        subtitle: `Make ${builder.name} sites editable for clients without touching code.`,
+        subtitle: `Client edits, a blog, and SEO fixes for the site you built with ${builder.name}.`,
       },
     }))
   }

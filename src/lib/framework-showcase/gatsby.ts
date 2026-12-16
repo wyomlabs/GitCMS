@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const gatsby: FrameworkShowcase = {
-  seoDescription: 'A CMS for Gatsby sites: edit the Markdown, MDX and JSON your GraphQL layer already sources, with review before publish. No source plugin or API to add.',
+  seoDescription: 'A CMS for Gatsby sites: edit Markdown, MDX and JSON visually, see which pages are losing Google clicks, and let agents draft the refresh. No plugin.',
   lead: 'GitCMS edits the Markdown, MDX and JSON that `gatsby-source-filesystem` already reads. Your queries and templates stay as they are, and there’s no source plugin, API key or webhook to maintain.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Blog', title: 'Winter appeal' },

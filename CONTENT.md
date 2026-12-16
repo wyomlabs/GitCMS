@@ -37,6 +37,13 @@ Every page can pick its own angle, but these stay fixed:
 - **Avoid in brand heroes, footers, and conviction headlines:** "Notion-like", "content agents", "lifetime deal", "growth platform", "control plane". "A better WordPress" works as a hook on agency and WordPress pages ("the WordPress admin your clients miss"), never as the definition.
 - **Allowed and encouraged in SEO `<title>` tags, H1s, and commercial pages:** "Git-based CMS", "Git CMS", "GitHub CMS", "Markdown CMS", "Static site CMS", "SEO CMS", "AI CMS", "AI-native CMS", and framework/tool terms ("CMS for Astro", "CMS for Next.js", "CMS for Claude Code", "CMS for Lovable"). Capture demand in the terms buyers search, then reframe to the agent-first build/run/grow story on the page.
 
+**Titles on agent, site builder and framework pages** say the job first, then the category people search for:
+- Assistants and personal agents: "Run Your Website SEO with Claude: CMS Connector".
+- Coding agents and site builders: "CMS for Claude Code: SEO, Content, and Client Edits". Keep "CMS" in front; those pages are found by "claude code cms" and "lovable cms".
+- Frameworks: "Astro CMS for SEO, Teams, and AI Agents".
+
+Each of these pages has one section on search work (`src/lib/seo-prompts.ts`). Be exact about who does what: GitCMS and the agent do the content side; rendering, speed and sitemaps belong to the site's code or its builder.
+
 ## Audience
 
 Primary, in this order when a page speaks to everyone. Agencies pay the most, so give them their own section rather than a mention:

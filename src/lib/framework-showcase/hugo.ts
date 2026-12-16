@@ -2,7 +2,7 @@ import { gitcmsFit } from './shared'
 import type { FrameworkShowcase } from './types'
 
 export const hugo: FrameworkShowcase = {
-  seoDescription: 'A CMS for Hugo sites: edit posts, TOML or YAML front matter, menus and params visually, with shortcodes kept as written and review before publish.',
+  seoDescription: 'A CMS for Hugo sites: edit posts, front matter and menus visually, see which pages are nearly on page one of Google, and let agents draft the fix.',
   lead: 'GitCMS edits the Markdown, front matter and `hugo.toml` settings your Hugo site already uses. Writers get a visual editor, your shortcodes stay as written, and there’s no `/admin` page to host.',
   footerFile: 'data/footer.toml',
   entry: { collection: 'Walks', title: 'Winter ridge walk' },
