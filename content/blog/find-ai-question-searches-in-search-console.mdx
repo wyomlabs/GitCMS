@@ -1,0 +1,144 @@
+---
+title: "Find AI-Style Question Searches in Search Console"
+description: "Find the long, conversational question searches in Google Search Console with two regex filters, then decide which need a direct answer and which need a new page."
+date: "2026-12-22"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - aeo
+  - seo
+  - google-search-console
+  - ai-search
+cover:
+  hook: "Find the *questions*"
+  hue: blue
+  scene: chart
+---
+
+To find AI-style question searches in Google Search Console, open the Performance report, add a query filter set to **Custom (regex)**, and paste `^(\S+\s+){6,}\S+$`. That shows every search of seven words or more. Sort by impressions and you're looking at the full-sentence questions your site is shown for, most of them with zero clicks.
+
+I ran this on gitcms.dev expecting a handful. The top result was "what is the best cms with aeo features?", shown 1,122 times in three months, average position 7.9, no clicks. Below it sat dozens more that read like someone talking to a chatbot.
+
+This guide covers the two filters, what the results mean, and how to turn them into answers without creating pages that compete with each other.
+
+## Before you start
+
+You need:
+
+- A verified property in [Google Search Console](/glossary/google-search-console/) with at least a few weeks of data.
+- Ten minutes.
+
+## Step 1: Filter for long searches
+
+1. Open **Performance**, then **Search results**.
+2. Set the date range to **Last 3 months**. Long searches are rare one by one, so a longer window helps.
+3. Select **Add filter**, then **Query**.
+4. Change the dropdown from "Queries containing" to **Custom (regex)**.
+5. Paste this and apply:
+
+```text
+^(\S+\s+){6,}\S+$
+```
+
+It matches any search with seven or more words. Change the `6` to `9` for ten words or more.
+
+6. In the table, sort by **Impressions**.
+
+You should see full sentences. If the table is empty, lower the number to `4` or widen the date range.
+
+## Step 2: Filter for question words
+
+Short questions slip past the first filter. Catch them with a second one:
+
+```text
+^(who|what|when|where|why|how|which|can|does|do|is|are|should|will)\b
+```
+
+This keeps searches that start with a question word. Export both tables and merge them. Search Console's regex uses RE2 syntax, so both patterns work as written.
+
+## What do the results look like?
+
+Here are real rows from gitcms.dev, Google Search Console, three months to December 15, 2026:
+
+| Search | Impressions | Clicks | Position |
+| --- | --- | --- | --- |
+| what is the best cms with aeo features? | 1,122 | 0 | 7.9 |
+| which cms future-proofs websites for ai search engines? | 303 | 0 | 6.0 |
+| what cms works best for ai agents and llm-powered applications? | 278 | 0 | 5.2 |
+| what cms lets me update content using claude or chatgpt | 226 | 0 | 3.1 |
+| i want an ai agent to edit my cms but i need to approve every change before it publishes. what tools support this? | 46 | 0 | 6.4 |
+
+Three things stand out.
+
+**They rank well and get no clicks.** Position 3 to 8 would normally bring visits. These bring none, which fits a search that was answered on the results page or made on someone's behalf.
+
+**Some read like prompts.** One search in my list ends with "provide a definitive answer, along with a list of pros and cons". I can't prove who or what typed that. It doesn't look like something a person types into a search box.
+
+**They come in families.** The same question appears with "comparison", "review" or a year added. That is what [query fan-out](/glossary/query-fan-out/) looks like from the receiving end: an AI system splits one request into several narrower searches and runs them all.
+
+Search Console doesn't label which searches came from an AI system, so treat this as a strong hint, not a measurement.
+
+## Step 3: Find which page shows for each question
+
+Click a search in the table, then open the **Pages** tab. Search Console lists the page that appeared for it.
+
+Now open that page and check one thing: is the question answered under a heading that asks it?
+
+On gitcms.dev, most of the questions above landed on one roundup post that answered them only in passing. The page ranked because it was on topic. It gave an answer engine nothing short to quote.
+
+## Step 4: Decide, section or new page?
+
+Use one rule: one search, one page.
+
+| What you find | What to do |
+| --- | --- |
+| The page answers it clearly under a matching heading | Nothing. Move on. |
+| The page covers the topic but never answers the question directly | Add a section: the question as an H2 or H3, a two-sentence answer under it |
+| No page is really about it, and it has steady impressions | Plan a new page |
+| Two of your pages show for it | Pick one to own it, and link the other to it |
+
+Most rows end up in the second group. A new page is the exception. If you create one for every phrasing, you'll have ten pages competing for one question and none of them winning.
+
+When the same roundup shows for forty different questions, that's a sign one of those questions deserves its own page. For us that was the AEO one, which became a separate post.
+
+## Step 5: Check the AI report too
+
+Google now has a **Generative AI performance report** in Search Console, under the Performance reports. It shows clicks and impressions from AI Overviews and AI Mode, broken down by page, country, date and device. It [does not list searches](https://support.google.com/webmasters/answer/16984139).
+
+So use the two together:
+
+1. In the AI report, find the pages with the most AI impressions.
+2. In the regular Performance report, filter to that page and apply the long-search regex.
+
+That gives you the questions most likely behind those AI impressions. The report only appears once a property has enough AI impressions, so a small site may not see it yet.
+
+Bing has its own version. The AI Performance report in Bing Webmaster Tools shows citations and the "grounding queries" behind them, for Copilot and Bing's AI answers. Read each source alone. Google and Bing numbers measure different things and shouldn't be added together.
+
+## Doing this every week
+
+The filter takes ten minutes once. The habit is the hard part.
+
+If your site is in GitCMS, the SEO page already marks these searches with a **Question** badge and groups them by the page that showed up, and you can send a page's questions to the content board as an idea. [Search data sits beside each entry](/docs/features/seo/), so whoever edits the page sees the questions it shows for. A connected agent reads the same list, which is how I drafted the answers for ours.
+
+If it isn't, a spreadsheet with four columns does the job: search, impressions, page, decision.
+
+Either way, the next step is writing the answer so it can be quoted. That's covered in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/), and the wider picture is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+
+## FAQ
+
+### Can Search Console show which searches came from AI?
+
+No. The regular Performance report mixes all web searches, and the Generative AI performance report shows pages, not searches. Long conversational searches with impressions and no clicks are the closest signal you have.
+
+### Why do these searches have impressions but no clicks?
+
+Your page was shown, often as a link inside or below an AI answer, and the person got what they needed without visiting. An impression counts when a link to your site is shown, not when it's read.
+
+### How many words should the regex match?
+
+Seven or more is a good start. On a small site, drop to five. On a large one, raise it to ten to cut the list down.
+
+### Should I write a page for every question?
+
+No. Add a direct answer to the page that already shows for the question. Write a new page only when no existing page is about that topic.
