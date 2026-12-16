@@ -213,13 +213,15 @@ Stay if the bill fits. A handful of sites on Premium with a few editors is reaso
 
 ## Moving a Webflow site to code
 
+The short version is below. The [Webflow to Astro migration guide](/blog/webflow-to-astro-migration/) has each step in full, with a script for the CSV conversion.
+
 1. **Export what you can.** Export the site's code from Webflow, and export each CMS collection as CSV. The HTML and CSS are a reference for the rebuild, not something to keep.
 2. **Rebuild with a coding agent.** Give Claude Code, Codex, or Cursor the exported pages and screenshots of the live site, and have it rebuild the design in Astro or Next.js. Keep every URL, and generate redirects for any that must change.
 3. **Turn the CSV into content files.** Convert each collection into one Markdown file per item, with fields in frontmatter, so a CMS can edit them.
 4. **Make the site client-editable.** Move headlines, prices, and contact details out of components into content files. The [make a site client-editable prompt](/prompts/make-site-client-editable/) does this.
 5. **Hand it back.** Connect the repository to GitCMS, invite the client to their site, and choose whether changes publish directly or wait for review. The [Claude Code client handoff guide](/blog/hand-off-claude-code-website-to-client/) covers the whole handoff.
 
-Check every page, a sample of CMS items, and the redirects against the old site before switching DNS. For the full head-to-head, see [GitCMS vs Webflow](/compare/gitcms-vs-webflow/).
+Check every page, a sample of CMS items, and the redirects against the old site before switching DNS. Webflow can export its existing 301 redirects, and [redirects for a site migration](/blog/site-migration-redirects-astro/) shows where they go on your new host. For the full head-to-head, see [GitCMS vs Webflow](/compare/gitcms-vs-webflow/).
 
 ## FAQ
 
