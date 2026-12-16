@@ -1,0 +1,194 @@
+---
+title: "Website Migration Cost and Timeline for a Move to Code"
+description: "What a website migration costs and how long it takes: the three bills, what drives the hours, a ten-minute way to size your site, and what to ask in a quote."
+date: "2026-12-19"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - migration
+  - astro
+  - wordpress
+  - agencies
+  - claude-code
+cover:
+  hook: "What a *migration* costs"
+  hue: lime
+  scene: review
+---
+
+A **website migration cost** is three bills, not one: the one-time rebuild, the weeks you pay for two platforms while the old site stays up as your rollback, and what the new setup costs each month. The rebuild is the big one, and it's priced in hours. Those hours follow your templates and interactions, not your page count.
+
+There's no honest single price for moving a site from WordPress, Webflow or Framer to code, and this guide won't invent one. It covers what sets the cost, a way to size your own site in ten minutes, the timelines that have a source behind them, and the questions to ask before you accept a quote.
+
+I build a CMS for coded sites, so I have a side. I'll say where staying put is the cheaper answer.
+
+## What does a website migration cost?
+
+Split it into four lines before you ask anyone for a number.
+
+| Bill | When you pay | What sets it |
+| --- | --- | --- |
+| The rebuild | Once | How many templates, interactions and platform features have to be recreated, and who does the work |
+| The overlap | For the weeks both sites run | The old platform's plan, kept as your reference and rollback |
+| Running the new site | Every month | Hosting, a form or search service if you need one, and an editor for non-developers |
+| The follow-up | Once, in the first month | Fixing what the launch checks find: 404s, missed redirects, missing descriptions |
+
+Most quotes cover the first line and stay quiet about the other three. Ask about each.
+
+## What drives the hours?
+
+- **Templates, not pages.** Five hundred posts on one template convert with one script. Twelve hand-built landing pages are twelve rebuilds.
+- **Interactions and motion.** Every scroll effect, tab, slider and animation is rebuilt and checked by hand. On a Framer site this is where most of the time goes.
+- **What the platform ran for you.** Forms, site search, comments, password-protected pages and SEO plugin fields each need a replacement and a test.
+- **Content cleanup.** Shortcodes, page-builder wrappers and rich text exported as HTML all leave marks in the converted files.
+- **URLs that change.** Each one needs a line in the [redirect map](/glossary/redirect-map/) and a test. Keep every URL the same and this line is close to zero.
+- **Languages.** Each locale is its own set of content to move. Webflow's code export, for one, only includes the primary locale.
+- **Stores and logins.** WooCommerce, Webflow Ecommerce, memberships and courses are applications. Moving them is re-platforming, a different project with a different budget.
+
+## Size your own site in ten minutes
+
+Two commands tell you more than a discovery call. They need `curl`, which macOS and Linux ship with. Replace the address with your own sitemap.
+
+```bash
+curl -s https://www.example.com/sitemap.xml | grep -o "<loc>[^<]*" | sed 's/<loc>//' > urls.txt
+wc -l < urls.txt
+```
+
+The number printed is how many URLs the sitemap lists. If it's small and every line in `urls.txt` ends in `.xml`, you have a sitemap index, which is what WordPress serves at `/wp-sitemap.xml`. Run the first command again for each address in the list.
+
+Then group the URLs by their first folder:
+
+```bash
+awk -F/ '{print ($4=="" ? "(home)" : $4)}' urls.txt | sort | uniq -c | sort -rn
+```
+
+You should see something like this:
+
+```text
+    212 blog
+     14 case-studies
+      1 pricing
+      1 about
+      1 (home)
+```
+
+Each folder with many URLs is usually one template and one content collection. Each single line is usually a hand-built page. On a WordPress site with `/%postname%/` permalinks, posts sit at the root, so they show up as one line each: count those as one template.
+
+Now fill in the rest by looking at the live site:
+
+| Count this | Where to find it | Why it sets the price |
+| --- | --- | --- |
+| Templates | The groups above, plus the 404 and any archive pages | Each is rebuilt once |
+| Collections or post types | The CMS or the WordPress admin | Each needs a conversion and a schema |
+| Things that move | Scroll every template slowly | Each is rebuilt by hand |
+| Platform features visitors see | The plugin list, or the platform's settings | Each needs a replacement |
+| URLs that will change | Your new URL plan against `urls.txt` | Each needs a redirect and a test |
+| Locales | The language switcher | Each multiplies the content work |
+| People who edit after launch | Your team | Sets what the editing setup costs |
+
+Hand this table to whoever quotes the work. Two quotes built on the same counts can be compared. Two built on "a 200-page site" can't.
+
+## Who does the work, and what do you pay for?
+
+| Route | What you pay | What stays with you |
+| --- | --- | --- |
+| By hand | Your own hours | Everything |
+| A coding agent (Claude Code, Codex, Cursor) | The agent's subscription or usage, and your hours reviewing | The exports, the decisions, approving each redirect, testing forms, switching DNS |
+| An agency or freelancer | A quoted fee | Giving access, answering questions, sign-off, and owning the repository and accounts afterwards |
+
+With an agent, the cost moves from typing to checking. The one public write-up I know of with an itemised bill is Lee Robinson's [Coding Agents & Complexity Budgets](https://leerob.com/agents), from December 2025. He moved cursor.com's blog, changelog and assets out of a headless CMS and into Markdown in its Next.js codebase. His figures: three days, $260.32 in tokens, 344 agent requests and 67 commits.
+
+Read that as evidence of where the cost went, not as a quote for your site. It was an engineer moving content inside a codebase he knew. It wasn't a design rebuilt from another platform, and the review time isn't in the $260.
+
+> **Draft note for Waishnav:** Add your own figures here from a migration you ran with the prompts: the platform it came from, how many templates, the hours you spent reviewing, and what the agent cost. The WordPress prompt page says agents rebuild a typical small-business site "in hours", and a real number would back that. I left it out because I can't see one.
+
+The per-step split of who does what is in each guide: [WordPress to Astro](/blog/wordpress-to-astro-migration/), [Webflow to Astro](/blog/webflow-to-astro-migration/) and [Framer to Astro](/blog/framer-to-astro-migration/).
+
+## How long does a website migration take?
+
+The rebuild takes as long as your templates and interactions take, and nobody can tell you that from a page count. The parts around it are more predictable.
+
+| Phase | What sets its length | A figure with a source |
+| --- | --- | --- |
+| Inventory and export | Access to the old platform and the number of collections | None. Usually the shortest phase |
+| Rebuild | Templates, interactions, platform features | None that's honest in general |
+| Checks on a preview | How many URLs and forms you test | None |
+| Overlap after launch | How long you keep the old site as a rollback | Our guides say a few weeks |
+| Google reprocessing changed URLs | The size of the site | Google: "a small to medium-sized website can take a few weeks for most pages to move, and larger sites take longer" |
+| Redirects stay live | Nothing. Leave them | Google: "generally at least 1 year" |
+| Watching Search Console | Your own follow-up | 28 days in our [migration SEO checklist](/blog/website-migration-seo-checklist/) |
+
+Both quotes are from Google's guide to [moving a site with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes). The same page warns that visibility "may fluctuate temporarily during the move", so plan the launch away from your busiest weeks.
+
+If every URL stays the same, the reprocessing row mostly disappears: search engines find the same pages at the same addresses. That's the cheapest reason to keep your URLs.
+
+For your own estimate, do the first hour of the job. Export one collection and convert it. How clean the output is tells you more about the timeline than any table here.
+
+## What does the new site cost to run each month?
+
+Less than a hosted builder for most content sites, but not nothing. The lines:
+
+- **Hosting.** A marketing site fits the free plan of most static hosts. Check your traffic against the plan's limits before you count on it.
+- **Forms and search.** A form service, or a serverless function on your host. Search can be a static index built at deploy time, such as [Pagefind](https://pagefind.app/).
+- **Editing for non-developers.** A Git-based CMS on top of the repository. GitCMS, which I build, has monthly plans per site, listed on the [pricing page](/pricing/). Cancelling leaves the site and its content as they are, because the content never left your repository.
+- **Someone who can change the code.** New layouts now come from a developer or a coding agent. On Webflow or Framer that was the canvas.
+
+For a side-by-side over a year, use the calculator on the [WordPress alternatives guide](/alternatives/wordpress/). [GitCMS vs Webflow](/compare/gitcms-vs-webflow/) and [GitCMS vs Framer](/compare/gitcms-vs-framer/) have the same calculator for those platforms. The WordPress figures in it are estimates, and the page says which.
+
+## What do migration quotes leave out?
+
+- **Assets on the old CDN.** Webflow and Framer host your images. Links that still point there break when the plan is cancelled.
+- **SEO titles and descriptions.** Export tools often skip them, and nobody notices until search snippets change.
+- **Redirects.** Writing the map is quick. Testing every line is the part that gets skipped. See [301 redirects for a site migration](/blog/site-migration-redirects-astro/).
+- **The forms.** Each one needs a new destination and a test submission.
+- **Editing after launch.** If nobody sets up an editor, every text change becomes a developer request.
+- **The first month.** Someone has to read the 404 report and fix what turns up.
+
+## What should you ask before you accept a quote?
+
+1. Who owns the repository, the hosting account and the domain when the work is done?
+2. Does every existing URL stay the same? Who writes the redirects for the ones that don't, and who tests them?
+3. Which templates are in scope, by name?
+4. Who replaces each form, search box and plugin, and who pays for those services afterwards?
+5. Is content conversion included, with each page's title and meta description?
+6. How will our team edit the site after launch, and is setting that up in the price?
+7. What's the rollback if launch goes wrong, and how long does the old site stay up?
+8. Who watches Search Console for the first 28 days and fixes what it shows?
+
+A quote that answers all eight is worth more than a cheaper one that answers three.
+
+## When is a migration not worth the money?
+
+- The site runs a store, memberships or bookings on the current platform.
+- Designers or marketers build new page layouts every week without a developer.
+- The current bill fits, and nothing about the platform is in your way.
+- Nobody on the team will touch code or run a coding agent after launch.
+
+In those cases the cheapest migration is the one you don't do. The alternatives guides for [WordPress](/alternatives/wordpress/), [Webflow](/alternatives/webflow/) and [Framer](/alternatives/framer/) each have a section on when to stay.
+
+## FAQ
+
+### How much does it cost to migrate from WordPress to Astro?
+
+It depends on the theme, not the post count. Converting posts to Markdown is one command. The cost is in rebuilding each template and replacing what plugins did. Count your templates and plugins first, then price the hours.
+
+### How much does a Webflow to Astro migration cost?
+
+Count templates, CMS collections and interactions. Collections convert from CSV with a script. Interactions and forms are rebuilt one by one, so a site with heavy motion costs more than a larger site without it.
+
+### How long does a website migration take?
+
+The rebuild depends on templates and interactions. After launch, Google says most pages of a small to medium-sized site take a few weeks to move when URLs change. Keep redirects for at least a year.
+
+### Is a migration cheaper with a coding agent?
+
+Usually, because the agent does the conversion and most of the rebuild. You still pay in review time: checking screenshots, approving redirects and testing forms. One public example cost $260.32 in tokens over three days, for a content move inside an existing codebase.
+
+### Do I keep paying the old platform during the migration?
+
+Yes, until the new site has been live for a few weeks. The old site is your reference during the rebuild and your rollback after launch. Budget for that overlap.
+
+## Next step
+
+Run the two commands above and fill in the table. Then pick your guide: [WordPress to Astro](/blog/wordpress-to-astro-migration/), [Webflow to Astro](/blog/webflow-to-astro-migration/), [Framer to Astro](/blog/framer-to-astro-migration/), or [moving an AI-built site to your own repo](/blog/migrate-ai-built-website-to-cms/). Every guide is listed on the [website migration guides](/blog/website-migration-guides/) page.
