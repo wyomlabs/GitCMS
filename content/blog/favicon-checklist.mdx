@@ -1,0 +1,158 @@
+---
+title: "Favicon Checklist: The Files and Sizes a Site Needs"
+description: "A favicon checklist for custom-coded sites: the four files to ship, the sizes and link tags for each, what Google needs to show your icon, and how to test it."
+date: "2027-01-07"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - favicon
+  - launch-checklist
+  - seo
+cover:
+  hook: "The *favicon* checklist"
+  hue: orange
+  scene: picker
+---
+
+The favicon is the smallest asset on your site and the first thing that gives away an unfinished one. A browser tab with the framework's default logo, or a blank square, tells visitors nobody checked.
+
+A modern favicon setup is four files: an ICO for old browsers, an SVG for everything current, a PNG for iOS home screens, and a small manifest with two PNGs for Android. Four link tags in your `<head>` point at them. You do not need the twenty sizes that older generators produce.
+
+This favicon checklist covers the files, the tags, what Google looks for before it shows your icon in search results, and how to test all of it.
+
+## Which favicon files does a site need?
+
+| File | Size | Used by |
+| --- | --- | --- |
+| `favicon.ico` | 32 x 32 | Old browsers, and tools that request `/favicon.ico` without reading your HTML |
+| `icon.svg` | Vector | Current browsers. Stays sharp at any size and can adapt to dark mode |
+| `apple-touch-icon.png` | 180 x 180 | iOS when someone adds the site to their home screen |
+| `icon-192.png` and `icon-512.png` | 192 x 192, 512 x 512 | Android and installable web apps, through the manifest |
+
+Design the icon for 16 pixels first. A full logo with text will not be readable. Use a single mark or a letter.
+
+## Before you start
+
+You need your logo mark as an SVG, square, with no thin details. If you only have a PNG, start from the largest one you have and export the sizes above.
+
+## Step 1: Add the files
+
+Put all of them at the root of what gets deployed.
+
+| Framework | Where the files go |
+| --- | --- |
+| Astro | The `public/` folder |
+| Next.js (App Router) | `app/favicon.ico`, `app/icon.svg` and `app/apple-icon.png` are picked up by file name, and Next.js writes the tags for you. Or put the files in `public/` and write the tags yourself |
+| Plain HTML or other static sites | The site's root folder |
+
+Keep `favicon.ico` at exactly `/favicon.ico`. Many tools ask for that path directly.
+
+## Step 2: Add the link tags
+
+```html
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+```
+
+Put them in the shared layout so every page has them. The `sizes` attribute on the ICO line stops some browsers from choosing the ICO over the SVG.
+
+## Step 3: Add the manifest
+
+```json
+{
+  "name": "Example",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
+```
+
+Save it as `manifest.webmanifest` at the root. If your site is not meant to be installed as an app, this is the only part of the manifest you need.
+
+## Step 4: Make the SVG work in dark mode
+
+A dark icon disappears on a dark browser tab. An SVG can carry its own style rule:
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    path { fill: #141414; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #ffffff; }
+    }
+  </style>
+  <path d="M4 4h24v24H4z" />
+</svg>
+```
+
+Replace the `path` with your mark. If your icon has its own background shape, you can skip this.
+
+## Step 5: Test it
+
+Check that each file is served:
+
+```bash
+for f in favicon.ico icon.svg apple-touch-icon.png manifest.webmanifest; do
+  curl -s -o /dev/null -w "%{http_code} %{content_type} /$f\n" "https://example.com/$f"
+done
+```
+
+Each line should start with `200` and show an image or manifest content type. A `text/html` content type means your app served a page at that path.
+
+Then check the tags are in the HTML:
+
+```bash
+curl -s https://example.com/ | grep -iE 'rel="(icon|apple-touch-icon|manifest)"'
+```
+
+And look at it for real: open the site in a new private window, in light and dark mode. Browsers cache favicons hard, so a normal window may keep showing the old one for a long time.
+
+## What does Google need to show your favicon?
+
+Google can show your favicon next to your result in search. Its [favicon guidelines](https://developers.google.com/search/docs/appearance/favicon-in-search) ask for the following:
+
+| Requirement | Detail |
+| --- | --- |
+| Where the tag is | A `<link rel="icon">` tag in the head of your home page |
+| Shape | Square |
+| Size | At least 8 x 8 pixels. Google recommends larger than 48 x 48 |
+| Crawlable | Googlebot can reach the home page, and Googlebot-Image can reach the icon file |
+| One per site | Google uses one favicon per hostname |
+
+Two things to expect. Google says a new or changed favicon can take from several days to several weeks to appear. And showing it is not guaranteed.
+
+The crawlable part is where custom-coded sites slip. If your robots.txt blocks the folder the icon is in, Google cannot fetch it. See [robots.txt for a new website](/blog/robots-txt-for-new-website/).
+
+## Common mistakes
+
+- **The framework's default icon is still there.** Search the repository for the default file name and replace it.
+- **Only a PNG, no ICO.** Requests for `/favicon.ico` return a 404, or your app's HTML.
+- **A relative path.** `href="favicon.ico"` breaks on nested pages. Start the path with a slash.
+- **A logo with text.** Unreadable at 16 pixels.
+- **Different icons on different pages.** Set it once in the shared layout.
+
+## Where this fits
+
+The favicon is part of the [website launch checklist](/blog/website-launch-checklist/), next to the other things people see before they read a word: the page title and the link preview. For the image that shows when your link is shared, see [OG image size and tags](/blog/og-image-size-and-tags/).
+
+## Frequently asked questions
+
+### What size should a favicon be?
+
+Ship a 32 x 32 ICO, an SVG, and a 180 x 180 PNG for iOS. For Google's search results, the icon should be square and larger than 48 x 48 pixels, which the SVG and the larger PNGs cover.
+
+### Do I still need favicon.ico?
+
+Yes. Some browsers and many tools request `/favicon.ico` without reading your tags. It is one small file.
+
+### Why is my favicon not updating?
+
+Browsers cache it for a long time. Test in a private window, or open the icon's URL directly and reload it. In Google's results, changes can take days to weeks.
+
+### Can a favicon be an SVG only?
+
+Current browsers support SVG favicons. Keep the ICO and the iOS PNG as fallbacks for the places that do not.
