@@ -1,0 +1,48 @@
+---
+title: 'Open Graph'
+category: seo
+definition: 'Open Graph is a set of meta tags in a page’s head that tell social networks and chat apps which title, description and image to show when someone shares the page’s link.'
+description: 'What Open Graph tags are, which ones a page needs, the image size to use, and why previews fail on client-rendered sites.'
+related:
+  - meta-description
+  - canonical-url
+  - structured-data
+  - client-side-rendering
+lastReviewed: '2027-01-06'
+---
+
+## The tags a page needs
+
+| Tag | Holds |
+| --- | --- |
+| `og:title` | The headline of the preview |
+| `og:description` | One or two lines under it |
+| `og:image` | The preview image, as an absolute URL |
+| `og:url` | The page's canonical address |
+| `og:type` | `website`, or `article` for posts |
+
+The image, often called the OG image, should be 1200 by 630 pixels in PNG or JPG.
+
+## Example
+
+```html
+<meta property="og:title" content="Pricing | Example" />
+<meta property="og:description" content="Plans for teams of every size." />
+<meta property="og:image" content="https://example.com/og/pricing.png" />
+<meta property="og:url" content="https://example.com/pricing/" />
+<meta property="og:type" content="website" />
+```
+
+X also reads these when its own `twitter:` tags are absent. Add `twitter:card` set to `summary_large_image` for the wide layout.
+
+## What it doesn't do
+
+Open Graph tags do not affect search rankings and are not the same as the [meta description](/glossary/meta-description/), which search engines read. They also do nothing if a crawler cannot see them. Most preview crawlers do not run JavaScript, so tags added in the browser are invisible to them.
+
+## On custom-coded sites
+
+Nothing adds these tags for you. Put them in the shared layout, pass each page's own values in, and build the image URL from the site's base URL. See [OG image size and tags](/blog/og-image-size-and-tags/), and [link preview not showing](/blog/link-preview-not-showing/) when a preview fails.
+
+## In GitCMS
+
+GitCMS edits the fields your layout reads, such as a title, a description and an image in frontmatter. Your site's code turns those fields into Open Graph tags when it builds.
