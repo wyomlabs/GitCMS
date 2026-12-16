@@ -55,7 +55,7 @@ Leaving `lastmod` out is better than filling it with the build time. Filling it 
 | Docusaurus | No `lastmod` | Set `lastmod: 'date'` in the sitemap options |
 | MkDocs | Not confirmed | Read the built `sitemap.xml` |
 
-The MkDocs row is honest uncertainty. MkDocs writes a sitemap by itself, and a Git date plugin exists for page footers. I couldn't confirm from the documentation whether that plugin also sets the sitemap date. Build your site and read `sitemap.xml` before you rely on it.
+The MkDocs row is honest uncertainty. MkDocs writes a sitemap by itself, and a Git date plugin exists for page footers. I couldn't confirm from the documentation whether that plugin also sets the sitemap date. Build your site and read `sitemap.xml` before you rely on it. The [MkDocs SEO checklist](/blog/mkdocs-seo-checklist/) covers the rest of that setup.
 
 ## Which source should the date come from?
 
@@ -227,7 +227,7 @@ export default {
 
 `'date'` writes `YYYY-MM-DD`, and `'datetime'` writes a full timestamp. The plugin only adds the tag to routes where it knows a date, such as docs and blog pages.
 
-Docusaurus reads those dates from Git. Its docs note that last-update times need the full Git history, so a CI job that fetches only the latest commit gives wrong dates. Set your CI checkout to fetch the whole history. See the [Docusaurus SEO checklist](/blog/docusaurus-seo-checklist/).
+By default Docusaurus reads those dates from Git. Its docs note that last-update times need the full Git history, so a CI job that fetches only the latest commit gives wrong dates. Set your CI checkout to fetch the whole history. See the [Docusaurus SEO checklist](/blog/docusaurus-seo-checklist/).
 
 ## How do you check that the dates are real?
 
