@@ -1,0 +1,309 @@
+---
+title: "How to Migrate from a Headless CMS to Markdown in Git"
+description: "Move content from a headless CMS to Markdown files in Git: when it's worth it, how to export from Sanity or Contentful, convert rich text, and swap the code."
+date: "2026-12-20"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - headless-cms
+  - markdown
+  - migration
+  - sanity
+  - contentful
+cover:
+  hook: "*Headless CMS* to Markdown"
+  logos:
+    - src: /logos/contentful.svg
+    - src: /logos/sanity.svg
+  hue: teal
+  scene: handoff
+---
+
+To move from a **headless CMS to Markdown** files in Git, export the whole dataset, turn each entry into one file with frontmatter, convert rich text to Markdown, copy the assets into the repository or your own storage, and replace the API calls in your site with file reads. Do one content type at a time, and keep the CMS running until the last one has moved.
+
+It's a real migration, not a config change, so the first question is whether you should do it at all.
+
+## Is moving off a headless CMS worth it?
+
+| Move to files when | Stay on the headless CMS when |
+| --- | --- |
+| The CMS feeds one website | The same content feeds a website, an app and other systems |
+| Content is pages, posts, docs and a changelog | Content is relational data you query and filter at request time |
+| Coding agents maintain the site and can't see the content | Many editors work in the same entry at the same moment |
+| You pay for seats, API calls or bandwidth you don't need | You rely on its workflows, permissions or localization tooling |
+| Draft previews need plumbing you'd like to delete | Editors publish many times an hour and can't wait for a build |
+
+If the right column describes you, stop here. An API-based CMS is the correct tool for that job, and [Git-based vs headless CMS](/blog/git-based-cms-vs-headless-cms/) goes through the trade in detail.
+
+### What does a real migration look like?
+
+The best public example is Cursor's. In December 2025, Lee Robinson [wrote up moving cursor.com](https://leerob.com/agents) from a headless CMS to Markdown in the site's codebase. He reports it took three days with coding agents, cost $260 in tokens and removed 322,000 lines of code.
+
+That's one team with a strong engineering bench, so don't read it as a promise. Read it as the shape of the work: mostly conversion and deletion, done by agents, checked by a person. I wrote about why it worked in [content is just code](/blog/content-is-just-code/).
+
+## Before you start
+
+- Admin access to the CMS, and an API token that can export.
+- The site's repository, with the build passing.
+- Node.js.
+- A list of everything that reads from the CMS. The website is one. Check for a mobile app, an email tool or a search index too.
+- A decision on where large files will live. Images fit in the repository. Video belongs in object storage.
+
+## Step 1: Inventory the content model
+
+Write down, for each content type:
+
+- its name and how many entries it has
+- its fields, and which are rich text
+- its references to other types
+- its locales
+- which pages on the site read it
+
+Then sort the types into two piles. **Documents** are things with a URL: posts, pages, case studies. **Settings** are one-off records: navigation, footer, site-wide SEO defaults. They become different kinds of file.
+
+## Step 2: Export everything
+
+Take a full export first, even if you plan to move one type. It's also your backup.
+
+**Sanity** exports a dataset as one archive:
+
+```bash
+npx sanity@latest datasets export production production.tar.gz
+```
+
+Unpacked, it holds `data.ndjson` with one document per line, an `assets.json` index, and `images/` and `files/` folders with the binaries. Sanity's [export documentation](https://www.sanity.io/docs/content-lake/exporting-data) lists the options.
+
+**Contentful** exports a space as JSON with its CLI:
+
+```bash
+contentful space export --space-id YOUR_SPACE_ID --management-token YOUR_TOKEN --download-assets --export-dir export
+```
+
+The JSON holds `contentTypes`, `entries`, `assets` and `locales`. With `--download-assets`, the files are saved beside it.
+
+Keep the token out of the repository and your shell history. Pass it from an environment variable.
+
+## Step 3: Decide what each thing becomes
+
+| In the CMS | In the repository |
+| --- | --- |
+| An entry with a URL | One Markdown file, named after its slug |
+| Plain fields | Frontmatter |
+| Rich text | The Markdown body |
+| A reference to another entry | That entry's slug, in frontmatter |
+| A one-off settings record | A JSON data file |
+| An image or file | A file in `public/`, or a URL in your own storage |
+| A localized field | One file per locale, in a folder per language |
+
+Two rules keep this from getting messy. Name files by slug, so the file name is the URL. And keep field names the same as in the CMS unless one is unclear, so the templates need few changes.
+
+## Step 4: Convert entries to Markdown
+
+Both scripts below work the same way: read the export, render rich text to HTML, convert the HTML to Markdown, and write one file per published entry. Each needs two packages.
+
+### From Sanity
+
+```bash
+npm install @portabletext/to-html turndown
+```
+
+```js title="scripts/sanity-to-md.mjs"
+import fs from 'node:fs'
+import path from 'node:path'
+import { toHTML } from '@portabletext/to-html'
+import TurndownService from 'turndown'
+
+const [ndjsonPath, type, outDir] = process.argv.slice(2)
+if (!ndjsonPath || !type || !outDir) {
+  console.error('Usage: node scripts/sanity-to-md.mjs <data.ndjson> <document type> <output folder>')
+  process.exit(1)
+}
+
+// An exported image points at a file in the export, like image@file://./images/abc.jpg
+const imagePath = (image) => image?._sanityAsset?.replace(/^image@file:\/\/\.\/images/, '/images') ?? ''
+
+const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced' })
+const components = {
+  types: {
+    image: ({ value }) => `<img src="${imagePath(value)}" alt="${value.alt ?? ''}">`,
+  },
+}
+
+const docs = fs
+  .readFileSync(ndjsonPath, 'utf8')
+  .split('\n')
+  .filter(Boolean)
+  .map((line) => JSON.parse(line))
+  .filter((doc) => doc._type === type && !doc._id.startsWith('drafts.'))
+
+fs.mkdirSync(outDir, { recursive: true })
+for (const doc of docs) {
+  // Change these to the fields in your schema.
+  const values = {
+    title: doc.title,
+    description: doc.excerpt,
+    pubDate: doc.publishedAt?.slice(0, 10),
+    heroImage: imagePath(doc.mainImage),
+  }
+  const frontmatter = Object.entries(values)
+    .filter(([, value]) => value)
+    .map(([field, value]) => `${field}: ${JSON.stringify(value)}`)
+    .join('\n')
+  const body = turndown.turndown(toHTML(doc.body ?? [], { components }))
+  fs.writeFileSync(path.join(outDir, `${doc.slug.current}.md`), `---\n${frontmatter}\n---\n\n${body}\n`)
+}
+console.log(`Wrote ${docs.length} ${type} documents to ${outDir}`)
+```
+
+```bash
+node scripts/sanity-to-md.mjs export/data.ndjson post src/content/blog
+```
+
+Before you run it, open `data.ndjson` and look at one image field. The script expects the export's rewritten form, a `_sanityAsset` value that points into the `images/` folder. If yours looks different, adjust `imagePath`.
+
+### From Contentful
+
+```bash
+npm install @contentful/rich-text-html-renderer turndown
+```
+
+```js title="scripts/contentful-to-md.mjs"
+import fs from 'node:fs'
+import path from 'node:path'
+import { documentToHtmlString } from '@contentful/rich-text-html-renderer'
+import TurndownService from 'turndown'
+
+const [exportPath, type, outDir, locale = 'en-US'] = process.argv.slice(2)
+if (!exportPath || !type || !outDir) {
+  console.error('Usage: node scripts/contentful-to-md.mjs <export.json> <content type id> <output folder> [locale]')
+  process.exit(1)
+}
+
+const { entries, assets } = JSON.parse(fs.readFileSync(exportPath, 'utf8'))
+const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced' })
+
+// Asset links become the file's name. Copy the downloaded files into public/images.
+const assetFiles = new Map(assets.map((asset) => [asset.sys.id, asset.fields.file?.[locale]?.fileName]))
+const imagePath = (link) => (link && assetFiles.get(link.sys.id) ? `/images/${assetFiles.get(link.sys.id)}` : '')
+
+const renderOptions = {
+  renderNode: {
+    'embedded-asset-block': (node) => `<img src="${imagePath(node.data.target)}" alt="">`,
+  },
+}
+
+const posts = entries.filter((entry) => entry.sys.contentType.sys.id === type && entry.sys.publishedAt)
+fs.mkdirSync(outDir, { recursive: true })
+for (const { sys, fields } of posts) {
+  const field = (name) => fields[name]?.[locale]
+  // Change these to the field ids in your content model.
+  const values = {
+    title: field('title'),
+    description: field('description'),
+    pubDate: (field('publishDate') ?? sys.createdAt).slice(0, 10),
+    heroImage: imagePath(field('heroImage')),
+  }
+  const frontmatter = Object.entries(values)
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+    .join('\n')
+  const body = turndown.turndown(documentToHtmlString(field('body'), renderOptions))
+  fs.writeFileSync(path.join(outDir, `${field('slug')}.md`), `---\n${frontmatter}\n---\n\n${body}\n`)
+}
+console.log(`Wrote ${posts.length} ${type} entries to ${outDir}`)
+```
+
+```bash
+node scripts/contentful-to-md.mjs export/export.json blogPost src/content/blog
+```
+
+Either script ends with a count, like `Wrote 42 post documents to src/content/blog`. Compare that number with the published count in the CMS.
+
+Open three or four files and read them. You're looking for rich text that didn't survive: custom blocks, embedded entries, tables. Those need a rule of their own, which is the next step.
+
+## Step 5: Handle references, custom blocks and assets
+
+**References.** A post that points at an author should hold the author's slug: `author: sam-lee`. Convert the authors first, build a map from CMS id to slug, and write the slug. Your framework can then check that the slug exists. In Astro, that's a `reference()` field in the collection schema.
+
+**Custom blocks.** A callout, a code sample or an embedded video in rich text has no plain Markdown form. You have two choices: turn it into an MDX component, or simplify it to standard Markdown. Count how often each block is used before you decide. A block used twice doesn't earn a component.
+
+**Assets.** Copy the exported images into `public/images/`. Two things change when you leave the CMS's image service:
+
+- On-the-fly resizing goes away. Use your framework's image component to produce sizes at build time.
+- File names can collide. Two assets called `hero.jpg` need different names in one folder.
+
+Then search the content for the CMS's asset host, `cdn.sanity.io` or `ctfassets.net`. Nothing should point there when you're done.
+
+## Step 6: Swap the data layer, one type at a time
+
+Replace each API call with a file read. In Astro, a query like this:
+
+```ts
+const posts = await client.fetch(`*[_type == "post"] | order(publishedAt desc)`)
+```
+
+becomes this:
+
+```ts
+import { getCollection } from 'astro:content'
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)
+```
+
+Work in this order:
+
+1. Move one content type, the smallest one with a URL.
+2. Build the site and compare those pages with production. The comparison script in the [website migration SEO checklist](/blog/website-migration-seo-checklist/) checks titles, descriptions and canonicals for a list of paths.
+3. Deploy. The other types still come from the CMS.
+4. Repeat for the next type.
+
+When the last type has moved, delete the CMS client, its environment variables, the preview route and the webhook that triggered builds. This is where the deleted lines come from.
+
+URLs shouldn't change in this migration, since the same site renders the same routes. If you rename any, add redirects.
+
+## Step 7: Give editors a way in
+
+This step decides whether the migration sticks. Your editors had a content studio. If the replacement is "open a pull request", they'll ask for the old CMS back, and they'll be right.
+
+A Git-based CMS puts an editor on top of the files. [GitCMS](https://gitcms.dev) is the one I build. Connect the repository and it reads the collections you just created. Editors sign in with Google and work in a visual editor, each save is a commit, and a change can wait for review before it publishes. Because drafts are branches, a preview is a normal preview deployment. There's no preview API to maintain.
+
+The comparisons go deeper on what changes for each team: [GitCMS vs Sanity](/compare/gitcms-vs-sanity/) and [GitCMS vs Contentful](/compare/gitcms-vs-contentful/).
+
+## What do you give up?
+
+Be clear about this with the team before you start.
+
+- **Instant publishing.** A change goes live after a build, not the second someone presses publish.
+- **Live co-editing.** Two people in one entry at once is what API-based CMSs do best.
+- **A content API.** Nothing else can query your content over HTTP unless you build that.
+- **An image service.** Resizing moves to build time or to your host.
+- **Very large collections.** Tens of thousands of entries make for slow builds and a heavy repository.
+
+If two or more of those are things your team uses every week, a hybrid is the better answer: keep the app-like content in the CMS and move pages, posts and docs to files.
+
+## FAQ
+
+### Can I convert Sanity Portable Text to Markdown?
+
+Yes. Render it to HTML with `@portabletext/to-html`, then convert the HTML to Markdown with a library such as Turndown. Custom block types need their own rule.
+
+### Can I export all my content from Contentful?
+
+Yes. `contentful space export` writes content types, entries, assets and locales to a JSON file, and `--download-assets` saves the files too.
+
+### Is Markdown in Git better than a headless CMS for AI agents?
+
+For a single website, usually. A coding agent can read, change and check content files in the same pull request as the code. With a separate CMS, it needs API access and can't see drafts beside the templates.
+
+### Do I have to migrate everything at once?
+
+No. Move one content type, ship it, and repeat. The site can read some types from files and others from the CMS for as long as you need.
+
+## Next step
+
+Run the export today. It costs nothing, it's your backup, and opening the file shows you how much of your content is plain text and how much is custom blocks. That ratio is your estimate.
+
+Leaving WordPress rather than a headless CMS? The [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/) is the place to start.
