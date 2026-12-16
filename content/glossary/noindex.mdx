@@ -1,0 +1,55 @@
+---
+title: 'noindex'
+category: seo
+definition: 'noindex is a rule, set in a robots meta tag or an X-Robots-Tag HTTP header, that tells search engines not to show a page in their results.'
+description: 'What noindex does, how it differs from robots.txt and a canonical tag, and where to use it on staging sites, previews and drafts.'
+related:
+  - robots-txt
+  - canonical-url
+  - sitemap
+  - preview-deployment
+lastReviewed: '2026-12-16'
+---
+
+## Example
+
+In the page's HTML head:
+
+```html
+<meta name="robots" content="noindex" />
+```
+
+Or as an HTTP response header, which also works for PDFs and other files that have no head:
+
+```text
+X-Robots-Tag: noindex
+```
+
+## How it works
+
+A crawler fetches the page, reads the rule and drops the page from its index. That means the crawler has to be able to fetch the page. Google's [block indexing documentation](https://developers.google.com/search/docs/crawling-indexing/block-indexing) says the page must not be blocked by robots.txt, or the rule is never seen.
+
+## noindex, robots.txt and canonical are different tools
+
+| You want | Use |
+| --- | --- |
+| The page out of search results | `noindex`, with the page left crawlable |
+| Crawlers to stay away from a path | [robots.txt](/glossary/robots-txt/) |
+| One of several duplicate URLs to be the one that ranks | A [canonical URL](/glossary/canonical-url/) or a redirect |
+
+A path blocked in robots.txt can still appear in results if other pages link to it. And Google advises against using `noindex` to choose between duplicate pages. That job belongs to the canonical tag.
+
+## Where to use it
+
+- Staging sites and preview deployments
+- Thank-you pages and internal search results
+- Thin tag or archive pages you don't want to rank
+- Drafts that are reachable by URL before they're ready
+
+Leave these pages out of the [sitemap](/glossary/sitemap/) too. A sitemap should list only pages you want indexed.
+
+## On custom-coded sites
+
+The usual setup is a `noindex` option on the head component or layout, plus a check on the build environment so every page of a non-production build gets the tag. Hosts that put previews behind a login solve the same problem a different way.
+
+The mistake to avoid is the reverse: a staging rule that ships to production. After a launch, open the built HTML of the home page and search it for `noindex`. The [static site SEO checklist](/blog/static-site-seo-checklist/) includes that check, and the framework guides linked from it show where the setting lives in each framework.
