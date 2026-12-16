@@ -61,7 +61,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 }
 ```
 
-The starter templates include it. If you built the root by hand and your tags never show up, this is the first place to look.
+The official examples include it. If you built the root by hand and your tags never show up, this is the first place to look.
 
 ## 2. Give every route a title and description
 
@@ -112,7 +112,7 @@ export const Route = createFileRoute('/posts/$postId')({
 
 Note that the title is an entry in the `meta` array, not a separate key.
 
-Start has no title template. If you want the brand on every [title tag](/glossary/title-tag/), add it with a small helper function and call it in each `head`.
+The examples in the Start docs set the full title on each route. If you want the brand on every [title tag](/glossary/title-tag/), add it with a small helper function and call it in each `head`.
 
 Make the title and description required where the content is defined. A post with no [meta description](/glossary/meta-description/) should fail the build.
 
@@ -164,7 +164,7 @@ export default defineConfig({
 
 Two things follow from "discovers":
 
-- A page that nothing links to isn't found. It won't be prerendered and won't be in the sitemap. Link every page you want indexed from somewhere.
+- A dynamic page that nothing links to may not be found. Then it isn't prerendered and isn't in the sitemap. Link every page you want indexed from somewhere.
 - The docs don't state the output file name. Their robots.txt example points at `/sitemap.xml`. Confirm the name in your build output before you reference it.
 
 Server rendering without prerendering is fine for SEO too. The page is still complete HTML. [How rendering mode affects SEO](/blog/rendering-modes-seo/) covers when each is the better choice.
@@ -307,7 +307,7 @@ In the `head` option of each route. The root document renders them through the `
 
 ### Does this work for TanStack Router without Start?
 
-The `head` option comes from the router, so the tags work. Without Start there's no server rendering, so they only exist after JavaScript runs.
+The `head` option comes from the router, so the tags work. A client-only router app has no server-rendered HTML, so they only exist after JavaScript runs.
 
 ## How this was checked
 
