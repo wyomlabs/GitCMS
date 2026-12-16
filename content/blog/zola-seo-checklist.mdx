@@ -104,7 +104,7 @@ Zola has no content schema. A page without `description` builds fine and ships a
     {{ throw(message="Missing description: " ~ page.relative_path) }}
   {%- endif -%}
   {{ page.description }}
-{% endblock description %}
+{%- endblock description %}
 ```
 
 The front matter for a post then looks like this:
@@ -223,7 +223,7 @@ zola check
 zola build
 ```
 
-`zola check` builds the site in memory and reports broken links. Then open `public/` and check five things:
+`zola check` builds the site without writing files and reports broken links. Then open `public/` and check five things:
 
 1. `public/sitemap.xml` uses the production domain in every URL.
 2. `public/robots.txt` has a `Sitemap:` line with a full URL.
