@@ -1,0 +1,302 @@
+---
+title: "Astro Meta Tags from Content Collections, Step by Step"
+description: "Build Astro meta tags from content collections: a schema with required SEO fields, one head component, canonical URLs, Open Graph images and listing pages."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - astro
+  - seo
+  - content-collections
+  - meta-tags
+  - technical-seo
+cover:
+  hook: "*Meta tags* from frontmatter"
+  logos:
+    - src: /ssg-logos/astro.svg
+  hue: teal
+  scene: form
+---
+
+**Astro meta tags** come from three places that you wire together once. The content collection schema makes `title` and `description` required. The page route reads those fields from each entry. A single head component turns them into the title, description, canonical and Open Graph tags.
+
+Done this way, a post can't ship without a description, because the build fails first. No SEO package is involved, and every tag traces back to one frontmatter field.
+
+This guide builds that chain step by step: the schema, the route, the head component, the canonical URL, the Open Graph image, then the pages that have no entry behind them. It ends with two commands that check the built HTML.
+
+## Where does each tag come from?
+
+| Tag | Source field | When the field is empty |
+| --- | --- | --- |
+| Title | `seoTitle`, then `title` | Build fails, `title` is required |
+| Meta description | `description` | Build fails, `description` is required |
+| Canonical | `canonical`, then the page path | Built from `Astro.site` and the path |
+| Robots | `noindex` | Tag is left out |
+| Open Graph image | `ogImage` | Site default image |
+| Open Graph type | Set by the route | `website` |
+
+Two fields fail the build and four have a fallback. That split is the point. A wrong fallback for a title hides a missing one, while a default share image is harmless.
+
+## Step 1: put the SEO fields in the schema
+
+```ts
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string().max(60),
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().min(70).max(160),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    ogImage: z.string().startsWith('/').optional(),
+    canonical: z.string().url().optional(),
+    noindex: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog };
+```
+
+`title` is what readers see as the heading. `seoTitle` is an optional override for the [title tag](/glossary/title-tag/), for when the heading is too long or too playful for a search result.
+
+The length limits are yours to choose. Google has no fixed limit for titles or for the [meta description](/glossary/meta-description/). It cuts both to fit the screen. A limit in the schema keeps most of them whole.
+
+A post then looks like this:
+
+```md
+---
+title: "How we cut our build time in half"
+seoTitle: "Astro build time: how we cut ours in half"
+description: "Three changes that halved our Astro build: image caching, fewer content queries per page and a smaller sitemap step. With the config for each."
+pubDate: 2026-11-04
+---
+```
+
+If you're new to the idea, the glossary explains [content collections](/glossary/content-collections/) and [frontmatter](/glossary/frontmatter/).
+
+## Step 2: pass the entry to the layout
+
+The route loads every published entry and hands its fields to the layout as props.
+
+```astro
+---
+// src/pages/blog/[...slug].astro
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={post.data.seoTitle ?? post.data.title}
+  description={post.data.description}
+  image={post.data.ogImage}
+  canonical={post.data.canonical}
+  noindex={post.data.noindex}
+  type="article"
+>
+  <article>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</BaseLayout>
+```
+
+The heading uses `title` and the head uses `seoTitle` when there is one. Drafts are filtered before they become paths, so they never get a page or a sitemap entry.
+
+The layout only forwards the props:
+
+```astro
+---
+// src/layouts/BaseLayout.astro
+import BaseHead from '../components/BaseHead.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <BaseHead {...Astro.props} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+```
+
+## Step 3: write the head component
+
+This is the only file that prints meta tags. Every layout uses it.
+
+```astro
+---
+// src/components/BaseHead.astro
+const SITE_NAME = 'Example';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  image = '/og-default.png',
+  canonical,
+  noindex = false,
+  type = 'website',
+} = Astro.props;
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const imageURL = new URL(image, Astro.site).href;
+const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={imageURL} />
+<meta name="twitter:card" content="summary_large_image" />
+```
+
+`title` and `description` have no default. If a page forgets one, `astro check` reports a type error. Keep it that way. A default such as the site name gives every forgotten page the same title, and you won't notice until Search Console shows it.
+
+## How do you set the canonical URL in Astro?
+
+One line in the head component does it:
+
+```ts
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+```
+
+`Astro.site` is the `site` value from `astro.config.mjs`. `Astro.url.pathname` is the path of the current page. Together they give an absolute URL on the production domain, without query strings.
+
+Three things to know:
+
+- If `site` isn't set, `Astro.site` is undefined and the line throws. Set `site` first.
+- In the dev server, `Astro.url` is a localhost address. The canonical is still correct, because only the path is taken from it.
+- The path follows your `trailingSlash` setting. Use `'always'` or `'never'` so the [canonical URL](/glossary/canonical-url/) matches the sitemap.
+
+The `canonical` field in the schema is for the rare post that was first published somewhere else. Leave it empty otherwise.
+
+## Step 4: add the Open Graph image
+
+The schema stores `ogImage` as a path that starts with `/`, such as `/og/build-time.png`, for a file in `public/`. The head component turns it into a full URL, which is what social platforms need.
+
+Posts without the field get `/og-default.png`. Make that file once and every page has a share image.
+
+If you keep images next to the content files instead, Astro's `image()` schema helper validates them at build time. The head component then reads the `src` of the imported image in place of the string.
+
+## What about pages with no entry?
+
+The home page, the blog index, tag pages and paginated lists have no frontmatter. They still need a title and description, and they're where duplicates usually come from.
+
+Write them by hand in the route:
+
+```astro
+---
+// src/pages/blog/index.astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Guides on building and running Astro sites: content collections, SEO setup, deployments and editing workflows for teams."
+>
+  <!-- list of posts -->
+</BaseLayout>
+```
+
+For generated pages, build the text from the data that makes the page different:
+
+```astro
+---
+// src/pages/tags/[tag]/[...page].astro
+const { page, tag } = Astro.props;
+const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : '';
+---
+
+<BaseLayout
+  title={`Posts about ${tag}${suffix}`}
+  description={`Every post tagged ${tag}, newest first${suffix}.`}
+>
+  <!-- list of posts -->
+</BaseLayout>
+```
+
+Each page of a paginated list keeps its own canonical. Don't point page 2 at page 1. The head component already does the right thing, because it builds the canonical from the current path.
+
+Thin pages such as tags with one post are a judgment call. Passing `noindex` for them is reasonable. Remember to filter them out of the sitemap too.
+
+## Check the built HTML
+
+Build, then ask two questions of the output.
+
+```bash
+npx astro build
+
+# Titles used on more than one page
+grep -rhoE '<title>[^<]*</title>' dist --include='*.html' | sort | uniq -d
+
+# Pages with no meta description
+grep -rL 'name="description"' dist --include='*.html'
+```
+
+Both commands should print nothing. Then open one post in `dist/` and read its head: one title, one description, one canonical on the production domain.
+
+## Where this stops being a code problem
+
+The chain above guarantees that every page has a title and a description. It can't tell you whether they're good, whether two posts chase the same search, or which title gets seen and not clicked.
+
+That part is editing, and it repeats for as long as the site exists. If the editors on your team don't work in Git, [letting clients edit an Astro site](/blog/let-clients-edit-astro-site/) covers the options. GitCMS is the one I build: it reads the same collection schema, shows Search Console data beside each entry and flags titles or descriptions that are missing, duplicated or too long. The head component stays in your code.
+
+For the rest of the setup, see the [Astro SEO checklist](/blog/astro-seo-checklist/). For other frameworks, start from the [static site SEO checklist](/blog/static-site-seo-checklist/).
+
+## FAQ
+
+### Does Astro add meta tags automatically?
+
+No. Astro renders what your layout contains. Title, description, canonical and Open Graph tags all come from a head component you write or a package you install.
+
+### Do I need an Astro SEO component from npm?
+
+No. A package saves you about thirty lines. Your own component keeps every tag visible in one file, with required props you control. Either works if `title` and `description` stay required.
+
+### How do I set a different title tag from the H1 in Astro?
+
+Add an optional field such as `seoTitle` to the schema. Pass `seoTitle ?? title` to the head and keep `title` for the heading.
+
+### Why is my Astro canonical URL showing localhost?
+
+The tag was built from `Astro.url.href` or `site` isn't set. Build it from `Astro.url.pathname` and `Astro.site`, and check the result in the build output.
+
+## How this was checked
+
+Code follows the Astro 7 documentation for content collections, routing and the `Astro` global, read in December 2026. The statements about title and description length come from Google Search Central's pages on [title links](https://developers.google.com/search/docs/appearance/title-link) and [snippets](https://developers.google.com/search/docs/appearance/snippet).
