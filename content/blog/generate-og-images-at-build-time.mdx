@@ -18,7 +18,7 @@ cover:
 
 Every post on this blog has a cover image, and nobody made any of them by hand. Each one is drawn when the site builds, from four fields in the post's frontmatter. The same image is the card on the blog index and the preview you see when the link is shared.
 
-To generate OG images at build time, you need three things: a small set of fields that describe the image, a template that turns those fields into a picture, and a build step that writes one PNG per page and points `og:image` at it. This post explains how we set that up, what we would keep, and the options if you want to build your own.
+To generate OG images at build time, you need three things: a small set of fields that describe the image, a template that turns those fields into a picture, and a build step that writes one PNG per page and points `og:image` at it. This post explains how ours is set up and the options if you want to build your own.
 
 The reason to do it is boring. An image that depends on a person opening a design tool is an image that gets skipped.
 
@@ -56,13 +56,13 @@ That is all a writer decides. There is no canvas, no font picker and no export s
 
 ## Why a hook instead of the title?
 
-Our first instinct was to print the post title on the image. Most generated OG images do that. The trouble is that the title then appears twice wherever the card is shown: once in the image and once as text right below it.
+Most generated OG images print the post title. The trouble is that the title then appears twice wherever the card is shown: once in the image and once as text right below it.
 
 A short hook does a different job. It gives the reader the subject in three words at thumbnail size, and the title carries the detail. Short hooks can also be set in much larger type, which matters when the preview is shown small in a chat.
 
 ## Why a library of drawings instead of screenshots or stock art?
 
-A cover needs something to look at besides text. We wanted every cover to look like part of one set, and we did not want to source an image for each post.
+A cover needs something to look at besides text. Sourcing an image for each post is slow, and the results never look like one set.
 
 So the drawings are SVG files with strict rules. Each one uses the same canvas size, the same stroke, and only colors from a shared palette file. There are no gradients, shadows, embedded images or text. The renderer puts the drawing on the colored panel and roughens the lines, so clean geometry comes out looking hand-drawn.
 
@@ -137,7 +137,7 @@ That last point is where this meets how we handle content in general. On this si
 
 ## What this does not solve
 
-Generated covers all look related. That is the goal, and it is also the limit. A launch post or a landing page still deserves an image made for it. Our home page and pricing page do not use this system.
+Generated covers all look related. That is the goal, and it is also the limit. A launch post or a landing page still deserves an image made for it.
 
 It also does not fix a preview that fails for other reasons. If the tags are missing from the HTML or a platform cached an old image, see [link preview not showing or not updating](/blog/link-preview-not-showing/).
 
