@@ -74,7 +74,7 @@ If the build finishes and the dev server shows your site, the code doesn't depen
 List every variable the code expects:
 
 ```bash
-grep -rnoE "(import\.meta\.env|process\.env)\.[A-Z0-9_]+" src | sort -u
+grep -rhoE "(import\.meta\.env|process\.env)\.[A-Z0-9_]+" src | sort -u
 ```
 
 Each name in that list needs a value on your new host. Copy the values from the builder's project settings. Treat any key that isn't meant for the browser as a secret: set it in the host's dashboard, never in the repository.
