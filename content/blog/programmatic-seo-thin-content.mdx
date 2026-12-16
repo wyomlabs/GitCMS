@@ -1,0 +1,131 @@
+---
+title: "Programmatic SEO and Thin Content: Where the Line Is"
+description: "Programmatic SEO is allowed. Scaled content abuse and doorway pages are not. What Google's policy says, six tests for a generated page, and what to do if it fails."
+date: "2027-01-09"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - programmatic-seo
+  - thin-content
+  - seo
+cover:
+  hook: "Where the *line* is"
+  hue: pink
+  scene: alert
+---
+
+You can generate a thousand pages from a spreadsheet in one build. Whether you should depends on a question the build cannot answer: would any of those pages help the person who lands on one?
+
+Programmatic SEO is not against Google's rules. Thin content at scale is. The line between them is not the method, the tool or whether AI was involved. It is whether each page gives a visitor something they could not get from the page next to it. Google's spam policies name two things on the wrong side of that line: scaled content abuse and doorway pages.
+
+This guide quotes what the policy says, then turns it into tests you can run on a template before you publish it.
+
+## What does Google's policy say?
+
+From Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies):
+
+> Scaled content abuse is when many pages are generated for the primary purpose of manipulating search rankings and not helping users.
+
+The examples it lists include using generative AI or similar tools to produce many pages without adding value for users, and stitching together content from different pages without adding value.
+
+And on doorways:
+
+> Doorway abuse is when sites or pages are created to rank for specific, similar search queries. They lead users to intermediate pages that aren't as useful as the final destination.
+
+One of the listed examples is creating substantially similar pages that are "closer to search results than a clearly defined, browseable hierarchy".
+
+Two things stand out. The policy talks about purpose and value, not about how the pages were made. And "substantially similar" is the phrase that describes most failed programmatic projects.
+
+## Where is the line, in practice?
+
+| | Useful programmatic pages | Thin pages at scale |
+| --- | --- | --- |
+| Starts from | Data you hold about each item | A list of keywords |
+| What differs between pages | Facts, examples, advice | The name in the heading |
+| Each page answers | A question someone has about that item | The same question with a noun swapped |
+| Number of pages | As many as you have information for | As many as there are combinations |
+| How a visitor reaches them | A hub, categories, related links | Only from search |
+| After reading | The visitor has what they came for | The visitor needs another page |
+
+## Six tests for a generated page
+
+Run these on three pages picked at random from the set, not on your best one.
+
+**1. The swap test.** Take two pages and swap their names. If both still read as true, the pages are the same page.
+
+**2. The table-only test.** Remove everything that came straight from a data field. Is there anything left that a person wrote or checked for this page? If not, ask whether the data alone is worth a URL. Sometimes it is: a page of accurate specifications can stand alone. Often it is not.
+
+**3. The source test.** For each fact on the page, can you say where it came from and when it was checked? Data scraped from search results or other aggregators fails this, and it is also one of the examples in Google's policy.
+
+**4. The destination test.** Does the page answer the search, or does it send the visitor somewhere else to get the answer? A page whose only job is to pass people along is a doorway.
+
+**5. The no-search test.** Would you make this page if search engines did not exist? Would you link to it from your navigation or send it to a customer? Good programmatic pages double as product pages, docs or references.
+
+**6. The honesty test.** Does the page say something it has no basis for? Templates produce sentences like "the best option for teams in any industry" for every row. If a line would be false for some entries, it does not belong in the template.
+
+## What makes generated pages look the same?
+
+Mostly the template, not the data. Watch for:
+
+- An intro paragraph that is one sentence pattern with fields inserted.
+- Section headings that are identical on every page, each followed by one short field.
+- FAQ blocks where the questions and answers only differ by the item's name.
+- Combinations that mean nothing, such as every product paired with every city.
+- AI-written filler that rephrases the data in the row above it.
+
+The fix for each is the same. Either put real, entry-specific information in that slot, or remove the slot.
+
+## How many pages is too many?
+
+There is no number. A site with a real record for each of ten thousand products can have ten thousand good pages. A site with one paragraph of information should have one page.
+
+A better question is how many pages your information supports. When we built comparison pages for our own site, the data covered 26 products, which makes 325 possible pairs. We published 35, the ones where we could write an honest account of when each product wins. The rest would have been a table and nothing else. That story is in [how we built 35 comparison pages from 26 products](/blog/programmatic-seo-comparison-pages/).
+
+## What should you do with pages that fail?
+
+| Situation | Action |
+| --- | --- |
+| The entry lacks information | Do not generate the page. Filter it out in the build until the data is complete |
+| Several pages say nearly the same thing | Merge them into one page that covers the group |
+| The page is useful to visitors but not a search result | Keep it and add a [noindex](/glossary/noindex/) tag |
+| The pages are live and not being indexed | Improve the template and data first. Adding more pages of the same kind makes it worse |
+| The whole set fails the tests | Remove it. Return a 404 or redirect to the hub |
+
+Search Console tells you how the set is doing. A large share of pages under "Crawled - currently not indexed" means Google read them and passed. That is feedback on the pages, not a crawling problem.
+
+## Does using AI change any of this?
+
+No, in both directions. The policy names generative AI as one way to produce pages without value. It does not say AI-assisted content is spam. An agent that drafts a section from checked data, which a person then reviews, is a writing workflow. An agent that fills a thousand slots with plausible text nobody reads is the thing the policy describes.
+
+The practical safeguard is a review step. If every generated or drafted change passes in front of a person before it is published, the worst output gets caught. That is harder at a thousand pages than at thirty, which is one more reason to start small.
+
+## A short checklist before you publish a set
+
+- Each page has information the others do not.
+- Every fact has a source and a checked date.
+- Entries without enough data are filtered out.
+- There is a hub page, and pages link to related pages.
+- Titles and descriptions are not one pattern with a swapped name.
+- You shipped a small batch first and looked at how it was indexed.
+- Someone owns keeping the data current.
+
+For the build side, see [programmatic SEO for static sites](/blog/programmatic-seo-static-sites/). To plan a set with an agent, there is a [prompt for planning programmatic pages](/prompts/plan-programmatic-pages/).
+
+## Frequently asked questions
+
+### Is programmatic SEO spam?
+
+Not by itself. It becomes spam when pages are generated mainly to rank and do not help the people who land on them.
+
+### What is thin content?
+
+Pages with little or no information of their own: near-duplicates, pages that only pass visitors along, or text that restates what is already on other pages.
+
+### Can Google tell that pages were generated from a template?
+
+Templates are normal. Every product page on a shop uses one. What gets pages ignored is that they are substantially similar in what they say, not that they share a layout.
+
+### Should I noindex weak programmatic pages?
+
+If they are useful to visitors on the site, yes. If they are not useful to anyone, remove them.
