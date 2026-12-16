@@ -1,62 +1,52 @@
 ---
-title: 'Noindex'
+title: 'Soft 404'
 category: seo
-definition: 'Noindex is an instruction, set in a robots meta tag or an X-Robots-Tag response header, that tells search engines not to show a page in their results even though they are allowed to crawl it.'
-description: 'What noindex does, the two ways to set it, how it differs from a robots.txt block, and how it ends up on live pages by mistake.'
+definition: 'A soft 404 is a URL that shows a "not found" message, or an empty page, while the server answers with a 200 OK status instead of 404, so visitors see an error and search engines are told the page exists.'
+description: 'What a soft 404 is, why search engines flag it, how to test for one with curl, and what causes it on custom-coded sites.'
 related:
-  - robots-txt
-  - canonical-url
-  - preview-deployment
   - google-search-console
-  - sitemap
+  - client-side-rendering
+  - static-hosting
+  - deployment
+  - seo
 lastReviewed: '2027-01-10'
 ---
 
 ## Example
 
-In the page's HTML head:
+Request a URL that should not exist and read the status line:
 
-```html
-<meta name="robots" content="noindex" />
+```bash
+curl -sI https://example.com/this-page-does-not-exist | head -n 1
 ```
 
-Or as a response header, which also works for files that have no HTML head, such as PDFs:
+| Response | What it is |
+| --- | --- |
+| `HTTP/2 404` | A real 404. Correct |
+| `HTTP/2 200` with a "page not found" message | A soft 404 |
+| `HTTP/2 301` to the home page | Treated by Google as a soft 404 too |
 
-```text
-X-Robots-Tag: noindex
-```
+## Why it matters
 
-## What it doesn't do
+Search engines go by the status code. If every mistyped or outdated URL answers `200`, a crawler has no signal that those addresses are dead, so it can keep crawling them and may try to index pages that all show the same error text. Google Search Console lists the ones it detects as "Soft 404" in the Page indexing report.
 
-- It doesn't stop crawling. A crawler has to fetch the page to see the instruction.
-- It doesn't work on a page that [robots.txt](/glossary/robots-txt/) blocks. If the crawler is not allowed to fetch the page, it never reads the tag, and the URL can still appear in results from links alone.
-- It isn't privacy. Anyone with the URL can still open the page. Use a login for pages that must stay private.
+A real page can be flagged as well. A page with almost no content, or one whose content only appears after JavaScript runs, can look empty to a crawler and be reported as a soft 404.
 
-## Noindex or robots.txt?
+## What it doesn't mean
 
-| You want | Use |
-|---|---|
-| A page kept out of search results | `noindex`, and leave it crawlable |
-| Crawlers kept away from a section, such as `/api/` | `Disallow` in robots.txt |
-| One of two similar pages shown in results | A [canonical URL](/glossary/canonical-url/) |
-
-Don't combine `noindex` with a robots.txt block on the same page. The block hides the tag.
+- It isn't a penalty. It is a report that a URL looks like an error page.
+- A real `404` for a URL that never existed is not a problem. That is the correct answer.
 
 ## On custom-coded sites
 
-The common mistake is a noindex meant for staging that ships to production. It can come from a layout that sets the tag whenever an environment variable is missing, or from a header rule copied between projects. Some hosts, including Vercel and Cloudflare Pages, add `X-Robots-Tag: noindex` to [preview deployments](/glossary/preview-deployment/) on their own, which is what you want there.
+Three causes cover most cases:
 
-Check the live site, not the code:
+- **A catch-all rewrite.** Single-page apps often send every path to `index.html` so the router can handle it. The server then answers `200` for any URL, and the "not found" screen is drawn in the browser. See [client-side rendering](/glossary/client-side-rendering/).
+- **A missing 404 file.** Static hosts look for a file such as `404.html` in the build output. Without one, some fall back to serving the home page.
+- **A redirect to the home page.** Sending unknown URLs to `/` feels helpful, but the visitor gets no explanation and the URL is still reported as a soft 404.
 
-```bash
-curl -sI https://example.com/ | grep -i x-robots-tag
-curl -s https://example.com/ | grep -i 'name="robots"'
-```
-
-Google Search Console lists affected pages under "Excluded by 'noindex' tag" in the Page indexing report. See [keep preview deployments out of Google](/blog/keep-preview-deployments-out-of-google/) for the setup that keeps the tag where it belongs, and [new website not showing on Google](/blog/new-website-not-showing-on-google/) if a live page is missing.
-
-Keep noindex pages out of your [sitemap](/glossary/sitemap/). Listing a page there while telling search engines not to index it sends two opposite signals.
+The fix is a 404 page that the framework builds and the host serves with a `404` status. The steps for Astro, Next.js and static hosts are in [custom 404 page](/blog/custom-404-page/), and the check belongs in the [website launch checklist](/blog/website-launch-checklist/).
 
 ## In GitCMS
 
-GitCMS does not add or remove noindex tags. They come from your site's code and your host. If your site reads a field such as `noindex` from an entry's [frontmatter](/glossary/frontmatter/), editors can set it per page in GitCMS like any other field.
+GitCMS does not set status codes. They come from your framework and host. If the copy on your 404 page lives in a content file, editors can change that copy in GitCMS like any other page.
