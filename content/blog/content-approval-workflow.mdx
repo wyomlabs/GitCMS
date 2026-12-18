@@ -1,0 +1,110 @@
+---
+title: "Content Approval Workflow for Git-Based & AI-Built Websites"
+description: "How to set up a content approval workflow for custom-coded and AI-built websites so clients, marketers, and AI agents draft safely and nothing ships unreviewed."
+date: "2027-01-04"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - editorial-workflow
+  - review
+  - agencies
+  - ai-agents
+  - git
+cover:
+  hook: "Review before *publish*"
+  hue: indigo
+---
+
+A [content approval workflow](/glossary/content-approval-workflow/) is the set of stages and rules a website change passes through—typically **idea → draft → review → published**—before it reaches your live site. For engineering teams, pull requests solved this years ago. For marketers, clients, and AI agents editing a custom-coded website, that safety net usually disappears the day the site launches.
+
+Most custom-coded and AI-built sites end up in one of two broken states: either every copy tweak becomes an engineering ticket, or editors and agents push straight to `main` with nobody checking broken links, pricing errors, or layout regressions. This guide covers how to design a lightweight approval workflow that works for both non-technical editors and AI agents without slowing publishing to a crawl.
+
+## Why custom-coded and AI-built sites break on content approval
+
+When a website lives in a Git repository—Astro, Next.js, Hugo, or a project generated with Claude Code or Lovable—code and content share the same repo. That is great for version history and speed, until more than one person needs to publish.
+
+Three failure modes show up almost immediately:
+
+- **The developer bottleneck:** Marketers send copy in Google Docs or Slack, engineers paste it into MDX files, and simple updates wait three days.
+- **Unreviewed direct pushes:** Teams hand out direct commit access or turn off branch protection to remove the bottleneck, and a broken frontmatter field or typos go straight to production.
+- **Ungoverned AI edits:** Coding agents and personal assistants can rewrite twenty pages in a minute. Without a review gate, a hallucinated claim, a stripped canonical tag, or a deleted redirect ships silently.
+
+If you run an agency, this problem hits even harder. You want clients to edit their own site after launch, but you don't want a Friday afternoon edit breaking the homepage or wiping out SEO metadata you spent weeks setting up.
+
+## The four stages of a working content approval workflow
+
+Keep the workflow short. Every extra approval layer you add beyond what you need turns into Slack pings and workarounds.
+
+1. **Idea:** A planned update tied to a reason—a new landing page, a client request, or a striking-distance query from Google Search Console.
+2. **Draft:** Isolated work on a branch or content task. The live site is untouched while a writer, client, or AI agent edits copy, media, and frontmatter.
+3. **Review:** A reviewer inspects the exact diff, checks a live preview deployment, leaves inline comments on specific lines, and approves a specific revision.
+4. **Published:** Approved changes merge into the repository's main branch, triggering a production build with a permanent Git record of who wrote it and who approved it.
+
+Two rules keep this from turning into theater:
+
+- **Tie approval to the exact version.** If an editor changes a paragraph after someone approved the draft, the previous approval should go stale until the new version is checked.
+- **Separate drafting from publishing.** Writers, clients, and AI agents should be able to create drafts and submit them for review without holding permission to push live.
+
+## How different CMS models handle content approval
+
+Not every workflow fits every team. Here is how the main approaches compare when your site lives in code:
+
+| Approach | How review works | Works for non-Git clients? | Governs AI agents? | Main tradeoff |
+| --- | --- | --- | --- | --- |
+| **Raw GitHub PRs** | Branch, commit, pull request, merge | No—clients won't learn Git or Markdown syntax | Partially, if agents open PRs | Zero extra cost, high friction for marketers and clients |
+| **Traditional CMS (WordPress)** | Draft/Pending Review roles via core or plugins | Yes | No native structured agent gate | Separate database, plugin sprawl, no Git history |
+| **API Headless CMS (Sanity, Contentful)** | Custom roles, environments, and release workflows | Yes | Varies by plan; often gated to higher tiers | Content leaves your repo; extra schema/API layer to maintain |
+| **Git-based CMS with review mode** | Content tasks backed by Git branches, inline review, and preview URLs | Yes—editors sign in without GitHub | Yes, when agents draft via MCP into the same tasks | Requires your site's content to live in repo files |
+
+## What reviewers should check before approving
+
+A good review takes two minutes when the right signals sit in one place. Before clicking approve, check five things:
+
+1. **Inline diff:** Read only what changed rather than scanning a 2,000-word page from scratch.
+2. **Draft preview:** Open the Cloudflare Pages or Vercel preview URL to confirm tables, MDX components, and mobile layout render cleanly.
+3. **Frontmatter and SEO basics:** Confirm the title, meta description, and date are present and formatted properly.
+4. **Internal links and media:** Verify every linked slug exists on the live site and every image resolves.
+5. **Claims and pricing:** Especially on AI-drafted changes, verify every number, competitor price, and product claim against a primary source.
+
+## Applying the same approval workflow to AI agents
+
+Humans and AI agents now edit the same websites, so they should follow the exact same rules. Letting a coding agent commit straight to `main` while requiring marketers to wait for review creates the worst of both worlds.
+
+A safer setup treats an agent like a junior writer:
+
+- The agent reads your site's editorial rules, schemas, and search data.
+- It writes changes into a draft task—never directly to the live branch.
+- It submits the draft for review and stops.
+- A human checks the diff and preview, requests edits if needed, and publishes.
+
+If you want a deeper walkthrough of reviewing agent-generated edits, see [how to review AI agent website changes](/blog/review-ai-agent-website-changes/).
+
+## How GitCMS runs review before publish
+
+This is the exact workflow I built into [GitCMS](https://gitcms.dev). Sites can use direct publish for solo quick edits or turn on **review before publish** for teams, clients, and agents:
+
+- **Isolated content tasks:** Every draft lives on its own branch with a Cloudflare or Vercel preview link attached to the review checks.
+- **Visual editing without Git:** Invite clients or marketers by email—they sign in with Google, edit Markdown, MDX, and site data visually, and never see a repository.
+- **Governed agent access:** Connect Claude, ChatGPT, or Gemini over MCP so agents draft into the same content tasks. When a site owner turns on required approval, no agent can skip review or publish on its own.
+- **Permanent Git record:** Once approved and published, every change lands as a clean commit in your repository.
+
+You can read the full mechanics in the [editorial workflow documentation](/docs/features/editorial-workflow/), or see how agencies pair this with client handoffs in [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/). To try it on your own repository, connect a site on the Preview plan to inspect your collections and workflow; saving, publishing, and team or client seats are on monthly plans ([see pricing](/pricing/)).
+
+## FAQ
+
+### What is a content approval workflow?
+
+A content approval workflow is a structured sequence—usually idea, draft, review, and published—that requires website edits to be checked and approved before going live. It prevents unreviewed copy, broken layouts, and SEO regressions from reaching production.
+
+### Do solo builders need a content approval workflow?
+
+Usually not for manual edits—direct publish is faster when you're the only human writing. It becomes useful even for solo builders once you connect AI agents to draft or refresh pages in bulk, because review mode lets you inspect diffs before anything ships.
+
+### Can AI agents bypass content approval?
+
+In a raw Git repo, an agent with write access can push straight to `main` unless branch protection blocks it. In GitCMS, when a site owner turns on required approval, agents can draft and submit content tasks for review but cannot skip approval to publish.
+
+### How do clients approve or submit website changes without a GitHub account?
+
+Use a Git-based CMS that abstracts Git behind email or Google sign-in. Editors draft changes in a visual editor, reviewers comment on the diff and preview link, and the CMS handles the underlying branch and commit automatically.
