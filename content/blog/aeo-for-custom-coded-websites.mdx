@@ -1,7 +1,7 @@
 ---
 title: "AEO for Custom-Coded Websites: A Practical Guide"
 description: "AEO for custom-coded websites: how answer engines find and quote your pages, and six jobs to do on an Astro, Next.js or AI-built site. No citation promises."
-date: "2026-12-21"
+date: "2026-12-28"
 category: guides
 authors:
   - Waishnav
@@ -112,9 +112,15 @@ If you'd like this as a pass-or-fail list with the commands, use the [AEO audit 
 
 ## Where a CMS fits
 
-A CMS doesn't do AEO for you. Its job is to make step 3 a weekly habit instead of a project: show the searches beside the page, let a person or an agent draft the answer, and have someone review it before it goes live.
+A CMS doesn't do AEO for you. Its job is to make step 3 a weekly habit instead of a one-off project: show the searches beside the page, put the update on the calendar, let a person or an agent draft the answer, and have someone review it before it goes live.
 
-That's the part I build. [GitCMS shows Search Console and Bing data beside each entry](/docs/features/seo/) and marks question searches, and connected agents work from the same data. It does not track which AI assistants cite you. If you're choosing a CMS with this in mind, I compared the options in [Best CMS with AEO features](/blog/best-cms-with-aeo-features/).
+That's the loop I built [GitCMS](https://gitcms.dev) around:
+
+- **Search data beside every entry:** [Google Search Console and Bing data](/docs/features/seo/) sit directly next to each Markdown or MDX file, flagging question searches and striking-distance pages.
+- **Bring your own agent:** Connect Claude, ChatGPT, or Gemini [over MCP](/agents/) so your agent reads the same search data and drafts updates inside a content task.
+- **Review before publish:** With required approval turned on, human and agent edits stay as drafts with inline diffs until someone approves them, and every publish commits straight to your Git repository.
+
+GitCMS does not track which AI assistants cite you. You can connect a repository on the Preview plan to inspect your content files and search data; saving, publishing, and team or client access are on monthly plans ([see pricing](/pricing/)). If you're still comparing options, I broke down the tradeoffs in [Best CMS with AEO features](/blog/best-cms-with-aeo-features/).
 
 ## FAQ
 
