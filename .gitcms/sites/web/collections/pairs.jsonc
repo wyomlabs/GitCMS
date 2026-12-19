@@ -5,6 +5,7 @@
   "file_extension": ".mdx",
   "filename_pattern": "",
   "collection_type": "flat",
+  "route": "/compare/{path}/",
   "frontmatter_schema": [
     {
       "name": "title",

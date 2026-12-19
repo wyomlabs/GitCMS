@@ -3,13 +3,13 @@
     {
       "approved": true,
       "id": "belleau",
-      "name": "Belleau Studio",
+      "name": "Louis Belleau",
       "role": "Web Designer",
       "persona": "agency",
       "context": "Design studio",
       "avatarSrc": "/images/landing/users/louis-belleau-studio.avif",
       "site": {
-        "label": "Belleau Studio",
+        "label": "belleau.studio",
         "href": "https://belleau.studio/"
       },
       "highlight": "Since AI has changed how I build and maintain websites, I've been looking for a CMS that fits that new way of working, and GitCMS is it.",
