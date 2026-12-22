@@ -1,0 +1,300 @@
+---
+title: "WordPress to Astro Migration: A Step-by-Step Guide"
+description: "Migrate a WordPress site to Astro without losing rankings: export posts to Markdown, rebuild the theme, keep every URL, set redirects, give editors an admin."
+date: "2026-12-16"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - wordpress
+  - astro
+  - migration
+  - content-collections
+  - claude-code
+cover:
+  hook: "*WordPress* to Astro"
+  logos:
+    - src: /logos/wordpress.svg
+    - src: /ssg-logos/astro.svg
+  hue: blue
+  scene: files
+---
+
+To migrate from **WordPress to Astro**, export your posts and pages to Markdown, rebuild the theme as Astro components, keep every URL the same, redirect the ones that can't stay, and switch DNS only after you've checked the new site against the old one. The content is the easy part. The theme and the URLs are where migrations go wrong.
+
+This guide walks through the whole move for a content site: a blog, a marketing site, a docs site. It covers the export, the rebuild, redirects, the things WordPress did that a static site doesn't, and how editors keep publishing once `wp-admin` is gone.
+
+I run gitcms.dev on Astro and build a CMS for sites like it, so I have a side. I'll say where staying on WordPress is the better call.
+
+## Should you migrate from WordPress to Astro at all?
+
+Migrate if the site is mostly pages and posts. Stay if plugins are the business.
+
+| Your site | Move to Astro? |
+| --- | --- |
+| Blog, marketing site, docs, brochure site | Yes. This is what Astro is built for |
+| Site with a contact form, newsletter signup, search | Yes, but plan a replacement for each (see below) |
+| WooCommerce store, membership or course site | No. That's an application, and moving it is re-platforming |
+| Site where the client designs layouts in a page builder | Probably not. Astro has no visual layout builder |
+
+Astro builds pages to static HTML ahead of time, so there's no PHP, no database, and no plugin updates to keep up with. You pay for that with a build step and a code editor in place of a dashboard. The [WordPress alternatives guide](/alternatives/wordpress/) goes deeper on when to stay.
+
+## Which way to migrate: three options
+
+| Approach | What moves | Good fit |
+| --- | --- | --- |
+| Headless WordPress | Only the front end. WordPress stays as the editor, Astro fetches from its API | Editors who won't leave the WordPress dashboard |
+| Export and rebuild by hand | Content becomes Markdown files. You rebuild the theme yourself | Developers who want to control every template |
+| Export and rebuild with a coding agent | Same result, but Claude Code, Codex or Cursor does the conversion and the rebuild | Most small and mid-size content sites |
+
+Headless WordPress keeps the PHP, the database and the hosting bill, so it solves the least. Astro's own docs cover it in [Use WordPress as a CMS](https://docs.astro.build/en/guides/cms/wordpress/). The rest of this guide is about the other two: content in files, WordPress switched off.
+
+## Before you start
+
+You need:
+
+- Admin access to the WordPress site, to run the export.
+- Node.js installed, and a GitHub account for the new repository.
+- A host for the Astro site (Netlify, Vercel and Cloudflare all deploy from GitHub).
+- Access to the domain's DNS. You'll change it last.
+- A list of every plugin that does something visitors can see: forms, search, comments, popups, redirects, SEO.
+
+Keep WordPress running until the new site has been live for a few weeks. It's your reference and your rollback.
+
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory every URL | Agent drafts, you approve | The agent reads the sitemap. You add archives, feeds and the permalink setting |
+| 2. Export the content | You export, agent converts | [Convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/) |
+| 3. Create the project, load the content | Agent | [Migrate a WordPress site to Astro](/prompts/migrate-wordpress-to-astro/) |
+| 4. Keep every URL the same | Agent drafts, you approve | Compare the new routes with your URL list |
+| 5. Rebuild the theme | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 6. Redirect what can't stay | Agent drafts, you approve | You decide where each old URL lands |
+| 7. Replace what plugins did | You decide, agent wires it up | You pick each service and create the accounts |
+| 8. Check, then switch DNS | Agent runs the URL checks, you do the rest | You submit the test forms and change DNS yourself |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
+## Step 1: Inventory every URL
+
+Do this before touching any code. The URL list is what you'll check the new site against.
+
+Open `/wp-sitemap.xml` on the live site (WordPress core generates it) or `/sitemap_index.xml` if an SEO plugin such as Yoast runs the sitemap. Save every URL into a spreadsheet or a text file, and add what sitemaps leave out:
+
+- Category, tag and author archives (`/category/news/`, `/tag/astro/`, `/author/jane/`).
+- The feed at `/feed/`.
+- Paginated archives (`/page/2/`).
+- Any redirects set in a redirect plugin or in `.htaccess`.
+
+Then note your permalink structure under **Settings → Permalinks**. `/%postname%/` gives URLs like `/my-post/`. A dated structure gives `/2024/05/my-post/`. The Astro routes in Step 4 have to produce the same paths.
+
+## Step 2: Export the content
+
+In WordPress, go to **Tools → Export**, choose **All content**, and download the export file. It's an XML file with every post, page, category, tag and media reference.
+
+Convert it to Markdown with [wordpress-export-to-markdown](https://github.com/lonekorean/wordpress-export-to-markdown), the tool Astro's [WordPress migration docs](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/) point to:
+
+```bash
+npx wordpress-export-to-markdown --input=export.xml --post-folders=false --save-images=all
+```
+
+It writes one Markdown file per post into an `output` folder and downloads the images. By default the frontmatter holds `title`, `date`, `categories`, `tags`, `coverImage` and `draft`.
+
+Three things it doesn't do for you:
+
+- **SEO titles and descriptions.** If you used Yoast, they sit in the export file as post meta (`_yoast_wpseo_title` and `_yoast_wpseo_metadesc`), not in the Markdown. Pull them from the XML or from the live pages' `<meta name="description">` tags, and put them in frontmatter.
+- **Shortcodes and page-builder markup.** Anything like `[gallery]` or Elementor's wrappers comes through as leftover text. Search the output for `[` at the start of a line and fix what you find.
+- **Field names.** If your Astro schema says `pubDate`, the files must say `pubDate`. The tool can rename a field with an alias, for example `--frontmatter-fields=title,date:pubDate,categories,tags,coverImage`.
+
+The longer version, with an agent prompt that handles the cleanup, is in [convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/).
+
+## Step 3: Create the Astro project and load the content
+
+Start from Astro's blog template:
+
+```bash
+npm create astro@latest -- --template blog
+```
+
+Move the converted posts into `src/content/blog/` and the images into `public/images/`. Then make the collection's schema match the frontmatter you exported. In Astro 5 and later, collections are defined in `src/content.config.ts`:
+
+```ts title="src/content.config.ts"
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    pubDate: z.coerce.date(),
+    categories: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]),
+    coverImage: z.string().optional(),
+  }),
+})
+
+export const collections = { blog }
+```
+
+Run `npm run dev`. If a file's frontmatter doesn't match the schema, Astro names the file and the field in the error. Fix those until the dev server starts clean.
+
+## Step 4: Keep every URL the same
+
+This step decides whether you keep your rankings. A post that lived at `/my-post/` must still live at `/my-post/`.
+
+For a `/%postname%/` permalink structure, serve posts from the site root:
+
+```astro title="src/pages/[slug].astro"
+---
+import { getCollection, render } from 'astro:content'
+import Layout from '../layouts/Layout.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog')
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</Layout>
+```
+
+The file name of each Markdown file becomes its `id`, so `my-post.md` is served at `/my-post/`. Check that file names match the old slugs exactly.
+
+WordPress URLs end in a slash. Tell Astro to do the same, and set your live address so the sitemap and canonical URLs are right:
+
+```js title="astro.config.mjs"
+import { defineConfig } from 'astro/config'
+import sitemap from '@astrojs/sitemap'
+
+export default defineConfig({
+  site: 'https://www.example.com',
+  trailingSlash: 'always',
+  integrations: [sitemap()],
+})
+```
+
+## Step 5: Rebuild the theme
+
+The export holds your content, not your theme. Headers, footers, templates, fonts and spacing only exist on the live site, so the design has to be rebuilt as Astro layouts and components.
+
+By hand, that means recreating each template: home, page, single post, archive, 404. With a coding agent, the trap is letting it guess. An agent that only reads the export produces something that looks roughly right and is wrong in a hundred small ways.
+
+The fix is to make the agent look at the real site in a browser, measure the styles, and compare screenshots of old and new until each template matches. Our [WordPress to Astro migration prompt](/prompts/migrate-wordpress-to-astro/) does exactly that for Claude Code, Codex and Cursor. Paste it in, give it the site address and the export file, and review the before and after screenshots it reports.
+
+Don't copy WordPress or page-builder markup into the new components. You'd carry the old theme's weight into a framework that doesn't need it.
+
+## Step 6: Redirect what can't stay
+
+Some WordPress URLs have no place on the new site. Redirect each one to its closest match so links and rankings follow.
+
+| Old WordPress URL | Send it to |
+| --- | --- |
+| `/feed/` | Your new RSS feed, for example `/rss.xml` |
+| `/category/news/` | The new category page, or the blog index if you dropped categories |
+| `/author/jane/` | The about page or the blog index |
+| `/2024/05/my-post/` (if you're dropping dated URLs) | `/my-post/` |
+| `/wp-content/uploads/2024/05/photo.jpg` | The image's new path, if other sites link to it |
+
+Leave `/wp-admin/`, `/wp-login.php` and `/xmlrpc.php` to return 404. Nothing should point there any more.
+
+One Astro detail matters here. On a plain static build, Astro's `redirects` option writes a page with a meta refresh tag, not a real 301. For a migration, set redirects at your host, where they return a proper status code. [Redirects for a site migration to Astro](/blog/site-migration-redirects-astro/) has the exact files for Netlify, Vercel and Cloudflare.
+
+## Step 7: Replace what plugins did
+
+A static site doesn't run PHP, so everything a plugin did at request time needs a new home. Go through the plugin list from the start:
+
+- **Forms** (Contact Form 7, WPForms, Gravity Forms): post to a form service or a serverless function on your host.
+- **Search:** a static search index built at deploy time, such as [Pagefind](https://pagefind.app/).
+- **Comments:** export them if they matter, then choose between a hosted comment service and dropping comments.
+- **SEO plugin:** titles, descriptions, canonical URLs, Open Graph tags and structured data now come from your layout. Check a few pages' HTML against the old site.
+- **Sitemap and RSS:** `@astrojs/sitemap` and `@astrojs/rss`.
+- **Analytics and tag scripts:** move them into the layout's `<head>`.
+
+Anything you can't replace is a reason to pause, not something to discover after launch.
+
+## Step 8: Check, then switch DNS
+
+Deploy the Astro site to a preview address and test it against your URL list before the domain moves.
+
+1. Request every URL from Step 1 on the preview site. Each one should return 200 or a redirect to a page that returns 200.
+2. Compare titles and meta descriptions for your top pages with the live site.
+3. Open the sitemap and RSS feed and confirm they list the same posts.
+4. Click through each template on a phone and a laptop.
+5. Submit one test entry through every form.
+
+Then point DNS at the new host, add the new sitemap in Google Search Console, and watch the Pages report for 404s over the next weeks. The full list is in the [website migration SEO checklist](/blog/website-migration-seo-checklist/).
+
+## How do editors publish after the migration?
+
+This is the part most migration guides skip. On WordPress, a marketer logs in and publishes. On Astro, a post is a Markdown file in a GitHub repository, and that's fine for developers and a wall for everyone else.
+
+You have three honest options:
+
+- **Developers publish.** Fine for a personal blog, a bottleneck for a team.
+- **Headless WordPress.** Editors keep the dashboard, and you keep the PHP and the database you were trying to leave.
+- **A Git-based CMS on top of the repo.** Editors get a visual editor in the browser, and their changes are commits to the same Markdown files.
+
+[GitCMS](https://gitcms.dev) is the third kind, and it's what I build. You connect the repository, it finds the content collections, and you invite editors who sign in with Google and never see Git. With review before publish, their edits stay drafts until someone approves them. It also puts Google Search Console data beside each page, which is useful after a migration, when you're watching which URLs held their positions. Setup is covered in [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/).
+
+Whichever you choose, decide it before launch. A migration that ends with "ask the developer to fix that typo" will get blamed for more than the typo.
+
+## What goes wrong most often
+
+- **URLs change by accident.** A missing trailing slash, a renamed slug or a dropped category base. Check against the list, not by clicking around.
+- **Images break later.** Posts still point at `/wp-content/uploads/` on the old server, and they 404 the day WordPress is switched off. Download every image and rewrite the links.
+- **Meta descriptions vanish.** The export tool doesn't carry SEO plugin fields, so nobody notices until search snippets change.
+- **A form silently stops working.** Test every one on the new site.
+- **Editors are locked out.** See the section above.
+
+## FAQ
+
+### Will I lose rankings moving from WordPress to Astro?
+
+Not if URLs, titles, descriptions and content stay the same and changed URLs get redirects. Search engines see the same pages at the same addresses. Rankings drop after migrations because of broken URLs and missing metadata, not because of the framework.
+
+### How long does a WordPress to Astro migration take?
+
+It depends on the theme more than the post count. Converting posts is a single command. Rebuilding templates and checking them against the old site is where the hours go, and custom page-builder layouts take the longest. To size your own site before you start, see [what a website migration costs and how long it takes](/blog/website-migration-cost/).
+
+### Can I keep WordPress as the editor and use Astro for the front end?
+
+Yes. That's headless WordPress: Astro fetches posts from the WordPress REST API at build time. You keep the familiar dashboard and also keep the hosting, updates and security work of running WordPress.
+
+### What happens to my WordPress plugins?
+
+They don't come with you. Each one that affects visitors needs a replacement: forms, search, comments, SEO tags, redirects. List them before you start and decide per plugin.
+
+### Will we lose visual editing if we leave WordPress?
+
+You lose the page builder, not the editor. Nobody drags a new layout together in Astro, so new layouts come from a developer or a coding agent. Editing what's already on a page stays visual once a Git-based CMS sits on the repository: editors change text, images and fields in the browser, and their changes land as commits to the same Markdown files.
+
+### Can marketing still publish without a developer?
+
+Yes, if you set it up before launch. With a Git-based CMS, a marketer writes and publishes a post from the browser, with no Git and no code editor. In GitCMS you choose for each site whether edits publish directly or wait for a review. A developer only steps in when the layout has to change.
+
+### Should I migrate to Astro or Next.js?
+
+Astro for content sites that are mostly pages and posts. Next.js when the site is part of a React application or needs a lot of logged-in, per-user pages. The Next.js route is in the [WordPress to Next.js migration guide](/blog/wordpress-to-nextjs-migration/).
+
+## Next step
+
+Start with Step 1 today: save the URL list and the permalink structure. Then run the export and see how clean the Markdown comes out. That tells you how big the job is before you've committed to anything.
+
+Coming from another platform? See the [Webflow to Astro](/blog/webflow-to-astro-migration/) and [Framer to Astro](/blog/framer-to-astro-migration/) guides.

@@ -566,3 +566,57 @@
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-foreground);
 }
+
+/* Content links to entries that aren't published yet render as this span
+   (src/lib/rehype-unpublished-links.ts): a dotted underline, and a note on
+   hover, focus or tap saying the page is coming soon. */
+.coming-soon {
+  position: relative;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+  outline: none;
+}
+
+.coming-soon::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.15rem);
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.coming-soon:hover::after,
+.coming-soon:focus::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.coming-soon:focus-visible {
+  border-radius: 0.2rem;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--brand) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon::after {
+    transition: none;
+    transform: translate(-50%, 0);
+  }
+}
