@@ -1,0 +1,54 @@
+---
+// The two teams GitCMS is priced for, a folder each: their story, a look at
+// what they'd use, the price and the page written for them.
+import { ArrowRight, Building2, Check, Rocket } from 'lucide-react'
+import FleetMock from '@/components/mock/FleetMock.astro'
+import FolderTab from '@/components/site/FolderTab.astro'
+import { heading } from '@/components/site/styles'
+import { AUDIENCES } from './copy'
+
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+// A startup's own pages, changed by the people who write them.
+const edits = [
+  { page: 'Pricing', change: 'New headline', who: 'Maya, marketing', tone: 'bg-violet-500', state: 'Published' },
+  { page: 'Changelog', change: 'Version 2.4', who: 'Sam, product', tone: 'bg-sky-600', state: 'Thursday, 9 AM' },
+  { page: 'Customers', change: 'Quote and logo', who: 'Maya, marketing', tone: 'bg-violet-500', state: 'Published' },
+  { page: 'Careers', change: 'Two open roles', who: 'Ines, people', tone: 'bg-rose-500', state: 'In review' },
+]
+const icons = { startups: Rocket, agencies: Building2 }
+---
+<ul class:list={['grid grid-cols-1 gap-x-6 gap-y-12 lg:grid-cols-2', className]}>
+  {AUDIENCES.items.map((item) => {
+    const Icon = icons[item.key]
+    return (
+      <li class:list={['flex flex-col', `folder-${item.color}`]}>
+        <div class="-mb-px ml-6 w-fit"><FolderTab><Icon className="size-4" strokeWidth={2.25} />{item.tab}</FolderTab></div>
+        <div class="relative flex-1 overflow-hidden rounded-[28px]">
+          <div class="folder-fill"></div>
+          <div class="relative flex h-full flex-col p-5 pt-8 sm:p-9">
+            <h3 class:list={['text-balance text-[30px] leading-[1.05] sm:text-[38px]', heading]}>{item.title}</h3>
+            <p class="mt-4 text-pretty text-[17px] leading-[1.5] text-[var(--soft)]">{item.body}</p>
+            <div class="mt-8 h-[230px] overflow-hidden rounded-2xl bg-white text-neutral-900 shadow-[0_22px_34px_-24px_rgb(31_33_60/0.32)]" aria-hidden="true">
+              {item.key === 'agencies' ? <FleetMock /> : <ul class="flex h-full flex-col justify-center divide-y divide-neutral-100 px-4 text-[13px] sm:px-5">
+                {edits.map((edit) => (
+                  <li class="flex items-center gap-3 py-2">
+                    <span class:list={['grid size-7 shrink-0 place-items-center rounded-full text-[11px] font-semibold text-white', edit.tone]}>{edit.who[0]}</span>
+                    <span class="min-w-0"><span class="block truncate"><b class="font-medium">{edit.page}</b> <span class="text-neutral-500">{edit.change}</span></span><span class="block truncate text-[11.5px] text-neutral-500">{edit.who}</span></span>
+                    <span class:list={['ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium', edit.state === 'Published' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : edit.state === 'In review' ? 'border-violet-200 bg-violet-50 text-violet-700' : 'border-sky-200 bg-sky-50 text-sky-700']}>{edit.state === 'Published' && <Check className="size-3" />}{edit.state}</span>
+                  </li>
+                ))}
+              </ul>}
+            </div>
+            <div class="mt-auto pt-8">
+              <p class="text-[17px] font-semibold">{item.price}</p>
+              <a href={item.cta.href} class="mt-4 inline-flex h-12 items-center gap-2 rounded-xl bg-neutral-900 px-5 text-[16px] font-medium text-white hover:bg-neutral-800">{item.cta.label} <ArrowRight className="size-4" /></a>
+            </div>
+          </div>
+        </div>
+      </li>
+    )
+  })}
+</ul>

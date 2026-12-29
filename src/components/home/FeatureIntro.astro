@@ -1,0 +1,25 @@
+---
+// The top of a product folder: heading on the left, a few lines and where to
+// read more on the right.
+import { ArrowRight } from 'lucide-react'
+import { h2 } from '@/components/site/styles'
+
+type Link = { label: string; href: string }
+interface Props {
+  title: string
+  body: string
+  cta: Link
+  second?: Link
+}
+const { title, body, cta, second } = Astro.props
+---
+<div class="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+  <h2 class:list={[h2, 'max-w-[600px]']}>{title}</h2>
+  <div>
+    <p class="text-pretty text-[18px] leading-[1.5] text-[var(--soft)]">{body}</p>
+    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a href={cta.href} class="inline-flex h-12 items-center gap-2 rounded-xl bg-neutral-900 px-5 text-[16px] font-medium text-white hover:bg-neutral-800">{cta.label} <ArrowRight className="size-4" /></a>
+      {second && <a href={second.href} class="text-[16px] font-medium underline underline-offset-4">{second.label}</a>}
+    </div>
+  </div>
+</div>

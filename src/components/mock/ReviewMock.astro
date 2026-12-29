@@ -11,8 +11,13 @@ import Cursor from './Cursor.astro'
 
 interface Props {
   class?: string
+  /** Who made the change: an agent, checked by the client, or the client. */
+  by?: 'agent' | 'client'
 }
-const { class: className = '' } = Astro.props
+const { class: className = '', by = 'agent' } = Astro.props
+const story = by === 'client'
+  ? { note: 'New prices for Q4. I also added the 24/7 line, since that’s what the ad says.', comment: 'Does 24/7 include holidays?', reply: 'Yes, we’re on call every day of the year.' }
+  : { note: 'Q4 rates from the pricing sheet. Mention 24/7 emergency service wherever we talk about repairs.', comment: 'Matches the ad. Good to go once the prices are right.', reply: 'Prices match the Q4 sheet: $249 starting, inspections free.' }
 
 // Steps: 0 summary, 1 comments open, 2 cursor on Publish, 3 published.
 const commentsAt = 1
@@ -78,7 +83,7 @@ const pages = [
       </div>
       <div class="px-3 pt-3">
         <div class="text-[14px] font-semibold tracking-tight text-neutral-900">Q4 pricing update</div>
-        <div class="mt-1 flex items-center gap-1 text-[10.5px] text-neutral-500"><img src="/ai-logos/claude-orange.svg" alt="" class="size-3" /> Claude · 4m ago</div>
+        <div class="mt-1 flex items-center gap-1 text-[10.5px] text-neutral-500">{by === 'client' ? <span class="grid size-3.5 place-items-center rounded-full bg-amber-500 text-[8px] font-semibold text-white">J</span> : <img src="/ai-logos/claude-orange.svg" alt="" class="size-3" />} {by === 'client' ? 'Jess, client' : 'Claude'} · 4m ago</div>
       </div>
       <div class="group/panel flex min-h-0 flex-1 flex-col" data-at={commentsAt} data-fx="state">
       <div class="mt-2 flex h-8 shrink-0 gap-4 border-b border-black/[0.07] px-3 text-neutral-500">
@@ -89,7 +94,7 @@ const pages = [
       </div>
 
       <div class="space-y-3 p-3 group-[.on]/panel:hidden">
-        <p class="rounded-md bg-neutral-50 px-2.5 py-2 text-[11px] leading-snug text-neutral-600">Q4 rates from the pricing sheet. Mention 24/7 emergency service wherever we talk about repairs.</p>
+        <p class="rounded-md bg-neutral-50 px-2.5 py-2 text-[11px] leading-snug text-neutral-600">{story.note}</p>
         <section>
           <div class={label}>Pages</div>
           <div class="mt-1.5 space-y-0.5">
@@ -125,15 +130,15 @@ const pages = [
         <div class="rounded-lg border border-black/[0.07] p-2.5">
           <div class="border-l-2 border-amber-400 pl-2 font-logo text-[11.5px] leading-snug text-neutral-500">Storm damage? Crews answer 24/7, across Austin.</div>
           <div class="mt-2 flex items-center gap-1.5 text-[10.5px]">
-            <span class="grid size-4 place-items-center rounded-full bg-amber-500 text-[8.5px] font-semibold text-white">J</span>
-            <span class="font-medium text-neutral-900">Jess</span><span class="text-neutral-400">client · 2m</span>
+            <span class:list={['grid size-4 place-items-center rounded-full text-[8.5px] font-semibold text-white', by === 'client' ? 'bg-neutral-900' : 'bg-amber-500']}>{by === 'client' ? 'Y' : 'J'}</span>
+            <span class="font-medium text-neutral-900">{by === 'client' ? 'You' : 'Jess'}</span><span class="text-neutral-400">{by === 'client' ? '2m' : 'client · 2m'}</span>
           </div>
-          <p class="mt-1 text-[11px] leading-snug text-neutral-700">Matches the ad. Good to go once the prices are right.</p>
+          <p class="mt-1 text-[11px] leading-snug text-neutral-700">{story.comment}</p>
           <div class="mt-2 flex items-center gap-1.5 border-t border-black/[0.06] pt-2 text-[10.5px]">
-            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" />
-            <span class="font-medium text-neutral-900">Claude</span><span class="text-neutral-400">1m</span>
+            {by === 'client' ? <span class="grid size-4 place-items-center rounded-full bg-amber-500 text-[8.5px] font-semibold text-white">J</span> : <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" />}
+            <span class="font-medium text-neutral-900">{by === 'client' ? 'Jess' : 'Claude'}</span><span class="text-neutral-400">{by === 'client' ? 'client · 1m' : '1m'}</span>
           </div>
-          <p class="mt-1 text-[11px] leading-snug text-neutral-700">Prices match the Q4 sheet: $249 starting, inspections free.</p>
+          <p class="mt-1 text-[11px] leading-snug text-neutral-700">{story.reply}</p>
         </div>
       </div>
       </div>

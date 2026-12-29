@@ -1,10 +1,11 @@
 /**
  * The homepage’s words, shown by `src/pages/index.astro`.
  *
- * Written for developers and agencies running coded sites in GitHub whose
- * teams or clients need a visual editor.
+ * Written for startup teams and agencies who moved a site from WordPress,
+ * Webflow or Framer to Astro, and lost the editor their team or clients used.
  */
-import { CalendarDays, Check, PenLine, Search, Sparkles } from 'lucide-react'
+import { CalendarDays, Check, PenLine } from 'lucide-react'
+import { PLANS } from '@/lib/pricing-plans'
 import { publishedTestimonials } from '@/lib/testimonials'
 
 export type DemoName = 'editor' | 'site-data' | 'search' | 'growth' | 'agent' | 'review' | 'calendar'
@@ -18,13 +19,19 @@ const testimonial = (id: string) => {
   return { ...found, highlight: inner(found.highlight), quote: inner(found.quote) }
 }
 
-/** The hero's five views of the product. The first is the page's own headline. */
+const price = (key: 'team' | 'agency') => {
+  const plan = PLANS.find((item) => item.key === key)
+  if (!plan) throw new Error(`No ${key} plan`)
+  return plan
+}
+const team = price('team')
+const agency = price('agency')
+
+/** The hero's three views of the product. The first is the page's own headline. */
 export const HERO_TABS = [
-  { key: 'edit', label: 'Visual editor', icon: PenLine, color: 'sky', demo: 'editor', title: ['A visual CMS for sites', 'that live in GitHub'], body: 'Let your marketing team or clients update pages without touching GitHub. Your content stays in your repo, and you can connect Claude or ChatGPT to help draft new posts.' },
-  { key: 'search', label: 'Search data', icon: Search, color: 'yellow', demo: 'growth', title: ['See which pages', 'need an update'], body: 'Connect Google Search Console and Bing so every page shows its own search numbers. GitCMS flags pages near page one and marks every publish on your clicks chart.' },
-  { key: 'agents', label: 'AI agents', icon: Sparkles, color: 'lime', demo: 'agent', title: ['Ask Claude or ChatGPT', 'to draft your updates'], body: 'Plug in the ChatGPT, Claude or Cursor account you already pay for. Ask it to write a post or update a page, and you can edit the result right inside GitCMS.' },
-  { key: 'review', label: 'Reviews', icon: Check, color: 'pink', demo: 'review', title: ['Review drafts before', 'anything goes live'], body: 'Need a safety net on a client or marketing site? Turn on required review for that site, and no edit goes live until you look it over and hit approve.' },
-  { key: 'calendar', label: 'Calendar', icon: CalendarDays, color: 'purple', demo: 'calendar', title: ['Plan your posts and', 'publish on schedule'], body: 'Put upcoming posts on a calendar and pick the date and time you want finished drafts to publish. You don’t need to be at your laptop for a morning launch.' },
+  { key: 'edit', label: 'Edit', icon: PenLine, color: 'sky', demo: 'editor', title: ['You moved to Astro.', 'Your team needs an editor'], body: 'GitCMS is a visual CMS for sites in GitHub. Marketers and clients update pages without pinging a developer, and your content stays in your repo.' },
+  { key: 'review', label: 'Review', icon: Check, color: 'pink', demo: 'review', title: ['Let them edit, and keep', 'the final publish button'], body: 'Turn on review for a site and nothing goes live until you approve it. You read the edit right on the page, with their comments beside it.' },
+  { key: 'schedule', label: 'Schedule', icon: CalendarDays, color: 'purple', demo: 'calendar', title: ['Pick a time and it', 'publishes itself'], body: 'WordPress and Webflow had a publish date, and Astro doesn’t. Drop a finished draft on the calendar and GitCMS takes it live for you.' },
 ] as const
 
 /** What each customer did, taken from their approved quote. */
@@ -33,51 +40,77 @@ export const CUSTOMER_FACTS = [
   { ...testimonial('nicole'), fact: 'Moved from WordPress to Astro' },
   { ...testimonial('bhavik'), fact: 'Client runs their own Astro blog' },
   { ...testimonial('phil'), fact: 'Colleagues edit without Markdown' },
-  { ...testimonial('sandra'), fact: 'A simpler way to edit' },
+  { ...testimonial('sandra'), fact: 'A simpler editing process' },
 ] as const
 
+/** One job per row: how it went in the old CMS, in Astro with only GitHub, and in GitCMS. The old CMS's column names a product when only that one has the feature (`content/products/`). */
+export const BEFORE = {
+  title: 'What changed when you moved to Astro',
+  body: 'Astro gave you a faster site and code you own. It also took away the login your marketing team or client used every week.',
+  columns: ['Your old CMS', 'Astro and GitHub', 'Astro and GitCMS'],
+  rows: [
+    { job: 'Fix a price', cells: ['Log in and change it', 'Ask a developer, wait for a pull request', 'Open the page and change it'] },
+    { job: 'Swap a photo', cells: ['Upload it in the editor', 'Add the file to the repo and fix the path', 'Upload it in the editor'] },
+    { job: 'Publish at 9 a.m.', cells: ['Pick a date in WordPress or Webflow', 'Someone merges at 9 a.m.', 'Pick a day and time'] },
+    { job: 'Approve a change', cells: ['Submit for review in WordPress', 'Read a diff on GitHub', 'Read it on the page and approve'] },
+    { job: 'Let a client in', cells: ['Send them a login', 'Get them a GitHub account', 'Send an invite link for Google sign-in'] },
+    { job: 'Own the content', cells: ['It sits in the CMS’s database', 'Files in your repo', 'Files in your repo'] },
+  ],
+} as const
+
+/** The two teams GitCMS is priced for. */
+export const AUDIENCES = {
+  title: 'Who we built it for',
+  items: [
+    { key: 'startups', color: 'lime', tab: 'Startups', title: 'Marketing ships without waiting on engineering', body: 'Your site is in Astro because your engineers wanted it there. Now a new headline waits behind product work. With GitCMS, marketing changes the page and engineering keeps the repo.', price: `$${team.monthlyPrice} a month per site, unlimited editors`, cta: { label: 'GitCMS for startups', href: '/for-startups/' } },
+    { key: 'agencies', color: 'purple', tab: 'Agencies', title: 'Hand off the site without becoming support', body: 'Build in Astro, then give each client an editor for their own site. You see every client site in one workspace, and they stop emailing you to fix a phone number.', price: `$${agency.monthlyPrice} a month for ${agency.includedSites} client sites, then $${agency.extraSitePrice} each`, cta: { label: 'GitCMS for agencies', href: '/for-agencies/' } },
+  ],
+} as const
+
 export const SECTIONS = {
-  search: {
-    tab: 'Search data',
-    title: 'Search Console is a tab you never open',
-    body: 'Google and Bing already tell you which pages are sitting on page two and what searches you haven’t covered. GitCMS pulls that data in right beside your pages.',
-    cta: { label: 'How search data works', href: '/features/seo/' },
-    demo: 'search',
-    cards: [
-      { visual: 'near-page-one', title: 'Spot pages close to page one', body: 'GitCMS flags pages getting impressions just off page one, so you don’t have to hunt through reports.' },
-      { visual: 'no-page', title: 'Turn missing topics into drafts', body: 'See what people search for that your site doesn’t cover yet, and add it to your ideas.' },
-      { visual: 'publish-chart', title: 'Check clicks after you publish', body: 'Every publish leaves a marker on your clicks chart, so you can check back later and see how it did.' },
-    ],
-  },
-  agents: {
-    tab: 'AI agents',
-    title: 'Use Claude or ChatGPT without copy-pasting',
-    body: 'Connect ChatGPT, Claude or Cursor directly to your repo’s content. There’s no extra AI subscription or credit pack because it runs on the account you already have.',
-    cta: { label: 'See how AI agents work', href: '/agents/' },
-    demo: 'agent',
-    cards: [
-      { visual: 'fields', title: 'Edits the same fields you do', body: 'Your agent updates titles, prices, hours and images using the same fields your team edits.' },
-      { visual: 'rules', title: 'Save your writing rules once', body: 'Write down your tone, preferred terms and things to avoid. Every agent you connect can read them.' },
-      { visual: 'draft', title: 'Require review when you want', body: 'Turn on approval for a site and edits wait for your sign-off. Approve them, or send them back with a note.' },
-    ],
-  },
   editor: {
     tab: 'Visual editor',
-    title: 'Let clients and marketers edit on their own',
-    body: 'They can update copy, swap photos and either publish directly or send drafts for review. Nobody needs a GitHub account, and you stop fielding five-minute text tweaks.',
+    title: 'An editor your marketer or client already knows how to use',
+    body: 'It looks like a document with plain fields on top. They update the copy, swap a photo and hit save without ever opening GitHub.',
     cta: { label: 'See the visual editor', href: '/features/visual-editor/' },
     demo: 'site-data',
     cards: [
-      { visual: 'price', title: 'Edit prices and hours in forms', body: 'Phone numbers, pricing and hours show up as simple form fields, even when they live in a JSON or YAML file.' },
-      { visual: 'comment', title: 'Pin comments right to the text', body: 'Highlight a line and leave a note right on the draft. Much clearer than sending screenshots with arrows.' },
-      { visual: 'schedule', title: 'Schedule a publish time', body: 'A coded site has no “publish at 9 a.m.” button. Pick a day and time, and GitCMS publishes it for you.' },
+      { visual: 'price', title: 'Prices and hours are form fields', body: 'Data in JSON or YAML shows up as a plain form, so your team can change a phone number without touching code.' },
+      { visual: 'comment', title: 'Comments sit on the text', body: 'Highlight a line and leave a note on it. Nobody has to send a screenshot with an arrow.' },
+      { visual: 'schedule', title: 'Launches go out on time', body: 'Pick a day and time for a finished draft, and it goes live without anyone at a laptop.' },
+    ],
+  },
+  approve: {
+    tab: 'Reviews',
+    title: 'A review step for the sites that need one',
+    body: 'Turn review on for the client who worries you, and leave it off for the team you trust. Here’s how one price change goes through when it’s on.',
+    cta: { label: 'How reviews work', href: '/features/editorial-workflow/' },
+    demo: 'review',
+    steps: [
+      { title: 'Jess changes the price', body: 'She opens the pricing page, types $249 and sends it for review.' },
+      { title: 'You see what changed', body: 'The old line is struck through and the new one is highlighted, right on the page.' },
+      { title: 'You ask a question', body: 'Leave a comment on the line, or tweak it yourself.' },
+      { title: 'You approve and publish', body: 'It goes live and saves to your GitHub history, so you can undo it anytime.' },
+    ],
+  },
+  next: {
+    tab: 'What’s next',
+    title: 'Figure out what to update next',
+    body: 'Connect Google Search Console and Bing to see what each page shows up for. When a page needs attention, ask Claude or ChatGPT to draft it using the account you already pay for.',
+    cta: { label: 'How search data works', href: '/features/seo/' },
+    second: { label: 'How AI agents work', href: '/agents/' },
+    demo: 'search',
+    cards: [
+      { visual: 'near-page-one', title: 'Find pages close to page one', body: 'GitCMS flags pages that sit just off the top results, so you don’t have to hunt for them in Search Console.' },
+      { visual: 'fields', title: 'Let your agent draft the update', body: 'Claude, ChatGPT and Cursor fill in the same fields your team uses.' },
+      { visual: 'publish-chart', title: 'Look back after you publish', body: 'GitCMS marks each publish on your clicks chart, so you can see what happened after.' },
     ],
   },
   integrations: {
     tab: 'Works with',
-    title: 'Use the framework and host you already like',
-    body: 'GitCMS connects to Astro, Next.js, Hugo and any other site built from files in GitHub. Keep your hosting on Vercel, Netlify or Cloudflare, and bring whichever AI tools you prefer.',
-    cta: { label: 'See supported frameworks', href: '/docs/getting-started/frameworks/' },
+    title: 'Built for Astro, works with the rest',
+    body: 'GitCMS reads your Astro content collections. It also works with Next.js, Hugo and other sites built from files in GitHub, wherever you host them.',
+    cta: { label: 'GitCMS for Astro', href: '/git-based-cms-for-astro/' },
   },
   customers: {
     tab: 'Customers',
@@ -89,30 +122,30 @@ export const SECTIONS = {
     tab: 'Setup',
     title: 'Connect your repo with one prompt',
     body: 'Paste our setup prompt into Claude Code, Codex or Cursor. It reads the content folders already in your repo and configures the editor for your team. Your files stay right where they are.',
-    secondary: { label: 'Compare with WordPress', href: '/compare/gitcms-vs-wordpress/' },
+    secondary: { label: 'Read the Astro guide', href: '/docs/getting-started/frameworks/astro/' },
     quote: testimonial('nicole'),
     quoteText: 'Installation was easy, and the visual editor makes managing Markdown content simple.',
   },
 } as const
 
 export const PRICING_COPY = {
-  title: ['Monthly plans,', 'starting at $15'],
-  body: 'Plans are billed per site. Pick Solo for one editor, or Team and Agency for unlimited editors. Reviewers and viewers cost $0, and there’s no AI fee since you use your own ChatGPT or Claude.',
+  title: [`$${team.monthlyPrice} for a team site`, `$${agency.monthlyPrice} for ${agency.includedSites} client sites`],
+  body: 'Both are billed monthly with unlimited editors, and Solo costs less if you’re running a site on your own. Reviewers and viewers are free on every plan.',
 } as const
 
-export const FAQ_TITLE = ['What developers', 'and agencies ask']
+export const FAQ_TITLE = ['What teams ask', 'before they start']
 export const FAQS_BEFORE = [
-  { question: 'Can I try it on my own site before paying?', answer: 'Yes. The $0 Preview plan lets you open your repo in GitCMS and click around the editor. It’s read-only, so saving and publishing need a paid plan.' },
-  { question: 'Do I need to move my content or set up a database?', answer: 'No. GitCMS reads the Markdown, MDX, JSON and YAML files already in your GitHub repo. Connect the repo, pick your content folders, and your existing pages show up.' },
-  { question: 'Why not just stick with Claude Code and GitHub?', answer: 'If you’re the only one updating the site and you’re happy working in your terminal, that might be all you need. GitCMS helps when a marketer or client needs to make edits too, or when you’d rather read an agent’s draft on the page than in a diff.' },
-  { question: 'Do my clients or marketing team need GitHub accounts?', answer: 'No. They sign in to GitCMS and see pages, drafts and a Publish button. Everything still saves to your GitHub repo, without them ever dealing with branches or commits.' },
-  { question: 'Can an AI agent publish changes without asking me?', answer: 'Only if you allow it. Turn on required review for a site, and every agent edit waits until you approve it. If review is off, an agent can only publish when your account has permission to publish, and GitCMS tells it to show you the change and ask first.' },
-  { question: 'Does it work with my framework and hosting setup?', answer: 'Yes, as long as your site builds from files in a GitHub repo. That includes Astro, Next.js, Nuxt, SvelteKit, Hugo and Eleventy, hosted on Vercel, Netlify, Cloudflare or your own server.' },
-  { question: 'Can I manage multiple client sites from one account?', answer: 'Yes. You can keep every client site in one workspace, each with its own content and review settings, and choose which sites each client or teammate can open.' },
-  { question: 'What happens to my site if I cancel?', answer: 'It keeps running as usual. All your content lives as plain files in your own GitHub repo, with the full history of every edit already saved there.' },
+  { question: 'We’re still on WordPress, Webflow or Framer. Will GitCMS move our site?', answer: 'No. You or your coding agent build the Astro site and bring the content over as files first. GitCMS comes in once your site is in a GitHub repo.' },
+  { question: 'Our site is already in Astro. Do we have to move the content?', answer: 'No. GitCMS reads the Markdown, MDX, JSON and YAML files already in your repo. Connect it, pick your content folders, and your pages show up.' },
+  { question: 'Can a client or marketer break the site?', answer: 'They can only edit text, images and fields, and the editor never touches your components or layout. If you want to check their work first, turn on review for that site.' },
+  { question: 'Do they need GitHub accounts?', answer: 'No. You send them an invite link and they sign in with Google. Everything they save goes to your GitHub repo.' },
+  { question: 'Can we keep every client site in one account?', answer: 'Yes. Each site has its own content and review settings, and you choose which sites each client can open.' },
+  { question: 'Can an AI agent publish without asking us?', answer: 'Not when review is turned on. Its drafts wait for your approval just like anyone else’s. With review off, an agent gets the same publish permissions as your account, though GitCMS tells it to show you the change and ask first.' },
+  { question: 'Can we try it before paying?', answer: 'Yes. Preview is $0 and opens your own repo in the editor. It’s read-only, so you’ll need a paid plan to save or publish.' },
+  { question: 'What happens if we cancel?', answer: 'Your site keeps running. All your content stays as files in your GitHub repo, along with the full edit history.' },
 ] as const
 
 export const CLOSING = {
-  title: ['Try GitCMS on', 'your own site'],
-  body: 'Drop in a public GitHub repo link to explore your pages in the editor. Preview is $0 and read-only.',
+  title: ['See your own site', 'in the editor'],
+  body: 'Paste a public GitHub repo link and your pages open in GitCMS. Preview is $0 and read-only.',
 } as const
