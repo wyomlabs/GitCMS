@@ -1,0 +1,33 @@
+---
+// Tabs for a hero that shows one product view at a time: `[data-hero-tabs]`
+// around `[role=tab]` buttons and their panels. Hidden panels aren't on
+// screen, so their demos don't play; a panel's demo restarts when it opens.
+---
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hero-tabs]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')]
+    const show = (tab: HTMLButtonElement) => {
+      root.dataset.color = tab.dataset.color
+      for (const other of tabs) {
+        const active = other === tab
+        other.setAttribute('aria-selected', String(active))
+        other.tabIndex = active ? 0 : -1
+        const panel = document.getElementById(other.getAttribute('aria-controls') ?? '')
+        if (!panel) continue
+        panel.hidden = !active
+        if (active) panel.querySelector('[data-seq]')?.dispatchEvent(new CustomEvent('seq:restart'))
+      }
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => show(tab))
+      tab.addEventListener('keydown', (event) => {
+        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+        const next = tabs[(index + step + tabs.length) % tabs.length]
+        if (!step || !next) return
+        event.preventDefault()
+        next.focus()
+        show(next)
+      })
+    })
+  }
+</script>

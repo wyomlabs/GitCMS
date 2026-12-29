@@ -1,0 +1,27 @@
+---
+// One folder in the drawer: a full-width color whose tab sticks up over the
+// section before it. The color darkens towards the bottom through the pixel dither.
+import type { LucideIcon } from 'lucide-react'
+import FolderTab from './FolderTab.astro'
+
+interface Props {
+  color: 'sky' | 'yellow' | 'lime' | 'pink' | 'purple' | 'base'
+  tab: string
+  icon: LucideIcon
+  /** How far along the page the tab sits, in % of the content column. */
+  tabAt: number
+  id?: string
+  class?: string
+}
+const { color, tab, icon: Icon, tabAt, id, class: className = '' } = Astro.props
+---
+<section id={id} class:list={['folder relative', `folder-${color}`]}>
+  <div class="pointer-events-none absolute inset-x-0 bottom-full mx-auto max-w-[1160px] px-5" aria-hidden="true">
+    <div class="folder-tab -mb-px w-fit" style={`--at:${tabAt}%`}><FolderTab><Icon className="size-4" strokeWidth={2.25} />{tab}</FolderTab></div>
+  </div>
+  <div class="folder-paper"></div>
+  <div class:list={['relative mx-auto max-w-[1160px] px-5 pb-28 pt-20 sm:pb-36 sm:pt-28', className]}><slot /></div>
+</section>
+<style>
+  @media (min-width: 768px) { .folder-tab { margin-left: var(--at); } }
+</style>

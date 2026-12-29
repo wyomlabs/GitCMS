@@ -1,0 +1,56 @@
+---
+// Preview-only: try heading fonts on the page. Sets `data-font` on `.folders`
+// and remembers the choice in this browser. The fonts on trial live here, so
+// they go when this does; `archivo` is version A's and stays in FoldersPage.
+const fonts = [
+  ['bricolage', 'Bricolage'],
+  ['instrument', 'Instrument'],
+  ['schibsted', 'Schibsted'],
+  ['funnel', 'Funnel'],
+  ['geist', 'Geist'],
+  ['serif', 'Source Serif'],
+  ['archivo-wide', 'Archivo normal'],
+  ['archivo', 'Archivo narrow'],
+] as const
+---
+<fieldset data-font-switch class="flex min-w-0 max-w-[calc(100vw-1rem)] gap-1 overflow-x-auto whitespace-nowrap rounded-full [scrollbar-width:none] bg-neutral-950 p-1 font-sans text-[13px] font-medium text-white shadow-xl">
+  <legend class="sr-only">Heading font</legend>
+  {fonts.map(([value, label], index) => <label class="relative shrink-0 cursor-pointer rounded-full px-3 py-1.5 has-checked:bg-white has-checked:text-neutral-950 has-focus-visible:outline-2 has-focus-visible:outline-white"><input type="radio" name="heading-font" value={value} checked={index === 0} autocomplete="off" class="sr-only" />{label}</label>)}
+</fieldset>
+<script is:inline>
+  {
+    const key = 'redesign-heading-font'
+    const page = document.querySelector('.folders')
+    const inputs = [...document.querySelectorAll('[data-font-switch] input')]
+    const saved = inputs.find((input) => input.value === localStorage.getItem(key))
+    if (saved) {
+      saved.checked = true
+      page.dataset.font = saved.value
+    }
+    // On a phone the row scrolls sideways: bring the chosen font into view.
+    const reveal = (input) => {
+      const row = input.closest('fieldset')
+      const label = input.parentElement
+      row.scrollLeft = label.offsetLeft - (row.clientWidth - label.offsetWidth) / 2
+    }
+    if (saved) reveal(saved)
+    for (const input of inputs) input.addEventListener('change', () => {
+      page.dataset.font = input.value
+      localStorage.setItem(key, input.value)
+      reveal(input)
+    })
+  }
+</script>
+<style is:global>
+  @font-face { font-family: 'Bricolage Grotesque'; font-weight: 400 700; font-display: swap; src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; font-display: swap; src: url('/fonts/instrument-sans-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 400 700; font-display: swap; src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Funnel Display'; font-weight: 400 700; font-display: swap; src: url('/fonts/funnel-display-latin.woff2') format('woff2'); }
+  .folders[data-font='bricolage'] { --display: 'Bricolage Grotesque', sans-serif; --display-weight: 600; --display-tracking: -0.03em; }
+  .folders[data-font='instrument'] { --display: 'Instrument Sans', sans-serif; --display-weight: 600; --display-tracking: -0.035em; }
+  .folders[data-font='schibsted'] { --display: 'Schibsted Grotesk', sans-serif; --display-weight: 600; --display-tracking: -0.035em; }
+  .folders[data-font='funnel'] { --display: 'Funnel Display', sans-serif; --display-weight: 600; --display-tracking: -0.025em; }
+  .folders[data-font='geist'] { --display: 'Geist', sans-serif; --display-weight: 600; --display-tracking: -0.045em; }
+  .folders[data-font='serif'] { --display: 'Source Serif 4', serif; --display-weight: 500; --display-tracking: -0.025em; }
+  .folders[data-font='archivo-wide'] { --display: 'Archivo', sans-serif; --display-weight: 600; --display-tracking: -0.03em; }
+</style>

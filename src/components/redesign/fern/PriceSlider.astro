@@ -1,0 +1,86 @@
+---
+// The bill for a number of sites, from the real plans (`pricing-plans.ts`). It
+// always shows the cheapest paid plan that fits who edits. Colors come from
+// the page: --price-bg, --price-ink, --bill-bg, --bill-ink, --bill-accent.
+import { ArrowRight, Check } from 'lucide-react'
+import { PLANS } from '@/lib/pricing-plans'
+import { loginUrl } from '@/lib/start-login'
+import { LATER_PRICES, launchPricingOpen } from '@/lib/launch-pricing'
+
+const MAX_SITES = 15
+const start = PLANS.find((plan) => plan.key === 'team')
+if (!start) throw new Error('The Team plan is required')
+---
+<div data-price data-plans={JSON.stringify(PLANS.filter((plan) => plan.monthlyPrice > 0))} class="price mx-auto grid max-w-[1000px] overflow-hidden md:grid-cols-[1.7fr_1fr]">
+  <div class="p-6 sm:p-8" style="background:var(--price-bg);color:var(--price-ink)">
+    <fieldset class="flex flex-wrap items-center justify-between gap-3">
+      <legend class="float-left text-[16px]">Who edits?</legend>
+      <div class="flex rounded-lg bg-black/10 p-1 text-[15px]">
+        {[['solo', 'Just me'], ['team', 'My team or clients']].map(([value, label]) => (
+          <label class="cursor-pointer rounded-md px-3 py-1.5 transition-colors has-checked:bg-white has-checked:text-neutral-900 has-focus-visible:outline-2"><input type="radio" name="who" value={value} checked={value === 'team'} class="sr-only" />{label}</label>
+        ))}
+      </div>
+    </fieldset>
+    <label class="mt-7 flex items-baseline justify-between text-[16px]" for="price-sites">Websites <output data-sites class="price-figure text-[28px] leading-none">1</output></label>
+    <input id="price-sites" type="range" min="1" max={MAX_SITES} value="1" class="mt-4 w-full" />
+    <div class="mt-1 flex justify-between text-[13px] opacity-70"><span>1</span><span>{MAX_SITES}</span></div>
+    <dl class="mt-5 divide-y divide-current/15 text-[16px]">
+      <div class="flex justify-between py-3"><dt data-line></dt><dd data-line-cost></dd></div>
+      <div class="flex justify-between py-3"><dt data-editors></dt><dd><Check className="size-5" /></dd></div>
+      <div class="flex justify-between py-3"><dt>Unlimited reviewers and viewers</dt><dd>$0</dd></div>
+      <div class="flex justify-between pt-3"><dt>AI, on the account you already have</dt><dd>$0</dd></div>
+    </dl>
+  </div>
+  <div class="flex flex-col p-6 sm:p-8" style="background:var(--bill-bg);color:var(--bill-ink)" aria-live="polite">
+    <p class="text-[16px]">Your bill on <span data-plan>{start.name}</span></p>
+    <p class="mt-2"><span data-total class="price-figure text-[60px] leading-none" style="color:var(--bill-accent)">${start.monthlyPrice}</span><span class="text-[18px]"> /month</span></p>
+    <ul class="mt-6 space-y-2.5 text-[15px]">{['Visual editor and media', 'Google and Bing search data', 'Reviews and scheduling'].map((item) => <li class="flex items-center gap-2.5"><span class="grid size-[18px] place-items-center rounded-full" style="background:var(--bill-accent);color:var(--bill-bg)"><Check className="size-3" strokeWidth={3} /></span>{item}</li>)}</ul>
+    <a href={loginUrl('/')} class="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl text-[16px] font-medium md:mt-auto" style="background:var(--bill-accent);color:#13211b">Open your site <ArrowRight className="size-4" /></a>
+    <p class="mt-3 text-center text-[14px] opacity-80">$0 to look around. Cancel anytime.</p>
+  </div>
+</div>
+<p class="mt-6 text-center text-[15px]">{launchPricingOpen && <>These are launch prices, and you keep yours while you stay subscribed. They’ll go to ${LATER_PRICES.solo}, ${LATER_PRICES.team} and ${LATER_PRICES.agency} later. </>}<a href="/pricing/" class="whitespace-nowrap font-medium underline underline-offset-4">Compare the plans</a></p>
+
+<script>
+  import { monthlyCost, type Plan } from '@/lib/pricing-plans'
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-price]')) {
+    const plans: ReadonlyArray<Plan> = JSON.parse(root.dataset.plans ?? '[]')
+    const range = root.querySelector<HTMLInputElement>('input[type=range]')
+    const set = (key: string, text: string) => {
+      const target = root.querySelector(`[data-${key}]`)
+      if (target) target.textContent = text
+    }
+    const update = () => {
+      if (!range) return
+      const sites = range.valueAsNumber
+      const solo = root.querySelector<HTMLInputElement>('input[name=who]:checked')?.value === 'solo'
+      const [plan] = plans.filter((candidate) => solo || candidate.key !== 'solo').sort((a, b) => monthlyCost(a, sites) - monthlyCost(b, sites))
+      if (!plan) return
+      const cost = `$${monthlyCost(plan, sites)}`
+      range.style.setProperty('--fill', `${((sites - 1) / (Number(range.max) - 1)) * 100}%`)
+      set('sites', String(sites))
+      set('plan', plan.name)
+      set('total', cost)
+      set('line', `${sites} ${sites === 1 ? 'website' : 'websites'}`)
+      set('line-cost', cost)
+      set('editors', plan.key === 'solo' ? 'One editor' : 'Unlimited editors')
+    }
+    root.addEventListener('input', update)
+    update()
+  }
+</script>
+
+<style>
+  .price { border-radius: 20px; box-shadow: 0 30px 50px -28px rgb(19 33 27 / 0.45); }
+  input[type='range'] {
+    appearance: none;
+    height: 8px;
+    border-radius: 99px;
+    cursor: pointer;
+    background: linear-gradient(var(--price-ink), var(--price-ink)) 0 / var(--fill, 0%) 100% no-repeat color-mix(in srgb, var(--price-ink) 25%, transparent);
+  }
+  input[type='range']::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border-radius: 50%; border: 9px solid #fff; background: var(--price-ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
+  input[type='range']::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; border: 9px solid #fff; background: var(--price-ink); box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); }
+  input[type='range']:focus-visible { outline: 2px solid var(--price-ink); outline-offset: 8px; }
+</style>

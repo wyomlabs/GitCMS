@@ -1,0 +1,90 @@
+---
+// Version C, "Words": today's design system untouched. Only the copy, the
+// order of the page and the section layout come from Ferndesk.
+import { ArrowRight } from 'lucide-react'
+import MarketingLayout from '@/layouts/MarketingLayout.astro'
+import Section from '@/components/site/Section.astro'
+import Backdrop from '@/components/site/Backdrop.astro'
+import CopyButton from '@/components/site/CopyButton.astro'
+import FaqList from '@/components/site/FaqList.astro'
+import RepoBox from '@/components/site/RepoBox.astro'
+import { card, h1, h2, primaryButton, sub } from '@/components/site/styles'
+import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
+import PricingTable from '@/components/sections/PricingTable.astro'
+import Testimonials from '@/components/sections/Testimonials.astro'
+import Demo from '@/components/redesign/fern/Demo.astro'
+import MiniVisual from '@/components/redesign/fern/MiniVisual.astro'
+import VariantSwitch from '@/components/redesign/fern/VariantSwitch.astro'
+import { CLOSING, FAQS_BEFORE, FAQ_TITLE, HERO_TABS, PRICING_COPY, SECTIONS } from '@/components/redesign/fern/copy'
+import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
+import { AGENTS, FRAMEWORKS } from '@/lib/site-content'
+
+const { search, agents, editor, integrations, customers, setup } = SECTIONS
+const [hero] = HERO_TABS
+const body = `${sub} !text-neutral-600`
+---
+<MarketingLayout title="C Words · GitCMS redesign" noIndex ogImage="/og.png">
+  <section class="px-3 pb-3 pt-2">
+    <div class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]">
+      <div class="px-6 pb-12 pt-14 text-center lg:px-16">
+        <h1 class:list={['mx-auto max-w-4xl', h1]}>{hero.title.join(' ')}</h1>
+        <p class:list={['mx-auto mt-5 max-w-[700px]', body]}>{hero.body}</p>
+        <RepoBox placement="hero" class="mt-8" />
+      </div>
+      <div class="relative isolate border-t border-neutral-200 px-4 pt-6 sm:px-10 sm:pt-10">
+        <Backdrop />
+        <div class="mx-auto aspect-[1024/500] max-w-[1100px] overflow-hidden rounded-t-xl"><Demo name={hero.demo} height={580} /></div>
+      </div>
+    </div>
+  </section>
+
+  {[search, agents, editor].map((item, index) => (
+    <Section first={index === 0}>
+      <div class="grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+        <h2 class:list={[h2, 'max-w-[600px]']}>{item.title}</h2>
+        <div><p class={body}>{item.body}</p><a href={item.cta.href} class:list={['mt-5', primaryButton]}>{item.cta.label} <ArrowRight className="size-4" /></a></div>
+      </div>
+      <div class="mt-12"><Demo name={item.demo} height={item.demo === 'search' ? 430 : 500} /></div>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {item.cards.map((feature) => <li class:list={['overflow-hidden', card]}><div class="relative isolate h-[190px] px-5"><Backdrop /><MiniVisual name={feature.visual} /></div><div class="border-t border-neutral-200 p-6"><h3 class="text-[18px] font-semibold tracking-tight">{feature.title}</h3><p class="mt-1.5 text-[16px] leading-relaxed text-neutral-600">{feature.body}</p></div></li>)}
+      </ul>
+    </Section>
+  ))}
+
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+      <div><h2 class={h2}>{integrations.title}</h2><p class:list={['mt-5', body]}>{integrations.body}</p><a href={integrations.cta.href} class:list={['mt-6', primaryButton]}>{integrations.cta.label} <ArrowRight className="size-4" /></a></div>
+      <ul class:list={['grid grid-cols-2 gap-px overflow-hidden !bg-neutral-200 sm:grid-cols-3', card]}>{[...FRAMEWORKS.slice(0, 7), ...AGENTS.slice(0, 5)].map((item) => <li class="flex items-center gap-3 bg-white px-5 py-5 text-[15px] font-medium"><img src={item.logo} alt="" loading="lazy" class="size-5 object-contain" />{item.name}</li>)}</ul>
+    </div>
+  </Section>
+
+  <Section class="!px-0">
+    <h2 class:list={[h2, 'max-w-[860px] px-6 lg:px-16']}>{customers.title}</h2>
+    <div class="mt-12"><Testimonials /></div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
+      <div>
+        <h2 class={h2}>{setup.title}</h2><p class:list={['mt-5', body]}>{setup.body}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><CopyButton tone="lime" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" /><a href={setup.secondary.href} class="text-[15px] font-medium underline underline-offset-4">{setup.secondary.label}</a></div>
+      </div>
+      <div class:list={['min-w-0 p-4 sm:p-6', card]}><AgentSetupMock /></div>
+    </div>
+  </Section>
+
+  <Section id="pricing">
+    <div class="text-center"><h2 class={h2}>{PRICING_COPY.title.join(' ')}</h2><p class:list={['mx-auto mt-5 max-w-2xl', body]}>{PRICING_COPY.body}</p></div>
+    <div class:list={['mt-12 p-5 sm:p-8', card]}><PricingTable /></div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-8 lg:grid-cols-[1fr_1.4fr]"><h2 class={h2}>{FAQ_TITLE[0]}<br />{FAQ_TITLE[1]}</h2><FaqList faqs={FAQS_BEFORE} /></div>
+  </Section>
+
+  <Section class="text-center">
+    <h2 class={h2}>{CLOSING.title.join(' ')}</h2><p class:list={['mx-auto mt-5 max-w-lg', body]}>{CLOSING.body}</p>
+    <RepoBox placement="closing" class="mt-8" />
+  </Section>
+</MarketingLayout>
+<VariantSwitch current="words" />

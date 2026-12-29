@@ -1,0 +1,16 @@
+---
+// Preview-only: jump between the landing page versions being compared. Knobs
+// for a single version go in the slot, above the versions.
+interface Props {
+  current: 'folders' | 'panels' | 'words' | 'folders-light'
+}
+const { current } = Astro.props
+const versions = [['folders', 'A', 'Folders'], ['panels', 'B', 'Panels'], ['words', 'C', 'Words'], ['folders-light', 'D', 'Light folders']] as const
+---
+<div class="fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center gap-2">
+<slot />
+<nav aria-label="Landing page versions" class="flex gap-1 whitespace-nowrap rounded-full bg-neutral-950 p-1 font-sans text-[13px] font-medium text-white shadow-xl">
+  {versions.map(([slug, letter, name]) => <a href={`/redesign/${slug}/`} aria-current={slug === current ? 'page' : undefined} class="rounded-full px-3 py-1.5 aria-[current=page]:bg-white aria-[current=page]:text-neutral-950">{letter}<span class="max-sm:hidden"> {name}</span></a>)}
+  <a href="/" class="rounded-full px-3 py-1.5">Current</a>
+</nav>
+</div>
