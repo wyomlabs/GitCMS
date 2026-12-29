@@ -43,7 +43,7 @@ const structuredData = {
     <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
       {prompt.data.agents.map((agent) => <span class="rounded-full bg-white px-2.5 py-0.5 text-[12px] font-medium text-neutral-600 ring-1 ring-neutral-200">{agent}</span>)}
     </div>
-    {text && <div class="mt-8 flex justify-center"><CopyButton tone="lime" text={text} label="Copy prompt" copiedLabel="Copied. Paste it into your agent" /></div>}
+    {text && <div class="mt-8 flex justify-center"><CopyButton tone="dark" text={text} label="Copy prompt" copiedLabel="Copied. Paste it into your agent" /></div>}
   </ArticleHeader>
   <Section class="!pt-4 sm:!pt-4">
     <article class:list={['mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-14', card]}>

@@ -180,7 +180,7 @@ const structuredData = {
       <h2 class={h2}>{setup.title}</h2>
       <p class="text-[var(--soft)] mx-auto mt-5 max-w-[620px] text-pretty text-[18px] leading-[1.5]">{setup.body}</p>
       <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <CopyButton tone="dark" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" class="!h-12 !border-0 !bg-neutral-900 !px-5 !text-[16px]" />
+        <CopyButton tone="dark" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" class="!h-12 !px-5 !text-[16px]" />
         <a href={setup.secondary.href} class="inline-flex h-12 items-center rounded-xl bg-black/[0.07] px-5 text-[16px] font-medium">{setup.secondary.label}</a>
       </div>
     </div>
