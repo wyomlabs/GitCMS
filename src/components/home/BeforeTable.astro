@@ -1,6 +1,7 @@
 ---
 // The same job in the old CMS, in Astro with only GitHub, and in GitCMS. On a
-// phone each job is a card with the three answers under each other.
+// phone each job is a card with the three answers under each other; the roles
+// keep it a table for screen readers once its cells are blocks.
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import { BEFORE } from './copy'
 
@@ -12,12 +13,12 @@ const [old, repo, gitcms] = BEFORE.columns
 const logos = [['wordpress', 'webflow', 'framer'].map((name) => `/logos/${name}.svg`), ['/ssg-logos/astro.svg', '/brand-logos/github.svg']]
 const labels = [old, repo, gitcms]
 ---
-<table class:list={['before block w-full text-left text-[16px] leading-snug md:table md:table-fixed md:overflow-hidden md:rounded-3xl md:bg-white md:shadow-[0_30px_50px_-28px_rgb(31_33_60/0.32)]', className]}>
-  <thead class="max-md:sr-only">
-    <tr>
-      <th scope="col" class="w-[19%] p-6"><span class="sr-only">The job</span></th>
+<table role="table" class:list={['before block w-full text-left text-[16px] leading-snug md:table md:table-fixed md:overflow-hidden md:rounded-3xl md:bg-white md:shadow-[0_30px_50px_-28px_rgb(31_33_60/0.32)]', className]}>
+  <thead role="rowgroup" class="max-md:sr-only">
+    <tr role="row">
+      <th scope="col" role="columnheader" class="w-[19%] p-6"><span class="sr-only">The job</span></th>
       {labels.map((label, index) => (
-        <th scope="col" class:list={['p-6 align-bottom text-[17px] font-semibold tracking-[-0.018em]', index === 2 && 'folder-sky bg-[var(--tint)]']}>
+        <th scope="col" role="columnheader" class:list={['p-6 align-bottom text-[17px] font-semibold tracking-[-0.018em]', index === 2 && 'folder-sky bg-[var(--tint)]']}>
           <span class="mb-3 flex gap-1.5" aria-hidden="true">
             {index === 2 ? <GitCMSLogo className="size-7" /> : logos[index]?.map((src) => <img src={src} alt="" class="size-7 rounded-md object-contain" />)}
           </span>
@@ -26,13 +27,13 @@ const labels = [old, repo, gitcms]
       ))}
     </tr>
   </thead>
-  <tbody class="max-md:grid max-md:gap-4">
+  <tbody role="rowgroup" class="max-md:grid max-md:gap-4">
     {BEFORE.rows.map((row) => (
-      <tr class="max-md:block max-md:overflow-hidden max-md:rounded-2xl max-md:border max-md:border-neutral-900/10 max-md:bg-white">
-        <th scope="row" class="font-semibold tracking-[-0.018em] max-md:block max-md:p-4 max-md:pb-2 max-md:text-[19px] md:border-t md:border-neutral-900/10 md:px-6 md:py-5">{row.job}</th>
+      <tr role="row" class="max-md:block max-md:overflow-hidden max-md:rounded-2xl max-md:border max-md:border-neutral-900/10 max-md:bg-white">
+        <th scope="row" role="rowheader" class="font-semibold tracking-[-0.018em] max-md:block max-md:p-4 max-md:pb-2 max-md:text-[19px] md:border-t md:border-neutral-900/10 md:px-6 md:py-5">{row.job}</th>
         {row.cells.map((cell, index) => (
-          <td class:list={['max-md:block max-md:px-4 max-md:py-3 md:border-t md:border-neutral-900/10 md:px-6 md:py-5', index === 2 ? 'folder-sky bg-[var(--tint)] font-medium' : 'text-neutral-600']}>
-            <span class="mb-0.5 block text-[13px] font-normal opacity-70 md:hidden">{labels[index]}</span>{cell}
+          <td role="cell" class:list={['max-md:block max-md:px-4 max-md:py-3 md:border-t md:border-neutral-900/10 md:px-6 md:py-5', index === 2 ? 'folder-sky bg-[var(--tint)] font-medium' : 'text-neutral-600']}>
+            <span aria-hidden="true" class="mb-0.5 block text-[13px] font-normal md:hidden">{labels[index]}</span>{cell}
           </td>
         ))}
       </tr>

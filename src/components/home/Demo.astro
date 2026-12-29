@@ -1,10 +1,8 @@
 ---
 // One of the product demos in its app window, by name, with the address it shows.
 import AppWindow from '@/components/mock/AppWindow.astro'
-import AgentChatMock from '@/components/mock/AgentChatMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
-import GrowthMock from '@/components/mock/GrowthMock.astro'
 import ReviewMock from '@/components/mock/ReviewMock.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
 import type { DemoName } from './copy'
@@ -19,8 +17,6 @@ const urls: Record<DemoName, string> = {
   editor: `${site}/services/emergency-roof-repair`,
   'site-data': `${site}/services/emergency-roof-repair`,
   search: `${site}/search`,
-  growth: `${site}/search`,
-  agent: 'claude.ai/new',
   review: `${site}/reviews/57`,
   calendar: `${site}/tasks?view=calendar`,
 }
@@ -29,8 +25,6 @@ const urls: Record<DemoName, string> = {
   {name === 'editor' && <EditorMock />}
   {name === 'site-data' && <EditorMock siteData />}
   {name === 'search' && <SearchMock />}
-  {name === 'growth' && <GrowthMock />}
-  {name === 'agent' && <AgentChatMock />}
   {name === 'review' && <ReviewMock by="client" />}
   {name === 'calendar' && <CalendarMock />}
 </AppWindow>

@@ -23,7 +23,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The site's light blue, on its own or printed with dots (`Backdrop.astro`). */
+/* The site's light blue, on its own or printed with dots. */
 @theme {
   --color-wash: #d8e6fc;
   --color-wash-dot: rgb(43 98 196);

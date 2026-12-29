@@ -240,7 +240,7 @@ const structuredData = {
   .home .hero-tab:hover { transform: translateY(3px); }
   .home .hero-tab[aria-selected='true'] { position: relative; z-index: 1; transform: translateY(1px); }
   .home .hero-tab:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 12px; }
-  @media (max-width: 1023px) { .home .hero-tab:not([aria-selected='true']) .hero-tab-label { display: none; } }
+  @media (max-width: 1023px) { .home .hero-tab:not([aria-selected='true']) .hero-tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   @media (max-width: 480px) { .home .hero-tab { margin-right: -18px; } .home .hero-tab[aria-selected='true'] { flex-shrink: 0; } .home .hero-tab > span > span { padding-inline: 0; font-size: 15px; } }
   .home .hero-panel:not([hidden]) { animation: folder-open 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes folder-open { from { transform: translateY(14px); } }

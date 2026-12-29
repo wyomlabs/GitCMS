@@ -1,7 +1,7 @@
 ---
 // The small product picture on top of a feature card. Same roofing site and
 // figures as the full demos, so a card never contradicts the one above it.
-import { ArrowDown, CalendarDays, Check, Clock, FileText, Search } from 'lucide-react'
+import { CalendarDays, Check, Clock, Search } from 'lucide-react'
 import type { VisualName } from '@/components/home/copy'
 
 interface Props {
@@ -16,11 +16,6 @@ const dark = 'rounded-lg bg-[#13211b] text-white shadow-[0_6px_16px_-6px_rgb(0_0
     <div class:list={[chip, 'flex items-center gap-2 px-3 py-2.5']}><Search className="size-3.5 text-neutral-400" />metal roof cost texas<span class="ml-auto rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-700">Near page one</span></div>
     <div class="grid grid-cols-3 gap-2">{[['Position', '11.4'], ['Shown', '5,900'], ['Clicks', '21']].map(([label, value]) => <div class:list={[chip, 'px-3 py-2']}><div class="text-[11px] text-neutral-500">{label}</div><div class="text-[16px] font-semibold tabular-nums">{value}</div></div>)}</div>
   </>}
-  {name === 'no-page' && <>
-    <div class:list={[dark, 'flex w-[88%] items-center gap-2 px-3 py-2.5']}><Search className="size-3.5 opacity-60" />roof insurance claim texas<span class="ml-auto text-[11px] opacity-60">No page</span></div>
-    <ArrowDown className="mx-auto size-3.5 opacity-40" />
-    <div class:list={[chip, 'ml-auto flex w-[88%] items-center gap-2 px-3 py-2.5']}><FileText className="size-3.5 text-neutral-400" />Roof insurance claims<span class="ml-auto rounded bg-sky-50 px-1.5 py-0.5 text-[11px] font-medium text-sky-800">Draft</span></div>
-  </>}
   {name === 'publish-chart' && <div class:list={[chip, 'px-3 pb-3 pt-2.5']}>
     <div class="flex items-baseline justify-between"><span class="font-medium">Clicks</span><span class="text-[11px] text-neutral-500">Last 3 months</span></div>
     <svg viewBox="0 0 240 70" class="mt-1 w-full"><path d="M126 8V64" stroke="#13211b" stroke-dasharray="3 3" stroke-opacity=".35" /><polyline points="4,50 24,46 44,51 64,44 84,48 104,49 126,42 146,27 166,28 186,20 206,14 234,8" fill="none" stroke="#4285f4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><circle cx="126" cy="42" r="4.5" fill="#fff" stroke="#13211b" stroke-width="2" /></svg>
@@ -29,7 +24,6 @@ const dark = 'rounded-lg bg-[#13211b] text-white shadow-[0_6px_16px_-6px_rgb(0_0
   {name === 'fields' && <div class:list={[chip, 'divide-y divide-neutral-100 px-3']}>
     {[['Title', 'Emergency roof repair'], ['Price from', '$249'], ['Hours', 'Open 24/7']].map(([label, value], index) => <div class="flex items-center py-2"><span class="w-[84px] text-neutral-500">{label}</span><span class:list={[index === 1 && 'rounded bg-emerald-50 px-1.5 font-medium text-emerald-800']}>{value}</span>{index === 1 && <img src="/ai-logos/claude-orange.svg" alt="" class="ml-auto size-4" />}</div>)}
   </div>}
-  {name === 'rules' && ['Say “roof”, never “roofing solution”.', 'Give the price in the first paragraph.', 'Don’t promise same-day repairs.'].map((rule, index) => <div class:list={[chip, 'flex gap-2.5 px-3 py-2']}><span class="text-neutral-400">{index + 1}</span>{rule}</div>)}
   {name === 'draft' && <>
     <div class="w-fit rounded-md bg-rose-50 px-2 py-1 text-rose-800 line-through">Repairs from $219</div>
     <div class="w-fit rounded-md bg-emerald-50 px-2 py-1 text-emerald-900">Repairs from $249, day or night</div>

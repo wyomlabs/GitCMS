@@ -8,8 +8,8 @@ import { CalendarDays, Check, PenLine } from 'lucide-react'
 import { PLANS } from '@/lib/pricing-plans'
 import { publishedTestimonials } from '@/lib/testimonials'
 
-export type DemoName = 'editor' | 'site-data' | 'search' | 'growth' | 'agent' | 'review' | 'calendar'
-export type VisualName = 'near-page-one' | 'no-page' | 'publish-chart' | 'fields' | 'rules' | 'draft' | 'price' | 'comment' | 'schedule'
+export type DemoName = 'editor' | 'site-data' | 'search' | 'review' | 'calendar'
+export type VisualName = 'near-page-one' | 'publish-chart' | 'fields' | 'draft' | 'price' | 'comment' | 'schedule'
 
 const testimonial = (id: string) => {
   const found = publishedTestimonials.find((item) => item.id === id)
@@ -30,8 +30,8 @@ const agency = price('agency')
 /** The hero's three views of the product. The first is the page's own headline. */
 export const HERO_TABS = [
   { key: 'edit', label: 'Edit', icon: PenLine, color: 'sky', demo: 'editor', title: ['You moved to Astro.', 'Your team needs an editor'], body: 'GitCMS is a visual CMS for sites in GitHub. Marketers and clients update pages without pinging a developer, and your content stays in your repo.' },
-  { key: 'review', label: 'Review', icon: Check, color: 'pink', demo: 'review', title: ['Let them edit, and keep', 'the final publish button'], body: 'Turn on review for a site and nothing goes live until you approve it. You read the edit right on the page, with their comments beside it.' },
-  { key: 'schedule', label: 'Schedule', icon: CalendarDays, color: 'purple', demo: 'calendar', title: ['Pick a time and it', 'publishes itself'], body: 'WordPress and Webflow had a publish date, and Astro doesn’t. Drop a finished draft on the calendar and GitCMS takes it live for you.' },
+  { key: 'review', label: 'Review', icon: Check, color: 'pink', demo: 'review', title: ['Let them edit, and keep', 'the final publish button'], body: 'Turn on review for a site and edits wait until someone you trust to publish sends them live. You read each one right on the page, with comments beside it.' },
+  { key: 'schedule', label: 'Schedule', icon: CalendarDays, color: 'purple', demo: 'calendar', title: ['Pick a time and it', 'publishes itself'], body: 'WordPress and Webflow had a publish date, and Astro doesn’t. Schedule a finished draft in GitCMS and it goes live at the time you picked.' },
 ] as const
 
 /** What each customer did, taken from their approved quote. */
@@ -140,7 +140,7 @@ export const FAQS_BEFORE = [
   { question: 'Can a client or marketer break the site?', answer: 'They can only edit text, images and fields, and the editor never touches your components or layout. If you want to check their work first, turn on review for that site.' },
   { question: 'Do they need GitHub accounts?', answer: 'No. You send them an invite link and they sign in with Google. Everything they save goes to your GitHub repo.' },
   { question: 'Can we keep every client site in one account?', answer: 'Yes. Each site has its own content and review settings, and you choose which sites each client can open.' },
-  { question: 'Can an AI agent publish without asking us?', answer: 'Not when review is turned on. Its drafts wait for your approval just like anyone else’s. With review off, an agent gets the same publish permissions as your account, though GitCMS tells it to show you the change and ask first.' },
+  { question: 'Can an AI agent publish without asking us?', answer: 'That’s up to you, site by site. Require approval, and nothing an agent writes goes live until someone approves it. With review on but approval optional, an agent can publish only if your account can, and GitCMS tells it to ask you first. If a site publishes directly, an agent’s edits can go live as soon as they’re saved.' },
   { question: 'Can we try it before paying?', answer: 'Yes. Preview is $0 and opens your own repo in the editor. It’s read-only, so you’ll need a paid plan to save or publish.' },
   { question: 'What happens if we cancel?', answer: 'Your site keeps running. All your content stays as files in your GitHub repo, along with the full edit history.' },
 ] as const

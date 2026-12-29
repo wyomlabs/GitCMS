@@ -9,19 +9,11 @@ import { PLANS } from '@/lib/pricing-plans'
 
 export const CATEGORY = EYEBROW_CATEGORY
 
-export const HERO_COPY = homepageData.hero
 export const SUBHEAD: string = homepageData.hero.subhead
 
 export const PROOF_POINTS: ReadonlyArray<string> = homepageData.proofPoints.map(
   (item) => item.label,
 )
-
-export const DAY_TWO_REQUESTS = [
-  { who: 'Marketing', avatar: 'M', tone: 'amber', ask: 'Update pricing for Q4' },
-  { who: 'Client', avatar: 'C', tone: 'sky', ask: 'Swap the hero photo' },
-  { who: 'Founder', avatar: 'F', tone: 'emerald', ask: 'Publish the case study' },
-  { who: 'Claude', avatar: 'agent', tone: 'orange', ask: 'Refresh 20 location pages' },
-] as const
 
 export const PILLARS: ReadonlyArray<{ title: string; body: string }> = homepageData.pillars
 
