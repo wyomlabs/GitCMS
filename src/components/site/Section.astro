@@ -1,15 +1,51 @@
 ---
-// One page section inside the framed column. `first` drops the top hairline
-// for the section directly under the header.
-import { section } from './styles'
+// One page section. With a `color` it's a folder: a full-width band whose tab
+// sticks up over the section before it, or, when it's the page's `first`, a
+// rounded folder under the header. Without one it's plain paper. The `tab`
+// slot is for a tab with a logo or a link in it.
+import type { ComponentType } from 'react'
+import FolderTab from './FolderTab.astro'
+import { column, type FolderColor } from './styles'
 
 interface Props {
   id?: string
   first?: boolean
+  color?: FolderColor
+  /** The folder's tab. It replaces the heading's eyebrow. */
+  tab?: string
+  icon?: ComponentType<{ className?: string; strokeWidth?: number }>
+  /** How far along the column the tab sits, in %. */
+  tabAt?: number
+  /** Added to the content column. */
   class?: string
 }
-const { id, first = false, class: className = '' } = Astro.props
+const { id, first = false, color, tab, icon: Icon, tabAt = 0, class: className = '' } = Astro.props
+const open = Boolean(color) && first
+const hasTab = Boolean(tab) || Astro.slots.has('tab')
 ---
-<section id={id} class:list={[section, first && 'border-t-0 pt-12 sm:pt-16', className]}>
-  <slot />
-</section>
+{open && (
+  <section id={id} class:list={['px-3 pb-16 sm:px-8 sm:pb-20', `folder-${color}`]}>
+    <div class="mx-auto max-w-[1256px]">
+      {hasTab && <div class="-mb-px ml-4 w-fit sm:ml-9"><FolderTab><slot name="tab">{Icon && <Icon className="size-4" strokeWidth={2.25} />}{tab}</slot></FolderTab></div>}
+      <div class="relative overflow-hidden rounded-[28px] sm:rounded-[36px]">
+        <div class="folder-fill"></div>
+        <div class:list={['relative px-4 py-12 sm:px-12 sm:py-20', className]}><slot /></div>
+      </div>
+    </div>
+  </section>
+)}
+{!open && (
+  <section id={id} class:list={[color ? `relative folder-${color}` : 'plain-section px-5']}>
+    {tab && (
+      <div class="pointer-events-none absolute inset-x-0 bottom-full mx-auto max-w-[1200px] px-5" aria-hidden="true">
+        <div class="tab -mb-px w-fit" style={`--at:${tabAt}%`}><FolderTab>{Icon && <Icon className="size-4" strokeWidth={2.25} />}{tab}</FolderTab></div>
+      </div>
+    )}
+    {color && <div class="folder-fill"></div>}
+    <div class:list={[column, !color && '!px-0', first && '!pt-12 sm:!pt-16', className]}><slot /></div>
+  </section>
+)}
+
+<style>
+  @media (min-width: 768px) { .tab { margin-left: var(--at); } }
+</style>

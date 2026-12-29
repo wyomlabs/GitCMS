@@ -25,7 +25,7 @@ const menus: ReadonlyArray<Menu> = [
 const link = 'transition-colors hover:text-neutral-950'
 const columnTitle = 'px-3 text-[13px] text-neutral-500'
 ---
-<!-- Inset 4px inside the homepage hero card on each side: the page column (`frame`), minus its 1px border, the hero's 12px gutter and a 4px margin. -->
+<!-- A little wider than the folder under it on each side. -->
 <header class:list={[frame, 'pointer-events-none fixed inset-x-0 top-2 z-40 px-[17px]']}>
   <div data-nav class="pointer-events-auto relative flex h-[57px] items-center gap-8 rounded-xl border border-transparent px-5 transition-[background-color,border-color] duration-200 data-[scrolled=true]:border-neutral-200 data-[scrolled=true]:bg-white sm:px-7">
     <a href="/" class="flex items-center gap-2">
@@ -48,7 +48,7 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
                         <span class="grid size-10 shrink-0 place-items-center rounded-lg border border-neutral-200/80 bg-neutral-100 text-neutral-700 transition-colors group-hover/item:bg-white group-hover/item:text-neutral-950"><Icon className="size-[18px]" strokeWidth={1.75} /></span>
                         <span class="min-w-0">
                           <span class="flex items-center gap-1.5 font-medium text-neutral-900">{item.label} {item.badge && <span class={badge}>{item.badge}</span>}</span>
-                          <span class="block text-[13px] leading-snug text-[#898989]">{item.blurb}</span>
+                          <span class="block text-[13px] leading-snug text-neutral-500">{item.blurb}</span>
                         </span>
                       </a>
                     ))}
@@ -80,21 +80,21 @@ const columnTitle = 'px-3 text-[13px] text-neutral-500'
                 </a>
               )}
               {menu.highlight === 'founder' && (
-                <a href="/#founder-story" class="group/card flex flex-col justify-between rounded-xl border border-neutral-200 bg-[#f4f4f4] p-6">
+                <a href="/#founder-story" class="group/card flex flex-col justify-between rounded-xl border border-neutral-200 bg-background p-6">
                   <img src="/images/founder-waishnav-192.webp" alt="" class="size-12 rounded-full border border-neutral-200" loading="lazy" />
                   <div>
                     <div class="font-logo text-[20px] font-medium tracking-tight text-neutral-900">heyo! it’s <span class="text-[#7c3aed]">waishnav</span></div>
-                    <p class="mt-2 text-[13px] leading-relaxed text-[#898989]">Why WordPress is turning into legacy tech, and what replaces the admin it gave your clients.</p>
+                    <p class="mt-2 text-[13px] leading-relaxed text-neutral-500">Why WordPress is turning into legacy tech, and what replaces the admin it gave your clients.</p>
                     <span class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900">Read the founder’s note <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>
                   </div>
                 </a>
               )}
               {menu.highlight === 'latest-post' && latestPost && (
-                <a href={`/blog/${latestPost.id.replace(/\.mdx?$/, '')}/`} class="group/card flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-[#f4f4f4]">
+                <a href={`/blog/${latestPost.id.replace(/\.mdx?$/, '')}/`} class="group/card flex flex-col justify-between overflow-hidden rounded-xl border border-neutral-200 bg-background">
                   <img src={coverArtPath(latestPost.id.replace(/\.mdx?$/, ''))} alt="" width="600" height="280" loading="lazy" class="aspect-[600/280] w-full border-b border-neutral-200 object-cover" />
                   <!-- Art cropped and text kept to two lines so the card is no taller than the link columns (the menu matches Use cases' height). -->
                   <div class="px-5 py-4">
-                    <div class="text-[12px] text-[#898989]">Latest post · <time datetime={latestPost.data.date}>{formatDate(latestPost.data.date)}</time></div>
+                    <div class="text-[12px] text-neutral-500">Latest post · <time datetime={latestPost.data.date}>{formatDate(latestPost.data.date)}</time></div>
                     <div class="mt-1 line-clamp-2 text-[17px] font-semibold leading-snug tracking-tight text-neutral-900">{latestPost.data.title}</div>
                     <span class="mt-3 inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900">Read the post <ArrowRight className="size-3.5 transition-transform group-hover/card:translate-x-0.5" /></span>
                   </div>

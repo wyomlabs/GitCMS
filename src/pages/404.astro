@@ -4,7 +4,7 @@
 import { ArrowRight, Compass } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
-import { card, eyebrow, h1, primaryButton, secondaryButton, sub } from '@/components/site/styles'
+import { card, h1, primaryButton, secondaryButton, sub } from '@/components/site/styles'
 
 const links = [
   { label: 'Documentation', href: '/docs/', body: 'Set up a site, invite editors and connect agents.' },
@@ -14,10 +14,9 @@ const links = [
 ]
 ---
 <MarketingLayout title="Page not found — GitCMS" description="This page doesn’t exist. Find what you were looking for in the GitCMS docs, blog or changelog." noIndex>
-  <Section first>
+  <Section first color="pink" tab="404" icon={Compass}>
     <div class="text-center">
-      <span class={eyebrow}><Compass className="size-3.5" /> 404 · Page not found</span>
-      <h1 class:list={['mx-auto mt-5 max-w-2xl', h1]}>This page doesn’t exist</h1>
+      <h1 class:list={['mx-auto max-w-2xl', h1]}>This page doesn’t exist</h1>
       <p class:list={['mx-auto mt-5 max-w-xl', sub]}>It may have moved, or the link has a typo. One of these should get you back on track.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="/" class={primaryButton}>Go to the homepage <ArrowRight className="size-4" /></a>
@@ -28,7 +27,7 @@ const links = [
       {links.map((link) => (
         <a href={link.href} class:list={['group p-6 transition-colors hover:border-neutral-300', card]}>
           <span class="flex items-center gap-1.5 text-[17px] font-semibold tracking-tight text-neutral-900">{link.label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
-          <span class="mt-2 block text-[15px] leading-relaxed text-[#898989]">{link.body}</span>
+          <span class="mt-2 block text-[15px] leading-relaxed text-neutral-500">{link.body}</span>
         </a>
       ))}
     </div>

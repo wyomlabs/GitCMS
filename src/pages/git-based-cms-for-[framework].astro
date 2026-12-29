@@ -1,14 +1,13 @@
 ---
-import { ArrowRight, Quote } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
-import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import FaqList from '@/components/site/FaqList.astro'
+import FaqSection from '@/components/site/FaqSection.astro'
 import LinkGrid from '@/components/sections/LinkGrid.astro'
-import { bareCode, card, eyebrow, h1, primaryButton, sub } from '@/components/site/styles'
+import { bareCode, h1, primaryButton, sub } from '@/components/site/styles'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
 import FrameworkShowcase from '@/components/framework/FrameworkShowcase.astro'
 import InlineCode from '@/components/feature/InlineCode.astro'
@@ -33,25 +32,22 @@ const others = frameworkList
   description={showcase.seoDescription}
   structuredData={faqStructuredData(showcase.faqs)}
 >
-  <Section first>
+  <Section first color="sky">
+    <span slot="tab" class="flex items-center gap-2"><img src={framework.logo} alt="" class="size-4" /> GitCMS for {framework.name}</span>
     <div class="text-center">
-      <span class={eyebrow}><img src={framework.logo} alt="" class="size-3.5" /> GitCMS for {framework.name}</span>
-      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>{pageTitle}</h1>
+      <h1 class:list={['mx-auto max-w-3xl', h1]}>{pageTitle}</h1>
       <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={`${showcase.lead} Google and Bing data shows which page to work on next.`} /></p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href={loginUrl('/')} class={primaryButton}>Connect your {framework.name} site <ArrowRight className="size-4" /></a>
         <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
       </div>
     </div>
-    <Stage class="mt-16"><DemoWindow demo="editor" dataFile={showcase.footerFile} /></Stage>
+    <div class="mt-12 text-left sm:mt-14"><DemoWindow demo="editor" dataFile={showcase.footerFile} /></div>
   </Section>
 
   <FrameworkShowcase framework={framework} />
 
-  <Section>
-    <SectionHeading eyebrow="FAQ" icon={Quote} title={`${framework.name} and GitCMS, answered`} />
-    <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={showcase.faqs} /></div>
-  </Section>
+  <FaqSection title={`${framework.name} and GitCMS, answered`} faqs={showcase.faqs} />
 
   <Section>
     <SectionHeading title="Works with the framework you already use" description="GitCMS reads Markdown and MDX, so it fits most custom-coded stacks." />

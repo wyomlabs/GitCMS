@@ -67,7 +67,7 @@ const related = await relatedComparisonLinks({ slugs: [slug], category: comparis
   description={comparison.data.description}
   structuredData={structuredData}
 >
-  <Section first>
+  <Section first color="yellow" tab="Compare">
     <ComparisonHero breadcrumbs={[{ label: 'Compare', href: '/compare/' }, { label: `vs ${comparison.data.competitor}` }]} title={comparison.data.title} description={comparison.data.description}>
       <VersusCard
         slot="aside"

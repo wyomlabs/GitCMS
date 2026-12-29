@@ -18,9 +18,9 @@ const { breadcrumbs, title, description } = Astro.props
 <header class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
   <div>
     <Breadcrumbs items={breadcrumbs} />
-    <h1 class:list={['mt-6 text-balance text-[38px] leading-[1.08] text-[#242424] sm:text-[52px]', heading]}>{title}</h1>
+    <h1 class:list={['mt-6 text-balance text-[38px] leading-[1.08] sm:text-[52px]', heading]}>{title}</h1>
     <p class:list={['mt-5 max-w-2xl', sub]}>{description}</p>
-    <RepoBox placement="comparison" align="left" class="mt-8" />
+    <RepoBox placement="comparison" align="left" class="mt-8 [&_#repo-note]:text-[var(--soft)]" />
     <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Or set up with your agent" copiedLabel="Copied. Paste it into your agent" class="mt-4" />
   </div>
   <div class="min-w-0"><slot name="aside" /></div>

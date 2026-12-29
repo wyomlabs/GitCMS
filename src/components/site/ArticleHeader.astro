@@ -1,19 +1,25 @@
 ---
-// Centered header for detail pages: breadcrumbs, heading, description, then
-// any meta (dates, badges, actions) passed as children.
+// The folder at the top of a detail page: breadcrumbs, heading, description,
+// then any meta (dates, badges, actions) passed as children. The article goes
+// in its own Section after it.
 import Breadcrumbs from './Breadcrumbs.astro'
-import { h1, sub } from './styles'
+import Section from './Section.astro'
+import { h1, sub, type FolderColor } from './styles'
 
 interface Props {
   breadcrumbs: ReadonlyArray<{ label: string; href?: string }>
+  /** The color of the part of the site the page belongs to. */
+  color: FolderColor
   title: string
   description?: string
 }
-const { breadcrumbs, title, description } = Astro.props
+const { breadcrumbs, color, title, description } = Astro.props
 ---
+<Section first color={color} tab={breadcrumbs[0]?.label}>
 <header class="mx-auto max-w-4xl text-center">
   <div class="flex justify-center"><Breadcrumbs items={breadcrumbs} /></div>
   <h1 class:list={['mt-6', h1]}>{title}</h1>
   {description && <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>{description}</p>}
   <slot />
 </header>
+</Section>

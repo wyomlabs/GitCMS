@@ -41,7 +41,6 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-logo: var(--font-logo);
-  --font-heading: var(--font-logo);
   --color-brand: var(--brand);
   --color-highlight: var(--highlight);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -89,8 +88,10 @@
   --font-geist-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: 'Geist Mono', ui-monospace, monospace;
   --font-logo: 'Source Serif 4', serif;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #fcfbf7;
+  --foreground: #1f211d;
+  /* Text that supports a heading. Folders below retint it to their own ink. */
+  --soft: #5f615b;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -338,6 +339,34 @@
   }
 }
 
+/* Folders: the site's colored sections (`Section` with a `color`). --folder is
+   the paper, --shade the pixel dither it darkens to towards the bottom, --ink
+   the text, --tint a pale version for pictures on white cards. `paper` is the
+   page's own background, for a section that has a tab but no color. */
+.folder-sky { --folder: #d8e6fc; --shade: #bdd4f8; --ink: #14263f; --tint: #eef4fe; }
+.folder-yellow { --folder: #fbe7ad; --shade: #f9db8c; --ink: #35250a; --tint: #fdf5dc; }
+.folder-lime { --folder: #e2f7a0; --shade: #cdea76; --ink: #222c08; --tint: #f4fcd9; }
+.folder-pink { --folder: #fbdde2; --shade: #f5c3cc; --ink: #43121f; --tint: #fdf0f2; }
+.folder-purple { --folder: #e6e0fb; --shade: #d2c7f6; --ink: #251a4d; --tint: #f4f1fe; }
+.folder-paper { --folder: var(--background); --shade: var(--background); --ink: var(--foreground); --tint: #fff; }
+.folder-sky, .folder-yellow, .folder-lime, .folder-pink, .folder-purple, .folder-paper {
+  --soft: color-mix(in srgb, var(--ink) 80%, var(--folder));
+  /* Greys printed straight on the color take its ink, or they'd be too faint. */
+  --color-neutral-400: var(--soft);
+  --color-neutral-500: var(--soft);
+  color: var(--ink);
+}
+/* White cards and the product demos inside a folder keep their own greys. */
+:is(.folder-sky, .folder-yellow, .folder-lime, .folder-pink, .folder-purple, .folder-paper) :is(.bg-white, [data-app-window]) {
+  --color-neutral-400: oklch(70.8% 0 0);
+  --color-neutral-500: oklch(55.6% 0 0);
+}
+.folder-fill { position: absolute; inset: 0; background: var(--folder); }
+.folder-fill::before { content: ''; position: absolute; inset: auto 0 0; height: min(528px, 60%); background: var(--shade); mask: url('/images/folders/dither.png') top center / 1440px 528px repeat-x; }
+.folder-fill::after { content: ''; position: absolute; inset: 0; background: url('/images/folders/grain.png') 0 0 / 160px; opacity: 0.16; mix-blend-mode: soft-light; }
+/* Two plain sections in a row keep a hairline between them. */
+.plain-section + .plain-section > div { border-top: 1px solid var(--color-neutral-200); }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -357,17 +386,11 @@
   }
 }
 
-/* Apply brand serif font to docs headings for consistency with the rest of the product */
+/* Headings in docs and articles match the site's: Geist. The serif is the logo's. */
 .prose :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-logo);
-  letter-spacing: -0.025em;
-}
-
-/* Marketing articles (blog, glossary, prompts, comparisons) use the site's sans headings. */
-.site-prose :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-sans);
+  font-family: var(--font-geist-sans);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 /* Public editorial pages stay light even when the saved docs theme is dark. */

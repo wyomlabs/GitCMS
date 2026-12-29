@@ -4,20 +4,19 @@
 // and clients edit those files in GitCMS while their commits come back into
 // the builder. The prompt is the prompt-library entry, so the two never drift.
 import { getEntry } from 'astro:content'
-import { ArrowRight, Braces, FileCode2, FileText, Folder, GitBranch, Quote, RefreshCw, Sparkles, TrendingUp, UserRound } from 'lucide-react'
+import { ArrowRight, Braces, FileCode2, FileText, Folder, GitBranch, RefreshCw, Sparkles, TrendingUp, UserRound } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
-import Stage from '@/components/site/Stage.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import FaqList from '@/components/site/FaqList.astro'
+import FaqSection from '@/components/site/FaqSection.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import BuilderSessionMock from '@/components/mock/BuilderSessionMock.astro'
 import LinkGrid from '@/components/sections/LinkGrid.astro'
-import { card, eyebrow, h1, heading, primaryButton, sub } from '@/components/site/styles'
+import { card, h1, primaryButton, sub } from '@/components/site/styles'
 import { FRAMEWORK_LINKS } from '@/lib/site-nav'
 import { getBuilderDirectoryLinks, getSiteBuilderDescription, getSiteBuilderSyncLine, getSiteBuilderTitle, siteBuilders } from '@/lib/site-builders'
 import { promptText } from '@/lib/prompt-text'
@@ -68,17 +67,17 @@ const faqs = builder.faqs
   description={getSiteBuilderDescription(builder)}
   structuredData={faqStructuredData(faqs)}
 >
-  <Section first>
+  <Section first color="pink">
+    <span slot="tab" class="flex items-center gap-2"><img src={builder.logo} alt="" class="size-4" /> GitCMS for {builder.name}</span>
     <div class="text-center">
-      <span class={eyebrow}><img src={builder.logo} alt="" class="size-3.5" /> GitCMS for {builder.name}</span>
-      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>Built it with {builder.name}? Now run and grow it.</h1>
+      <h1 class:list={['mx-auto max-w-3xl', h1]}>Built it with {builder.name}? Now run and grow it.</h1>
       <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>Keep building in {builder.name}. One prompt moves the site’s copy into files. Your agent sees which pages to improve for search, and your client gets a visual editor. {getSiteBuilderSyncLine(builder)}</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <CopyButton tone="lime" text={prompt} label={`Copy the ${builder.name} prompt`} copiedLabel={`Copied. Paste it into ${builder.name}`} />
         <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
       </div>
     </div>
-    <Stage class="mt-16">
+    <div class="mt-12 text-left sm:mt-14">
       <AppWindow url={`${builder.name} · acme-roofing`} height={460} fill>
         <BuilderSessionMock
           agent={{ name: builder.name, logo: builder.logo }}
@@ -90,13 +89,13 @@ const faqs = builder.faqs
           alignToThirds
         />
       </AppWindow>
-    </Stage>
+    </div>
     <ol class="mt-8 grid gap-5 lg:grid-cols-3">
       {steps.map(({ icon: Icon, title, body }, index) => (
         <li class:list={['flex flex-col p-6 sm:p-7', card]}>
           <span class="flex items-center gap-2 font-mono text-[12px] text-neutral-400"><Icon className="size-4 text-neutral-900" /> 0{index + 1}</span>
           <h2 class="mt-4 text-[20px] font-semibold tracking-[-0.02em] text-neutral-900">{title}</h2>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{body}</p>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-neutral-500">{body}</p>
         </li>
       ))}
     </ol>
@@ -124,8 +123,8 @@ const faqs = builder.faqs
     </div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="What the prompt changes" icon={FileText} title="Copy in files, design in code" description={`The prompt tells ${builder.name} to keep every component as it is and only swap hardcoded text for values from content files. GitCMS reads those files and shows each page as a form.`} />
+  <Section color="yellow" tab="What the prompt changes" icon={FileText} tabAt={15}>
+    <SectionHeading title="Copy in files, design in code" description={`The prompt tells ${builder.name} to keep every component as it is and only swap hardcoded text for values from content files. GitCMS reads those files and shows each page as a form.`} />
     <div class="mt-16 grid gap-5 lg:grid-cols-2">
       <div class:list={['p-6 sm:p-8', card]}>
         <ul class="space-y-2 font-mono text-[14px]">
@@ -133,16 +132,16 @@ const faqs = builder.faqs
             <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5">
               <Icon className="size-4 shrink-0 text-neutral-400" />
               <span class="text-neutral-900">{path}</span>
-              <span class="ml-auto font-sans text-[12px] text-[#898989]">{note}</span>
+              <span class="ml-auto font-sans text-[12px] text-neutral-500">{note}</span>
             </li>
           ))}
         </ul>
-        <p class="mt-5 text-[15px] leading-relaxed text-[#898989]">No database and no API. The files are bundled when the site builds, the same way the copy was before.</p>
+        <p class="mt-5 text-[15px] leading-relaxed text-neutral-500">No database and no API. The files are bundled when the site builds, the same way the copy was before.</p>
       </div>
       <div class:list={['overflow-hidden', card]}>
         <div class="border-b border-neutral-200 px-5 py-3 font-mono text-[12px] text-neutral-500">content/pages/home.md</div>
         <pre class="overflow-x-auto px-5 py-4 font-mono text-[12.5px] leading-relaxed text-neutral-700">{frontmatter}</pre>
-        <p class="border-t border-neutral-200 px-5 py-3 text-[14px] text-[#898989]">In GitCMS: a headline field, a list of plans and a list of FAQs.</p>
+        <p class="border-t border-neutral-200 px-5 py-3 text-[14px] text-neutral-500">In GitCMS: a headline field, a list of plans and a list of FAQs.</p>
       </div>
     </div>
   </Section>
@@ -152,16 +151,14 @@ const faqs = builder.faqs
     <SeoPrompts prompts={seoPrompts()} class="mt-16" />
   </Section>
 
-  <Section id="product">
-    <SectionHeading eyebrow="After the handoff" icon={GitBranch} title="Edits, reviews and agents in one place" description={`Your client edits visually, you review before it goes live, and AI agents can draft changes too. Every published change lands in the repository you build ${builder.name} from.`} />
+  <Section id="product" color="lime" tab="After the handoff" icon={GitBranch} tabAt={45}>
+    <SectionHeading title="Edits, reviews and agents in one place" description={`Your client edits visually, you review before it goes live, and AI agents can draft changes too. Every published change lands in the repository you build ${builder.name} from.`} />
     <div class="mt-16 text-left"><ProductTour /></div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="FAQ" icon={Quote} title={`${builder.name} and GitCMS, answered`} />
-    <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={faqs} /></div>
-    <p class="mt-8 text-center text-[15px] text-[#898989]">Setting it up? Follow the <a href="/docs/getting-started/ai-site-builders/" class="text-neutral-900 underline underline-offset-2">AI site builders guide</a>.</p>
-  </Section>
+  <FaqSection title={`${builder.name} and GitCMS, answered`} faqs={faqs}>
+    <p class="mt-6 text-[15px] leading-relaxed text-[var(--soft)]">Setting it up? Follow the <a href="/docs/getting-started/ai-site-builders/" class="text-neutral-900 underline underline-offset-2">AI site builders guide</a>.</p>
+  </FaqSection>
 
   <Section>
     <SectionHeading title="Built somewhere else?" description="GitCMS edits the files in your repository, whichever tool wrote the code." />

@@ -76,7 +76,7 @@ const structuredData = {
     page={{ toc, tableOfContent: { style: 'clerk' } }}
     client:idle
   >
-    <DocsTitle className="font-logo">{page.data.title}</DocsTitle>
+    <DocsTitle className="font-semibold">{page.data.title}</DocsTitle>
     {page.data.description && <DocsDescription>{page.data.description}</DocsDescription>}
     <div class="-mt-2 flex flex-row items-center gap-2 border-b pb-6">
       <LLMCopyButton markdownUrl={markdownUrl} client:idle />

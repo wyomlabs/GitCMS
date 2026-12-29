@@ -14,7 +14,7 @@ const { testimonial } = Astro.props
     {testimonial.avatarSrc && <img src={testimonial.avatarSrc} alt="" class="size-11 rounded-full object-cover" loading="lazy" />}
     <div class="text-[15px]">
       <div class="font-medium text-neutral-900">{testimonial.name}</div>
-      <div class="text-[#898989]">{testimonial.role}{testimonial.site && <>, {testimonial.site.href ? <a href={testimonial.site.href} rel="noopener" class="hover:text-neutral-900">{testimonial.site.label}</a> : testimonial.site.label}</>}</div>
+      <div class="text-neutral-500">{testimonial.role}{testimonial.site && <>, {testimonial.site.href ? <a href={testimonial.site.href} rel="noopener" class="hover:text-neutral-900">{testimonial.site.label}</a> : testimonial.site.label}</>}</div>
     </div>
   </figcaption>
 </figure>

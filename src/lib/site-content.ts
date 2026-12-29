@@ -1,4 +1,5 @@
-// Copy for the homepage and its demo mockups. Editorial copy lives in
+// Pricing copy and the data in the demo mockups (the homepage's words are in
+// `src/components/home/copy.ts`). Editorial copy lives in
 // `src/data/homepage.json` and `src/data/positioning.json` (GitCMS Site Data);
 // interactive mockup fixtures stay in TypeScript.
 // B and C (pages/redesign/_b, _c) still read a few of these until deleted.
@@ -9,9 +10,6 @@ import { PLANS } from '@/lib/pricing-plans'
 export const CATEGORY = EYEBROW_CATEGORY
 
 export const HERO_COPY = homepageData.hero
-/** The homepage's other hero (`home-hero.ts`). */
-export const BUILT_HERO_COPY = homepageData.heroBuilt
-
 export const SUBHEAD: string = homepageData.hero.subhead
 
 export const PROOF_POINTS: ReadonlyArray<string> = homepageData.proofPoints.map(

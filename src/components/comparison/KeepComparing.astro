@@ -21,7 +21,7 @@ const { title = 'Keep comparing', links } = Astro.props
 {links.length > 0 && (
   <div>
     <SectionHeading title={title} />
-    <ul class="mt-12 flex flex-wrap justify-center gap-4">
+    <ul class="mt-12 flex flex-wrap gap-4">
       {links.map((link) => (
         <li class="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]">
           <a href={link.href} class:list={['group flex h-full flex-col p-6 transition-colors hover:border-neutral-300', card]}>
@@ -29,7 +29,7 @@ const { title = 'Keep comparing', links } = Astro.props
               {link.marks.map((mark) => <LogoTile {...mark} size="sm" />)}
             </span>
             <span class="mt-5 text-[17px] font-semibold tracking-[-0.01em] text-neutral-900 group-hover:text-neutral-600">{link.label}</span>
-            {link.description && <span class="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-[#898989]">{link.description}</span>}
+            {link.description && <span class="mt-2 line-clamp-3 text-[14.5px] leading-relaxed text-neutral-500">{link.description}</span>}
           </a>
         </li>
       ))}

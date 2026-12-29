@@ -1,8 +1,7 @@
 ---
-// Every marketing and content page (not docs): grey page background, the
-// floating header, a bordered column (`frame`) holding the page's sections, the
-// footer inside that column, and the floating Try Demo and Discord buttons. Pages
-// compose Section and SectionHeading.
+// Every marketing and content page (not docs): paper background, the floating
+// header, full-width sections, the footer, and the floating Try Demo and
+// Discord buttons. Pages compose Section and SectionHeading.
 import '@/styles/global.css'
 import BaseLayout from './BaseLayout.astro'
 import SiteNav from '@/components/site/SiteNav.astro'
@@ -18,13 +17,11 @@ interface Props extends SeoOptions {
 }
 ---
 <BaseLayout {...Astro.props}>
-  <div class="min-h-screen bg-[#f4f4f4] text-neutral-900">
+  <div class="min-h-screen bg-background text-foreground">
     <SiteNav />
-    <!-- The fixed header floats over this column; the top padding clears it. -->
-    <div class:list={[frame, 'border-x border-neutral-200 pt-[88px]']}>
-      <main><slot /></main>
-      <SiteFooter />
-    </div>
+    <!-- The fixed header floats over the page; the top padding clears it. -->
+    <main class="overflow-x-clip pt-[88px]"><slot /></main>
+    <div class={frame}><SiteFooter /></div>
   </div>
   <DemoButton />
   <DiscordSupportButton />

@@ -9,5 +9,5 @@ type Props = Omit<ComponentProps<typeof SectionHeading>, 'description'> & { desc
 const { description, ...heading } = Astro.props
 ---
 <SectionHeading {...heading}>
-  <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={description} /></p>
+  <p class:list={[sub, bareCode]}><InlineCode text={description} /></p>
 </SectionHeading>

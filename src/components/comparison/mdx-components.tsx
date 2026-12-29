@@ -387,7 +387,7 @@ export function AlternativePick({
       )}
       <div className="grid gap-6 p-6 sm:p-10 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-10">
       <div className="flex items-center gap-4 md:block">
-        <span className="font-heading text-[40px] leading-none tabular-nums text-neutral-400 md:block">{String(rank).padStart(2, '0')}</span>
+        <span className="text-[40px] font-semibold tracking-[-0.045em] leading-none tabular-nums text-neutral-400 md:block">{String(rank).padStart(2, '0')}</span>
         <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-neutral-200 bg-white md:mt-5">
           {logo
             ? <img src={logo} alt="" className="size-7 object-contain" />

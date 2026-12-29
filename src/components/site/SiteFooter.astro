@@ -1,5 +1,5 @@
 ---
-// Footer on the page background inside the framed column (cal.com): brand,
+// Footer on the page background: brand,
 // the one-line category and social links on the left, four link columns on the right,
 // then a directory of agent, site builder, comparison, alternatives and framework pages. The directory
 // is the site-wide internal link to those pages, so keep it complete.
@@ -37,7 +37,7 @@ const directory = [
   { title: 'Frameworks', links: frameworkList.map((framework) => ({ label: framework.name, href: `/git-based-cms-for-${framework.slug}/`, logo: framework.logo })) },
 ]
 ---
-<footer class="grid gap-14 border-t border-neutral-200 px-6 pb-24 pt-20 lg:grid-cols-[1fr_2fr] lg:px-16">
+<footer class="grid gap-14 px-6 pb-24 pt-20 lg:grid-cols-[1fr_2fr] lg:px-16">
   <div class="max-w-sm">
     <a href="/" class="flex items-center gap-2"><GitCMSLogo className="size-9" /><span class="font-logo text-[32px] font-medium tracking-tight">GitCMS</span></a>
     <p class="mt-5 text-[15px] leading-relaxed text-neutral-600">{PRODUCT_CATEGORY}.</p>
@@ -48,7 +48,7 @@ const directory = [
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-[18px]"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
       </a>
     </div>
-    <p class="mt-6 text-[13px] text-[#898989]">© {new Date().getFullYear()} GitCMS, a <a href="https://wyomlabs.com" class="hover:text-neutral-900">Wyom Labs</a> product</p>
+    <p class="mt-6 text-[13px] text-neutral-500">© {new Date().getFullYear()} GitCMS, a <a href="https://wyomlabs.com" class="hover:text-neutral-900">Wyom Labs</a> product</p>
   </div>
   <div class="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-4">
     {columns.map((column) => (

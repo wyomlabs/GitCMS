@@ -19,7 +19,7 @@ const { href, title, name, logo, summary, links = [] } = Astro.props
   <LogoTile name={name} logo={logo} />
   <div class="min-w-0 flex-1">
     <a href={href} class="text-[16.5px] font-semibold tracking-[-0.01em] text-neutral-900 after:absolute after:inset-0 after:rounded-2xl">{title}</a>
-    <p class="mt-1 text-[14px] leading-snug text-[#898989]">{summary}</p>
+    <p class="mt-1 text-[14px] leading-snug text-neutral-500">{summary}</p>
     {links.length > 0 && (
       <div class="relative z-10 mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-medium">
         {links.map((link) => <a href={link.href} class="text-neutral-500 underline-offset-2 hover:text-neutral-900 hover:underline">{link.label}</a>)}

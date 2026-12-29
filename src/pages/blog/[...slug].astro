@@ -69,8 +69,8 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
   authors={post.data.authors}
   structuredData={structuredData}
 >
-  <Section first>
-    <header class="mx-auto max-w-3xl text-center">
+  <Section first color="pink" tab="Blog">
+    <header class="mx-auto max-w-4xl text-center">
       <div class="flex justify-center"><Breadcrumbs items={[{ label: 'Blog', href: '/blog/' }, { label: blogCategoryLabels[post.data.category] }]} /></div>
       <h1 class:list={['mt-6', h1]}>{post.data.title}</h1>
       <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>{post.data.description}</p>
@@ -78,23 +78,25 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
         <img src="/images/founder-waishnav.jpg" alt={post.data.authors[0]} class="size-10 rounded-full bg-neutral-100 object-cover" />
         <div class="text-[14px]">
           <div class="font-medium text-neutral-900">{post.data.authors[0]}</div>
-          <div class="flex flex-wrap items-center gap-x-2 text-[#898989]">
+          <div class="flex flex-wrap items-center gap-x-2 text-[var(--soft)]">
             <time datetime={post.data.date}>{formatDate(post.data.date, 'long')}</time>
-            {post.data.updatedDate && post.data.updatedDate !== post.data.date && <><span class="text-neutral-300">·</span><span>Updated {formatDate(post.data.updatedDate, 'long')}</span></>}
-            <span class="text-neutral-300">·</span>
+            {post.data.updatedDate && post.data.updatedDate !== post.data.date && <><span class="opacity-50">·</span><span>Updated {formatDate(post.data.updatedDate, 'long')}</span></>}
+            <span class="opacity-50">·</span>
             <span class="inline-flex items-center gap-1"><Clock className="size-3.5" /> {readingTime} min read</span>
           </div>
         </div>
       </div>
     </header>
+  </Section>
 
+  <Section class="!pt-4 sm:!pt-4">
     {toc.length > 0 && (
-      <div class="mx-auto mt-12 max-w-3xl lg:hidden">
+      <div class="mx-auto mb-10 max-w-3xl lg:hidden">
         <InlineTOC items={toc} client:load>On this page</InlineTOC>
       </div>
     )}
 
-    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_256px]">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_256px]">
       <article class:list={['min-w-0 px-6 py-10 sm:px-12 sm:py-14', card]}>
         <div class={prose}>
           <Content components={mdxComponents} />

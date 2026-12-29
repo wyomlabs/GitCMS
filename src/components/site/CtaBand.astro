@@ -1,8 +1,10 @@
 ---
-// Closing call to action: sign up, or hand the setup prompt to an agent.
+// The end of every page: a folder half out of the drawer, with drafts behind
+// it. Connect a site, or hand the setup prompt to an agent. Children replace
+// those buttons.
 import { ArrowRight } from 'lucide-react'
 import CopyButton from './CopyButton.astro'
-import Marker from './Marker.astro'
+import MiniVisual from './MiniVisual.astro'
 import { heading } from './styles'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { loginUrl } from '@/lib/start-login'
@@ -15,42 +17,29 @@ const {
   title = 'Run and grow the site your agent built',
   description = 'Connect the repository behind your site. Nothing is migrated, and nothing about your stack changes.',
 } = Astro.props
-// "grow" wears the marker wherever a page's title uses it.
-const titleParts = title.split(/\b(grow)\b/)
-
-// Four months of made-up daily clicks that move the way search traffic does:
-// busy weekdays, quiet weekends, a slump, two spikes, and a climb out of it.
-// The noise is a fixed sequence, so every build draws the same line.
-const DAYS = 119
-const trend = [[0, 16], [20, 25], [34, 34], [46, 22], [58, 19], [74, 37], [88, 50], [98, 46], [118, 80]] as const
-const spikes = new Map([[29, 15], [30, 9], [81, 20], [82, 12], [83, 5]])
-const points = Array.from({ length: DAYS }, (_, day) => {
-  const next = Math.max(1, trend.findIndex(([at]) => at >= day))
-  const [fromDay, from] = trend[next - 1]!
-  const [toDay, to] = trend[next]!
-  const level = from + ((to - from) * (day - fromDay)) / (toDay - fromDay)
-  const weekend = day % 7 >= 5 ? 0.76 : 1
-  const noise = 1 + (((day * 73 + 29) % 31) / 31 - 0.5) * 0.2
-  const value = level * weekend * noise + (spikes.get(day) ?? 0)
-  return `${((day / (DAYS - 1)) * 1200).toFixed(1)},${(300 - value * 3.3).toFixed(1)}`
-}).join(' ')
+const drafts = [['sky', 'fields', -3], ['lime', 'schedule', 1], ['pink', 'draft', 3]] as const
 ---
-<section class="border-t border-neutral-200 p-3 sm:p-4">
-  <div class="relative isolate overflow-hidden rounded-2xl bg-neutral-950 px-6 py-24 text-center text-white">
-    <!-- A quiet traffic line under the text. Decoration, not data. -->
-    <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[26%] w-full sm:h-[48%]">
-      <defs>
-        <linearGradient id="cta-growth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCF986" stop-opacity="0.16" /><stop offset="1" stop-color="#DCF986" stop-opacity="0" /></linearGradient>
-        <linearGradient id="cta-growth-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCF986" stop-opacity="0.05" /><stop offset="1" stop-color="#DCF986" stop-opacity="0.5" /></linearGradient>
-      </defs>
-      <polygon points={`0,300 ${points} 1200,300`} fill="url(#cta-growth)" />
-      <polyline points={points} fill="none" stroke="url(#cta-growth-line)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-    </svg>
-    <h2 class:list={['mx-auto max-w-2xl text-[36px] leading-tight sm:text-[48px]', heading]}>{titleParts.map((part) => part === 'grow' ? <Marker>grow</Marker> : part)}</h2>
-    <p class="mx-auto mt-4 max-w-lg text-neutral-400">{description}</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href={loginUrl('/')} class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#DCF986] px-5 text-sm font-semibold text-neutral-950 hover:bg-[#d4f47a]">Connect your site <ArrowRight className="size-4" /></a>
-      <CopyButton tone="dark" text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" />
+<section class="overflow-x-clip px-3 pb-6 pt-20 sm:px-8 sm:pt-28">
+  <div class="relative mx-auto max-w-[1256px]">
+    <div class="relative mx-auto -mb-16 grid max-w-[1120px] grid-cols-3 gap-4 px-6 max-md:hidden" aria-hidden="true">
+      {drafts.map(([color, visual, tilt]) => <div class:list={['draft h-[260px] rounded-2xl p-6 pb-20', `folder-${color}`]} style={`--tilt:${tilt}deg`}><MiniVisual name={visual} /></div>)}
+    </div>
+    <div class="folder-yellow relative overflow-hidden rounded-[28px] shadow-[0_-18px_40px_-24px_rgb(31_33_60/0.32)] sm:rounded-[36px]">
+      <div class="folder-fill"></div>
+      <div class="relative px-4 py-20 text-center sm:py-28">
+        <h2 class:list={['mx-auto max-w-3xl text-balance text-[40px] leading-[1.02] sm:text-[64px]', heading]}>{title}</h2>
+        <p class="mx-auto mt-5 max-w-[540px] text-pretty text-[18px] leading-[1.5] text-[var(--soft)]">{description}</p>
+        <slot>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={loginUrl('/')} class="inline-flex h-12 items-center gap-2 rounded-xl bg-neutral-900 px-5 text-[16px] font-medium text-white hover:bg-neutral-800">Connect your site <ArrowRight className="size-4" /></a>
+            <CopyButton text={AGENT_SETUP_PROMPT} label="Set up with your agent" copiedLabel="Copied. Paste it into your agent" class="!h-12 !border-0 !px-5 !text-[16px]" />
+          </div>
+        </slot>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .draft { background: var(--folder); transform: rotate(var(--tilt)); transform-origin: bottom; box-shadow: 0 16px 30px -18px rgb(31 33 60 / 0.32); }
+</style>

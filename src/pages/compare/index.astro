@@ -14,7 +14,7 @@ import DirectoryCard from '@/components/comparison/DirectoryCard.astro'
 import { GITCMS_PRODUCT_ID, type productCategories } from '@/lib/product-facts'
 import { getPairs, groupByCategory, pairSlug, slugFromEntryId } from '@/lib/products'
 import { formatDate } from '@/lib/format-date'
-import FaqList from '@/components/site/FaqList.astro'
+import FaqSection from '@/components/site/FaqSection.astro'
 import { faqStructuredData, itemListStructuredData } from '@/lib/structured-data'
 
 const products = await getCollection('products')
@@ -82,8 +82,8 @@ const structuredData = [
   description="Honest comparisons of GitCMS with headless, traditional, Git-based, and docs CMSs for custom-coded and AI-built websites, including where each tool is stronger."
   structuredData={structuredData}
 >
-  <Section first>
-    <SectionHeading level={1} eyebrow="Compare" title="CMS comparisons from checked facts" description={`${tools.length} website builders, headless CMSs, Git-based CMSs and docs platforms, compared on facts checked against each product’s own docs and pricing. Every page says where each tool is stronger, and GitCMS sits in a column so you can see where it fits.`}>
+  <Section first color="yellow" tab="Compare">
+    <SectionHeading level={1} title="CMS comparisons from checked facts" description={`${tools.length} website builders, headless CMSs, Git-based CMSs and docs platforms, compared on facts checked against each product’s own docs and pricing. Every page says where each tool is stronger, and GitCMS sits in a column so you can see where it fits.`}>
       <p class="mt-6 text-[14px] text-neutral-500">
         {tools.length} tools · {comparisonSlugs.size + pairs.length} comparisons{lastChecked && <> · <span class="whitespace-nowrap">Facts checked {formatDate(lastChecked, 'long')}</span></>} · <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How we compare</a>
       </p>
@@ -92,7 +92,7 @@ const structuredData = [
   <Section>
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
       <h2 class={h2}>Every CMS we compare</h2>
-      <p class="pb-2 text-[15px] text-[#898989]">{tools.length} tools, A to Z, grouped by what they do.</p>
+      <p class="pb-2 text-[15px] text-neutral-500">{tools.length} tools, A to Z, grouped by what they do.</p>
     </div>
     <DirectoryNav groups={groups} />
     {groups.map((group) => (
@@ -114,7 +114,7 @@ const structuredData = [
     <Section>
       <div id="head-to-head" class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 scroll-mt-28">
         <h2 class={h2}>Head to head</h2>
-        <p class="pb-2 text-[15px] text-[#898989]">{pairs.length} comparisons of two other tools, with GitCMS in a third column.</p>
+        <p class="pb-2 text-[15px] text-neutral-500">{pairs.length} comparisons of two other tools, with GitCMS in a third column.</p>
       </div>
       {pairGroups.map((group) => (
         <>
@@ -134,10 +134,8 @@ const structuredData = [
       ))}
     </Section>
   )}
-  <Section>
-    <SectionHeading eyebrow="FAQ" title="Questions about these comparisons" />
-    <div class:list={['mx-auto mt-12 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={faqs} /></div>
-    <p class="mt-12 text-center text-[14.5px] text-[#898989]">Still deciding what to move to? <a href="/alternatives/" class="font-medium text-neutral-900 underline underline-offset-2">Browse alternatives by situation</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
-  </Section>
+  <FaqSection title="Questions about these comparisons" faqs={faqs}>
+    <p class="mt-6 text-[15px] leading-relaxed text-[var(--soft)]">Still deciding what to move to? <a href="/alternatives/" class="font-medium text-neutral-900 underline underline-offset-2">Browse alternatives by situation</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
+  </FaqSection>
   <CtaBand />
 </MarketingLayout>

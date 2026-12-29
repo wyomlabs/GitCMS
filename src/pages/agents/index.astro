@@ -1,11 +1,11 @@
 ---
-import { ArrowRight, Bot, CalendarDays, ClipboardCheck, Quote, Terminal, TrendingUp, Workflow } from 'lucide-react'
+import { ArrowRight, Bot, CalendarDays, ClipboardCheck, Terminal, TrendingUp, Workflow } from 'lucide-react'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
-import FaqList from '@/components/site/FaqList.astro'
+import FaqSection from '@/components/site/FaqSection.astro'
 import SeoPrompts from '@/components/sections/SeoPrompts.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
 import AuditWork from '@/components/agents/AuditWork.astro'
@@ -28,8 +28,8 @@ const steps = [
   description="Connect ChatGPT, Claude, Gemini, or a proactive agent to your website. It reads your search data, plans your content calendar, and drafts for people to review."
   structuredData={faqStructuredData(SHARED_AGENT_FAQS)}
 >
-  <Section first>
-    <SectionHeading level={1} eyebrow="Agents and MCP" icon={Bot} title="Put your agent to work on growing your website" description="Connect the AI tools you already use. They read your Google and Bing search data, find the pages worth fixing, and draft the changes, under the same review and publishing rules as your team.">
+  <Section first color="lime" tab="Agents and MCP" icon={Bot}>
+    <SectionHeading level={1} title="Put your agent to work on growing your website" description="Connect the AI tools you already use. They read your Google and Bing search data, find the pages worth fixing, and draft the changes, under the same review and publishing rules as your team.">
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="#connect" class={primaryButton}>Connect an agent <ArrowRight className="size-4" /></a>
         <CopyButton text={MCP_CONNECTOR_URL} label="Copy connector URL" copiedLabel="Connector URL copied" />
@@ -39,7 +39,7 @@ const steps = [
       {SHARED_AGENT_FAMILIES.map((family) => (
         <div class:list={['flex flex-col p-8', card]}>
           <h2 class:list={['text-[24px]', heading]}>{AGENT_FAMILY_LABELS[family]}s</h2>
-          <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-[#898989]">{AGENT_FAMILY_DESCRIPTIONS[family]}</p>
+          <p class="mt-2 flex-1 text-[14.5px] leading-relaxed text-neutral-500">{AGENT_FAMILY_DESCRIPTIONS[family]}</p>
           <div class="mt-6 flex flex-wrap gap-2">
             {getAgentsByFamily(family).map((agent) => (
               <a href={`/agents/${agent.slug}/`} class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950">
@@ -57,8 +57,8 @@ const steps = [
     <SeoPrompts prompts={seoPrompts()} class="mt-16" />
   </Section>
 
-  <Section id="calendar">
-    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Let your agent fill the content calendar" description="Knowing what to write is half of it. Your agent puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place." />
+  <Section id="calendar" color="purple" tab="Content calendar" icon={CalendarDays} tabAt={20}>
+    <SectionHeading title="Let your agent fill the content calendar" description="Knowing what to write is half of it. Your agent puts each idea on a day, drafts it before it’s due, and your team sees the whole month in one place." />
     <CalendarWork class="mt-16" />
   </Section>
 
@@ -67,14 +67,14 @@ const steps = [
     <AuditWork class="mt-16" />
   </Section>
 
-  <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={Workflow} title="Agents propose. People approve." description="The agent can change, but the path to your website doesn’t. On sites with review before publish, every draft stays visible and reviewable in its content task until your team publishes it." />
+  <Section id="product" color="sky" tab="One workflow" icon={Workflow} tabAt={50}>
+    <SectionHeading title="Agents propose. People approve." description="The agent can change, but the path to your website doesn’t. On sites with review before publish, every draft stays visible and reviewable in its content task until your team publishes it." />
     <ol class="mt-16 grid gap-5 md:grid-cols-3">
       {steps.map((step, index) => (
         <li class:list={['p-7', card]}>
           <span class="grid size-6 place-items-center rounded-full bg-neutral-900 text-[11px] font-semibold text-white">{index + 1}</span>
           <h3 class="mt-4 text-[17px] font-semibold tracking-tight">{step.title}</h3>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-[#898989]">{step.body}</p>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-neutral-500">{step.body}</p>
         </li>
       ))}
     </ol>
@@ -86,10 +86,7 @@ const steps = [
     <div class="mx-auto mt-16 max-w-5xl"><ConnectGrid /></div>
   </Section>
 
-  <Section>
-    <SectionHeading eyebrow="FAQ" icon={Quote} title="Agents and GitCMS, answered" />
-    <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={SHARED_AGENT_FAQS} /></div>
-  </Section>
+  <FaqSection title="Agents and GitCMS, answered" faqs={SHARED_AGENT_FAQS} />
 
   <CtaBand title="Keep the agent you have. Grow the site you have." description="Agents draft through GitCMS, people review, and every published change is a commit in your repository." />
 </MarketingLayout>

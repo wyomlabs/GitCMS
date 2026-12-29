@@ -7,11 +7,11 @@ interface Props {
 }
 const { items } = Astro.props
 ---
-<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[13px] text-[#898989]">
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-[13px] text-[var(--soft)]">
   {items.map((item, index) => (
     <>
-      {index > 0 && <ChevronRight className="size-3.5 text-neutral-300" />}
-      {item.href ? <a href={item.href} class="transition-colors hover:text-neutral-900">{item.label}</a> : <span class="text-neutral-700">{item.label}</span>}
+      {index > 0 && <ChevronRight className="size-3.5 opacity-50" />}
+      {item.href ? <a href={item.href} class="transition-colors hover:text-neutral-900">{item.label}</a> : <span class="font-medium text-[var(--ink,inherit)]">{item.label}</span>}
     </>
   ))}
 </nav>

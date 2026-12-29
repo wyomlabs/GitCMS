@@ -46,8 +46,8 @@ const alsoIncluded = [
   { label: 'Change requests', href: '/features/change-requests/' },
 ]
 ---
-<Section>
-  <SectionIntro eyebrow="Collections" icon={LayoutList} title={showcase.collections.title} description={showcase.collections.description} />
+<Section color="yellow" tab="Collections" icon={LayoutList} tabAt={10}>
+  <SectionIntro title={showcase.collections.title} description={showcase.collections.description} />
   <div class="mt-16"><CollectionDemo entry={showcase.entry} collections={showcase.collections} /></div>
   <Points points={showcase.collections.points} />
 </Section>
@@ -58,8 +58,8 @@ const alsoIncluded = [
   <Points points={showcase.markdown.points} />
 </Section>
 
-<Section>
-  <SectionIntro eyebrow="Site data" icon={Braces} title={showcase.data.title} description={showcase.data.description} />
+<Section color="lime" tab="Site data" icon={Braces} tabAt={35}>
+  <SectionIntro title={showcase.data.title} description={showcase.data.description} />
   <div class="mt-16"><DataDemo data={showcase.data} /></div>
   <Points points={showcase.data.points} />
 </Section>
@@ -72,8 +72,8 @@ const alsoIncluded = [
   <SeoPrompts prompts={seoPrompts()} />
 </Section>
 
-<Section id="product">
-  <SectionHeading eyebrow="One workflow" icon={GitBranch} title="Clients and agents draft. Someone approves." description="With review before publish, every change waits as a draft, on the preview that Cloudflare, Vercel or Netlify already builds for it. Nothing reaches the live site until a person says so." />
+<Section id="product" color="purple" tab="One workflow" icon={GitBranch} tabAt={55}>
+  <SectionHeading title="Clients and agents draft. Someone approves." description="With review before publish, every change waits as a draft, on the preview that Cloudflare, Vercel or Netlify already builds for it. Nothing reaches the live site until a person says so." />
   <div class="mt-16 text-left"><ProductTour tabs={['agent', 'review', 'board']} /></div>
   <p class="mt-12 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[15px]">
     <span class="text-neutral-500">Also included:</span>

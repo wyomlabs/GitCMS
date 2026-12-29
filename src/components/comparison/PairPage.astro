@@ -53,7 +53,7 @@ const structuredData = {
 }
 ---
 <MarketingLayout title={`${pair.data.title} — GitCMS`} description={pair.data.description} structuredData={structuredData}>
-  <Section first>
+  <Section first color="yellow" tab="Compare">
     <ComparisonHero breadcrumbs={[{ label: 'Compare', href: '/compare/' }, { label: `${a.data.name} vs ${b.data.name}` }]} title={pair.data.title} description={pair.data.description}>
       <VersusCard slot="aside" columns={versusColumns} textRows={headlineTextRows(matrix)} rows={headlineRows(matrix)} footer={{ note: `Reviewed ${formatDate(pair.data.lastReviewed, 'long')}` }} />
     </ComparisonHero>

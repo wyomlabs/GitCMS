@@ -25,10 +25,10 @@ const description = BLOG_DESCRIPTION
     publisher: { '@type': 'Organization', name: 'GitCMS', url: 'https://gitcms.dev' },
   }}
 >
-  <Section first>
-    <SectionHeading level={1} eyebrow="Blog" title="Notes on running custom-coded websites" description={description} />
+  <Section first color="pink" tab="Blog">
+    <SectionHeading level={1} title="Notes on running custom-coded websites" description={description} />
     {!latest
-      ? <p class="mt-16 text-center text-[#898989]">No posts yet. Check back soon.</p>
+      ? <p class="mt-16 text-center text-neutral-500">No posts yet. Check back soon.</p>
       : (
         <div class="mt-16">
           <a href={`/blog/${latest.slug}/`} class:list={['group grid overflow-hidden transition-colors hover:border-neutral-300 lg:grid-cols-[3fr_2fr]', card]}>

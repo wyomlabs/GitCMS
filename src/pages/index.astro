@@ -1,40 +1,46 @@
 ---
-// The homepage, for startups and solo builders whose site is code: what Google
-// says to fix, setup, the editor, the calendar, proof, who it's for, switching,
-// and pricing. `src/lib/home-hero.ts` picks which of the two heroes it opens with.
-import { ArrowRight, CalendarDays, Inbox, PenLine, Quote, Repeat, Rocket, Search } from 'lucide-react'
+// The homepage. Your content is folders in a repo, so the page is a drawer of
+// them: the hero is a stack you flip through by its tabs, and every section is
+// the next folder. Its words are in `components/home/copy.ts`.
+import { ArrowRight, Plug, Rocket, Users } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
-import Section from '@/components/site/Section.astro'
-import SectionHeading from '@/components/site/SectionHeading.astro'
-import CtaBand from '@/components/site/CtaBand.astro'
-import { card } from '@/components/site/styles'
-import { faqStructuredData } from '@/lib/structured-data'
-import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
-import { PLANS } from '@/lib/pricing-plans'
-import AgencyBand from '@/components/sections/AgencyBand.astro'
-import HomeHero from '@/components/sections/HomeHero.astro'
-import ProductTour from '@/components/sections/ProductTour.astro'
-import SearchLoop from '@/components/sections/SearchLoop.astro'
-import SwitchGrid from '@/components/sections/SwitchGrid.astro'
-import AppWindow from '@/components/mock/AppWindow.astro'
-import ScaleFrame from '@/components/mock/ScaleFrame.astro'
-import SearchMock from '@/components/mock/SearchMock.astro'
-import CalendarMock from '@/components/mock/CalendarMock.astro'
-import Testimonials from '@/components/sections/Testimonials.astro'
-import FounderNote from '@/components/sections/FounderNote.astro'
-import PricingTable from '@/components/sections/PricingTable.astro'
-import AudienceCards from '@/components/sections/AudienceCards.astro'
-import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
+import CtaBand from '@/components/site/CtaBand.astro'
+import FaqSection from '@/components/site/FaqSection.astro'
+import FolderTab from '@/components/site/FolderTab.astro'
+import MiniVisual from '@/components/site/MiniVisual.astro'
+import RepoBox from '@/components/site/RepoBox.astro'
+import Section from '@/components/site/Section.astro'
+import { h2, heading } from '@/components/site/styles'
+import FounderNote from '@/components/sections/FounderNote.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
-import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
-import { marqueeCompanies as companies } from '@/lib/code-first-teams'
-import { HOME_HERO } from '@/lib/home-hero'
-import { FAQS } from '@/lib/site-content'
+import Demo from '@/components/home/Demo.astro'
+import HeroTabsScript from '@/components/home/HeroTabsScript.astro'
+import PriceSlider from '@/components/home/PriceSlider.astro'
+import { CLOSING, CUSTOMER_FACTS, FAQS_BEFORE, FAQ_TITLE, HERO_TABS, PRICING_COPY, SECTIONS } from '@/components/home/copy'
+import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
+import { DEFAULT_SEO_DESCRIPTION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
+import { PLANS } from '@/lib/pricing-plans'
+import { loginUrl } from '@/lib/start-login'
+import { faqStructuredData } from '@/lib/structured-data'
 
-// Hosts whose preview deployments GitCMS finds, circling it in the preview card.
-const previewHosts = [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']] as const
+const { search, agents, editor, integrations, customers, setup } = SECTIONS
+const features = [
+  { ...search, color: 'yellow', icon: HERO_TABS[1].icon, tabAt: 0 },
+  { ...agents, color: 'lime', icon: HERO_TABS[2].icon, tabAt: 18 },
+  { ...editor, color: 'sky', icon: HERO_TABS[0].icon, tabAt: 38 },
+] as const
+
+// The keyboard: what GitCMS works with, seven keys to a row, GitCMS as Enter.
+const keys = [
+  ['ssg-logos/hugo', 'ai-logos/gemini', 'logos/netlify', 'ssg-logos/nuxtjs', 'ai-logos/hermes', 'ssg-logos/jekyll', 'ai-logos/openclaw'],
+  ['ai-logos/cursor', 'ssg-logos/astro', 'ai-logos/openai-bw', 'logos/vercel', 'ssg-logos/svelte', 'ai-logos/lovable', 'ssg-logos/gatsby'],
+  ['logos/cloudflare', 'ai-logos/claude-orange', 'enter', 'ssg-logos/nextjs', 'brand-logos/github', 'ai-logos/opencode'],
+  ['ssg-logos/eleventy', 'logos/search-console', 'ssg-logos/docusaurus', 'logos/bing', 'ai-logos/bolt', 'ssg-logos/tanstack-start', 'ai-logos/replit'],
+  ['ai-logos/grok-bot', 'ai-logos/muse', 'logos/amazon-s3', 'ai-logos/windsurf', 'ai-logos/antigravity', 'ai-logos/v0', 'ai-logos/chatgpt-dots'],
+]
+const ink = 'inline-flex h-12 items-center gap-2 rounded-xl bg-neutral-900 px-5 text-[16px] font-medium text-white transition-transform hover:-translate-y-0.5 motion-reduce:transition-none'
 
 // The FAQ markup matches the questions on the page. The offers are the plans
 // in the pricing table.
@@ -59,186 +65,180 @@ const structuredData = {
         availability: 'https://schema.org/InStock',
       })),
     },
-    { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS).mainEntity },
+    { '@type': 'FAQPage', mainEntity: faqStructuredData(FAQS_BEFORE).mainEntity },
   ],
 }
 ---
 <MarketingLayout structuredData={structuredData}>
-  <HomeHero variant={HOME_HERO} />
-
-  <!-- Companies -->
-  <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
-    <p class="text-[15px] leading-snug text-neutral-500">The best product sites ship as code now</p>
-    <div class="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-      <div class="marquee flex w-max items-center group-hover:[animation-play-state:paused]">
-        {[0, 1].map((copy) => (
-          <div class="flex items-center gap-14 pr-14" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {companies.map((company) => (
-              <span class="flex shrink-0 items-center gap-2 text-[18px] font-semibold tracking-tight text-neutral-500"><img src={company.logo} alt="" class="size-[18px] opacity-60" />{company.name}</span>
-            ))}
-          </div>
+  <div class="home">
+  <!-- Hero: the stack of folders -->
+  <section>
+    <div data-hero-tabs data-color="sky" class="relative mx-auto max-w-[1320px] px-3 sm:px-8">
+      <div role="tablist" aria-label="What GitCMS does" class="relative z-0 mx-3 flex h-12 items-end sm:mx-9">
+        {HERO_TABS.map(({ icon: Icon, ...tab }, index) => (
+          <button type="button" role="tab" id={`tab-${tab.key}`} aria-controls={`panel-${tab.key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-color={tab.color} class:list={['hero-tab -mr-3 min-w-0 cursor-pointer lg:flex-1', `folder-${tab.color}`]}>
+            <FolderTab><Icon className="size-4 shrink-0" strokeWidth={2.25} /><span class="hero-tab-label">{tab.label}</span></FolderTab>
+          </button>
         ))}
+      </div>
+      <div class="relative isolate">
+        {['pink', 'yellow', 'lime'].map((color, index) => <div aria-hidden="true" class:list={['stack absolute inset-x-0 h-24 rounded-b-[32px]', `folder-${color}`]} style={`bottom:${-(index + 1) * 13}px;margin-inline:${(index + 1) * 18}px;z-index:${-index - 1}`}></div>)}
+        {HERO_TABS.map((tab, index) => {
+          const Heading = index === 0 ? 'h1' : 'h2'
+          return (
+            <div role="tabpanel" id={`panel-${tab.key}`} aria-labelledby={`tab-${tab.key}`} hidden={index !== 0} class:list={['hero-panel relative overflow-hidden rounded-[28px] sm:rounded-[36px]', `folder-${tab.color}`]}>
+              <div class="folder-fill"></div>
+              <div class="relative px-4 pb-10 pt-12 text-center sm:px-12 sm:pb-16 sm:pt-16">
+                <Heading class:list={['mx-auto text-[42px] max-sm:text-balance leading-[0.98] sm:text-[68px] lg:text-[80px]', heading]}>{`${tab.title[0]} `}<br class="max-sm:hidden" />{tab.title[1]}</Heading>
+                <p class="text-[var(--soft)] mx-auto mt-6 max-w-[660px] text-pretty sm:min-h-[3lh] text-[17px] leading-[1.5] sm:text-[19px]">{tab.body}</p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                  <a href={loginUrl('/')} class={ink}>Open your site <ArrowRight className="size-4" /></a>
+                  <CopyButton text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} class="!h-12 !border-0 !px-5 !text-[16px]" />
+                </div>
+                <div class="lift mx-auto mt-12 max-w-[1140px] text-left"><Demo name={tab.demo} height={580} /></div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+
+    <!-- Customers and the prompt -->
+    <div class="relative mx-auto max-w-[1160px] px-5 pb-36 pt-28">
+      <p class="text-center text-[17px] text-[var(--soft)]">People who run their sites with GitCMS</p>
+      <ul class="mt-7 grid grid-cols-2 gap-2.5 lg:grid-cols-5">
+        {CUSTOMER_FACTS.map((item) => (
+          <li class="flex min-h-[148px] flex-col justify-between rounded-xl border border-neutral-900/10 bg-white p-4 max-lg:last:col-span-2">
+            <div class="flex items-center gap-2.5"><img src={item.avatarSrc} alt="" class="size-8 rounded-full object-cover" /><span class="min-w-0 text-[14px] leading-tight"><b class="block truncate font-medium">{item.name}</b><span class="block truncate opacity-65">{item.site?.label}</span></span></div>
+            <p class:list={['text-[19px] leading-[1.15]', heading]}>{item.fact}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-2.5 flex flex-col gap-4 rounded-xl border border-neutral-900/10 bg-white p-3 pl-5 sm:flex-row sm:items-center">
+        <p class:list={['flex items-center gap-3 text-[18px]', heading]}>Set up with one prompt <span class="flex -space-x-1.5">{['claude-orange', 'openai-bw', 'cursor'].map((name) => <span class="grid size-7 place-items-center rounded-lg border-2 border-white bg-white"><img src={`/ai-logos/${name}.svg`} alt="" class="size-4" /></span>)}</span></p>
+        <div class="flex min-w-0 flex-1 items-center gap-3 rounded-lg bg-neutral-900/5 p-1.5 pl-4"><code class="min-w-0 flex-1 truncate font-mono text-[13px] opacity-80">{AGENT_SETUP_PROMPT}</code><CopyButton text={AGENT_SETUP_PROMPT} label="Copy" copiedLabel="Copied" class="!rounded-lg !border-0 !bg-neutral-900 !text-white" /></div>
       </div>
     </div>
   </section>
 
-  <!-- The story: Google says what to fix, the agent does it, the person decides -->
-  <Section id="seo" class="border-t-0">
-    <SectionHeading eyebrow="Search data" icon={Search} title="Google already tells you what to fix. Let your agent fix it." description="It’s all in Search Console: what to update, what to write, which pages to merge. GitCMS hands that list to the agent you already use. It drafts the work every week, and you decide what goes live.">
-      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <div class="mt-16"><SearchLoop /></div>
-    <ScaleFrame width={1024} height={400} fill class="mt-5"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
-  </Section>
+  {features.map((item) => (
+    <Section color={item.color} tab={item.tab} icon={item.icon} tabAt={item.tabAt}>
+      <div class="grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+        <h2 class:list={[h2, 'max-w-[560px]']}>{item.title}</h2>
+        <div><p class="text-[var(--soft)] text-pretty text-[18px] leading-[1.5]">{item.body}</p><a href={item.cta.href} class:list={['mt-5', ink]}>{item.cta.label} <ArrowRight className="size-4" /></a></div>
+      </div>
+      <div class="lift mt-12"><Demo name={item.demo} height={item.demo === 'search' ? 430 : 520} /></div>
+      <ul class="mt-5 grid gap-5 md:grid-cols-3">
+        {item.cards.map((card) => (
+          <li class="flex flex-col overflow-hidden rounded-2xl bg-white text-neutral-900 shadow-[0_22px_34px_-24px_rgb(31_33_60/0.32)]">
+            <div class="card-top h-[196px] px-5"><MiniVisual name={card.visual} /></div>
+            <div class="p-5 pb-6"><h3 class="text-[18px] font-semibold tracking-[-0.018em]">{card.title}</h3><p class="mt-1.5 text-[16px] leading-[1.5] text-neutral-600">{card.body}</p></div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  ))}
 
-  <!-- How it works -->
-  <Section>
-    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up with one prompt" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
-    <!-- 50/50 so it lines up with cards 02 and 03 below: with 32px padding and
-         the same 20px gap as the cards, the terminal starts at card 03's edge. -->
-    <div class:list={['mt-16 grid gap-10 p-6 text-left sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-x-5', card]}>
-      <div class="min-w-0">
-        <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">01</span>
-        <h3 class="mt-4 text-[28px] font-semibold tracking-tight">Hand your agent one prompt</h3>
-        <p class="mt-2 max-w-[460px] text-[16px] leading-relaxed text-neutral-500">It gives your Markdown and data files a visual editor your whole team can use. Then it finds what to fix and drafts it for your review.</p>
-        <div class="mt-7 flex flex-col items-start gap-3">
-          <CopyButton tone="lime" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" />
-          <a href="/docs/getting-started/cli-onboarding/" class="text-[14px] text-neutral-500 hover:text-neutral-900">or run <code class="font-mono text-[12px] text-neutral-700">{SETUP_CLI_COMMAND}</code> yourself →</a>
-        </div>
+  <!-- Integrations -->
+  <Section color="paper" tab={integrations.tab} icon={Plug} tabAt={57} class="!py-0">
+    <div class="grid min-h-[560px] items-center max-lg:pt-20 lg:grid-cols-[430px_1fr]">
+      <div class="relative z-10">
+        <h2 class={h2}>{integrations.title}</h2>
+        <p class="mt-5 text-pretty text-[18px] leading-[1.5] text-[var(--soft)]">{integrations.body}</p>
+        <a href={integrations.cta.href} class:list={['mt-7', ink]}>{integrations.cta.label} <ArrowRight className="size-4" /></a>
       </div>
-      <div class="min-w-0"><AgentSetupMock /></div>
-    </div>
-    <div class="mt-5 grid gap-5 text-left md:grid-cols-2">
-      <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
-        <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">02</span>
-        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Invite people and agents</h3>
-        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Teammates by email. Agents over MCP, with the same rules.</p>
-        <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
-          {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor'], ['S', 'bg-sky-500', 'sam@acmeroofing.com', 'Publisher']].map(([initial, color, email, role]) => (
-            <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
-              <span class:list={['grid size-5 place-items-center rounded-full text-[9px] font-semibold text-white', color]}>{initial}</span>{email}<span class="ml-auto text-neutral-400">{role}</span>
-            </div>
-          ))}
-          <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
-            <img src="/ai-logos/claude-orange.svg" alt="" class="size-4" /><img src="/ai-logos/openai-bw.svg" alt="" class="size-4" />Agents connected<span class="ml-auto text-neutral-400">Draft for review</span>
-          </div>
-        </div>
-      </div>
-      <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
-        <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">03</span>
-        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Review on a real preview</h3>
-        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Every draft gets the preview deployment your host already builds. GitCMS finds it for you.</p>
-        <!-- The hosts circle GitCMS, the way the social cards draw it: whichever one builds the site, its preview is the one GitCMS opens. -->
-        <div class="@container mt-8">
-        <!-- Side by side when the card has room; in a narrow card the orbit sits above the rows. -->
-        <div class="grid items-center gap-5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px] @sm:grid-cols-[minmax(0,1fr)_auto]">
-          <div class="min-w-0 space-y-2.5">
-            <div class="flex items-center gap-2 whitespace-nowrap rounded-md border border-neutral-200 bg-white px-2.5 py-2"><span class="size-1.5 shrink-0 rounded-full bg-emerald-500"></span> Preview ready</div>
-            <div class="truncate rounded-md border border-neutral-200 bg-white px-2.5 py-2 text-neutral-400">draft-57.pages.dev</div>
-            <div class="flex items-center gap-2 rounded-md bg-neutral-900 px-2.5 py-2 text-white">Open preview <ArrowRight className="ml-auto size-3.5" /></div>
-          </div>
-          <div class="orbit relative order-first mx-auto size-[150px] shrink-0 @sm:order-none" role="img" aria-label="Cloudflare, Vercel and Netlify around GitCMS">
-            <span class="absolute inset-[16px] rounded-full border border-dashed border-neutral-300"></span>
-            <span class="absolute inset-[44px] rounded-full border border-[#B5D74E]/60 bg-[#DCF986]/45"></span>
-            <span class="absolute left-1/2 top-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-xl border-2 border-[#B5D74E] bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.25)]"><GitCMSLogo className="size-6" /></span>
-            <div class="orbit-ring absolute inset-0">
-              {previewHosts.map(([name, logo], index) => (
-                <span class="orbit-arm absolute left-1/2 top-1/2 size-0" style={`--angle: ${index * (360 / previewHosts.length)}deg`}>
-                  <span class="orbit-tile grid size-8 place-items-center rounded-[10px] border border-neutral-200 bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.18)]"><img src={logo} alt={name} class="size-4" /></span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+      <div class="keyboard" aria-hidden="true">
+        <div class="keys">
+          {keys.map((row) => <div class="flex gap-4">{row.map((key) => key === 'enter'
+            ? <span class="key enter"><GitCMSLogo className="size-9" />GitCMS</span>
+            : <span class="key"><img src={`/${key}.svg`} alt="" loading="lazy" class="size-9 object-contain" /></span>)}</div>)}
         </div>
       </div>
     </div>
   </Section>
 
-  <!-- The editor -->
-  <Section id="product">
-    <SectionHeading eyebrow="Visual editor" icon={PenLine} title="Your files, in an editor anyone can use" description="Pages, posts and data files open as text and fields. Your team edits, reviews and publishes without opening the repo.">
-      <a href="/features/visual-editor/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See the visual editor <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
+  <!-- Customers -->
+  <Section color="purple" tab={customers.tab} icon={Users} tabAt={72}>
+    <h2 class:list={[h2, 'max-w-[820px]']}>{customers.title}</h2>
+    <div class="mt-12 overflow-hidden rounded-3xl bg-white shadow-[0_30px_50px_-28px_rgb(31_33_60/0.32)]">
+      <figure class="grid gap-8 p-6 sm:p-10 md:grid-cols-[220px_1fr] md:gap-12">
+        <img src={customers.lead.avatarSrc} alt="" loading="lazy" class="aspect-square w-32 rounded-2xl object-cover md:w-full" />
+        <div class="flex flex-col justify-between gap-8">
+          <blockquote class:list={['text-[26px] leading-[1.16] sm:text-[34px]', heading]}>“{customers.lead.quote}”</blockquote>
+          <figcaption class="text-[16px]"><b class="font-semibold">{customers.lead.name}</b><br />{customers.lead.role}, {customers.lead.site?.label}</figcaption>
+        </div>
+      </figure>
+      <ul class="grid gap-8 bg-[var(--tint)] p-6 sm:p-10 md:grid-cols-3">
+        {customers.more.map((item) => <li class="flex flex-col justify-between gap-5"><p class="text-[16px] leading-[1.5]">“{item.highlight}”</p><div class="flex items-center gap-3 text-[15px] leading-tight"><img src={item.avatarSrc} alt="" loading="lazy" class="size-10 rounded-full object-cover" /><span><b class="font-semibold">{item.name}</b><br />{item.role}, {item.site?.label}</span></div></li>)}
+      </ul>
+    </div>
   </Section>
 
-  <!-- Calendar and scheduled publishing -->
-  <Section id="calendar">
-    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Never miss a publish day" description="Plan ideas and drafts on a calendar, then schedule each change to go live when you choose.">
-      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
-      <CalendarMock />
-    </AppWindow>
+  <!-- Setup -->
+  <Section color="pink" tab={setup.tab} icon={Rocket} tabAt={40}>
+    <div class="text-center">
+      <h2 class={h2}>{setup.title}</h2>
+      <p class="text-[var(--soft)] mx-auto mt-5 max-w-[620px] text-pretty text-[18px] leading-[1.5]">{setup.body}</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <CopyButton tone="dark" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" class="!h-12 !border-0 !bg-neutral-900 !px-5 !text-[16px]" />
+        <a href={setup.secondary.href} class="inline-flex h-12 items-center rounded-xl bg-black/[0.07] px-5 text-[16px] font-medium">{setup.secondary.label}</a>
+      </div>
+    </div>
+    <div class="lift mx-auto mt-12 max-w-[860px] rounded-2xl bg-white p-4 text-left sm:p-6"><AgentSetupMock /></div>
+    <figure class="mx-auto mt-12 flex max-w-[860px] items-start gap-4">
+      <img src={setup.quote.avatarSrc} alt="" loading="lazy" class="size-14 rounded-full object-cover" />
+      <div><blockquote class:list={['text-[24px] leading-[1.2]', heading]}>“{setup.quoteText}”</blockquote><figcaption class="mt-2 text-[16px]"><b class="font-semibold">{setup.quote.name}</b> {setup.quote.role}, {setup.quote.site?.label}</figcaption></div>
+    </figure>
   </Section>
 
-  <!-- Proof: customers, then the founder in a few lines -->
-  <!-- Full-bleed so the testimonial strip runs edge to edge. -->
-  <Section class="!px-0">
-    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Startups, writers and agencies who run their sites with GitCMS." />
-    <div class="mt-16"><Testimonials /></div>
-    <div id="founder-story" class="mt-16 px-6"><FounderNote note="home" /></div>
-  </Section>
-
-  <!-- The three audiences, one per plan -->
-  <Section id="who">
-    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for a team, one person, or every client you run." />
-    <div class="mt-16"><AudienceCards /></div>
-  </Section>
-
-  <!-- Switching from another CMS -->
-  <Section id="switch">
-    <SectionHeading eyebrow="Switching" icon={Repeat} title="Already using something else?" description="See what you’d gain, what you’d give up, and when to stay put. Every comparison is checked against each product’s own docs and pricing." />
-    <div class="mt-16"><SwitchGrid /></div>
-  </Section>
-
-  <!-- Agencies: their own pitch, before the prices -->
-  <Section id="agencies">
-    <AgencyBand />
-  </Section>
+  <!-- The founder, in a few lines -->
+  <Section id="founder-story"><FounderNote note="home" /></Section>
 
   <!-- Pricing -->
-  <Section id="pricing">
-    <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
-      <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
+  <Section id="pricing" class="text-center">
+    <h2 class:list={['text-[44px] leading-[1.02] sm:text-[72px]', heading]}>{PRICING_COPY.title[0]}<br />{PRICING_COPY.title[1]}</h2>
+    <p class="mx-auto mt-6 max-w-[600px] text-pretty text-[18px] leading-[1.5] text-[var(--soft)]">{PRICING_COPY.body}</p>
+    <div class="mt-12 text-left"><PriceSlider /></div>
   </Section>
 
-  <!-- FAQ -->
-  <Section>
-    <SectionHeading eyebrow="FAQ" icon={Quote} title="Questions, answered" />
-    <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={FAQS} /></div>
-  </Section>
+  <FaqSection title={FAQ_TITLE.join(' ')} faqs={FAQS_BEFORE} />
 
-  <CtaBand title="Run and grow your site from one place" />
+  <CtaBand title={CLOSING.title.join(' ')} description={CLOSING.body}>
+    <RepoBox placement="closing" class="mt-8 [&_#repo-note]:text-inherit" />
+  </CtaBand>
+  </div>
+  <HeroTabsScript />
 </MarketingLayout>
 
-<style>
-  /* Logo strip: one copy's width per loop, so the seam never shows. */
-  .marquee { animation: a-marquee 36s linear infinite; }
-  @keyframes a-marquee { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+<style is:global>
+  .home .lift [data-app-window], .home .lift.rounded-2xl { box-shadow: 0 34px 50px -30px rgb(31 33 60 / 0.32); }
+  .home .card-top { background: var(--tint); }
 
-  /* Orbit: the ring turns once in 28s. Each arm points out at its angle and
-     carries its tile to the dashed ring (59px from the centre); the tile
-     turns back by the same amount, so the logos stay upright. */
-  .orbit-ring { animation: orbit-turn 28s linear infinite; }
-  .orbit-arm { transform: rotate(var(--angle)) translateY(-59px); }
-  .orbit-tile {
-    translate: -50% -50%;
-    animation: orbit-upright 28s linear infinite;
-  }
-  .orbit:hover .orbit-ring,
-  .orbit:hover .orbit-tile { animation-play-state: paused; }
-  @keyframes orbit-turn { to { transform: rotate(360deg); } }
-  @keyframes orbit-upright {
-    from { rotate: calc(var(--angle) * -1); }
-    to { rotate: calc(var(--angle) * -1 - 360deg); }
+  /* Hero tabs: the open folder stands a little higher than the rest. */
+  .home .hero-tab { transform: translateY(8px); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .home .hero-tab:hover { transform: translateY(3px); }
+  .home .hero-tab[aria-selected='true'] { position: relative; z-index: 1; transform: translateY(1px); }
+  .home .hero-tab:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 12px; }
+  @media (max-width: 1023px) { .home .hero-tab:not([aria-selected='true']) .hero-tab-label { display: none; } }
+  @media (max-width: 480px) { .home .hero-tab { margin-right: -18px; } .home .hero-tab[aria-selected='true'] { flex-shrink: 0; } .home .hero-tab > span > span { padding-inline: 0; font-size: 15px; } }
+  .home .hero-panel:not([hidden]) { animation: folder-open 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes folder-open { from { transform: translateY(14px); } }
+  .home .stack { background: var(--folder); }
+
+  /* Keyboard, seen from above and to the side. */
+  .home .keyboard { position: relative; height: 100%; min-height: 380px; }
+  .home .keys { position: absolute; left: 50%; top: 50%; display: grid; gap: 16px; transform: translate(-46%, -50%) perspective(1600px) rotateX(38deg) rotateZ(-22deg); }
+  .home .key { display: grid; place-items: center; width: 84px; height: 78px; flex: none; border-radius: 18px; background: #fff; box-shadow: 0 9px 0 #d9d7cc, 0 22px 22px rgb(60 56 40 / 0.18); transition: translate 0.15s ease-out, box-shadow 0.15s ease-out; }
+  .home .key:hover { translate: 0 7px; box-shadow: 0 2px 0 #d9d7cc, 0 6px 8px rgb(60 56 40 / 0.18); }
+  .home .key.enter { display: flex; align-items: center; justify-content: center; gap: 10px; width: 184px; background: #dcf986; box-shadow: 0 9px 0 #abc951, 0 22px 22px rgb(60 56 40 / 0.18); font: 500 26px var(--font-logo); letter-spacing: -0.025em; }
+  .home section:has(.keyboard) { overflow-x: clip; }
+
+  @media (max-width: 1023px) {
+    .home .keyboard { height: 380px; margin-inline: -20px; overflow: hidden; }
+    .home .keys { transform: translate(-50%, -50%) scale(0.72) perspective(1600px) rotateX(38deg) rotateZ(-22deg); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .orbit-ring { animation: none; }
-    .orbit-tile { animation: none; rotate: calc(var(--angle) * -1); }
+    .home .hero-tab, .home .key { transition: none; }
+    .home .hero-panel:not([hidden]) { animation: none; }
   }
 </style>

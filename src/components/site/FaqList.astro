@@ -1,20 +1,20 @@
 ---
-// Expandable questions. Pages pass the same list to faqStructuredData so the
-// FAQPage markup always matches what's on screen.
+// Expandable questions, the first one open. Pages pass the same list to
+// faqStructuredData so the FAQPage markup always matches what's on screen.
 interface Props {
   faqs: ReadonlyArray<{ question: string; answer: string }>
-  dark?: boolean
 }
-const { faqs, dark = false } = Astro.props
+const { faqs } = Astro.props
+const bar = 'absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current'
 ---
-<div class:list={['divide-y border-y', dark ? 'divide-white/10 border-white/10' : 'divide-neutral-200 border-neutral-200']}>
-  {faqs.map((faq) => (
-    <details class="group py-4">
-      <summary class:list={['flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-medium', dark ? 'text-white' : 'text-neutral-900']}>
+<div class="divide-y divide-neutral-900/12">
+  {faqs.map((faq, index) => (
+    <details class="group py-5 first:pt-2" open={index === 0}>
+      <summary class="flex list-none items-center justify-between gap-4 text-[18px] font-semibold tracking-[-0.02em] [&::-webkit-details-marker]:hidden">
         {faq.question}
-        <span class:list={['text-[22px] leading-none transition-transform group-open:rotate-45', dark ? 'text-neutral-500' : 'text-neutral-400']}>+</span>
+        <span class="relative size-3.5 shrink-0"><span class={bar}></span><span class:list={[bar, 'rotate-90 transition-transform group-open:rotate-0 motion-reduce:transition-none']}></span></span>
       </summary>
-      <p class:list={['mt-2 max-w-2xl text-[16px] leading-relaxed', dark ? 'text-neutral-400' : 'text-neutral-500']}>{faq.answer}</p>
+      <p class="mt-3 max-w-[600px] text-[16px] leading-[1.6] text-[var(--soft)]">{faq.answer}</p>
     </details>
   ))}
 </div>

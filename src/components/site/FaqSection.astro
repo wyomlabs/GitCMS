@@ -1,0 +1,19 @@
+---
+// A page's questions: the heading on the left, the list on the right.
+// Anything passed as children goes under the heading.
+import FaqList from './FaqList.astro'
+import Section from './Section.astro'
+import { h2 } from './styles'
+
+interface Props {
+  title: string
+  faqs: ReadonlyArray<{ question: string; answer: string }>
+}
+const { title, faqs } = Astro.props
+---
+<Section>
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+    <div><h2 class={h2}>{title}</h2><slot /></div>
+    <FaqList faqs={faqs} />
+  </div>
+</Section>

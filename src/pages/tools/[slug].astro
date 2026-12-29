@@ -34,9 +34,9 @@ const structuredData = {
 }
 ---
 <MarketingLayout title={`${tool.data.title} | GitCMS Tools`} description={tool.data.description} structuredData={structuredData}>
-  <Section first>
-    <ArticleHeader breadcrumbs={[{ label: 'Free tools', href: '/tools/' }, { label: tool.data.title }]} title={tool.data.title} description={tool.data.description} />
-    <div class="mt-12">
+  <ArticleHeader color="lime" breadcrumbs={[{ label: 'Free tools', href: '/tools/' }, { label: tool.data.title }]} title={tool.data.title} description={tool.data.description} />
+  <Section class="!pt-4 sm:!pt-4">
+    <div>
       {tool.data.tool === 'github-repo'
         ? <div class="mx-auto max-w-3xl"><GitHubRepoForm /></div>
         : <ToolEmbed tool={tool.data.tool} title={tool.data.title} />}

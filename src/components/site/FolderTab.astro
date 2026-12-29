@@ -1,0 +1,14 @@
+---
+// A folder's index tab: slanted, rounded sides around a flat middle, in the
+// current `--folder` color. The sides are fixed-width so the curve never stretches.
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+const side = 'M0 44C7 44 9.5 39 11 33L16.5 9C18 3 21 0 27 0H28V44Z'
+---
+<span class:list={['flex h-11 items-stretch', className]}>
+  <svg viewBox="0 0 28 44" aria-hidden="true" class="-mr-px h-11 w-7 shrink-0" style="fill:var(--folder)"><path d={side} /></svg>
+  <span class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap px-2 text-[16px] font-medium" style="background:var(--folder)"><slot /></span>
+  <svg viewBox="0 0 28 44" aria-hidden="true" class="-ml-px h-11 w-7 shrink-0 -scale-x-100" style="fill:var(--folder)"><path d={side} /></svg>
+</span>

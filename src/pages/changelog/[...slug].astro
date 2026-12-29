@@ -26,14 +26,14 @@ const slug = slugOf(entry.filePath)
   description={entry.data.description}
   ogImage={`/changelog/${slug}/og.png`}
 >
-  <Section first>
-    <ArticleHeader breadcrumbs={[{ label: 'Changelog', href: '/changelog/' }, { label: entry.data.version }]} title={entry.data.title}>
-      <div class="mt-5 flex items-center justify-center gap-2 text-[14px] text-[#898989]">
-        <span class="rounded-md bg-white px-2 py-0.5 font-mono text-[12px] text-neutral-600 ring-1 ring-neutral-200">{entry.data.version}</span>
-        <time datetime={entry.data.date}>{formatDate(entry.data.date, 'long')}</time>
-      </div>
-    </ArticleHeader>
-    <article class:list={['mx-auto mt-12 max-w-3xl px-6 py-10 sm:px-12 sm:py-14', card]}>
+  <ArticleHeader color="pink" breadcrumbs={[{ label: 'Changelog', href: '/changelog/' }, { label: entry.data.version }]} title={entry.data.title}>
+    <div class="mt-5 flex items-center justify-center gap-2 text-[14px] text-neutral-500">
+      <span class="rounded-md bg-white px-2 py-0.5 font-mono text-[12px] text-neutral-600 ring-1 ring-neutral-200">{entry.data.version}</span>
+      <time datetime={entry.data.date}>{formatDate(entry.data.date, 'long')}</time>
+    </div>
+  </ArticleHeader>
+  <Section class="!pt-4 sm:!pt-4">
+    <article class:list={['mx-auto max-w-3xl px-6 py-10 sm:px-12 sm:py-14', card]}>
       <div class:list={['changelog-content', prose, 'prose-h1:hidden prose-code:text-neutral-900']}>
         <Content components={{ ...defaultMdxComponents, Callout }} />
       </div>

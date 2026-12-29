@@ -22,7 +22,7 @@ const [left, right] = columns
 const hasFacts = textRows.length > 0 || rows.length > 0
 const hasUnknown = rows.some((row) => row.marks.includes('unknown'))
 // Two columns get room for short text; three stay narrower so labels still fit.
-const gridTemplateColumns = `minmax(0, 1fr) repeat(${columns.length}, ${columns.length === 2 ? '8.5rem' : '6.75rem'})`
+const gridTemplateColumns = `minmax(6rem, 1fr) repeat(${columns.length}, minmax(0, ${columns.length === 2 ? '8.5rem' : '6.75rem'}))`
 const tint = (index: number) => columns[index]?.gitcms && gitcmsColumn
 const cell = 'flex items-center justify-center border-t border-neutral-100 px-2 py-3 text-center'
 const label = 'flex items-center border-t border-neutral-100 py-3 pr-3 text-[14.5px] text-neutral-700'
@@ -67,7 +67,7 @@ const label = 'flex items-center border-t border-neutral-100 py-3 pr-3 text-[14.
       ))}
     </div>
   )}
-  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-neutral-100 bg-neutral-50/70 px-6 py-3.5 text-[13.5px] text-[#898989]">
+  <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-neutral-100 bg-neutral-50/70 px-6 py-3.5 text-[13.5px] text-neutral-500">
     <span>{footer.note}{hasUnknown && ' · ? not in their docs'}</span>
     {footer.link && (
       <a href={footer.link.href} class="inline-flex items-center gap-1 font-medium text-neutral-900 hover:text-neutral-600">{footer.link.label} <ArrowRight className="size-3.5" /></a>

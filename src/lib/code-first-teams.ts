@@ -12,11 +12,4 @@ export type CodeFirstTeam = {
   sourceUrl: string
 }
 
-export type MarqueeCompany = {
-  name: string
-  logo: string
-}
-
 export const codeFirstTeams: ReadonlyArray<CodeFirstTeam> = teamsData.featured
-
-export const marqueeCompanies: ReadonlyArray<MarqueeCompany> = teamsData.marquee

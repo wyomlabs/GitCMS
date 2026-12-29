@@ -15,6 +15,6 @@ const { id, title, count, description } = Astro.props
     <h3 class:list={['text-[26px] leading-tight text-[#242424]', heading]}>{title}</h3>
     <span class="shrink-0 font-mono text-[12.5px] text-neutral-400">{count} {count === 1 ? 'tool' : 'tools'}</span>
   </div>
-  {description && <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#898989]">{description}</p>}
+  {description && <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-neutral-500">{description}</p>}
   <div class="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3"><slot /></div>
 </section>

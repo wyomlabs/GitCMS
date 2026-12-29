@@ -33,13 +33,13 @@ const structuredData = itemListStructuredData('CMS alternatives guides', groups.
   description="Leaving WordPress, Decap, TinaCMS, or CloudCannon? Ranked alternatives for agencies and teams running custom-coded websites, with the criteria, the tradeoffs, and when to stay."
   structuredData={structuredData}
 >
-  <Section first>
-    <SectionHeading level={1} eyebrow="Alternatives" title="Leaving a CMS? Here’s what to pick" description="Each guide starts from why people leave a tool, ranks the alternatives on criteria it states up front, and says when staying is the better call." />
+  <Section first color="yellow" tab="Alternatives">
+    <SectionHeading level={1} title="Leaving a CMS? Here’s what to pick" description="Each guide starts from why people leave a tool, ranks the alternatives on criteria it states up front, and says when staying is the better call." />
   </Section>
   <Section>
     <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
       <h2 class={h2}>Every alternatives guide</h2>
-      <p class="pb-2 text-[15px] text-[#898989]">{guides.length} tools, A to Z, grouped by what they do.</p>
+      <p class="pb-2 text-[15px] text-neutral-500">{guides.length} tools, A to Z, grouped by what they do.</p>
     </div>
     <DirectoryNav groups={groups} />
     {groups.map((group) => (
@@ -55,7 +55,7 @@ const structuredData = itemListStructuredData('CMS alternatives guides', groups.
         ))}
       </DirectoryGroup>
     ))}
-    <p class="mt-16 text-center text-[14.5px] text-[#898989]">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
+    <p class="mt-16 text-center text-[14.5px] text-neutral-500">Already down to two options? <a href="/compare/" class="font-medium text-neutral-900 underline underline-offset-2">See the head-to-head comparisons</a>. <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How these comparisons are made</a>.</p>
   </Section>
   <CtaBand />
 </MarketingLayout>

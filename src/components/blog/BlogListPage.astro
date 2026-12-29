@@ -21,8 +21,8 @@ const pageLabel = list.page > 1 ? `, page ${list.page}` : ''
   description={BLOG_DESCRIPTION}
   ogImage="/blog/og.png"
 >
-  <Section first>
-    <SectionHeading level={1} eyebrow="Blog" title={name} description={list.page > 1 ? `Page ${list.page} of ${list.pages}` : undefined} />
+  <Section first color="pink" tab="Blog">
+    <SectionHeading level={1} title={name} description={list.page > 1 ? `Page ${list.page} of ${list.pages}` : undefined} />
     <div class="mt-14"><BlogList list={list} /></div>
   </Section>
   <CtaBand />
