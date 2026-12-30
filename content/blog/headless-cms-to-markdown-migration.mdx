@@ -1,6 +1,6 @@
 ---
-title: "How to Migrate from a Headless CMS to Markdown in Git"
-description: "Move content from a headless CMS to Markdown files in Git: when it's worth it, how to export from Sanity or Contentful, convert rich text, and swap the code."
+title: "How to Migrate from Sanity or Contentful to Markdown"
+description: "Migrate from Sanity or Contentful to Markdown files in Git: when leaving a headless CMS is worth it, how to export, convert rich text and swap the code."
 date: "2026-12-20"
 category: guides
 authors:
@@ -14,17 +14,17 @@ tags:
 cover:
   hook: "*Headless CMS* to Markdown"
   logos:
-    - src: /logos/contentful.svg
     - src: /logos/sanity.svg
+    - src: /logos/contentful.svg
   hue: teal
   scene: handoff
 ---
 
-To move from a **headless CMS to Markdown** files in Git, export the whole dataset, turn each entry into one file with frontmatter, convert rich text to Markdown, copy the assets into the repository or your own storage, and replace the API calls in your site with file reads. Do one content type at a time, and keep the CMS running until the last one has moved.
+To migrate from Sanity or Contentful to Markdown files in Git, export the whole dataset, turn each entry into one file with frontmatter, convert rich text to Markdown (Portable Text in Sanity, Rich Text in Contentful), copy the assets into the repository or your own storage, and replace the API calls in your site with file reads. Do one content type at a time, and keep the CMS running until the last one has moved.
 
-It's a real migration, not a config change, so the first question is whether you should do it at all.
+Moving from a **headless CMS to Markdown** is a real migration, not a config change, so the first question is whether you should do it at all. The export commands and scripts below are written for Sanity and Contentful. The steps around them apply to any API-based CMS.
 
-## Is moving off a headless CMS worth it?
+## Is moving off Sanity or Contentful worth it?
 
 | Move to files when | Stay on the headless CMS when |
 | --- | --- |
