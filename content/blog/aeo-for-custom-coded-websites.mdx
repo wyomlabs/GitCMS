@@ -1,6 +1,6 @@
 ---
 title: "AEO for Custom-Coded Websites: A Practical Guide"
-description: "AEO for custom-coded websites: how answer engines find and quote your pages, and six jobs to do on an Astro, Next.js or AI-built site. No citation promises."
+description: "AEO for custom-coded websites in one guide: which AI crawlers to allow, rendering, quotable answers, one definition, JSON-LD, llms.txt and what to measure."
 date: "2026-12-28"
 category: guides
 authors:
@@ -18,7 +18,7 @@ cover:
 
 AEO for a custom-coded website comes down to six jobs: let the right crawlers in, serve your content in the HTML, answer real questions in passages that can be quoted alone, describe yourself the same way everywhere, publish machine-readable facts that match the page, and measure the little you can measure. None of it needs a plugin, and most of it is work your repository already makes easy.
 
-[AEO (answer engine optimization)](/glossary/aeo/) is the practice of making pages easy for ChatGPT, Perplexity, Claude and Google's AI results to find, read and quote. This guide is for sites that live in a repository: Astro, Next.js, Hugo, or something a coding agent built for you last month. Each section links to a longer guide when you need the steps.
+[AEO (answer engine optimization)](/glossary/aeo/) is the practice of making pages easy for ChatGPT, Perplexity, Claude and Google's AI results to find, read and quote. This guide is for sites that live in a repository: Astro, Next.js, Hugo, or something a coding agent built for you last month. It is the whole job on one page, with the crawler table, the writing patterns and the checks included.
 
 One thing first. Nobody can promise you a citation, and I won't. What you can do is remove every reason an answer engine has to skip you.
 
@@ -27,10 +27,26 @@ One thing first. Nobody can promise you a citation, and I won't. What you can do
 An [answer engine](/glossary/answer-engine/) does not read your website. It runs searches, pulls back a handful of pages, lifts the passages that answer the question, and writes a reply from them. Three consequences follow.
 
 - **It searches first.** Most engines lean on a search index: Google's own for AI Overviews and AI Mode, Bing's or their own crawl for others. A page that isn't indexed can't be retrieved.
-- **It asks more than one question.** The model splits a request into several narrower searches and merges the results. Google calls this [query fan-out](/glossary/query-fan-out/). It is why your Search Console fills up with long, oddly specific questions.
+- **It asks more than one question.** The model splits a request into several narrower searches and merges the results. Google calls this query fan-out. It is why your Search Console fills up with long, oddly specific questions.
 - **It quotes passages, not pages.** The unit that wins is a paragraph, a table row or a list that answers one question without needing the rest of the page.
 
-Google says the same in its own words: there are [no extra requirements for its AI features](https://developers.google.com/search/docs/appearance/ai-features) beyond being indexed and eligible for a snippet, and no special file or markup to add. That is good news. AEO is mostly SEO done carefully, plus writing that survives being quoted out of context.
+Google says the same in its own words. A page needs to be [indexed and eligible to be shown with a snippet](https://developers.google.com/search/docs/appearance/ai-features), and you don't need new machine-readable files or special markup on top. That is good news. AEO is mostly SEO done carefully, plus writing that survives being quoted out of context.
+
+## AEO vs SEO vs GEO: what is the difference?
+
+They are three goals on one site, and most of the work behind them is the same work.
+
+| | SEO | AEO | GEO |
+| --- | --- | --- | --- |
+| Full name | Search engine optimization | Answer engine optimization | Generative engine optimization |
+| Aims for | A high position in search results | Being the cited source for a question | Being named and described accurately |
+| Unit of success | A click | A citation | A mention |
+| Works on | Pages, titles, links | Passages, headings, direct answers | Your description, on your site and others |
+| Mostly decided by | Your site | Your site | Your site plus what others say about you |
+
+Everything that gets a page found is shared: crawling, indexing, clear titles and headings, internal links, current facts. AEO adds a way of writing, so each answer works when it is lifted out of the page. [GEO](/glossary/geo/) adds a consistent description of who you are, and the half of it that happens on other people's sites is closer to PR than to anything in your repository.
+
+So do them in that order. [SEO](/glossary/seo/) first, because answer engines retrieve pages through search indexes. Then the six jobs below.
 
 ## Are custom-coded sites better or worse at AEO?
 
@@ -49,9 +65,55 @@ The pattern I see most on AI-built sites: the build looks finished, the Lighthou
 
 ### 1. Let the right crawlers in
 
-AI companies run separate crawlers for training, for their search index, and for fetching a page when a user asks. They have different names, and blocking the wrong one removes you from answers without protecting anything. Decide per crawler, on purpose.
+AI companies run separate crawlers for three jobs: collecting training data, building a search index, and fetching a page because a user asked. They have different names, and blocking the wrong one removes you from answers without protecting anything.
 
-The usual choice for a marketing site is to allow the search and user-triggered crawlers and decide separately about the training ones. The full table, with copy-paste files, is in [robots.txt for AI crawlers](/blog/robots-txt-for-ai-crawlers/).
+| Company | User agent | Job | Follows robots.txt |
+| --- | --- | --- | --- |
+| OpenAI | `GPTBot` | Collects content that may be used to train models | Yes |
+| OpenAI | `OAI-SearchBot` | Surfaces sites in ChatGPT search | Yes |
+| OpenAI | `ChatGPT-User` | Loads a page when a user's request needs it | OpenAI says the rules "may not apply" |
+| Anthropic | `ClaudeBot` | Collects content that may be used to train models | Yes |
+| Anthropic | `Claude-SearchBot` | Improves Claude's search results | Yes |
+| Anthropic | `Claude-User` | Loads a page when a Claude user asks | Yes |
+| Perplexity | `PerplexityBot`, `Perplexity-User` | Perplexity's index, and fetches for its users | Check Perplexity's docs |
+| Google | `Googlebot` | Google Search, including AI Overviews and AI Mode | Yes |
+| Google | `Google-Extended` | A control token, not a crawler: Google's AI products outside Search | Yes |
+| Microsoft | `Bingbot` | Bing Search, which also feeds Copilot | Yes |
+
+Sources: [OpenAI's crawler overview](https://developers.openai.com/api/docs/bots), [Anthropic's crawler page](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity's crawler docs](https://docs.perplexity.ai/guides/perplexitybot) and [Google's Google-Extended page](https://developers.google.com/crawling/docs/google-extended), read in December 2026. These lists change, so check the source before you rely on a name.
+
+> **Draft note for Waishnav:** the OpenAI, Anthropic and Google rows were re-read on 30 Dec 2026. Perplexity's page showed only the two names that day, so its row no longer says whether each follows robots.txt or is used for training. Fill that in from Perplexity's docs before publishing, or leave it as it is.
+
+What blocking each kind does:
+
+- **Training crawlers** (`GPTBot`, `ClaudeBot`, `Google-Extended`). Your future content is left out of training data. It doesn't affect whether you appear in AI search results.
+- **Search crawlers** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`). That product can no longer cite your pages. For a site that wants to be found, keep this group allowed.
+- **User-triggered fetchers** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`). The assistant can't open your page when someone pastes your URL or asks about your site.
+
+The usual choice for a marketing site is to stay in AI answers and opt out of training:
+
+```text
+User-agent: *
+Disallow: /api/
+
+# Training: opt out
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+The search crawlers and user fetchers aren't named, so they follow the `*` group and are allowed. If your content exists to be found, you can drop the training block too. Being in the training data is one of the ways a model learns your product exists.
+
+Three things go wrong here more than anything else.
+
+- **A named group replaces the `*` group.** A crawler follows only the most specific group that matches it. Give `GPTBot` its own group and it stops following your `*` rules, so repeat the ones you still want.
+- **Your host blocks what your file allows.** Some CDNs block AI bots at the firewall. The file says allow, the bot gets a 403. Test it with `curl -s -o /dev/null -w "%{http_code}\n" -A "OAI-SearchBot" https://example.com/`. It should print `200`.
+- **You expect robots.txt to remove you from Google's AI results.** It can't. AI Overviews and AI Mode use Googlebot and the regular Search index, so blocking Googlebot removes you from Google Search entirely. Google's control for those features is a setting in Search Console.
+
+[robots.txt](/glossary/robots-txt/) is a request, not a lock. Anything that must stay private belongs behind a login.
 
 ### 2. Serve the content in the HTML
 
@@ -61,22 +123,46 @@ Run this against your most important page:
 curl -s https://example.com/pricing/ | grep -c "a phrase from the page"
 ```
 
-If it prints `0`, the words only appear after JavaScript runs. Google renders JavaScript. A [Vercel study of AI crawler traffic](https://vercel.com/blog/the-rise-of-the-ai-crawler) found that the crawlers from OpenAI, Anthropic and Perplexity did not. A page they can't read can't be quoted.
+If it prints `0`, the words only appear after JavaScript runs. Google renders JavaScript. A [Vercel study of AI crawler traffic](https://vercel.com/blog/the-rise-of-the-ai-crawler), published in December 2024, found that the crawlers from OpenAI, Anthropic and Perplexity did not. A page they can't read can't be quoted.
 
-Astro, Hugo and Eleventy output static HTML by default. Next.js does when you use server components or static generation. Many AI site builders produce a client-rendered app unless you ask for something else. The test and the fixes are in [Can AI crawlers read your AI-built website?](/blog/can-ai-crawlers-read-ai-built-websites/)
+Astro, Hugo and Eleventy output static HTML by default. Next.js does when you use server components or static generation. Many AI site builders produce a client-rendered app unless you ask for something else. The same rule covers what's inside the page: a title, a description or JSON-LD added by client-side JavaScript isn't in the source either, and navigation built from click handlers gives a crawler no links to follow.
+
+If your site came from Lovable or Bolt, the test and the fixes are in [Lovable SEO: can Google and AI crawlers read your site?](/blog/lovable-seo/)
 
 ### 3. Answer real questions in quotable passages
 
-You don't have to guess the questions. Search Console already lists them: filter your queries to seven words or more and you'll see what people, and the models searching for them, typed. On gitcms.dev one of those was "what is the best cms with aeo features?", shown 1,122 times in three months with zero clicks.
+You don't have to guess the questions. Search Console already lists them: filter your queries to seven words or more and you'll see what people, and the models searching for them, typed. On gitcms.dev one of those was "what is the best cms with aeo features?". Google showed our pages for it 9,998 times in the 28 days to December 29, 2026, at an average position of 3.2. Nobody clicked.
 
-Then write for the passage:
+Then write for the passage, because the passage is what gets lifted.
 
-- Put the question in a heading, in the words people use.
-- Answer it in the first one or two sentences under that heading.
-- Make the answer stand alone. Name the thing instead of saying "it".
-- Use a table for comparisons and a numbered list for steps.
+| Pattern | Why it helps | Example |
+| --- | --- | --- |
+| Question as the heading | The passage is labeled with what it answers | "Can a neighbor sign for the delivery?" |
+| Answer in the first sentence | Nothing has to be skipped to reach the point | "No. Someone at the delivery address has to sign." |
+| Subject named in the answer | The sentence still makes sense when lifted out | "Acme delivers on weekdays", not "We do on weekdays" |
+| One question per section | The passage isn't diluted by a second topic | Split "pricing and refunds" into two sections |
+| Specific facts | A number, date or name can be checked and repeated | "within 30 days", not "soon" |
+| Tables for comparisons | Rows and columns keep each value tied to its label | Plans in columns, features in rows |
 
-Finding the questions is covered in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/). The writing patterns, with before and after examples, are in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+Here is the difference on a pricing help page.
+
+**Before**
+
+> **Our approach to refunds**
+>
+> At Acme we believe in treating customers fairly, and over the years we've refined our policies based on feedback. We understand that plans change. It works like this: reach out to our team and we'll take a look.
+
+**After**
+
+> **Can I get a refund on an Acme annual plan?**
+>
+> Yes. Acme refunds annual plans in full within 30 days of purchase. After 30 days, Acme refunds the unused months. Email billing@example.com from the address on the account, and the refund reaches the original payment method in 5 to 10 business days.
+
+The heading is now the question a customer would type, the first word is the answer, and "Acme" and "annual plan" are named so the passage works without the rest of the page.
+
+Aim for 40 to 60 words for the direct answer, then go into detail below it. To test a section, read its first paragraph as if it were the only thing on the page and fix what breaks: pronouns with no owner, "as mentioned above", terms that were defined three sections earlier.
+
+Add answers to the page that already shows for the question. A new page for every phrasing gives you ten pages competing for one search. Finding the questions and deciding between a section and a new page is covered in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/).
 
 ### 4. Say the same thing about yourself everywhere
 
@@ -86,17 +172,47 @@ Write one sentence that says what you are and who you're for. Store it once, in 
 
 ### 5. Publish machine-readable facts that match the page
 
-Two files are worth an hour each.
+Two things are worth an hour each. Neither earns citations by itself, and Google says so about both.
 
-**JSON-LD** states who published the page, what it is about and when it changed, in a format no model has to interpret. Generate it from the same frontmatter the page renders, so the two can't disagree. See [JSON-LD for answer engines](/blog/json-ld-for-answer-engines/).
+**JSON-LD** states who published the page, what it is about and when it changed, as data instead of something inferred from layout. Google's guidance is blunt: "Structured data isn't required for generative AI search." Do it anyway for accuracy and for rich results in ordinary search, and because on a coded site the data is already in your frontmatter. See [structured data](/glossary/structured-data/) for the terms.
 
-**llms.txt** is a Markdown index of your best pages for AI tools. Be realistic about it: Google says its Search doesn't use it, and support elsewhere is uneven. It is cheap to generate at build time and useful to agents that read docs, so I treat it as a nice extra, not a strategy. See [Add llms.txt to an Astro, Next.js or Hugo site](/blog/add-llms-txt-to-astro-nextjs-hugo/).
+| Page | Type | Generated from |
+| --- | --- | --- |
+| Every page | `Organization` | One site-wide data file: name, URL, logo, description |
+| Blog post | `BlogPosting` | Title, description, date, updated date, author |
+| Product or pricing page | `SoftwareApplication` or `Product` | Product data, including offers |
+| Page with a FAQ section | `FAQPage` | A `faq` list in frontmatter |
+| Any deep page | `BreadcrumbList` | The URL path |
+
+Generate it from the same fields that render the page, in the layout, so the two can't disagree. The mistakes worth checking for:
+
+- Markup that says something the page doesn't. Every value should be visible on the page.
+- A company description that differs from the homepage and `llms.txt`.
+- `dateModified` set to the build time. If every page was updated today, the field means nothing.
+- A FAQ in the markup and a different FAQ on the page. Store the questions once in frontmatter and render both from that list.
+
+**llms.txt** is a Markdown file at your site's root that says what the site is and links to its most useful pages: one `# H1` with the name, a `>` blockquote with your one-sentence summary, then `## H2` sections of links. Be realistic about it. Google says its Search doesn't use these files and that creating one won't help or harm your visibility there. What it gives you today is a clean map for coding agents, documentation assistants and anyone who pastes your site into a chat.
+
+Generate it at build time from the same content your pages use, so a new post shows up in it without anyone remembering. A hand-written [llms.txt](/glossary/llms-txt/) describes a site that no longer exists by the second week. Then check it like any other file: `curl -s -i https://example.com/llms.txt` should return `200`, a `text/plain` content type and your newest page.
 
 ### 6. Measure what you can
 
-There is no complete report of who quoted you. There are four partial ones: Google's Generative AI performance report in Search Console, Bing's AI Performance report, referrals in your analytics, and AI crawler hits in your server logs.
+There is no complete report of who quoted you. There are four partial ones.
 
-For scale, on gitcms.dev Google's AI results sent 87 clicks from 7,135 impressions in the 28 days to December 13, 2026. That is a click on roughly one impression in 80. Being shown in an AI answer and getting a visit are different outcomes, and you should plan for the first without counting on the second. [How to measure AI search visibility](/blog/measure-ai-search-visibility/) covers each source and what it leaves out.
+| Source | What it shows | What it leaves out |
+| --- | --- | --- |
+| Google Search Console, Generative AI performance report | Clicks and impressions from AI Overviews and AI Mode, by page | The searches themselves |
+| Bing Webmaster Tools, AI Performance | Citations of your pages in Copilot and Bing, and the queries behind them | Anything outside Microsoft's products |
+| Your analytics, referrals | Visits that arrive from an AI assistant's site | Answers that mentioned you with no click |
+| Server or CDN logs | Which AI crawlers fetch which pages | Whether a fetch led to a citation |
+
+Keep each source in its own column. They count different things, so adding them together produces a number that means nothing.
+
+For scale, here is gitcms.dev. In the 28 days to December 27, 2026, Google sent 681 clicks. Its AI results, AI Overviews and AI Mode together, sent 94 of them, from 16,222 impressions. That is a click on roughly one impression in 170. In the 28 days before, AI results sent 90 clicks from 6,828 impressions. The impressions more than doubled and the clicks barely moved.
+
+> **Draft note for Waishnav:** these are gitcms.dev's own Search Console figures, read through GitCMS on 30 Dec 2026. Confirm they're fine to publish and refresh them on the day this goes out.
+
+Being shown in an AI answer and getting a visit are different outcomes. Plan for the first without counting on the second. How to read each report is in the second half of [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/).
 
 ## What order should you do this in?
 
@@ -108,11 +224,11 @@ Do the jobs that can make you invisible before the jobs that make you quotable.
 4. **Definition and structured data (jobs 4 and 5).** One sentence, one data file, JSON-LD from frontmatter.
 5. **Measurement (job 6).** Set a baseline now so you can tell later whether anything moved.
 
-If you'd like this as a pass-or-fail list with the commands, use the [AEO audit for coded websites](/blog/aeo-audit-for-coded-websites/).
+Jobs 1, 2 and 5 are mostly commands and file reads, which makes them a good job for a coding agent. The [AI search checks](/prompts/run-aeo-audit/) of our site audit skill run them in your repository and report pass or fail before anything is changed.
 
 ## Where a CMS fits
 
-A CMS doesn't do AEO for you. Its job is to make step 3 a weekly habit instead of a one-off project: show the searches beside the page, put the update on the calendar, let a person or an agent draft the answer, and have someone review it before it goes live.
+A CMS doesn't do AEO for you. Its job is to make job 3 a weekly habit instead of a one-off project: show the searches beside the page, put the update on the calendar, let a person or an agent draft the answer, and have someone review it before it goes live.
 
 That's the loop I built [GitCMS](https://gitcms.dev) around:
 
@@ -126,7 +242,15 @@ GitCMS does not track which AI assistants cite you. You can connect a repository
 
 ### Is AEO different from SEO?
 
-Mostly no. Answer engines find pages through search indexes, so a page has to rank to be retrieved. AEO adds two things: writing passages that make sense when quoted alone, and keeping your own description consistent. The comparison is in [AEO vs SEO vs GEO](/blog/aeo-vs-seo-vs-geo/).
+Mostly no. Answer engines find pages through search indexes, so a page has to rank to be retrieved. AEO adds two things: writing passages that make sense when quoted alone, and keeping your own description consistent.
+
+### Is GEO the same as AEO?
+
+Nearly. People use the terms interchangeably, along with AIO, LLMO and "AI SEO". When they're separated, AEO is about being the quoted source for one question, and GEO is about how AI systems describe your brand overall. Pick one term for your team and move on.
+
+### Should I block GPTBot?
+
+Block it if you don't want your content used to train OpenAI's models. Blocking `GPTBot` doesn't remove you from ChatGPT search, which uses `OAI-SearchBot`. Decide the two separately.
 
 ### Do I need llms.txt for AEO?
 
