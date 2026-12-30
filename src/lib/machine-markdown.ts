@@ -2,6 +2,7 @@ import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { codeFirstTeams } from '@/lib/code-first-teams'
 import { COMPETITOR_COSTS, COMPETITOR_COSTS_AS_OF, competitorMonthly, gitcmsMonthly } from '@/lib/competitor-costs'
 import { PRICE_SUMMARY, SITE_URL } from '@/lib/positioning'
+import { liveContentRoutes, unwrapUnpublishedMarkdownLinks } from '@/lib/content-routes'
 import { pageUrlPath } from '@/lib/public-resources'
 
 
@@ -212,6 +213,7 @@ export function markdownDocument({
     `Canonical: ${canonical}`,
   ].filter(Boolean)
 
-  const cleanBody = mdxToMachineMarkdown(body)
+  // Same rule as the HTML page (rehype-unpublished-links): no links to entries that aren't published yet.
+  const cleanBody = unwrapUnpublishedMarkdownLinks(mdxToMachineMarkdown(body), liveContentRoutes({ dev: import.meta.env.DEV }))
   return `${intro.join('\n\n')}\n\n${cleanBody}`
 }
