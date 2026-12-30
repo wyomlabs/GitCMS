@@ -1,0 +1,224 @@
+---
+title: "Best CMS for Claude Code and Cursor in 2027"
+description: "The best CMS for Claude Code and Cursor, judged from inside the repo: where content lives, what the agent adds, how it connects, and who reviews its edits."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - cms
+  - claude-code
+  - cursor
+  - ai-agents
+  - mcp
+  - comparison
+  - git-based-cms
+  - headless-cms
+cover:
+  hook: "Which CMS for *Claude Code*?"
+  logos:
+    - src: /ai-logos/claude-orange.svg
+    - src: /ai-logos/cursor.svg
+  hue: orange
+  scene: picker
+---
+
+The best CMS for Claude Code and Cursor is **GitCMS** when people who never open the agent also edit the site. Content stays as files the agent can read, nothing is added to your app, and agent edits can wait for review.
+
+Other needs change the answer. Pick **Payload** when the CMS should live inside your Next.js app. Pick **Sanity** when content also feeds an app. Pick **Prismic** when agent writes to an API CMS must wait in a release.
+
+I build GitCMS, so read my pick with that in mind. This guide judges ten CMSs on five questions a coding agent raises, then lists the cases where GitCMS is the wrong choice.
+
+Every fact about how an agent connects comes from each vendor's own docs, read on 29 and 30 December 2026. Other product facts come from our checked product entries, last checked on 12 December 2026. The [comparison method](/how-we-compare/) is public.
+
+A naming note: Cursor's maker now calls the product Grok Build, and its docs have moved. The [MCP setup](https://docs.grok.com/build/agents-window/mcp) still reads `.cursor/mcp.json`, so the steps here are the same under either name.
+
+> **Draft note for Waishnav:** Cursor's site now shows "Cursor is now Grok Build" and its docs redirect to docs.grok.com. I kept "Cursor" in the title because the target search uses it. Decide whether the title should say Cursor, Grok Build or both, and whether /agents/cursor/ needs the same change.
+
+## The short answer, by situation
+
+| Your situation | Pick | Why |
+| --- | --- | --- |
+| The agent built the site, and marketers or clients now keep it current | **GitCMS** | Content stays as files, nothing is added to the app, and agent drafts wait in a task for review |
+| The site is a Next.js app and the CMS should be code in the same repo | **Payload** | Schema, admin and API are TypeScript the agent writes and maintains |
+| Content also feeds a mobile app or several front ends | **Sanity** | Hosted content store, hosted MCP server, and the most agent tooling |
+| Agent writes to an API CMS must wait for a person | **Prismic** | Its MCP server saves document changes to a release |
+| Editors want to click on the rendered page | **Storyblok** or **CloudCannon** | Visual editing is the product, not an add-on |
+| Only developers and the agent write content | **Keystatic** | Free, files in the repo, schema in TypeScript |
+| Zero budget and a developer to run it | **Decap CMS** | Free and open source, if you host the admin and auth |
+
+## What changes when the agent works in your repository?
+
+A coding agent already edits files. So the question is no longer whether AI can write your content. It's how the agent, the CMS and the people around them share one site. Five questions decide that.
+
+1. **Where does the content live?** With files in the repo, the agent reads, searches and edits posts like code. With records behind an API, it can't see one post until you connect it.
+2. **What does the agent add to the project?** Some CMSs are one config file. Others are packages, a schema, an admin route, a database and secrets. The agent now maintains all of it.
+3. **How does the agent reach the CMS?** I count only what the vendor documents: an MCP server, a CLI, or agent skills.
+4. **Who edits when the agent isn't open?** A marketer or client shouldn't need a terminal to fix a typo. They need an editor and a sign-in.
+5. **Do the agent's content edits wait for review?** An agent that can publish through an API is one vague prompt away from a live mistake.
+
+The third question carries a security cost too. [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp) tell you to check that you trust a server before you connect it. Every connection you add is one more thing to trust.
+
+## Ten CMSs for Claude Code and Cursor at a glance
+
+| CMS | Content lives | Added to your project | Agent access the vendor documents | How agent content edits get reviewed |
+| --- | --- | --- | --- | --- |
+| **GitCMS** | Files in your repo | A `.gitcms` config folder | Hosted MCP server, CLI, skill | In a content task, with review before publish |
+| **Keystatic** | Files in your repo | Packages, `keystatic.config.ts`, a `/keystatic` route | None | Your own pull requests |
+| **TinaCMS** | Files in your repo | `tina/config.ts`, an integration, an admin page | None; MCP server listed as coming soon | Your own pull requests |
+| **CloudCannon** | Files in your repo | CloudCannon config files | Agent skills for Astro | A branch and a pull request |
+| **Decap CMS** | Files in your repo | An `/admin` page and `config.yml` | None; MCP server on the Turbo roadmap | Your own pull requests |
+| **Pages CMS** | Files in your repo | A `.pages.yml` file | Hosted MCP server, hosted app only | No step: MCP writes commit at once |
+| **Payload** | Your own database | Packages, a route group, a config, a database | MCP plugin served by your app | Not covered in its MCP docs |
+| **Sanity** | Sanity's hosted Content Lake | Studio schema and API queries | Hosted MCP server, skills, CLI | Drafts by default; the server can publish |
+| **Prismic** | Prismic, hosted | Slice models and components | Hosted MCP server, skill, CLI | Saved to a release for review |
+| **Storyblok** | Storyblok, hosted | Components that fetch from its API | Hosted MCP server, skills plugin, CLI | Not stated in its MCP docs |
+
+"None" means I couldn't find it in the vendor's docs, not that it's impossible. With a file-based CMS, the agent can always edit the content files directly. Review is then whatever your Git workflow already does.
+
+## Content as files in your repository
+
+These six keep content as Markdown, MDX, JSON or YAML next to your code. The agent needs no connection to read it. For background, see [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/) and the wider [best Git-based CMS](/blog/best-git-based-cms/) list.
+
+### GitCMS
+
+**Best for:** sites where marketers or clients edit the same content files as the agent, and agent edits should be reviewed.
+
+**What the agent does:** It runs `npx gitcms@latest init --yes` and commits a `.gitcms` folder. No packages, schema or admin route go into your app. It connects with `claude mcp add --transport http --scope user gitcms https://mcp.gitcms.dev`, or a `url` entry in `.cursor/mcp.json`. Through MCP or the same CLI, it reads your writing rules and skills, reads connected search data, and drafts inside content tasks. With review before publish, a draft waits until a person publishes it or tells the agent to. The [coding agents setup](/docs/ai-mcp/coding-agents-setup/) has each step.
+
+**Trade-off:** GitHub only. An agent can read a site on the Preview plan; drafting and saving need a paid plan. GitCMS edits content, not layouts, and it doesn't host your site. A coding agent also defaults to editing files directly. You have to say "using GitCMS" when a change should go through review.
+
+### Keystatic
+
+**Best for:** a developer-run Astro or Next.js site where the developer and the agent write the content.
+
+**What the agent does:** On Astro it adds React, Markdoc, `@keystatic/core` and `@keystatic/astro`, then writes `keystatic.config.ts`. The admin appears at `/keystatic`. The schema is TypeScript, so the agent reads it like any other code. Content stays as files, and the agent edits posts without touching the CMS.
+
+**Trade-off:** I found no MCP server or agent guide in its docs. GitHub mode creates a GitHub App and four environment variables, and collaborators need write access to the repository. Editors without GitHub accounts need Keystatic Cloud. Its docs describe branches but no approval step. See [GitCMS vs Keystatic](/compare/gitcms-vs-keystatic/).
+
+### TinaCMS
+
+**Best for:** React, Next.js or Astro teams whose editors want to see the page change while they type.
+
+**What the agent does:** It runs Tina's init, which adds `tina/config.ts` for the schema, an integration and an admin page. On Astro it also adds an SSR adapter and switches the site to server output. Content stays as Markdown, MDX or JSON, so the agent can edit entries directly.
+
+**Trade-off:** There's no MCP server yet. Tina's roadmap lists one as "Coming Soon", with no date. The schema and GraphQL layer live in your codebase, so the agent maintains them as the site changes. The editorial workflow starts on Team plans. See [GitCMS vs TinaCMS](/compare/gitcms-vs-tinacms/).
+
+### CloudCannon
+
+**Best for:** teams that want click-to-edit on the rendered page with hosting included, or a repository on GitLab or Bitbucket.
+
+**What the agent does:** CloudCannon publishes open-source agent skills for Astro projects. With them, the agent audits your content structure, writes the CloudCannon config files, adds visual editing support and verifies the build. Content stays as files. CloudCannon says agents propose changes on a branch, and those go through pull request review.
+
+**Trade-off:** Its AI page mentions no MCP server, so the agent can't work inside CloudCannon's own editing workflow. The skills are written for Astro. There's no free plan. See [GitCMS vs CloudCannon](/compare/gitcms-vs-cloudcannon/).
+
+### Decap CMS
+
+**Best for:** a static site that already runs a Decap `config.yml`, or a zero-budget project with a developer on hand.
+
+**What the agent does:** It adds a static `/admin` page and a `config.yml`, then sets up sign-in for editors. Content stays as files the agent edits directly. The editorial workflow gives people draft, in review and ready states.
+
+**Trade-off:** There's no agent access today. Decap lists a built-in MCP server on the Decap Turbo roadmap, and says roadmap items aren't built yet. You host the admin and run auth yourself, or pay for Decap Turbo. See [GitCMS vs Decap CMS](/compare/gitcms-vs-decap-cms/).
+
+### Pages CMS
+
+**Best for:** a small GitHub site that wants a light hosted editor and an agent that can save through it.
+
+**What the agent does:** It writes one `.pages.yml` file. Hosted Pages CMS runs an MCP server at `https://app.pagescms.org/mcp`, with documented setup for Claude Code, Codex and Cursor. Its tools read and write entries, files and media.
+
+**Trade-off:** MCP writes become Git commits on the selected branch as soon as they succeed. The docs describe no draft or review step, so point the agent at a working branch, not production. The MCP server isn't available when you self-host. See [GitCMS vs Pages CMS](/compare/gitcms-vs-pages-cms/).
+
+## Content behind an API
+
+These four store content in a database or a hosted service. The agent reaches it through an MCP server, and your site fetches it at build or request time.
+
+### Payload
+
+**Best for:** a Next.js app where the CMS, its schema and its API should be code in the same repo.
+
+**What the agent does:** A lot, and all of it as code. It installs `payload` and `@payloadcms/next`, copies a `(payload)` route group into `/app`, and writes `payload.config.ts`. It wraps `next.config` with `withPayload`, picks a database adapter and sets a secret. The admin runs at `/admin`. For content, the official MCP plugin serves `/api/mcp` from your own app. Access uses API keys, with find, create, update and delete switched on per collection.
+
+**Trade-off:** Content lives in MongoDB, Postgres or SQLite, so the agent can't search a post as a file. It needs the running app and a key. You host the app, the database and the MCP endpoint. The MCP docs don't say how drafts are handled, and approval workflows are an Enterprise feature. See [GitCMS vs Payload](/compare/gitcms-vs-payload/).
+
+### Sanity
+
+**Best for:** content that feeds more than one front end, and teams that want the most agent tooling on a hosted CMS.
+
+**What the agent does:** It writes Studio schema code and the queries that fetch content from Sanity's hosted Content Lake. `npx sanity@latest mcp configure` detects Claude Code, Cursor and VS Code, then connects the hosted MCP server at `https://mcp.sanity.io`. That server can query with GROQ, create and patch documents, deploy schema and publish. Sanity also ships an agent toolkit: `npx skills add sanity-io/agent-toolkit`.
+
+**Trade-off:** Writes go to drafts by default, but the same server has publish tools. Its docs say custom validation rules are skipped over MCP. Content isn't in your repo, and the Growth plan has no approval step. See [GitCMS vs Sanity](/compare/gitcms-vs-sanity/).
+
+### Prismic
+
+**Best for:** marketing sites built from reusable page sections, where agent-written content should wait for a person.
+
+**What the agent does:** Prismic splits the work in two. The agent uses the Prismic CLI and its skill, installed with `npx skills add --global --yes prismicio/skills`, to model slices and build components. It uses the hosted MCP server at `https://mcp.prismic.io/mcp` to write content. Document changes are saved to a release for review. The docs say a release is published only when you ask, and only with a publisher role.
+
+**Trade-off:** Content lives in Prismic, not your repo. Asset uploads and edits apply right away, outside the release. The docs say the assistant can't undo a publish. Your page sections are built as Prismic slices, which ties the components to its model.
+
+### Storyblok
+
+**Best for:** larger marketing teams whose editors want a visual editor with live preview.
+
+**What the agent does:** One command, `npx plugins add storyblok/agent-plugin`, installs seven skills and registers the hosted MCP server at `https://mcp.storyblok.com/mcp`. The skills cover content modeling, front-end components, Figma designs and migrations. The server exposes Storyblok's Management API through generic read, mutate and delete tools. Deletes need explicit confirmation, and an organization admin can block MCP access.
+
+**Trade-off:** Content is JSON behind an API, not files. The MCP docs don't say whether agent changes stay drafts, so test that before you trust it on a live space. See [GitCMS vs Storyblok](/compare/gitcms-vs-storyblok/).
+
+### What I left out
+
+I kept the list to ten, so Contentful, Strapi, Directus and Hygraph aren't here. Contentful documents hosted and local MCP servers, with an allow-list that can hold an agent to read-only. If you already use it, read [GitCMS vs Contentful](/compare/gitcms-vs-contentful/).
+
+Built the site in Lovable, Bolt or v0 instead of a coding agent? Those builders sync a repository differently. Start with the [best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/).
+
+## How do you test a CMS with your agent before you commit?
+
+Docs tell you what's possible. A ten-minute test tells you what happens. Connect the CMS on a test branch or a test project, then give the agent the same small job in each one:
+
+```text
+Using [CMS name], change the headline on the pricing page and add a blog
+post called "Test post". Don't publish either. Then tell me where each
+change is stored and what a reviewer would see.
+```
+
+Check three things afterwards:
+
+- **Did it use the CMS?** Coding agents like to edit files directly. Look at whether the change went through the CMS or around it.
+- **Is anything live?** Open the production site. If the headline changed, the "don't publish" instruction was the only safeguard.
+- **Can a non-developer approve it?** Ask a teammate to find the change and accept or reject it without a terminal.
+
+> **Draft note for Waishnav:** I haven't run this test on the ten CMSs. If you run it, or want me to, a short table of what each one did (went through the CMS, anything live, who could approve) belongs here. It would be the one thing in this post no other list has.
+
+## When is GitCMS the wrong choice?
+
+- **Your repository is on GitLab or Bitbucket.** GitCMS connects to GitHub only. CloudCannon and Decap CMS support more Git hosts.
+- **Content feeds a mobile app or several front ends.** Files in one repo are the wrong shape for that. Sanity or Payload fit better.
+- **You need app data, auth and custom endpoints next to content.** That's a framework's job, and Payload is one.
+- **Editors want to click on the page or rearrange layouts.** GitCMS edits content in a document-style editor. Storyblok, CloudCannon and TinaCMS edit on the page.
+- **Only developers and the agent touch content.** Keystatic, or plain files with pull requests, costs nothing. You don't need a paid CMS yet.
+- **You want open source.** Keystatic, Decap CMS, TinaCMS and Payload are open source. GitCMS is a hosted service, though your content stays in your repo.
+
+If people and agents will both change the site, set up the review step first. [How to review AI agent website changes](/blog/review-ai-agent-website-changes/) covers it. The GitCMS guides for [Claude Code](/agents/claude-code/), [Cursor](/agents/cursor/) and [Codex](/agents/codex/) show the connection for each agent.
+
+## FAQ
+
+### Do I still need a CMS if Claude Code can edit the site?
+
+Not if you're the only editor. Ask the agent, read the diff, merge. You need a CMS when someone who doesn't run Claude Code has to change the site, or when a non-developer should review what the agent wrote. [Who edits a Claude Code website](/blog/who-edits-a-claude-code-website/) walks through that decision.
+
+### Which CMS has an MCP server for Claude Code and Cursor?
+
+From each vendor's docs in late December 2026: GitCMS, Sanity, Prismic, Storyblok and hosted Pages CMS run hosted MCP servers. Payload serves one from your own app through a plugin. Contentful offers hosted and local servers. Keystatic, TinaCMS, CloudCannon and Decap CMS don't document one today.
+
+### What is the best CMS for an Astro or Next.js site built with Claude Code?
+
+If the content is already Markdown or MDX in the repo, keep it there and add a Git-based CMS. Use GitCMS when non-developers edit, and Keystatic when only developers do. If the Next.js site is really an app with a database, Payload fits. [Best CMS for Astro](/blog/best-cms-for-astro/) goes deeper on Astro.
+
+### Does the same setup work in Cursor and Codex?
+
+Mostly. An MCP server doesn't care which agent connects. Claude Code adds one with `claude mcp add`, Cursor reads `.cursor/mcp.json`, and Codex uses `codex mcp add`. Vendor skills install with `npx skills add` or a plugin, so check each vendor's list of supported agents.
+
+### Can an agent publish to my live site through a CMS?
+
+It depends on the CMS. Pages CMS commits MCP writes at once. The Sanity and Contentful servers include publish tools. Prismic publishes a release only when you ask. On a GitCMS site with review before publish, a draft stays in its task until a person publishes it or tells the agent to. Turn on [required approval](/docs/features/editorial-workflow/) and publishing is blocked until a reviewer approves.
+
+Agent and setup facts come from each vendor's own pages: <a href="https://www.sanity.io/docs/ai/mcp-server" rel="nofollow">Sanity MCP server</a>, <a href="https://www.sanity.io/docs/ai/ai-quickstart" rel="nofollow">Sanity AI quickstart</a>, <a href="https://payloadcms.com/docs/plugins/mcp" rel="nofollow">Payload MCP plugin</a>, <a href="https://payloadcms.com/docs/getting-started/installation" rel="nofollow">Payload installation</a>, <a href="https://prismic.io/docs/mcp" rel="nofollow">Prismic MCP server</a>, <a href="https://prismic.io/docs/ai" rel="nofollow">Prismic with AI</a>, <a href="https://www.storyblok.com/docs/tooling/mcp-server/setup" rel="nofollow">Storyblok MCP setup</a>, <a href="https://www.storyblok.com/docs/libraries/mcp-server" rel="nofollow">Storyblok MCP server</a>, <a href="https://www.storyblok.com/docs/tooling/agent-skills" rel="nofollow">Storyblok agent skills</a>, <a href="https://pagescms.org/docs/mcp/" rel="nofollow">Pages CMS MCP</a>, <a href="https://cloudcannon.com/ai-llm-cms/" rel="nofollow">CloudCannon and AI</a>, <a href="https://tina.io/roadmap" rel="nofollow">TinaCMS roadmap</a>, <a href="https://tina.io/docs/frameworks/astro" rel="nofollow">TinaCMS with Astro</a>, <a href="https://keystatic.com/docs/github-mode" rel="nofollow">Keystatic GitHub mode</a>, <a href="https://docs.astro.build/en/guides/cms/keystatic/" rel="nofollow">Keystatic with Astro</a>, <a href="https://decapcms.org/features/" rel="nofollow">Decap features and roadmap</a> and <a href="https://www.contentful.com/developers/docs/tools/mcp-server/" rel="nofollow">Contentful MCP server</a>. Agent tooling changes monthly, so check before you choose.
