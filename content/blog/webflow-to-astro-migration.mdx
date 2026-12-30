@@ -1,0 +1,316 @@
+---
+title: "Webflow to Astro Migration: A Step-by-Step Guide"
+description: "Move a Webflow site to Astro: what the code export leaves out, how to turn CMS collections into Markdown, pull assets off Webflow's CDN, and keep every URL."
+date: "2026-12-17"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - webflow
+  - astro
+  - migration
+  - content-collections
+  - agencies
+cover:
+  hook: "*Webflow* to Astro"
+  logos:
+    - src: /logos/webflow.svg
+    - src: /ssg-logos/astro.svg
+  hue: blue
+  scene: files
+---
+
+To migrate from **Webflow to Astro**, export each CMS collection as CSV, convert the items to Markdown, rebuild the design as Astro components, download every asset off Webflow's CDN, and keep the same URLs. Webflow's code export is a reference for the rebuild, not a site you can keep. It ships without your CMS content, forms or search.
+
+This guide covers the full move: what you can take out of Webflow, the conversion, the rebuild, the things that stop working when hosting leaves Webflow, and how your team keeps editing afterwards.
+
+## What does Webflow's export include?
+
+Less than most people expect. Per [Webflow's help center](https://help.webflow.com/hc/en-us/articles/33961386739347), code export is available on paid Workspace plans, and this is what you get:
+
+| In the export | Not in the export |
+| --- | --- |
+| One HTML file per page, including empty collection templates | CMS content. Collection lists show their empty state |
+| Your styles, plus `webflow.css` and `normalize.css` | Form processing, file uploads and reCAPTCHA |
+| The JavaScript behind navbars, sliders, tabs and interactions | Site search |
+| Images from the Assets panel | Ecommerce, user accounts and password protection |
+| | Locales other than the primary one |
+
+CMS content leaves separately. Open a collection and choose **Export** to download it as CSV. Rich text fields come out as HTML, and image fields come out as links to files still hosted by Webflow. That last point matters: those links break if the Webflow project is deleted.
+
+So the plan is to treat the export as reference material, and rebuild.
+
+## Before you start
+
+- A paid Workspace plan if you want the code export. The CSV exports and the live site are enough without it.
+- Node.js and a GitHub repository for the new site.
+- A host that deploys from GitHub (Netlify, Vercel or Cloudflare).
+- Access to the domain's DNS.
+- Somewhere for forms to post once Webflow's form handling is gone.
+
+Keep the Webflow project and its hosting plan active until the new site has been live for a few weeks.
+
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory URLs, collections and redirects | Agent drafts, you approve | The agent reads the sitemap. You export the redirect CSV from site settings |
+| 2. Export each CMS collection as CSV | You | Only someone with Designer access can do it |
+| 3. Convert the CSVs to Markdown | Agent | The script below, or the [Webflow to Astro migration prompt](/prompts/migrate-webflow-to-astro/) |
+| 4. Pull every asset off Webflow's CDN | Agent drafts, you approve | Run the search again. It should return nothing |
+| 5. Set up Astro collections and routes | Agent drafts, you approve | Compare the new routes with your URL list |
+| 6. Rebuild the design and interactions | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 7. Replace forms, search and the rest | You decide, agent wires it up | You pick each service and create the accounts |
+| 8. Redirects, checks and DNS | Agent drafts the redirects and runs the URL checks | You submit the test forms and change DNS yourself |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
+## Step 1: Inventory URLs, collections and redirects
+
+Open `/sitemap.xml` on the live site and save every URL. Group them by template: static pages, collection index pages, collection item pages.
+
+For each collection, note its URL prefix. A blog collection usually serves items at `/blog/item-slug` or `/post/item-slug`. Those prefixes become your Astro routes.
+
+Then export the redirects Webflow already holds. Go to **Site settings → Publishing → 301 redirects** and choose **Export**. Webflow emails a CSV. Old redirects still earn you traffic from old links, so they move with the site.
+
+## Step 2: Export each CMS collection as CSV
+
+In the Designer, open each collection and choose **Export**. Put the files in one folder, one CSV per collection.
+
+Open one and look at the header row. You'll see `Name`, `Slug` and the publish dates, then a column for each field you created. Reference fields hold the slug of the item they point to.
+
+## Step 3: Convert the CSVs to Markdown
+
+Each row becomes one Markdown file: plain fields in frontmatter, the rich text field as the body.
+
+A coding agent will do this if you ask. If you'd rather run it yourself, this script converts one collection. Install its two dependencies first:
+
+```bash
+npm install csv-parse turndown
+```
+
+```js title="scripts/webflow-csv-to-md.mjs"
+import fs from 'node:fs'
+import path from 'node:path'
+import { parse } from 'csv-parse/sync'
+import TurndownService from 'turndown'
+
+const [csvPath, outDir] = process.argv.slice(2)
+if (!csvPath || !outDir) {
+  console.error('Usage: node webflow-csv-to-md.mjs <collection.csv> <output folder>')
+  process.exit(1)
+}
+
+// Change the right-hand names to match the column headers in your CSV.
+const columns = {
+  title: 'Name',
+  slug: 'Slug',
+  description: 'Meta Description',
+  pubDate: 'Published On',
+  heroImage: 'Main Image',
+  body: 'Post Body',
+}
+
+const rows = parse(fs.readFileSync(csvPath), { columns: true, skip_empty_lines: true, bom: true })
+const turndown = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced' })
+fs.mkdirSync(outDir, { recursive: true })
+
+let written = 0
+for (const row of rows) {
+  if (row.Draft === 'true' || row.Archived === 'true') continue
+  const values = {
+    title: row[columns.title],
+    description: row[columns.description],
+    pubDate: row[columns.pubDate] && new Date(row[columns.pubDate]).toISOString().slice(0, 10),
+    heroImage: row[columns.heroImage],
+  }
+  const frontmatter = Object.entries(values)
+    .filter(([, value]) => value)
+    .map(([field, value]) => `${field}: ${JSON.stringify(value)}`)
+    .join('\n')
+  const body = turndown.turndown(row[columns.body] || '')
+  fs.writeFileSync(path.join(outDir, `${row[columns.slug]}.md`), `---\n${frontmatter}\n---\n\n${body}\n`)
+  written++
+}
+console.log(`Wrote ${written} of ${rows.length} items to ${outDir}`)
+```
+
+Run it once per collection:
+
+```bash
+node scripts/webflow-csv-to-md.mjs exports/blog-posts.csv src/content/blog
+```
+
+You should see a line like `Wrote 42 of 45 items to src/content/blog`. The gap is drafts and archived items, which the script skips.
+
+Each file is named after the item's slug, so the URL can stay the same. Add your other fields (author, category, reference slugs) to the `values` object the same way.
+
+## Step 4: Pull every asset off Webflow's CDN
+
+After the conversion, your Markdown still points at Webflow. Search the content folder for these hosts:
+
+```bash
+grep -rEo "https://[a-z.-]*(website-files\.com|uploads-ssl\.webflow\.com)[^\")> ]*" src/content | sort -u
+```
+
+Every URL in that list is a file to download into `public/` and a link to rewrite. Don't forget images inside rich text, fonts, Lottie JSON files, the favicon and Open Graph images.
+
+Run the same search again when you're done. It should return nothing. If anything still points at `website-files.com`, it will break when the Webflow plan is cancelled.
+
+## Step 5: Set up Astro collections and routes
+
+Create an Astro project and define a collection for each Webflow collection:
+
+```bash
+npm create astro@latest
+```
+
+```ts title="src/content.config.ts"
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    pubDate: z.coerce.date(),
+    heroImage: z.string().optional(),
+  }),
+})
+
+export const collections = { blog }
+```
+
+Then serve items at the same prefix Webflow used. For items at `/blog/item-slug`:
+
+```astro title="src/pages/blog/[slug].astro"
+---
+import { getCollection, render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog')
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <Content />
+  </article>
+</Layout>
+```
+
+Webflow URLs have no trailing slash. To match that, build pages as files and tell Astro not to add one:
+
+```js title="astro.config.mjs"
+import { defineConfig } from 'astro/config'
+import sitemap from '@astrojs/sitemap'
+
+export default defineConfig({
+  site: 'https://www.example.com',
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  integrations: [sitemap()],
+})
+```
+
+Hosts treat trailing slashes differently, so check this on a preview deployment: `/blog/item-slug` should return 200 directly, not redirect to a version with a slash.
+
+## Step 6: Rebuild the design and interactions
+
+Recreate the layout as Astro components and plain CSS. Don't carry over `webflow.css`, `webflow.js` or the `w-` wrapper classes. They exist to serve Webflow's Designer, and you'd be maintaining them by hand from now on.
+
+Two things make the rebuild go well:
+
+- **Turn Webflow components and symbols into Astro components.** A section that appears on six pages should be one file with props, so a change lands everywhere.
+- **Rebuild interactions deliberately.** List every scroll reveal, tab, slider, dropdown and Lottie animation before you start, then recreate each with CSS or a small script. Skipping the list is how a site ends up looking right and feeling dead.
+
+With a coding agent, have it study the live site in a browser and compare screenshots of old and new for each template. Our [Webflow to Astro migration prompt](/prompts/migrate-webflow-to-astro/) sets that up for Claude Code, Codex and Cursor, including the asset download and the forms check.
+
+## Step 7: Replace forms, search and anything else Webflow ran
+
+- **Forms.** Webflow's form handling stops when hosting leaves Webflow. Point each form at a form service or a serverless function on your new host, and export past submissions from Webflow if you need them.
+- **Site search.** Replace it with a static search index built at deploy time, such as [Pagefind](https://pagefind.app/).
+- **Password-protected pages.** They become public in an export. Protect them at your host or remove them.
+- **Localization.** Only the primary locale exports. Other locales have to be captured from the live site.
+- **Ecommerce and user accounts.** These don't move. If the site depends on them, that's a reason to stay.
+
+## Step 8: Redirects, checks and DNS
+
+Convert the redirect CSV from Step 1 into your host's format, and add a rule for any URL that changed. The file formats for Netlify, Vercel and Cloudflare are in [redirects for a site migration to Astro](/blog/site-migration-redirects-astro/).
+
+Before you switch DNS, on a preview deployment:
+
+1. Request every URL from your inventory. Each should return 200, or redirect to a page that does.
+2. Compare titles, meta descriptions and Open Graph tags on your top pages with the live site.
+3. Submit a test entry through every form.
+4. Check every interaction you listed, on a phone and a laptop.
+5. Search the repository one more time for `website-files.com` and `webflow.com`.
+
+Then switch DNS and submit the new sitemap in Google Search Console. The [website migration SEO checklist](/blog/website-migration-seo-checklist/) covers what to watch in the weeks after.
+
+## How does the team edit after leaving Webflow?
+
+Webflow gave your marketers the Editor. Astro gives them Markdown files in a repository. If nothing replaces the Editor, every text change becomes a developer request, and the migration gets the blame.
+
+A Git-based CMS closes that gap: editors work in a visual editor, and their changes are commits to the same content files. [GitCMS](https://gitcms.dev) is the one I build. You connect the repository, it finds the collections you made in Step 5, and editors sign in with Google. Changes can wait for review before they publish, which on Webflow needs a higher plan. [GitCMS vs Webflow](/compare/gitcms-vs-webflow/) has the full comparison, and [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/) has the setup.
+
+What you give up is real, so name it: nobody will drag a new layout together on a canvas any more. New page designs go through code or a coding agent.
+
+## When should you stay on Webflow?
+
+- Designers restyle and rebuild layouts every week, and nobody wants a codebase.
+- Marketing builds new page layouts by itself, not only new content.
+- The site runs on Webflow Ecommerce or user accounts.
+- The bill and the plan limits fit, and nothing about the platform is in your way.
+
+The [Webflow alternatives guide](/alternatives/webflow/) weighs the other options.
+
+## FAQ
+
+### Can I export a Webflow site with its CMS content?
+
+Not in one step. The code export leaves CMS content out, and collection pages export empty. Export each collection as CSV separately and convert the rows to content files.
+
+### Will my Webflow forms keep working after I export?
+
+No. Form processing, file uploads and reCAPTCHA depend on Webflow hosting. Each form needs a new endpoint before launch.
+
+### Do I need a paid Webflow plan to migrate?
+
+Only for the code export, which needs a paid Workspace plan. You can migrate without it, using the CSV exports and the published site as your reference.
+
+### Will we lose visual editing if we leave Webflow?
+
+You lose the Designer canvas. You don't have to lose visual content editing. In Astro, layouts are code, so a new page design goes through a developer or a coding agent. Text, images and collection items can still be edited in a browser editor once a Git-based CMS sits on the repository.
+
+### Can marketing still publish without developers after the move?
+
+Yes. Editors sign in to the CMS, change a page or write a post, and publish it, with no Git involved. In GitCMS you choose for each site whether edits publish directly or wait for a review. What changes is new layouts: on Webflow, marketing could build those alone, and on a coded site someone has to write the component first.
+
+### How much does a Webflow to Astro migration cost?
+
+It depends on templates, collections and interactions more than on page count. [What a website migration costs and how long it takes](/blog/website-migration-cost/) shows how to count them for your own site.
+
+### Will I lose SEO moving from Webflow to Astro?
+
+Not if the URLs, titles, descriptions and content stay the same, and existing and new redirects are in place at launch. Keep the trailing-slash behavior the same too, so Google doesn't see every URL as changed.
+
+## Next step
+
+Export one collection and run the conversion script on it. Ten minutes with the output shows you how clean your rich text is, and that's the best early signal of how long the whole move will take.
+
+Moving a WordPress site as well? The [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/) follows the same shape.
