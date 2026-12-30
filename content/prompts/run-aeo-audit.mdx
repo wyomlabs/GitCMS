@@ -1,56 +1,84 @@
 ---
-title: 'Run an AEO audit with your coding agent'
-description: 'Have a coding agent check whether AI crawlers can reach and read your site, whether pages answer up front, and whether JSON-LD and llms.txt are in place.'
+title: 'Site audit skill: AI search checks'
+description: 'The AI search checks of the site audit skill: crawler access, rendered HTML, direct answers, one definition, JSON-LD, llms.txt and real dates, as pass or fail.'
 category: seo
 agents:
   - 'Claude Code'
   - 'Codex'
   - 'Cursor'
 order: 17
-lastReviewed: '2026-12-27'
+lastReviewed: '2026-12-30'
 ---
 
 ## The prompt
 
+With the [site audit skill](/prompts/site-audit-skill/) installed:
+
 ```text
-Audit this site for AI search readiness. The live site is at [site URL].
-Don't change any files yet. Report first.
-
-Check each of these and mark it pass, fail or can't tell, with the evidence:
-
-1. robots.txt: fetch the live file. Are OAI-SearchBot, Claude-SearchBot,
-   PerplexityBot, Googlebot or Bingbot blocked?
-2. Fetch the homepage with the user agent "OAI-SearchBot". Is the status 200?
-3. Sitemap: does /sitemap.xml exist, is it generated at build time, and does
-   it include the most recent page?
-4. Rendering: fetch three important pages with curl. Is the main text in the
-   HTML, or added by JavaScript?
-5. Links: are navigation and in-text links <a href> elements?
-6. Openings: for the five most important pages, does the first paragraph
-   answer the question in the title?
-7. Headings: do the H2s say what each section answers?
-8. Definition: compare how the homepage, the Organization JSON-LD, llms.txt
-   and the footer describe the company. Quote each one.
-9. JSON-LD: which page types have it, is it in the server HTML, and does
-   every value match the visible page?
-10. llms.txt: does it exist, and is it generated from content or written by
-    hand?
-11. Dates: do the visible date, dateModified and sitemap lastmod agree, and
-    are any of them set to the build time?
-
-End with a table of the checks, then a list of fixes in priority order:
-blockers first (1, 2, 4), then content (6, 7), then the rest. For each fix,
-name the file you would change. Wait for my go-ahead before changing anything.
+Run the site audit's ai-search pass. The live site is at [https://DOMAIN].
+Don't change any files. Report first.
 ```
+
+## What this file is
+
+This is the second file of the site audit skill, `references/ai-search.md`. It holds the twelve checks that decide whether AI search can reach, read and quote a site: access, rendering, answers and consistency. The agent loads it only when you ask for the `ai-search` pass.
+
+Save it as `.claude/skills/site-audit/references/ai-search.md`, next to the skill's [`SKILL.md`](/prompts/site-audit-skill/). No skills in your agent? Paste the file as a prompt with your site's URL under it. It works alone.
+
+## The checks file
+
+````md
+# AI search checks
+
+Run these against the live site at the production URL. Mark each check pass, fail or could not check, with the evidence. Do not change any files.
+
+## Access
+
+1. robots.txt and AI search crawlers. Fetch `/robots.txt`. Fail if a group that matches `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot` or `Bingbot` has `Disallow: /`. Blocking training crawlers such as `GPTBot` or `ClaudeBot` is the owner's choice: report it as a note, not a fail.
+2. Nothing in front of the site blocks them. Run `curl -s -o /dev/null -w "%{http_code}\n" -A "OAI-SearchBot" <URL>/`. Pass is `200`. A `403` or a challenge page means the host, CDN or firewall blocks bots whatever robots.txt says.
+3. Sitemap. The sitemap that robots.txt names (or `/sitemap.xml`) exists, is generated at build time, and lists the most recently published page.
+
+## Rendering
+
+4. Content in the HTML. For three important pages, pick a sentence from the middle of the page and search the raw HTML for it: `curl -s <page URL> | grep -c "<sentence>"`. `0` means the text is added by JavaScript after load.
+5. Links are links. Navigation and in-text links are `<a href>` elements in the raw HTML, not buttons with click handlers.
+6. Head tags are in the HTML. The title, meta description and canonical tag are in the raw HTML, not added by client-side JavaScript.
+
+## Answers
+
+These two are content. Report them. Do not rewrite anything.
+
+7. Openings. For the five most important pages, do the first 40 to 60 words answer the question in the title? Quote each opening.
+8. Headings. Do the H2s say what each section answers? List any that are bare labels, such as "Overview" or "More information".
+
+## Consistency
+
+9. One definition. Quote how the home page, the Organization JSON-LD, llms.txt and the footer describe the company. Pass if they are the same sentence.
+10. JSON-LD. Which page types have it, is it in the server HTML, and is every value in it also visible on the page?
+11. llms.txt. Does `/llms.txt` return `200` with a `text/plain` content type, and is it generated from content or written by hand? A missing file is a note, not a fail. A hand-written file that misses recent pages is a fail.
+12. Dates. Do the visible date, `dateModified` and the sitemap's `lastmod` agree for two sampled posts? Flag any of them that is set to the build time.
+
+## Order of fixes
+
+Blockers first (1, 2 and 4), then content (7 and 8), then the rest. For each fix, name the file you would change.
+
+## What you can't check from here
+
+- Whether Google Search Console and Bing Webmaster Tools are verified, and what their AI reports show.
+- The host's bot settings, beyond the status code in check 2.
+- Whether any AI assistant cites the site. Nothing in this skill measures that.
+````
 
 ## How it runs
 
-Run this in a coding agent opened in the site's repository, with permission to run `curl` against the live site. The agent reads the templates and config, fetches the live pages, and reports. It makes no changes until you say so.
+Run it in a coding agent opened in the site's repository, with permission to run `curl` against the live site. The agent reads the templates and config, fetches the live pages, and reports. It makes no changes until you say so.
 
-Checks 6 and 7 are content, not code. If the site's content is edited through GitCMS, fix those there, or with an agent connected to GitCMS through MCP (see [AI agents](/agents/)), so the changes go through a draft and a review. The prompt for that is [Add direct-answer intros for answer engines](/prompts/add-direct-answer-intros/).
+Checks 7 and 8 are content, not code. If the site's content is edited through GitCMS, fix those there, or with an agent connected to GitCMS through MCP (see [AI agents](/agents/)), so the changes go through a draft and a review. The prompt for that is [Add direct-answer intros for answer engines](/prompts/add-direct-answer-intros/).
 
 Two things the agent can't check from the repository: whether Search Console and Bing Webmaster Tools are verified, and what your host's bot settings are. Look at those yourself.
 
+> **Draft note for Waishnav:** like the rest of the skill, this file has not been run on a real project yet. The crawler names in check 1 were re-read on 30 Dec 2026 for OpenAI and Anthropic; Perplexity's page showed only the names that day.
+
 ## Why it matters
 
-Most of what decides whether AI search can use a site is mechanical: access, rendering, markup. Those are quick for an agent to check and easy to get wrong without noticing, because the site looks fine in a browser. Each check is explained in [AEO audit for coded websites](/blog/aeo-audit-for-coded-websites/).
+Most of what decides whether AI search can use a site is mechanical: access, rendering, markup. Those are quick for an agent to check and easy to get wrong without noticing, because the site looks fine in a browser. The reasoning behind each check is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
