@@ -41,15 +41,15 @@ A naming note: Cursor's maker now calls the product Grok Build, and its docs hav
 | --- | --- | --- |
 | The agent built the site, and marketers or clients now keep it current | **GitCMS** | Content stays as files, nothing is added to the app, and agent drafts wait in a task for review |
 | The site is a Next.js app and the CMS should be code in the same repo | **Payload** | Schema, admin and API are TypeScript the agent writes and maintains |
-| Content also feeds a mobile app or several front ends | **Sanity** | Hosted content store, hosted MCP server, and the most agent tooling |
+| Content also feeds a mobile app or several front ends | **Sanity** | Hosted content store, and a hosted MCP server that handles schema as well as content |
 | Agent writes to an API CMS must wait for a person | **Prismic** | Its MCP server saves document changes to a release |
-| Editors want to click on the rendered page | **Storyblok** or **CloudCannon** | Visual editing is the product, not an add-on |
+| Editors want to click on the rendered page | **Storyblok** or **CloudCannon** | Both are built around visual editing |
 | Only developers and the agent write content | **Keystatic** | Free, files in the repo, schema in TypeScript |
 | Zero budget and a developer to run it | **Decap CMS** | Free and open source, if you host the admin and auth |
 
 ## What changes when the agent works in your repository?
 
-A coding agent already edits files. So the question is no longer whether AI can write your content. It's how the agent, the CMS and the people around them share one site. Five questions decide that.
+A coding agent already edits files, so writing content is the easy part. The hard part is how the agent, the CMS and the people around them share one site. Five questions decide that.
 
 1. **Where does the content live?** With files in the repo, the agent reads, searches and edits posts like code. With records behind an API, it can't see one post until you connect it.
 2. **What does the agent add to the project?** Some CMSs are one config file. Others are packages, a schema, an admin route, a database and secrets. The agent now maintains all of it.
@@ -59,7 +59,7 @@ A coding agent already edits files. So the question is no longer whether AI can 
 
 The third question carries a security cost too. [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp) tell you to check that you trust a server before you connect it. Every connection you add is one more thing to trust.
 
-## Ten CMSs for Claude Code and Cursor at a glance
+## Best CMS for Claude Code and Cursor: ten options at a glance
 
 | CMS | Content lives | Added to your project | Agent access the vendor documents | How agent content edits get reviewed |
 | --- | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ These four store content in a database or a hosted service. The agent reaches it
 
 ### Sanity
 
-**Best for:** content that feeds more than one front end, and teams that want the most agent tooling on a hosted CMS.
+**Best for:** content that feeds more than one front end, and teams that want the agent to manage schema and content through one server.
 
 **What the agent does:** It writes Studio schema code and the queries that fetch content from Sanity's hosted Content Lake. `npx sanity@latest mcp configure` detects Claude Code, Cursor and VS Code, then connects the hosted MCP server at `https://mcp.sanity.io`. That server can query with GROQ, create and patch documents, deploy schema and publish. Sanity also ships an agent toolkit: `npx skills add sanity-io/agent-toolkit`.
 
@@ -158,7 +158,7 @@ These four store content in a database or a hosted service. The agent reaches it
 
 ### Storyblok
 
-**Best for:** larger marketing teams whose editors want a visual editor with live preview.
+**Best for:** marketing teams whose editors want a visual editor with live preview.
 
 **What the agent does:** One command, `npx plugins add storyblok/agent-plugin`, installs seven skills and registers the hosted MCP server at `https://mcp.storyblok.com/mcp`. The skills cover content modeling, front-end components, Figma designs and migrations. The server exposes Storyblok's Management API through generic read, mutate and delete tools. Deletes need explicit confirmation, and an organization admin can block MCP access.
 
