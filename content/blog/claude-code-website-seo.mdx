@@ -1,6 +1,6 @@
 ---
-title: "Static Site SEO Checklist for Astro, Next.js and Hugo"
-description: "A static site SEO checklist for any framework: what Astro, Next.js, Hugo and others generate for you, what you set up once, and what stays content work."
+title: "Claude Code SEO Checklist: What the Agent Skips"
+description: "SEO for a website built with Claude Code: ten things a coding agent can leave out, how to check each in the built HTML, and a skill that runs the checks."
 date: "2026-12-28"
 category: guides
 authors:
@@ -8,147 +8,210 @@ authors:
 tags:
   - seo
   - technical-seo
+  - claude-code
   - astro
   - nextjs
-  - hugo
   - custom-coded-websites
 cover:
-  hook: "*SEO* for coded sites"
+  hook: "What the *agent* skips"
   hue: lime
   scene: chart
 ---
 
-Static site SEO has three parts. Your framework pre-renders HTML, which search engines read without running JavaScript. You set up five things once: the site URL, a sitemap, robots.txt, canonical tags and a title and description on every page. Everything after that is content work, and it never ends.
+A site built with Claude Code can look finished in the browser and still miss what search engines read: a canonical tag, a sitemap on the right domain, a title and description on every page. None of those show on screen, so they're easy to leave out of a prompt and out of the build.
 
-Most guides stop at the setup. That part takes an afternoon, and half of it is one config line. What decides whether the site grows is the third part: titles, descriptions, internal links and pages that stay current.
+**Claude Code SEO** has three parts. The framework pre-renders HTML. You check ten things in the built output, once. After that the work is content, and it never ends.
 
-This **static site SEO checklist** covers all three. It starts with what each framework generates by itself, then the ten things to set up, then the work that's left. Each framework has its own guide, linked at the end.
+This checklist covers why agent-built sites miss these items, how to check each one in the HTML your build produces, and a skill that lets the agent run the checks itself. It applies to Cursor and Codex too.
 
-## What does your framework do for SEO by itself?
+> **Draft note for Waishnav:** A first-hand example belongs right here: one site you built with Claude Code and what was missing when you read the built HTML (say, no canonical tag, or one title on every page). I left it out because I have no real case to quote.
 
-Less than most people assume, and it varies a lot. Hugo and Zola write a sitemap with no setup. Eleventy and SvelteKit write nothing. Jekyll and Nuxt do almost everything, but only after you add a plugin or module.
+## Why does a Claude Code website need an SEO check?
+
+Because an agent builds what the prompt describes and what the browser shows. The SEO setup is neither. Three things let the gaps through:
+
+- **Nothing looks wrong.** A page with no canonical tag renders the same as a page with one.
+- **The dev server hides it.** Astro, for one, uses a localhost address for `Astro.url` in dev, so a canonical or a sitemap can look fine until the production build.
+- **No framework does all of it for you.** Here is what three common frameworks generate by themselves.
 
 | Framework | Sitemap | robots.txt | Canonical tag | Title and description |
 | --- | --- | --- | --- | --- |
 | Astro | Official integration, `@astrojs/sitemap` | You write it | You write it in the layout | You write them in the layout |
 | Next.js | You list URLs in `app/sitemap.ts` | You write `app/robots.ts` | `alternates.canonical` in metadata | Metadata API |
-| Nuxt | Automatic with the Nuxt SEO module | Automatic with the module | Automatic with the module | `useSeoMeta` |
-| SvelteKit | You write an endpoint | Static file | You write it | `<svelte:head>` |
-| Hugo | Built in, automatic | Built in, off by default | You write it with `.Permalink` | You write them, with embedded partials for social tags |
-| Jekyll | `jekyll-sitemap` plugin | Written by `jekyll-sitemap` if you have none | `jekyll-seo-tag` plugin | `jekyll-seo-tag` plugin |
-| Eleventy | You write a template | You write it | You write it | You write them |
-| Zola | Built in, automatic | Built in, automatic | You write it with `current_url` | You write them |
-| Docusaurus | Built into the classic preset | Static file | Automatic | Automatic from front matter |
-| MkDocs | Built in | File in `docs/` | Automatic once `site_url` is set | `site_description`, per page with Material |
 | TanStack Start | Built in, one option | Static file | You write it in `head` | Route `head` option |
 
-Two things stand out. No framework writes your titles and descriptions. And a canonical tag is automatic in only three of the eleven, so check yours in the built HTML before you assume it's there.
+In all three, someone has to write the canonical tag and the titles and descriptions. If your prompt never mentioned them, check whether the agent did.
 
-## The checklist: ten things to set up once
+Each framework has its own guide with the exact config: the [Astro SEO checklist](/blog/astro-seo-checklist/), the [Next.js SEO checklist](/blog/nextjs-seo-checklist/) and the [TanStack Start SEO checklist](/blog/tanstack-start-seo-checklist/).
 
-### 1. Set the production URL
+## How do you check the build and not the dev server?
 
-Sitemaps and canonical tags need absolute URLs, so every framework has a setting for the deployed address: `site` in Astro, `baseURL` in Hugo, `url` in Jekyll and Docusaurus, `site_url` in MkDocs, `base_url` in Zola, `metadataBase` in Next.js. Leave it empty and you get relative URLs, localhost URLs or no sitemap at all, depending on the framework.
+Every check below reads what the production build produces, not the source and not the dev server.
 
-Set it from one place. If preview deployments build with the same value, their canonicals point at production, which is what you want.
+```bash
+npm run build
+```
 
-### 2. Pre-render the pages that should rank
+For a static build, read the HTML files in the output folder. The commands below use `dist`, Astro's output folder, so swap in your own. For routes that render on the server, start the production server and fetch the page with `curl` instead. Sample at least three pages: the home page, one post and one listing page.
+
+You can ask Claude Code to run every command here. Ask for the evidence, not a summary: the line it found, from the built file.
+
+## The Claude Code SEO checklist: ten things to check
+
+### 1. Is the production URL set?
+
+Sitemaps and canonical tags need absolute URLs, so every framework has a setting for the deployed address: `site` in Astro, `metadataBase` in Next.js. An agent can build and preview a whole site without ever needing that address. Leave it empty and you get relative URLs, localhost URLs or no sitemap at all, depending on the framework.
+
+```bash
+grep -rl "localhost" dist --include="*.html" --include="*.xml" | head
+```
+
+It should print nothing. Search for your preview hostname the same way.
+
+### 2. Are the pages that should rank pre-rendered?
 
 Google can render JavaScript, but it does so in a second pass after crawling. Its own guide says pre-rendering "is still a great idea because it makes your website faster for users and crawlers, and not all bots can run JavaScript" ([JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)).
 
-Static generators do this by definition. In Next.js, Nuxt, SvelteKit and TanStack Start it's a choice per route, so make it on purpose. [How rendering mode affects SEO](/blog/rendering-modes-seo/) covers the tradeoffs.
+Astro pre-renders by default. In Next.js and TanStack Start it's a choice per route, so make it on purpose.
 
-### 3. Give every page one URL
+```bash
+grep -c "a sentence from the page" dist/pricing/index.html
+```
 
-`/pricing` and `/pricing/` are two URLs to a search engine. Pick one form, make the framework emit it, and make the host redirect the other. The setting has a different name in each framework, so I put them in one table in [trailing slashes and SEO](/blog/trailing-slash-seo/).
+`1` or more passes. `0` means the text arrives later, by JavaScript. The fixes for a client-rendered React app are in the [Lovable SEO guide](/blog/lovable-seo/), and they apply to any single-page app.
 
-Then add a [canonical URL](/glossary/canonical-url/) to every page, as an absolute URL in the same form the sitemap uses.
+### 3. Does every page have one URL?
 
-### 4. Publish a sitemap that tells the truth
+`/pricing` and `/pricing/` are two URLs to a search engine. Pick one form, make the framework emit it, and make the host redirect the other. Then give every page a [canonical URL](/glossary/canonical-url/), absolute, in the same form the sitemap uses.
+
+```bash
+grep -o '<link[^>]*rel="canonical"[^>]*>' dist/pricing/index.html
+```
+
+You want one line, with the full production address of that page. No line means nobody wrote the tag. The same address on every page means it was hardcoded in the layout.
+
+### 4. Does the sitemap tell the truth?
 
 A [sitemap](/glossary/sitemap/) should list canonical, indexable pages only. No redirects, no `noindex` pages, no drafts.
 
-Skip `priority` and `changefreq`. Google's documentation says it ignores both. It does use `lastmod`, but only "if it's consistently and verifiably accurate" ([Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). A sitemap where every page changed at build time fails that test. [Sitemap lastmod with real dates](/blog/sitemap-lastmod/) shows how to fill it from front matter or Git in each framework.
+Skip `priority` and `changefreq`. Google's documentation says it ignores both. It does use `lastmod`, but only "if it's consistently and verifiably accurate" ([Build and submit a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)). A sitemap where every page changed at build time fails that test.
 
-### 5. Add robots.txt with a Sitemap line
+```bash
+grep -oh "<loc>[^<]*</loc>" dist/sitemap*.xml | head -20
+```
 
-[robots.txt](/glossary/robots-txt/) goes at the site root and should point at the sitemap with a full URL. Hugo's built-in file has no Sitemap line, so add your own template.
+Every address should start with your production URL. No file at all means the sitemap was never set up. In Astro that's the `@astrojs/sitemap` integration. In Next.js it's a list of URLs in `app/sitemap.ts`.
 
-robots.txt controls crawling. It doesn't keep a page out of search results. For that you need [noindex](/glossary/noindex/), and the page has to stay crawlable so the tag can be seen.
+### 5. Is there a robots.txt with a Sitemap line?
 
-### 6. Make the title and description required
+[robots.txt](/glossary/robots-txt/) goes at the site root and should point at the sitemap with a full URL.
 
-Every page needs its own [title tag](/glossary/title-tag/) and [meta description](/glossary/meta-description/). The reliable way is to make both required fields in the content schema, so the build fails when one is missing. Astro content collections, Docusaurus front matter and Hugo archetypes can all do this.
+```bash
+cat dist/robots.txt
+```
 
-A fallback such as the site name on every page is worse than a build error. It hides the gap.
+Look for two things: no `Disallow: /` that blocks pages you want found, and a `Sitemap:` line with the production address.
 
-### 7. Add structured data that matches the page
+robots.txt controls crawling. It doesn't keep a page out of search results. For that you need a `noindex` tag, and the page has to stay crawlable so the tag can be seen.
 
-[Structured data](/glossary/structured-data/) as JSON-LD goes in the layout: `Organization` on the home page, `Article` or `BlogPosting` on posts, `BreadcrumbList` where you show breadcrumbs. It has to describe what's visible on the page.
+### 6. Does every page have its own title and description?
 
-Don't add `FAQPage` markup for a rich result. Google stopped showing FAQ rich results in 2026.
+No framework writes these for you. A layout with one fallback title passes every visual check, and every page ships with the site name.
 
-### 8. Keep drafts and staging out of the index
+```bash
+grep -rho "<title>[^<]*</title>" dist --include="*.html" | sort | uniq -c | sort -rn | head
+```
 
-Preview deployments and staging sites are public URLs. Give them `noindex`, or protect them with a password. Check how your framework treats drafts too: most leave them out of production builds, but a draft that was published once can stay in the sitemap of a cached build.
+Any count above `1` is a duplicate title. Then check [meta descriptions](/glossary/meta-description/) the same way:
 
-### 9. Add hreflang if the site has more than one language
+```bash
+grep -rho '<meta name="description"[^>]*>' dist --include="*.html" | sort | uniq -c | sort -rn | head
+```
 
-Each language version lists itself and every other version, with full URLs. If two pages don't point at each other, Google ignores the tags. The [hreflang](/glossary/hreflang/) entry has the rules.
+The reliable fix is to make both fields required in the content schema, so the build fails when one is missing. Astro content collections can do this. A fallback is worse than a build error, because it hides the gap.
 
-### 10. Check the built HTML
+### 7. Does the structured data match the page?
 
-Dev servers lie. Astro uses localhost for `Astro.url` in dev, Docusaurus writes its sitemap only in production builds, and Jekyll swaps `url` for localhost under `jekyll serve`. Build the site, open the output folder and read the `<head>` of three pages: the home page, a post and a listing page.
+[Structured data](/glossary/structured-data/) as JSON-LD goes in the layout: `Organization` on the home page, `Article` or `BlogPosting` on posts, `BreadcrumbList` where you show breadcrumbs. It has to describe what's visible on the page. Markup can parse cleanly and still name an author or a date the page doesn't show.
 
-If you'd rather hand this to a coding agent, the [SEO basics audit prompt](/prompts/audit-site-seo-basics/) runs these checks and reports before it changes anything.
+```bash
+grep -c "application/ld+json" dist/blog/a-post/index.html
+```
+
+Then read the block and compare each value with the page.
+
+### 8. Are drafts and previews out of the index?
+
+Preview deployments and staging sites are public URLs. Give them `noindex`, or protect them with a password. Check how the build treats drafts too. Search the output for the title of a post you marked as a draft:
+
+```bash
+grep -rl "Title of a draft post" dist
+```
+
+It should print nothing.
+
+### 9. Is hreflang complete, if the site has more than one language?
+
+Each language version lists itself and every other version, with full URLs. If two pages don't point at each other, Google ignores the tags.
+
+```bash
+grep -o '<link[^>]*hreflang[^>]*>' dist/index.html
+```
+
+Skip this one on a single-language site.
+
+### 10. Did you read the head of three built pages?
+
+The nine checks above catch what's missing. This one catches what's wrong. Open the built home page, a post and a listing page, and read each `<head>` from top to bottom. You're looking for leftovers: a template's default description, a second `<title>`, a social image that points at localhost.
+
+## Can Claude Code run this checklist itself?
+
+Yes. It's a good job for the agent, because every check is a command and a file read.
+
+The [site audit skill](/prompts/site-audit-skill/) packages this checklist as a skill file you add to the repository. The agent builds the site, reads the HTML it produced and reports each check as pass or fail, with the line it found. It changes nothing until you say which fixes to make.
+
+The skill has two more files for later stages:
+
+- [AI search checks](/prompts/run-aeo-audit/): whether AI crawlers can reach and read the pages.
+- [Pre-launch checks](/prompts/run-pre-launch-check/): redirects, status codes and tags on the deployed URL.
+
+Read the report and pick the fixes you want. Ask for them one at a time, on a branch, and rebuild after each.
 
 ## What stays content work after launch?
 
-Steps 1 to 10 are code, and they're done once. The rest is content, and it's where coded sites fall behind.
+Checks 1 to 10 are code, and they're done once. The rest is content, and it's where coded sites fall behind.
 
 - **Titles and descriptions** need rewriting when a page ranks but nobody clicks.
 - **Internal links** need adding every time a new page goes live.
 - **Old posts** need refreshing when they slip.
 - **New pages** need writing for the searches the site shows up for but doesn't answer.
 
-None of that is hard. It gets skipped because each change means opening the repository, and the person who knows what to write often can't. That's the reason I build GitCMS: it shows Search Console data beside each entry and lets a marketer or an AI agent make the change as a draft that someone reviews. It does the content side only. Rendering, speed and the sitemap stay in your code.
+Claude Code can draft all four. What it lacks is the publish step. An audit ends in a list, and a list changes nothing until someone makes the change, someone else reads it, and it goes live. When the agent commits straight to the repository, a rewritten title can ship without anyone reading it, and nobody records what it did to the page's clicks.
 
-## The checklist for your framework
+That step is the reason I build GitCMS. It shows [Search Console data beside each entry](/docs/features/seo/), so the work starts from real searches. A marketer or a connected agent makes the change as a draft. With review before publish turned on, someone approves it before it goes live, and the publish is a commit in your repository. Afterwards you see what happened to that page's clicks.
 
-Each guide has the exact config and code for one framework.
+Setup for the agent is on [CMS for Claude Code](/agents/claude-code/), and the review side is in [how to review AI agent website changes](/blog/review-ai-agent-website-changes/). GitCMS does the content side only. Rendering, speed and the sitemap stay in your code.
 
-- [Astro SEO checklist](/blog/astro-seo-checklist/)
-- [Next.js SEO checklist](/blog/nextjs-seo-checklist/)
-- [Nuxt SEO checklist](/blog/nuxt-seo-checklist/)
-- [SvelteKit SEO checklist](/blog/sveltekit-seo-checklist/)
-- [Hugo SEO checklist](/blog/hugo-seo-checklist/)
-- [Jekyll SEO checklist](/blog/jekyll-seo-checklist/)
-- [Eleventy SEO checklist](/blog/eleventy-seo-checklist/)
-- [Zola SEO checklist](/blog/zola-seo-checklist/)
-- [Docusaurus SEO checklist](/blog/docusaurus-seo-checklist/)
-- [MkDocs SEO checklist](/blog/mkdocs-seo-checklist/)
-- [TanStack Start SEO checklist](/blog/tanstack-start-seo-checklist/)
-
-Running a documentation site? [SEO for docs sites](/blog/docs-site-seo/) compares Docusaurus, Starlight, MkDocs, Fumadocs and VuePress.
+> **Draft note for Waishnav:** If you have a real before and after from gitcms.dev (a title or description an agent drafted, you approved, and the page's clicks in the 28 days after), it belongs in this section. I didn't make one up.
 
 ## FAQ
 
-### Are static sites better for SEO?
+### Is a website built with Claude Code bad for SEO?
 
-They start with an advantage: the HTML is complete when the crawler arrives, and pages are usually fast. That's a foundation. A static site with missing canonicals and one title on every page still ranks badly.
+Not because an agent built it. What matters is the output. If the build produces complete HTML with one canonical URL, a title and a description per page, the site is as readable as any other. The ten checks tell you whether it does.
 
-### Do I need an SEO plugin for a static site?
+### Can Claude Code do SEO?
 
-Only where the framework expects one. Jekyll and Nuxt lean on plugins for sitemaps and meta tags. In Astro, Hugo, Zola and Eleventy a short layout partial does the same job, and you can read every line of it.
+It does two parts well: running technical checks like these against the build, and drafting content changes. It can't see your search data unless you connect it, and it shouldn't decide alone what goes live. Keep a person on the review.
+
+### Do I need an SEO plugin for a site Claude Code built?
+
+Usually not. In Astro the sitemap comes from the official `@astrojs/sitemap` integration, and the rest is a few lines in the layout. In Next.js the Metadata API, `app/sitemap.ts` and `app/robots.ts` cover it. Ask the agent to show you each one in the built output.
 
 ### Does Google use sitemap priority and changefreq?
 
 No. Google's sitemap documentation says it ignores both values. Spend the effort on an accurate `lastmod`.
 
-### Is a sitemap enough to get pages indexed?
-
-No. Google calls a submitted sitemap a hint. Pages still need internal links pointing at them and content worth indexing.
-
 ## How this was checked
 
-Framework behavior in the table comes from each framework's own documentation, read in December 2026. Versions at that time: Astro 7, Next.js 16, Nuxt 4, SvelteKit 3, Hugo 0.172, Jekyll 4.4, Eleventy 3, Zola 0.23, Docusaurus 3.10, MkDocs 1.6 and TanStack Start 1.0. Statements about Google come from Google Search Central pages linked above.
+The framework table comes from each framework's own documentation, read in December 2026: Astro 7, Next.js 16 and TanStack Start 1.0. Statements about Google come from the Google Search Central pages linked above.
