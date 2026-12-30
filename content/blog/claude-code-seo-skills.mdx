@@ -31,7 +31,7 @@ Below: what each skill does, why a skill beats a pasted prompt, how to install o
 | Skill | Use it when | What the agent does | Does it change files? |
 | --- | --- | --- | --- |
 | `site-audit` | Before a launch, after a redesign, or when search traffic drops | Builds the site, reads the HTML it produces and reports on the SEO basics | No. It reports and waits |
-| `wordpress-to-astro` | You're moving a WordPress content site to Astro | Inventories URLs, converts the export, rebuilds the design, writes redirects and verifies | Yes, in six phases, with a stop after each of the first five |
+| `wordpress-to-astro` | You're moving a WordPress content site to Astro | Inventories URLs, converts the export, rebuilds the design, writes redirects and verifies | Yes, in six phases, with four stops for your approval |
 | `answer-search-questions` | Your search data shows questions your pages don't answer | Finds those questions and drafts a direct answer on the page each one lands on | Yes, as drafts you review |
 
 The **SEO audit skill** and the pre-launch check are one skill, `site-audit`, in three files. That is how skills are meant to be split: a short main file, and reference files the agent opens only when it needs them.
