@@ -1,0 +1,273 @@
+---
+title: "How to Add a Blog to a Lovable Site (3 Ways)"
+description: "Add a blog to a Lovable site three ways: a database blog, Markdown posts in your GitHub repo with a CMS, or a hosted blog. Steps, prompt and trade-offs."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - lovable
+  - ai-built-websites
+  - cms
+  - git-based-cms
+cover:
+  hook: "Add a blog to *Lovable*"
+  logos:
+    - src: /ai-logos/lovable.svg
+  hue: pink
+  scene: files
+---
+
+To **add a blog to a Lovable site**, first decide where the posts live. They can be rows in a database that Lovable builds, Markdown files in the project's GitHub repository, or posts in a hosted blog product attached to your site.
+
+That choice decides who can write a post and what it takes to get one live. A founder who prompts every day and a marketer who never opens Lovable need different answers.
+
+This guide compares the three routes, then walks through the Markdown route: the Lovable prompt, the GitHub connection, an editor for your writer, and the publish step people miss. I build GitCMS, the editor in those steps, so I've listed when the other routes fit better.
+
+## Three ways to add a blog to a Lovable site
+
+| Route | Where posts live | Who can write a post | How a post goes live | Watch for |
+| --- | --- | --- | --- | --- |
+| **Database blog built by Lovable** | A table in Lovable's built-in backend | Anyone who can use the admin page you have Lovable build | The blog page reads the table | You maintain the admin page and its sign-in. Backend use draws on your credits |
+| **Markdown files in your GitHub repository** | `.md` files next to the site's code | Anyone you invite to a Git-based CMS, with no Lovable account | A commit syncs to Lovable, then you publish or your own host deploys | Needs the GitHub connection and a publish step |
+| **Hosted blog product** | The vendor's account | Anyone with a seat in that product | The vendor serves the post, or your app fetches it | A second subscription, and posts held outside your repository |
+
+### Route 1: let Lovable build a database blog
+
+Lovable projects come with a [built-in backend](https://docs.lovable.dev/features/cloud): a database, storage, authentication and functions, built on Supabase's open-source foundation. You describe what you want and Lovable generates the frontend and the backend. A prompt such as "add a blog with a posts table and an admin page for writing posts" is the shortest route.
+
+The trade-off is what you take on. The admin page, its sign-in and the rules for who may post are app code you now maintain. Backend usage is measured in credits, from the same balance you build with. And the posts sit in a database, apart from the repository that holds the rest of the site.
+
+Pick this route when posts need app features: member-only posts, comments, or content tied to user accounts.
+
+### Route 2: keep posts as Markdown files in the repository
+
+Each post is one Markdown file in the project's GitHub repository. Lovable reads the files when it builds the site. A Git-based CMS gives your writer a visual editor for those files, so writing a post never costs a prompt.
+
+Pick this route when the people who write aren't the people who build, and you want posts versioned with the code and easy to take with you. The steps below cover it in full.
+
+### Route 3: attach a hosted blog product
+
+The vendor pages I read describe two patterns. DropInBlog and Wisp keep posts in their service, and your Lovable app fetches them through an API and renders them in your own design. Superblog serves the blog from its own servers at `/blog` on your domain. That takes a Cloudflare Worker in front of a Lovable custom domain, or a rewrite rule if you host on Vercel or Netlify.
+
+Pick this route when you want a vendor to run the blog's pages and feeds, and a second subscription doesn't bother you.
+
+## What to know about Lovable before you start
+
+Four facts from Lovable's documentation shape every route:
+
+- **The stack depends on the project's age.** Projects created from 13 May 2026 use TanStack Start and render pages on the server. Older projects use React and Vite. Open `package.json` and look for `@tanstack/react-start` to see which one you have.
+- **GitHub sync is two-way, on one branch.** Lovable syncs the repository's default branch unless you switch it. Connecting GitHub always creates a new repository. Lovable can't adopt one that already exists.
+- **A Git push never publishes.** When a commit reaches the synced branch, Lovable updates the code and the preview in its editor. The live site changes only when someone publishes from Lovable.
+- **Custom domains need a paid Lovable plan.**
+
+Lovable covers these in its [Git sync overview](https://docs.lovable.dev/integrations/git-sync-overview), [GitHub guide](https://docs.lovable.dev/integrations/github), [hosting page](https://docs.lovable.dev/features/hosting) and [publishing page](https://docs.lovable.dev/features/publish).
+
+> **Draft note for Waishnav:** I read these Lovable docs pages on 30 Dec 2026 as stored copies dated 26 and 27 Oct 2026. Please open them once more before publishing, above all the 13 May 2026 date for TanStack Start and the line that a Git push never publishes.
+
+## Before you start
+
+- A Lovable project you can edit, with the site already published.
+- A GitHub account. In Lovable, a workspace owner or admin sets up the GitHub connection.
+- A GitCMS account. Saving and publishing need a paid plan. On the Preview plan you can browse the site and try the editor first.
+- The email address of the person who will write the posts.
+
+## Step 1: Connect the Lovable project to GitHub
+
+In Lovable, open the project's settings, go to **Git** and connect **GitHub**. Lovable creates a new repository and pushes the project's code to it.
+
+Note the branch Lovable syncs. It's the repository's default branch, usually `main`. Every step in this guide commits to that branch.
+
+**You should see:** a new repository in your GitHub account that holds the project's files.
+
+## Step 2: Ask Lovable to add a Markdown blog
+
+Paste this prompt into the Lovable chat:
+
+```text
+Add a blog to this site. Posts are Markdown files in this repository, read
+when the site is built. Don't add a database table, an API or an admin page
+for posts.
+
+Files
+- Create content/blog/. Each post is one Markdown file named after its URL
+  slug, for example content/blog/hello-world.md.
+- YAML frontmatter fields: title, description, date (YYYY-MM-DD), image
+  (a path under /images/blog/), author, and draft (true or false).
+- The Markdown body is the post.
+- Store post images in public/images/blog/.
+- Add two example posts so I can check the pages.
+
+Pages
+- /blog lists every post that isn't a draft, newest first: title, date,
+  description and image, each linking to /blog/<slug>.
+- /blog/<slug> shows one post: title, date, author and image, then the body
+  rendered as HTML with styled headings, lists, links, images, quotes and
+  code blocks. An unknown slug shows the site's 404 page.
+- Add a Blog link to the navigation and the footer.
+- Match the site's existing design. Don't change any other page.
+
+How to read the files
+- Load content/blog/*.md with import.meta.glob (query '?raw', eager), parse
+  the frontmatter with the front-matter package, and render the body with
+  react-markdown.
+- YAML dates load as Date objects, so format them before rendering.
+- Use the project's existing router for both routes.
+
+Search basics
+- Each post page sets its own title, meta description, canonical URL and
+  Open Graph title, description and image from the post's frontmatter.
+- Add every post URL to the sitemap. Create a sitemap if the project has
+  none.
+
+When you're done, list the files you created and the components you changed.
+```
+
+The prompt keeps the blog on the same file layout as [Make a Lovable, Bolt, Emergent or v0 site editable](/prompts/make-ai-built-site-editable/). Run that one too if you also want the page copy editable.
+
+**You should see:** `/blog` in Lovable's preview with two example posts, each opening on its own page. In the Files tab, `content/blog/` holds two `.md` files that start like this:
+
+```md
+---
+title: "Hello from the new blog"
+description: "A first post to check that the blog pages work."
+date: 2026-12-30
+image: /images/blog/hello-world.jpg
+author: "Your name"
+draft: false
+---
+
+The post starts here, in plain Markdown.
+```
+
+Check the two pages on a phone-sized screen before you move on.
+
+> **Draft note for Waishnav:** This prompt and the steps around it are untested on a real Lovable project. They need one full run before publishing, on a project created after 13 May 2026 (TanStack Start) and, if you have one, on an older React and Vite project. Please confirm that `import.meta.glob` with `?raw` works on the TanStack Start template.
+
+## Step 3: Add the site in GitCMS
+
+In GitCMS, choose **Add site** and pick the repository Lovable created. Enter the site's address: the published Lovable URL or your custom domain.
+
+GitCMS lists what it found. `content/blog` appears as the **Blog** collection. Leave it ticked, choose how changes go live, and save:
+
+- **Publish right away** commits every save to the default branch. It suits one person running their own site.
+- **Review before publishing** keeps a draft on its own branch until someone publishes it. It suits a writer and a reviewer. Lovable receives the post once it's published to the synced branch.
+
+**You should see:** a Blog collection with the two example posts. Each opens in the editor with title, description, date and image as form fields.
+
+The [AI site builders guide](/docs/getting-started/ai-site-builders/) has the same setup with screenshots, and [CMS for Lovable](/cms-for-lovable/) explains how the two tools share a repository.
+
+## Step 4: Write a post and save it
+
+Open the Blog collection and create a new entry. Fill in the title, description and date, add an image, and write the post. Then save it. On a site with review before publishing, submit the task and publish it.
+
+Delete the two example posts, or set `draft` to true on them.
+
+**You should see:** a new file in `content/blog/` on GitHub. Shortly after, the post shows in Lovable's preview.
+
+## Step 5: Put the post live
+
+This is the step people miss. Lovable syncs the commit and updates its preview, but its docs say plainly that a push never publishes. You have two ways to finish the job.
+
+**Publish from Lovable.** Open the Publish dialog and click **Publish changes**. Editors and above can do this. It works when someone on the team opens Lovable anyway. Write a few posts, then publish them together.
+
+**Deploy from GitHub on your own host.** Connect the repository to Netlify, Vercel or Cloudflare Pages. Then every commit deploys, and your writer never needs Lovable. Lovable's [external hosting guide](https://docs.lovable.dev/tips-tricks/external-deployment-hosting) gives the settings:
+
+- The build command is `npm run build`.
+- Older React and Vite projects build to `dist` and need a fallback rewrite to `/index.html`.
+- TanStack Start projects need a host that runs a server.
+
+After you move, Lovable's Publish button still publishes only to Lovable hosting.
+
+One caution about the second way. Lovable's SEO docs describe pre-rendered pages for verified crawlers on older React and Vite projects that Lovable hosts. The external hosting guide doesn't mention that feature. So assume an older project on another host sends crawlers the plain single-page app.
+
+**You should see:** the post at `/blog/your-slug` on your live domain.
+
+## Step 6: Invite your writer
+
+In GitCMS, open **Settings → Members** and invite the writer by email. Give them the Editor role and access to this site only.
+
+They sign in with Google. They don't need a Lovable account or a GitHub account, and they never see a branch. The [client handoff guide](/docs/getting-started/client-handoff/) covers roles and publish access.
+
+## Keep building in Lovable without losing posts
+
+Lovable and the CMS now work on the same repository. A few habits keep them out of each other's way:
+
+- **Asking Lovable's AI to change a post still works.** It edits the same Markdown files.
+- **Don't rewrite history on the synced branch.** Lovable's docs advise against force-pushing, rebasing or squashing commits there. The next sync backs up Lovable's copy and replaces it.
+- **Drafts in review stay out of Lovable.** A draft sits on its own branch, and Lovable syncs one branch. The post arrives when it's published.
+
+## Troubleshooting
+
+### A published post doesn't appear in Lovable
+
+First check that the commit is on the branch Lovable syncs. If it is, Lovable's docs name a missed GitHub notification as the cause. Reconnecting doesn't fix it. Push a new commit to the synced branch, even an empty one:
+
+```bash
+git commit --allow-empty -m "Trigger Lovable sync"
+git push
+```
+
+### The post is in Lovable's preview but not on the live site
+
+Nobody has published since the commit arrived. Open the Publish dialog in Lovable and click **Publish changes**.
+
+### The date shows as a long timestamp
+
+YAML dates load as Date objects. Ask Lovable to format the date before it renders, for example as "30 December 2026".
+
+### A post URL returns 404 on your own host
+
+On an older React and Vite project, the host needs a fallback rewrite so every route serves `/index.html`. Lovable's external hosting guide lists the file for each host.
+
+### Lovable built a database table anyway
+
+Tell it: "Remove the posts table. Read posts only from the Markdown files in content/blog."
+
+## Will a Lovable blog show up in Google?
+
+It depends on what a crawler receives, and that depends on the project's stack. Per Lovable's [SEO documentation](https://docs.lovable.dev/features/seo-aeo):
+
+| Project | What people get | What verified crawlers get |
+| --- | --- | --- |
+| Created from 13 May 2026 (TanStack Start) | Fully rendered HTML on every request | The same rendered HTML |
+| Older (React and Vite), hosted by Lovable | The single-page app | Pre-rendered pages |
+
+Lovable can [upgrade an older project to TanStack Start](https://docs.lovable.dev/features/upgrade-to-tanstack-start). Its docs put a typical upgrade at 10 to 35 credits. The live site stays as it is until you publish again.
+
+Moving posts into Markdown files doesn't change how the app renders. It changes who can write them. Nobody can promise a ranking either, me included. What you can check is the basics. Run Lovable's SEO and AI search review. Then confirm each post has its own title, description, canonical URL and a line in the sitemap.
+
+If search is the main reason for the blog and the project can't move to server rendering, look at rebuilding on a framework that outputs HTML. [How to migrate an AI-built website to your own repo and CMS](/blog/migrate-ai-built-website-to-cms/) covers that move.
+
+## When the Markdown route isn't the right one
+
+- **You don't want GitHub involved.** This route depends on the GitHub connection. A database blog stays inside Lovable.
+- **Posts need app features.** Member-only posts, comments and per-user content belong in a database.
+- **You want a vendor to run the blog.** A hosted blog product takes the pages, feeds and upkeep off your hands, for a subscription.
+- **Your writer wants to change layouts.** GitCMS edits content, not page design. Layout changes still go through Lovable.
+- **The repository isn't on GitHub.** Lovable can also sync GitLab and Bitbucket. GitCMS connects to GitHub only.
+- **You don't want another paid tool.** Saving and publishing in GitCMS need a paid plan. Markdown files work without it, but then writing a post means editing a file by hand or by prompt.
+
+## FAQ
+
+### Does Lovable have a built-in blog or CMS?
+
+I found no blog or CMS feature in the Lovable documentation or changelog I read. Lovable can build blog pages and a database table when you ask, and its connectors include Storyblok. The writing and publishing workflow is yours to set up, by one of the three routes above.
+
+### Can I add a blog to Lovable without a database?
+
+Yes. Keep each post as a Markdown file in the project's repository and have Lovable read the files when it builds the site. The prompt in Step 2 sets that up.
+
+### Can someone write posts without a Lovable account?
+
+Yes. With a Git-based CMS such as GitCMS, a writer signs in with Google and edits the Markdown files. A hosted blog product gives them a seat in its own editor. With a database blog, they use the admin page you had Lovable build.
+
+### Do posts written in a CMS go live by themselves?
+
+Not on Lovable hosting. A commit syncs into Lovable and updates the preview, and the live site changes when someone clicks **Publish changes**. If you deploy the repository from your own host, every commit deploys without that click.
+
+### What happens to the blog if I leave Lovable?
+
+With the Markdown route, the posts are files in a GitHub repository you own, with their full history. A new framework or a new CMS can read them as they are.
+
+Facts about Lovable come from its own documentation, linked above. The hosted blog products are described from each vendor's own page: <a href="https://dropinblog.com/blog/create-a-blog-on-lovable/" rel="nofollow">DropInBlog on Lovable</a> (updated 3 September 2026), <a href="https://www.wisp.blog/blog/add-blog-lovable-app-cms" rel="nofollow">Wisp on Lovable</a> (11 June 2026) and <a href="https://superblog.ai/use-cases/blog-for-lovable" rel="nofollow">Superblog on Lovable</a> (updated November 2026). Products change, so check before you choose.
