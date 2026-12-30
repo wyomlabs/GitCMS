@@ -19,7 +19,7 @@ cover:
   scene: files
 ---
 
-A CLAUDE.md template for a website should hold what Claude Code can't read from the code: the command that proves a change works, where the words live, which URLs must not move, and who reviews content. The website guides I found explain those sections but don't give you a whole file to copy.
+A CLAUDE.md template for a website should hold what Claude Code can't read from the code. That means the command that proves a change works, where the words live, which URLs must not move, and who reviews content. The website guides I found explain those sections but don't give you a whole file to copy.
 
 Below are three templates you can copy: an **Astro content site**, a **Next.js marketing site** and a **client site** an agency hands off. Paste one into the [free CLAUDE.md editor](/tools/claude-md-editor/) to adjust it and save the file.
 
@@ -184,7 +184,7 @@ Next.js now manages its own agent instructions. Its [guide for AI coding agents]
 
 Anthropic's docs say what happens when both files exist: Claude reads your `CLAUDE.md` files only. So the day you add a `CLAUDE.md`, Claude stops seeing the Next.js block, unless your file imports it. `@AGENTS.md` on the first line does that.
 
-Two more lines depend on your version. The Next.js 16 upgrade guide says `next lint` was removed and `next build` no longer runs the linter, which is why the template runs `npm run lint` as its own step. If you're on Next.js 15 or older, change both lines to match your scripts.
+Two more lines depend on your version. The Next.js 16 upgrade guide says `next lint` was removed and `next build` no longer runs the linter. That's why the template runs `npm run lint` as its own step. If you're on Next.js 15 or older, change both lines to match your scripts.
 
 Paste this one into the [CLAUDE.md editor](/tools/claude-md-editor/) and swap the bracketed paths for yours. The bracketed folders match our [Next.js starter prompt](/prompts/start-client-editable-nextjs-site/), so a site built from that prompt needs few changes.
 
@@ -269,7 +269,7 @@ paths:
 - Don't change `slug` or `date` on a published entry.
 ```
 
-5. **Add a line when Claude repeats a mistake.** Anthropic's rule of thumb: add to the file when Claude makes the same mistake a second time, or when a review catches something it should have known.
+5. **Add a line when Claude repeats a mistake.** Anthropic's rule of thumb is to add to the file when Claude makes the same mistake a second time. A review that catches something Claude should have known is another signal.
 
 If you also use Codex or Cursor, keep the shared rules in `AGENTS.md` and import that file from `CLAUDE.md`, as template 2 does. The [AGENTS.md editor](/tools/agents-md-editor/) has a starting file.
 
@@ -309,4 +309,4 @@ No. The file is delivered as context, and Anthropic says there is no guarantee o
 
 Yes. Save the same content as `AGENTS.md`, which those agents read. For template 2, drop the `@AGENTS.md` line and put the rules under the Next.js block in the `AGENTS.md` you already have. Next.js only rewrites its own block.
 
-Facts about Claude Code, Astro and Next.js come from their own documentation, read on 30 December 2026: Anthropic's [memory guide](https://code.claude.com/docs/en/memory), Astro's [CLI reference](https://docs.astro.build/en/reference/cli-reference/) and [configuration reference](https://docs.astro.build/en/reference/configuration-reference/), and the Next.js [installation guide](https://nextjs.org/docs/app/getting-started/installation), [version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16) and [redirects reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects). Commands change between versions, so check them against the version you run.
+Facts about Claude Code, Astro and Next.js come from their own documentation, checked on 30 December 2026. For Claude Code, that's Anthropic's [memory guide](https://code.claude.com/docs/en/memory). For Astro, the [CLI reference](https://docs.astro.build/en/reference/cli-reference/) and [configuration reference](https://docs.astro.build/en/reference/configuration-reference/). For Next.js, the [installation guide](https://nextjs.org/docs/app/getting-started/installation), the [version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16) and the [redirects reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects). Commands change between versions, so check them against the version you run.
