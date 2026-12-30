@@ -1,0 +1,190 @@
+---
+title: "Who Edits a Claude Code Website? Do You Need a CMS?"
+description: "Engineers built your site with Claude Code. Who edits the content now? Four options for marketing teams, when you still need a CMS, and when you don't."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - claude-code
+  - cms
+  - ai-agents
+  - editorial-workflow
+  - mcp
+cover:
+  hook: "Who *edits* it now?"
+  logos:
+    - src: /ai-logos/claude-orange.svg
+  hue: orange
+  scene: signpost
+---
+
+If Claude Code runs your website and the only people who change it are the engineers who built it, you don't need a CMS. You need one the day someone outside engineering has to change a headline and nobody wants to hand them the repository.
+
+For a marketing team, that day comes in the first week. The site ships fast, then every edit to the pricing page waits behind product work.
+
+This post is for **in-house teams**, not agencies. It covers the four ways to decide **who edits a Claude Code website** after launch, what each one costs, when no CMS is the right answer, and what to move out of your components first.
+
+## If Claude Code runs our website, do we still need a CMS?
+
+Not for the code. Claude Code already works in the repository, and your engineers review its changes in pull requests.
+
+The question is about the words. A CMS earns its place when one of these is true:
+
+- More than one person outside engineering changes content.
+- Someone has to approve copy before it goes live, and that person doesn't review pull requests.
+- Freelance writers or an agency contribute.
+- A chat assistant drafts content, and you want those drafts to wait for a person.
+
+If none of them is true, skip to [when no CMS is the right answer](#when-is-no-cms-the-right-answer).
+
+## Four ways to handle edits after launch
+
+| Option | Who can change a headline | What you take on | Where it strains |
+| --- | --- | --- | --- |
+| **1. Every change goes to an engineer** | Engineers | Nothing new. Each edit costs an engineer's attention. | Marketing ships weekly and edits queue behind product work |
+| **2. Marketers get Claude Code and the repository** | Anyone you onboard to the repo | A coding agent per person, GitHub access, a local setup, AI usage | Freelancers and agencies, and anyone who shouldn't push to `main` |
+| **3. An API-based headless CMS** | Anyone with a CMS login | A content migration and a second system the site reads from | Content and code now live in two places |
+| **4. A Git-based CMS on the same repository** | Anyone with a CMS login | Moving copy out of components, and a subscription | Marketers who want to change layouts, not words |
+
+I build GitCMS, which is one way to do option 4. Weigh what I say about it with that in mind. I've tried to give each option the case where it wins.
+
+## Option 1: every change goes to an engineer
+
+This is what you have the day after launch. It works while edits are rare.
+
+It stops working quietly. A marketer asks for a new headline on Monday. The engineer batches it with other work, and it ships on Thursday. Nothing broke, so nobody raises it. The marketing team just learns to ask for less.
+
+Claude Code makes each edit faster for the engineer. It doesn't change who has to be asked.
+
+**Pick it when:** the site changes a few times a quarter and the engineers don't mind.
+
+## Option 2: give marketers Claude Code and repository access
+
+This one gets dismissed too quickly by people who sell CMSs, me included. For some teams it's the right answer.
+
+Rafid Imran runs growth at Yuma AI. In June 2026 he [wrote up](https://thegtmengineer.substack.com/p/how-one-person-ships-marketing-pages) how the company's marketing site moved off Webflow to Next.js, managed mostly through Claude Code. Content sits in MDX and JSON files in the repository. He says he is the only person doing web development on the site.
+
+He is also direct about the cost. His words: "Anyone touching the site needs Claude Code (or similar) and access to the website repository." And: "onboarding a freelance writer or an agency takes more setup than just adding them into a CMS dashboard." He calls the trade well worth it for them.
+
+That's the honest shape of option 2:
+
+- **It fits a team of one or two technical marketers.** They see the whole site, change anything, and need nobody's help.
+- **It strains with every extra contributor.** Each one needs a GitHub account, a local checkout or a cloud session, and enough Git to recover from a mistake.
+- **Review is whatever your repository enforces.** In the Yuma AI setup, "anything we push to the main branch goes live automatically." If you want a second pair of eyes on copy, you add branch rules and pull requests. Then the approver has to read diffs.
+- **A typo fix becomes an agent session.** The write-up also warns that AI costs run high if the agent improvises on every change.
+
+**Pick it when:** everyone who edits is comfortable in a repository, and nobody outside the team contributes.
+
+## Option 3: an API-based headless CMS
+
+Here the content leaves the repository. It moves into a hosted content service, editors get a dashboard, and the site fetches content through an API.
+
+CMS vendors have answered the "who edits it" question this way. Sanity's guide from May 2026 tells teams with a Claude Code prototype to move hardcoded content into a Sanity project. Claude Code connects to it through Sanity's MCP server, and teammates edit in Sanity Studio. Cosmic's post from July 2026 makes the same case for a headless CMS with an editor built for non-engineers.
+
+It's a real answer, and it's the right one when:
+
+- The same content feeds more than the website, such as a mobile app or a second frontend.
+- You have large, related content types, such as a product catalog.
+- You need content to change without a rebuild.
+
+For a marketing site, the cost is the move itself. Your engineers built a site whose content is files. Now someone models that content again in another system, migrates it, and rewires the pages to fetch it. Code history is in Git and content history is in the vendor's service. I compare the two designs in [Git-based CMS vs headless CMS](/blog/git-based-cms-vs-headless-cms/).
+
+**Pick it when:** the website is one of several places your content has to appear.
+
+## Option 4: a Git-based CMS on the same repository
+
+A Git-based CMS is an editing screen on top of the files you already have. Marketers fill in fields and write in a document-style editor. Each published change is a commit in your repository, and your host deploys it the way it deploys code.
+
+Nothing moves. Engineers and Claude Code keep working on components in pull requests. The words get their own way in.
+
+With GitCMS, that looks like this for an in-house team:
+
+- **Marketers edit without Git.** They sign in with Google and get the Editor role: they write drafts and send them for review.
+- **Someone decides what ships.** With review before publish, a change stays a draft until a person with publish rights publishes it. You can also require an approval first.
+- **Chat assistants draft into the same queue.** Claude or ChatGPT connects over MCP. With review before publish, what it writes waits in the same place a marketer's draft does.
+- **Content and code share one history.** There is no second database to keep in step.
+
+The trade-offs are real:
+
+- **It edits content, not layouts.** If marketing wants to rearrange sections or design new pages, this won't do it. Those still go to an engineer, or to Claude Code.
+- **Copy has to be in files first.** A CMS can't reach a headline written inside a component. See the next section.
+- **GitCMS works with GitHub only**, doesn't host your site, and needs a paid plan to save and publish. The Preview plan lets you look around your own site first.
+
+GitCMS isn't the only tool of this kind. [Best Git-based CMS](/blog/best-git-based-cms/) compares seven, and [best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) covers the ones that suit a site an agent wrote.
+
+**Pick it when:** several people outside engineering edit, the content is already files, and you'd like it to stay that way.
+
+> **Draft note for Waishnav:** This post has no first-hand case for option 4. If a startup on GitCMS has marketers editing a site its engineers built with Claude Code, add it here with their permission: who edits, how many people, and what changed for the engineers. Right now the only named team in the post is Yuma AI, which chose no CMS.
+
+## What CMS lets me update content using Claude or ChatGPT?
+
+Any CMS with an MCP server the assistant can connect to. Sanity has one, and so does GitCMS. The better question is where the assistant's change lands: on the live site, or in a draft.
+
+That depends on the CMS and how you set it up. In GitCMS you add one connector URL to Claude or ChatGPT and ask in plain language, for example "tighten the copy on the pricing page". On a site set to review before publish, the edit stays in a draft until a person publishes it or tells the assistant to. On a site set to publish right away, a save can deploy, so start with read-only requests there.
+
+The setup for each assistant is in the [Claude guide](/agents/claude/) and the [AI overview](/docs/ai-mcp/ai-overview/). For the review side, see [how to review AI agent changes before they go live](/blog/review-ai-agent-website-changes/).
+
+This is not the same as option 2. A marketer with Claude Code has write access to the codebase. A marketer with Claude connected to a CMS has an assistant that drafts content into review.
+
+## What to move out of your components first
+
+Options 2, 3 and 4 all go better when the words aren't inside the markup. Coding agents put copy wherever it's convenient at build time, which usually means inside components.
+
+Michael Sacca made the same point on the HTML Pub blog in October 2026: "Claude doesn't give you a builder. It gives you files." His advice is to decide at build time that words live in one place, apart from markup.
+
+Start with what marketing changes most:
+
+1. **Pricing, plan names and FAQs.** Put them in one JSON or YAML file. They change often and appear on several pages.
+2. **Headlines, subheadings and button labels** on the home page and the top landing pages.
+3. **Blog posts, customer stories and changelog entries.** One Markdown or MDX file each.
+4. **Navigation and footer links.**
+
+Leave layout, components and anything with logic where it is.
+
+Claude Code can do the move in one session. Use the prompt in [make a site client-editable](/prompts/make-site-client-editable/), review the diff, and check that the pages look the same. The full walkthrough is in [how to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/).
+
+## When is no CMS the right answer?
+
+More often than you'd guess from reading CMS blogs.
+
+- **One technical founder is the only editor.** You already have the fastest path: tell Claude Code what to change.
+- **Everyone who edits is technical.** The Yuma AI setup works because the person running the site is comfortable in it.
+- **The site rarely changes.** A landing page you touch twice a year doesn't need an editing screen.
+- **It's a docs site only engineers write.** Pull requests are already the review process they like.
+
+Add a CMS when the people and the tool stop matching. The first freelance writer, the first marketer who isn't technical, or the first time legal wants to approve a page before it ships.
+
+## How to choose in five minutes
+
+Ask three questions in this order.
+
+1. **Who edits?** If everyone is at home in a repository, stay with option 1 or 2.
+2. **Where else does the content go?** If it feeds an app or another frontend, look at option 3.
+3. **Who approves?** If the approver isn't an engineer, you need review outside pull requests. That points to option 3 or 4.
+
+For most marketing sites built with Claude Code, the answers are "marketers", "only the website" and "the head of marketing". That's option 4. If you're a startup in that spot, [GitCMS for startups](/for-startups/) shows how the roles map to a small team.
+
+## FAQ
+
+### If we let Claude Code run our website, do we still need a CMS for the content?
+
+Only if people outside engineering change the content. Claude Code handles code and can edit content files too. But it gives a marketer no way in without repository access. A CMS is that way in.
+
+### Can marketers use Claude Code themselves instead of a CMS?
+
+Yes, if they're comfortable with a repository and you're comfortable with them pushing to it. It works well for one or two technical marketers. It gets harder with each freelancer or agency you add, because each one needs the same access and setup.
+
+### Do we have to migrate our content to add a CMS?
+
+With an API-based headless CMS, yes: the content moves into the vendor's service. With a Git-based CMS, no: it edits the Markdown, MDX and data files already in your repository. Either way, copy that's hardcoded in components has to move into files first.
+
+### Who reviews content when an agent writes it?
+
+Whoever you'd want to review a person's draft. Code changes from Claude Code go through pull requests. Content changes need a review step that a non-engineer can use, such as review before publish in a CMS. Our [review guide](/blog/review-ai-agent-website-changes/) has the steps.
+
+### What happens to our content if we stop using the CMS?
+
+With a Git-based CMS, nothing: the files are already in your repository, with their history. With an API-based CMS, you export the content and convert it back into something your site can read.
+
+Sources, read on 30 December 2026: The GTM Engineer on Yuma AI (2 June 2026), <a href="https://htmlpub.com/blog/you-launched-the-claude-built-site-now-who-changes-the-headline" rel="nofollow">HTML Pub on who changes the headline</a> (28 October 2026), <a href="https://www.sanity.io/blog/build-a-prototype-with-claude-code" rel="nofollow">Sanity's Claude Code prototype guide</a> (13 May 2026) and <a href="https://www.cosmicjs.com/blog/marketing-team-edit-content-without-code" rel="nofollow">Cosmic on marketing teams editing without code</a> (17 July 2026).
