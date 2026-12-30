@@ -1,0 +1,238 @@
+---
+title: "Claude Design to a Live Website Your Team Can Edit"
+description: "How to take a Claude Design project to a live website: hand off to Claude Code, build it in a repo, deploy it, and let your team edit the copy without code."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - claude-design
+  - claude-code
+  - ai-built-websites
+  - astro
+cover:
+  hook: "*Claude Design* to live site"
+  logos:
+    - src: /ai-logos/claude-orange.svg
+  hue: orange
+  scene: handoff
+---
+
+To take a **Claude Design** project **to a live website**, hand the design off to Claude Code. Have it build a real project in a Git repository, then deploy that repository. Keep the copy in content files, so people who don't code can edit it later.
+
+There's a shorter route. Claude Design can export HTML or send a design straight to a host, which puts a page online in minutes. It also leaves every later change with whoever can reopen the design.
+
+This guide compares both routes, then walks the full path: what the handoff gives Claude Code, the build prompt, the deploy, and who edits the site after launch. I build GitCMS, which only appears in that last step.
+
+## Two routes from Claude Design to a website
+
+| Route | What goes live | Good for | Where it stops |
+| --- | --- | --- | --- |
+| **Export, or send to a host** | A static copy of the design | A launch page, an event page, a prototype to share | Every change means reopening the design and exporting again |
+| **Hand off to Claude Code** | A project in your repository, deployed from GitHub | A site that a team keeps changing | Needs someone who can run Claude Code and read a diff |
+
+The rest of this guide follows the second route. Here is the whole path:
+
+| Stage | Tool | What you get | Who does it |
+| --- | --- | --- | --- |
+| 1. Design | Claude Design | Artboards for each page and screen size | A designer, founder or marketer |
+| 2. Hand off | Claude Design and Claude Code | The design open in a Claude Code session, inside your repository | Whoever runs Claude Code |
+| 3. Build | Claude Code | An Astro or Next.js project: components plus content files | A developer or technical founder |
+| 4. Deploy | A host connected to GitHub | A live URL that redeploys on every push | A developer, once |
+| 5. Edit | A Git-based CMS on the same repository | An editor for the copy, with review before publish | Marketing, clients and AI agents |
+
+## What Claude Design hands over
+
+Claude Design makes designs, prototypes and other visual work through chat with Claude. Anthropic [launched it on 17 April 2026](https://www.anthropic.com/news/claude-design-anthropic-labs). Its standalone site closed on 14 December 2026, and it now lives inside Claude: in any conversation, on the Artifacts page, and in Claude Code through `/design`.
+
+Anthropic's help article [Get started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) documents what leaves the tool:
+
+- **Exports.** Under Share, then Export: HTML, PDF and PNG, with ZIP under more formats.
+- **Integrations.** A design can be sent to other tools. The article names Canva, Gamma, Miro, Netlify, Vercel, v0, Lovable and Wix, among others.
+- **The handoff.** Open the menu under the design's name and choose **Hand off to Claude Code**. In the article's words, Claude Code "continues from your existing work instead of starting over from a screenshot."
+
+The launch announcement described the handoff as a bundle that you pass to Claude Code with a single instruction. Neither page lists what the bundle holds. So judge the handoff by what Claude Code builds from it, which is Step 4 below.
+
+> **Draft note for Waishnav:** I read the help article live on 30 Dec 2026. The product page, the April announcement and Anthropic's tutorial came back as stored copies dated between 17 Nov and 29 Dec 2026. Please open the Export menu once before publishing and confirm the format names.
+
+## Is the HTML export enough for a real website?
+
+For one page that won't change, yes. [Vercel's guide to Claude Design](https://vercel.com/kb/guide/claude-design) shows two ways to do it: send the design to Vercel from the Share menu, or export a ZIP and drop it on Vercel. Both end in a live URL.
+
+A question people type into search says the exported ZIP is bundled HTML that loses its responsive behavior. I couldn't confirm that from Anthropic's pages. They don't describe how an export behaves on screen sizes you didn't design. What the help article does say is to name the screen sizes you need in your prompt.
+
+So treat an export as a picture of the design, and build the responsive behavior in code. Ask Claude Design for desktop and mobile artboards. Then have Claude Code turn them into real breakpoints and check each one in a browser.
+
+## Before you start
+
+- A Claude account. Anthropic's help article lists Claude Design on the Free, Pro, Max, Ultra, Team and Enterprise plans, and designs count toward your usage limits.
+- Claude Code installed on your machine.
+- A GitHub account, and Node.js.
+- An account at a host that deploys from GitHub, such as Vercel, Netlify or Cloudflare Pages.
+
+## Step 1: Finish the design with the build in mind
+
+Claude Code can only build what the design shows. Before the handoff, check four things:
+
+- **Every page has an artboard.** Home, pricing, about, contact, and one blog post.
+- **Each page exists at the sizes you care about.** Ask for desktop and mobile in your prompt.
+- **The copy is real.** Placeholder text becomes placeholder content files.
+- **Shared parts look the same everywhere.** One header, one footer, one button style.
+
+**You should see:** a design where a stranger could tell what every page says on a laptop and on a phone.
+
+## Step 2: Hand the design to Claude Code in a repository
+
+Create an empty repository on GitHub, clone it, and start Claude Code inside it:
+
+```bash
+git clone https://github.com/YOUR-ACCOUNT/YOUR-SITE.git
+cd YOUR-SITE
+claude
+```
+
+Then bring the design in. Anthropic documents two ways:
+
+- **From the design.** Open the menu under the design's name and choose **Hand off to Claude Code**.
+- **From Claude Code.** If someone else builds, give them edit access to the design. Per [Anthropic's tutorial](https://academy.claude.com/tutorials/using-claude-design-for-prototypes-and-ux), they paste the design's link into Claude Code inside the repository and ask Claude to implement it.
+
+Before you build, ask Claude Code to list the pages and sections it sees in the design. If the list doesn't match your artboards, hand off again.
+
+## Step 3: Have Claude Code build a real project
+
+Pick the framework before you prompt. For a marketing site, a blog or docs, I'd pick Astro. Its pages are [prerendered to static HTML at build time by default](https://docs.astro.build/en/guides/on-demand-rendering/), and its content collections keep words apart from components. Pick Next.js when the site lives beside a React app.
+
+Paste this into the same Claude Code session:
+
+```text
+Build the site from this Claude Design project as a new Astro project in this
+repository. People who don't code will edit this site after launch, so keep
+content and design apart from the first commit.
+
+Design
+- Rebuild every artboard as Astro components and CSS. Match the fonts, colors,
+  spacing and section order of the design.
+- The artboards show desktop and mobile. Make every page responsive between
+  those sizes.
+- Where the design doesn't show what happens (hover, open menu, form errors,
+  empty states), ask me before you guess.
+
+Content
+- Never hardcode copy in .astro files. Headlines, button labels, prices and
+  alt text all come from a collection or a data file.
+- Define content collections in src/content.config.ts with glob() loaders:
+  pages, blog, and one for each repeating type.
+- Put shared content in JSON files under src/data/: navigation, footer and
+  contact details.
+- Use field names a non-developer understands (heroHeadline, not h1Text).
+- Keep the design's copy as the first draft. Mark anything you invent with
+  TODO.
+
+Build
+- Give every page a title and description field, and render them in <head>.
+- Add @astrojs/sitemap, and set "site" in astro.config to [https://DOMAIN].
+- Run astro build and fix every error.
+
+When you're done
+- List each collection and data file, and what an editor can change in it.
+- List every place where the build differs from the design, and why.
+```
+
+The content rules come from [Start an Astro site your client can edit](/prompts/start-client-editable-astro-site/). For Next.js, swap them for the rules in [Start a Next.js site marketing can edit](/prompts/start-client-editable-nextjs-site/).
+
+**You should see:** a project that starts with `npm run dev`, with your copy in `src/content/` and `src/data/`, and no sentences left inside `.astro` files.
+
+## Step 4: Compare the build with the design
+
+Don't trust the first build by eye. Give Claude Code a browser so it can look for itself. The Playwright MCP server works: in Claude Code, run `claude mcp add playwright npx @playwright/mcp@latest`.
+
+Then ask for a comparison:
+
+```text
+Open every page of the local site at 390px, 768px and 1440px wide and take a
+full-page screenshot of each. Compare each one with its artboard in the design.
+Fix every visible difference: fonts, spacing, colors, image sizes, section
+order, header and footer. Then test the mobile menu and every link. Show me a
+before and after pair for each page, and list what still differs.
+```
+
+**You should see:** a screenshot pair per page and a short list of differences that remain. Decide on each one yourself.
+
+> **Draft note for Waishnav:** I haven't run a Claude Design project through Steps 2 to 4. Before publishing, please run one real design through them and add what you saw. That means how close the first build was, what the handoff carried over, and one before and after screenshot pair. Nothing in this guide claims a result from a test.
+
+## Step 5: Deploy from the repository
+
+Commit the project and push it to GitHub. In your host, import the repository and deploy. A static Astro site needs no adapter and no server.
+
+From here every push to the main branch deploys by itself. Add your custom domain in the host's settings once the first deploy works.
+
+**You should see:** the site on a live URL, and a new deploy in the host's dashboard after each push.
+
+## Step 6: Give your team a way to edit
+
+The site is live, and every word of it sits in a file. Developers can edit those files. A marketer shouldn't have to. The guides I read from hosts and builders end at the deploy, so this step is the one they leave out.
+
+Connect the repository to a Git-based CMS. With GitCMS:
+
+1. Sign in with GitHub and choose **Add site**.
+2. Install the GitCMS GitHub App on the repository and select it.
+3. Check what GitCMS found: the collections and data files from Step 3. Untick anything editors shouldn't change.
+4. Choose **Review before publishing**, so a change waits as a draft until someone publishes it.
+5. Invite teammates from **Settings → Members**. They sign in with Google and never see Git.
+
+If you'd rather stay in the terminal, choose **Set up with your coding agent** in the same dialog and paste the prompt into Claude Code. The [quick start](/docs/getting-started/quick-start/) covers both ways.
+
+Every save is a commit to the same repository, so the host from Step 5 deploys it like any other push. Saving and publishing need a paid GitCMS plan. On the Preview plan you can open the site and try the editor.
+
+The agent that built the site can keep working on its content too. Connect it with the [Claude Code guide](/agents/claude-code/). With review before publish, AI edits stay in the review workflow until someone publishes them.
+
+**You should see:** a teammate changing a headline in a form, a draft waiting for review, and the live page updated after someone publishes it.
+
+## Who changes what after launch
+
+| Change | Who | Where |
+| --- | --- | --- |
+| A headline, a price, a team bio | Marketing or a client | The CMS, as a draft someone reviews |
+| A new post, case study or service page | Marketing | The CMS, as a new entry in a collection |
+| A new section or a redesign | A designer and a developer | Claude Design, then a new handoff to Claude Code |
+| Fonts, colors and components | A developer | The repository, through a pull request |
+
+The split works because of Step 3. The copy lives in content files, so a redesign can replace components without touching a word. And an editor can change a word without opening a component.
+
+[How to add a CMS to a custom-coded website](/blog/add-cms-to-custom-coded-website/) goes deeper on that boundary. If you built the site for a client, [the Claude Code handoff guide](/blog/hand-off-claude-code-website-to-client/) covers roles and the handoff email.
+
+## Limits to know before you start
+
+- **Claude Design has no version history yet.** Anthropic's help article says so. After the handoff, Git is your history.
+- **The handoff is not a spec.** Anthropic doesn't list what it contains. Check the build against the design, as in Step 4.
+- **Someone has to read code.** This route needs a person who can run Claude Code and review a diff. Without one, use the export route or hire the build.
+- **The repository becomes the source of truth.** After the build, treat a redesign as a new handoff that arrives as a pull request.
+- **GitCMS edits content, not layout.** It connects to GitHub repositories only, it doesn't host your site, and saving needs a paid plan.
+
+## When this route isn't the right one
+
+- **One page that won't change.** Export it, or send it to a host from the Share menu. You're done in minutes.
+- **An app with sign-in and data.** That's a different build. Claude Design can send designs to app builders such as Lovable and Replit.
+- **A team that wants to rearrange layouts by hand every week.** A visual builder such as Webflow or Framer fits that habit better than a repository does.
+
+## FAQ
+
+### Can Claude Design publish a website by itself?
+
+It can put a design online. Claude Design exports HTML and ZIP files and can send a design to hosts such as Vercel and Netlify. What goes live is a static copy of the design. For a site with a repository, content files and a team editing it, hand the design to Claude Code.
+
+### What does the Claude Design handoff to Claude Code include?
+
+Anthropic says Claude Code continues from your existing work instead of starting over from a screenshot. Its April 2026 announcement called the handoff a bundle passed with a single instruction. Neither page lists the contents, so compare the build with the design before you ship.
+
+### Is the HTML that Claude Design exports responsive?
+
+Anthropic's pages don't say how an export behaves on screen sizes you didn't design. Its help article advises naming the screen sizes you need in your prompt. For a live site, build the breakpoints in code and test them in a browser.
+
+### Which Claude plans include Claude Design?
+
+Anthropic's help article lists Free, Pro, Max, Ultra, Team and Enterprise, with Claude Design on by default. Designs count toward the same usage limits as the rest of Claude.
+
+### Do I need a CMS after Claude Code builds the site?
+
+Not if only developers change it. They can edit the content files and push. You need one when marketing, clients or AI assistants should change copy without opening the codebase. [You built the site with Claude Code. Who edits it now?](/blog/who-edits-a-claude-code-website/) walks through that choice for in-house teams.
