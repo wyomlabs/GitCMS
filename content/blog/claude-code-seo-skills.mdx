@@ -1,0 +1,327 @@
+---
+title: "Claude Code SEO Skills: Site Audit and Migration Pack"
+description: "Three Claude Code skills for website projects: an SEO audit skill that reads your built site, a pre-launch check, and a WordPress to Astro migration skill."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - claude-code
+  - ai-agents
+  - seo
+  - migration
+  - wordpress
+  - astro
+cover:
+  hook: "*Skills* for your website"
+  logos:
+    - src: /ai-logos/claude-orange.svg
+  hue: orange
+  scene: plugin
+---
+
+A **Claude Code SEO skill** is a folder with a `SKILL.md` file that tells the agent how to do one website job the same way every time. This pack has three: a site audit, a WordPress to Astro migration, and one that answers the questions your site already shows for.
+
+Each skill runs in your site's repository. You can copy one by hand today, and none of them needs a GitCMS account. I build GitCMS, and these skills started as prompts in our [prompt library](/prompts/).
+
+Below: what each skill does, why a skill beats a pasted prompt, how to install one, the full text of the migration skill, and what no skill can check for you.
+
+## What is in the skill pack?
+
+| Skill | Use it when | What the agent does | Does it change files? |
+| --- | --- | --- | --- |
+| `site-audit` | Before a launch, after a redesign, or when search traffic drops | Builds the site, reads the HTML it produces and reports on the SEO basics | No. It reports and waits |
+| `wordpress-to-astro` | You're moving a WordPress content site to Astro | Inventories URLs, converts the export, rebuilds the design, writes redirects and verifies | Yes, in six phases, with a stop after each of the first five |
+| `answer-search-questions` | Your search data shows questions your pages don't answer | Finds those questions and drafts a direct answer on the page each one lands on | Yes, as drafts you review |
+
+The **SEO audit skill** and the pre-launch check are one skill, `site-audit`, in three files. That is how skills are meant to be split: a short main file, and reference files the agent opens only when it needs them.
+
+## Why use a skill and not a prompt?
+
+A prompt works once. You paste it, the agent runs it, and next month you go looking for it again. A skill lives in the repository, so everyone on the team gets the same steps.
+
+Anthropic's [skills documentation](https://code.claude.com/docs/en/skills) describes how Claude Code treats them:
+
+- **Only the description loads at startup.** The full text loads when the skill is used. Ten installed skills don't fill the context of every session.
+- **Claude uses a skill when it's relevant.** You can also run one directly by typing `/` and its name, such as `/site-audit`.
+- **A skill can carry more files.** Checklists and reference material sit beside `SKILL.md` and load only when needed.
+- **The main file should stay under 500 lines.** Longer material moves into those other files.
+
+That makes a skill the right home for a procedure with many steps. Rules the agent needs in every session belong in `CLAUDE.md`, such as where content lives and which URLs must not move. Our [CLAUDE.md templates for website projects](/blog/claude-md-templates-for-websites/) cover that file.
+
+The same docs say Claude Code skills follow the Agent Skills open standard, which works across several AI tools. The folder isn't tied to one agent.
+
+## How do you install a Claude Code skill?
+
+### By hand
+
+1. In your repository, create a folder for the skill.
+2. Save the skill's text in that folder as `SKILL.md`.
+3. Commit it, so your team gets the skill too.
+4. Start a new Claude Code session and type `/wordpress-to-astro`, or ask for the job in plain words.
+
+```bash
+mkdir -p .claude/skills/wordpress-to-astro
+```
+
+To have a skill in all your projects, put its folder in `~/.claude/skills/` in your home directory. Both paths are from Anthropic's docs.
+
+### With one command
+
+The open-source `skills` CLI installs a skill from a public repository into the right folder for your agent. Its README lists Claude Code, Codex, Cursor and OpenCode among the agents it supports.
+
+```bash
+npx skills add wyomlabs/GitCMS --skill site-audit -a claude-code
+```
+
+Swap `site-audit` for `wordpress-to-astro` or `answer-search-questions`. Add `-g` to install for every project on your machine.
+
+> **Draft note for Waishnav:** This command only works once the three skills are published in a public repository. The docs already install the `gitcms` skill from `wyomlabs/GitCMS`, so I wrote that repository here as an assumption. A developer has to add the skill folders there (or in a new repository), choose a licence, and list them in the public skills directory. Until then, cut this section and keep the by-hand install.
+
+Whichever way you install, read a skill before you run it. A skill is a set of instructions your agent follows with your permissions.
+
+## Skill 1: site-audit
+
+**Use it when:** you're about to launch, you've just redesigned, or search traffic dropped and you don't know why.
+
+**What the agent does:** it runs the production build and reads the HTML files the build produces. It doesn't read the source or the dev server for this. Then it reports on the SEO basics: the production URL, pre-rendered text, one URL form, the sitemap, `robots.txt`, titles and descriptions, canonical tags, structured data, drafts and previews, and `hreflang`. Every line of the report quotes its evidence.
+
+**What it won't do:** change a file. The skill reports and waits. You pick the fixes.
+
+Two reference files extend it:
+
+- **AI search checks.** Whether AI crawlers can reach and read the site, whether pages answer up front, and whether JSON-LD and `llms.txt` are in place.
+- **Pre-launch check.** The site URL, redirects, `robots.txt`, the sitemap, canonical and Open Graph tags, 404 status and leftover placeholders, tested against the deployed URL.
+
+The full text is on three pages: the [site audit skill](/prompts/site-audit-skill/), its [AI search checks](/prompts/run-aeo-audit/) and its [pre-launch check](/prompts/run-pre-launch-check/).
+
+> **Draft note for Waishnav:** Those three pages, and the answer-search-questions page further down, are being rewritten into skill pages in tasks 152, 207, 226 and 196. I summarised them from their drafts on 30 Dec 2026. Read these summaries against the final text, and publish those four tasks before this page, or its links to them fail.
+
+## Skill 2: wordpress-to-astro
+
+**Use it when:** you're moving a WordPress blog, marketing site or docs site to Astro, and you want the agent to work in a fixed order.
+
+**What the agent does:** six phases. It inventories every URL, converts the export to Markdown, builds the Astro project, rebuilds the design against screenshots of the live site, writes redirects, and verifies every URL before DNS moves.
+
+It follows the same steps as our [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/). The guide explains each step for a person. The skill gives the agent the order, the checks and the points where it must stop.
+
+Save this as `.claude/skills/wordpress-to-astro/SKILL.md`:
+
+```markdown
+---
+name: wordpress-to-astro
+description: Migrates a WordPress content site (blog, marketing site or docs) to Astro in this repository while keeping every URL, the design and the SEO metadata. Use when the user asks to migrate, move or rebuild a WordPress site in Astro, or to convert a WordPress export to Markdown for an Astro project.
+---
+
+# WordPress to Astro migration
+
+Move a WordPress content site to Astro without losing URLs, design or search
+metadata. Work through the six phases below, in order. Phases 1, 2, 4 and 5
+end with a checkpoint: report what it asks for, then stop and wait for the
+user.
+
+## Rules for the whole job
+
+- Never change DNS, domain or hosting settings, and never deploy to production.
+- Never log in to, change or delete anything on the WordPress site. Read it only.
+- Never change a URL without a redirect and the user's approval.
+- Never invent copy, prices, names or facts. Mark anything missing with TODO.
+- Never sign up for a service or add a paid dependency. Propose it and wait.
+- Keep working files in `.migration/` and add that folder to `.gitignore`.
+  Don't commit the WordPress export file. It can hold personal data, such as
+  authors' email addresses.
+- Judge the design with a browser, not from the export or the HTML alone.
+
+## Before phase 1: ask for what you need
+
+Ask the user for these and wait. Don't guess any of them.
+
+1. The live site URL.
+2. The path to the WordPress export file (Tools > Export > All content).
+3. The host the new site will deploy to: Netlify, Vercel, Cloudflare or other.
+4. The plugins visitors can see: forms, search, comments, popups, redirects
+   and SEO.
+
+Then check two things yourself.
+
+- A browser you can drive: Playwright (MCP or CLI), Chrome DevTools MCP or a
+  built-in browser. If you have none, stop and say which one to install.
+- Whether this is a content site. If it runs WooCommerce, memberships or
+  courses, stop. Say that it is an application, not a content site, and ask
+  how the user wants to proceed.
+
+## Phase 1: inventory every URL
+
+1. Fetch `/wp-sitemap.xml`, or `/sitemap_index.xml` if an SEO plugin runs the
+   sitemap. Follow every child sitemap. Save all URLs to `.migration/urls.txt`.
+2. Add what sitemaps leave out: category, tag and author archives, `/feed/`,
+   and paginated archives such as `/page/2/`.
+3. Work out the permalink structure from the post URLs, for example
+   `/my-post/` or `/2024/05/my-post/`.
+4. For every URL, record the title, meta description and canonical URL in
+   `.migration/meta.csv`.
+5. Group the URLs by template: home, page, post, archive, category, search,
+   404 and any custom layout.
+6. Ask the user for redirects that already exist in a redirect plugin or in
+   `.htaccess`.
+
+Checkpoint 1: report the number of URLs per template, the permalink
+structure, and anything you couldn't fetch. Stop.
+
+## Phase 2: convert the content
+
+1. Convert the export with the tool Astro's migration docs point to:
+   `npx wordpress-export-to-markdown --input=[export file] --post-folders=false --save-images=all`
+2. Name each file after its old slug, exactly.
+3. Keep title, date, categories, tags, cover image and draft in frontmatter.
+   Add `description` from the SEO plugin's fields in the export
+   (`_yoast_wpseo_metadesc` for Yoast) or from `.migration/meta.csv`.
+4. Find leftover shortcodes and page-builder markup. Convert the simple ones
+   to Markdown. List the ones you can't convert.
+5. Download every image the posts reference under `/wp-content/uploads/`
+   into `public/images/` and rewrite the links. List any that failed.
+
+Checkpoint 2: report posts and pages converted, images downloaded and
+failed, shortcodes left, and entries with no description. Stop.
+
+## Phase 3: build the Astro project
+
+1. Create the project with `npm create astro@latest` if the repository has
+   none.
+2. Define content collections in `src/content.config.ts` with `glob()`
+   loaders. The schema must match the frontmatter from phase 2.
+3. Build routes that produce the old paths exactly. Check them against
+   `.migration/urls.txt`, not by clicking around.
+4. In the Astro config, set `site` to the production URL and
+   `trailingSlash: 'always'`, because WordPress URLs end in a slash. Add
+   `@astrojs/sitemap` and an RSS feed.
+5. Put every piece of editable copy in a collection or a data file. No copy
+   in `.astro` files.
+6. Render each page's title, meta description and canonical URL from its
+   content file.
+
+Run the build and fix every error before you go on.
+
+## Phase 4: rebuild the design
+
+1. For each template, open one or two real URLs on the live site. Scroll to
+   the bottom so lazy content loads, and dismiss cookie banners.
+2. Take full-page screenshots at 1440px and 390px wide.
+3. Record the design from computed styles: fonts and weights, sizes, line
+   heights, colors, content widths, spacing, borders and breakpoints.
+   Download the web fonts, logo, favicon and icons.
+4. Rebuild each template as Astro components and CSS. Don't copy WordPress
+   or page-builder markup.
+5. Capture the new page at the same widths and compare. Fix every visible
+   difference, then check menus, the mobile nav, sliders, accordions and
+   forms. Finish one template before you start the next.
+
+Checkpoint 3: show a before and after pair for each template and list the
+differences that remain, with the reason for each. Stop.
+
+## Phase 5: redirects and replacements
+
+1. List every old URL with no page on the new site. Propose a target for
+   each: `/feed/` to the new feed, archives you dropped to the blog index,
+   dated URLs to their new path. The user decides.
+2. Write the approved redirects in the host's own format so they return a
+   real 301: `public/_redirects` on Netlify and Cloudflare Pages,
+   `vercel.json` on Vercel. Don't use Astro's `redirects` option on a static
+   build. It writes a meta refresh page, not a 301.
+3. Leave `/wp-admin/`, `/wp-login.php` and `/xmlrpc.php` to return 404.
+4. For each plugin on the user's list, propose a replacement: a form service
+   or a serverless function for forms, a static search index for search, and
+   layout code for SEO tags and analytics. The user picks, and creates any
+   account.
+
+Checkpoint 4: show the redirect table and the plugin replacement table.
+Stop.
+
+## Phase 6: verify before DNS
+
+1. Build the site and serve it locally or on a preview URL.
+2. Request every URL in `.migration/urls.txt`. Each must return 200, or a
+   redirect to a page that returns 200. List every failure.
+3. Compare each page's title and meta description with `.migration/meta.csv`.
+   List every difference.
+4. Check that the sitemap and the feed list the same posts as the old site.
+5. Search the built output for `/wp-content/` and the old host name. Nothing
+   should point there.
+
+## Final report
+
+- Pages and posts migrated, and redirects written.
+- A before and after screenshot pair for each template.
+- Every URL that fails, every metadata difference, and anything you couldn't
+  convert.
+- What only the user can do: submit a test entry through each form, click
+  through each template on a phone, switch DNS, and add the new sitemap in
+  Google Search Console.
+```
+
+Three choices in it are deliberate:
+
+- **It asks before it starts.** The export file, the host and the plugin list are things only you know.
+- **It stops four times.** Each checkpoint sits where a wrong guess gets expensive: the URL list, the converted content, the design and the redirects.
+- **It never touches DNS or production.** Switching the domain stays with you.
+
+> **Draft note for Waishnav:** This skill hasn't been run on a real migration. It restates the live guide and the live migration prompt as a skill. Run it once on a real WordPress site before publishing (the site for task 241 would do), and change whatever the run shows.
+
+Three pages go deeper on single phases: [convert WordPress posts to Markdown](/prompts/convert-wordpress-posts-to-markdown/), [redirects for a site migration to Astro](/blog/site-migration-redirects-astro/) and the [website migration SEO checklist](/blog/website-migration-seo-checklist/).
+
+## Skill 3: answer-search-questions
+
+**Use it when:** your search data shows full-sentence questions that your pages appear for and don't answer.
+
+**What the agent does:** it lists those questions with the page each one lands on. Then it drafts a direct answer on that page. It uses only facts the site already states, and it leaves titles and URLs alone.
+
+It needs search data to work from: a site with Google Search Console connected in GitCMS, or an export from Search Console. The text is on the [answer search questions](/prompts/answer-search-questions/) page.
+
+## What can't a skill check?
+
+- **Settings at your host.** Redirect rules, headers and bot settings made in a host's dashboard aren't in the repository.
+- **Accounts.** Whether Search Console is verified, who owns the domain, and where DNS points.
+- **Whether a fact is still true.** A skill can shape an answer. Only you know if the price in it is current.
+- **Whether it gets used.** Claude loads a skill when it judges the skill relevant. To be sure, call it by name.
+
+So treat every report as a draft. Open the files it quotes, and decide each fix yourself.
+
+## Do you need GitCMS to use these skills?
+
+No. All three run in the repository with a coding agent, and the first two never touch GitCMS.
+
+GitCMS has its own skills for a different job. Each site has an AI & Skills page with your writing rules and named workflows, such as Blog refresher, Internal linking, On-page check and Questions to pages. Any connected agent follows them, including ChatGPT and Claude, and several work from your search data. The [AI & Skills docs](/docs/ai-mcp/ai-skills/) explain them.
+
+Here is the split I use. Code and build checks run as repository skills, like the ones on this page. Content changes that other people should review go through GitCMS, where with review before publish they wait as drafts.
+
+GitCMS has trade-offs for this. It works with GitHub only, and an agent needs a site on a paid plan to draft and save. On the Preview plan it can only read.
+
+If you want your coding agent to work with GitCMS from the terminal, the [coding agents setup](/docs/ai-mcp/coding-agents-setup/) installs a separate skill for that:
+
+```bash
+npx skills add wyomlabs/GitCMS --skill gitcms
+```
+
+## FAQ
+
+### What is a Claude Code skill?
+
+A folder with a `SKILL.md` file: a name, a description of when to use it, and the steps. Claude Code loads the description at startup and the full text when the skill is used. Project skills live in `.claude/skills/` in the repository.
+
+### Do these skills work in Codex and Cursor?
+
+The format is an open standard, and the `skills` CLI lists Codex and Cursor among the agents it installs for. This page only gives the Claude Code paths. Check your agent's docs for its skills folder.
+
+### Is there an SEO audit skill that doesn't change my files?
+
+Yes. `site-audit` reports first and waits. It reads the built HTML, quotes its evidence for each check, and makes a fix only when you name it.
+
+### Can a skill migrate a WordPress site by itself?
+
+No, and it shouldn't. The `wordpress-to-astro` skill does the conversion and the rebuild, and it stops for you four times. You export the content, approve the redirects, pick replacements for plugins and switch DNS.
+
+### Should this be a skill, a prompt or a line in CLAUDE.md?
+
+Use a line in `CLAUDE.md` for a rule that applies to every session. Use a skill for a procedure you'll repeat. Use a prompt for a one-off.
+
+Facts about skills come from Anthropic's skills documentation, read on 30 December 2026, and from the README of the `skills` CLI, read as a copy stored on 29 December 2026. Paths and options change, so check them against the version you run.
