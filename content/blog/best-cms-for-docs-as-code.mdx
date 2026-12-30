@@ -54,7 +54,7 @@ Docs kept in Git break generic editors in three places: component syntax, naviga
 | Versions | `docs:version` copies `docs/` into `versioned_docs/` | Not built in. Material relies on an external tool, mike | No versioning option in its configuration reference |
 | Edit link setting | `editUrl` | `edit_uri` | `editLink` |
 
-These rows come from each project's own docs: Docusaurus on [MDX](https://docusaurus.io/docs/markdown-features/react), [admonitions](https://docusaurus.io/docs/markdown-features/admonitions) and [versioning](https://docusaurus.io/docs/versioning), MkDocs on [writing your docs](https://www.mkdocs.org/user-guide/writing-your-docs/), Material for MkDocs on [content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/), and Starlight on [authoring content](https://starlight.astro.build/guides/authoring-content/) and its [configuration reference](https://starlight.astro.build/reference/configuration/).
+These rows come from each project's own docs. For Docusaurus: [MDX](https://docusaurus.io/docs/markdown-features/react), [admonitions](https://docusaurus.io/docs/markdown-features/admonitions), [versioning](https://docusaurus.io/docs/versioning) and the [docs plugin options](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs). For MkDocs: [writing your docs](https://www.mkdocs.org/user-guide/writing-your-docs/) and [configuration](https://www.mkdocs.org/user-guide/configuration/), plus Material's pages on [content tabs](https://squidfunk.github.io/mkdocs-material/reference/content-tabs/) and [versioning](https://squidfunk.github.io/mkdocs-material/setup/setting-up-versioning/). For Starlight: [authoring content](https://starlight.astro.build/guides/authoring-content/) and the [configuration reference](https://starlight.astro.build/reference/configuration/).
 
 Three checks follow from that table:
 
@@ -64,9 +64,9 @@ Three checks follow from that table:
 
 ### MkDocs teams: check the generator before the CMS
 
-MkDocs is in the middle of a change that matters more than any editor. The Material for MkDocs team [put the theme into maintenance mode](https://squidfunk.github.io/mkdocs-material/blog/2025/11/05/zensical/) on 5 November 2025. Their post says feature development has ended, and that critical fixes continue through 5 May 2027.
+MkDocs is in the middle of a change that matters more than any editor. The Material for MkDocs team says the theme is [in maintenance mode](https://squidfunk.github.io/mkdocs-material/blog/2025/11/05/zensical/), in a post first published on 5 November 2025. Feature development has ended, and critical fixes continue through 5 May 2027.
 
-In February 2026 the same team wrote that [MkDocs 2.0 is incompatible with Material for MkDocs](https://squidfunk.github.io/mkdocs-material/blog/2026/02/18/mkdocs-2.0) and has no plugin system. They point users to Zensical, their new generator, which they say reads `mkdocs.yml` and your existing Markdown files.
+In February 2026 the same team wrote that [MkDocs 2.0 is incompatible with Material for MkDocs](https://squidfunk.github.io/mkdocs-material/blog/2026/02/18/mkdocs-2.0) and won't have a plugin system. MkDocs 2.0 was still a pre-release when I read the post. They point users to Zensical, their new generator, which they say reads `mkdocs.yml` and your existing Markdown files.
 
 That is one team's account, and they build the successor. The practical lesson holds either way: pick an editor that works on the Markdown files and stays out of the build. If the generator changes under you, the editor keeps working.
 
@@ -78,13 +78,13 @@ Options 1 to 5 keep your framework and add a way to edit. Options 6 and 7 replac
 
 **Best for:** docs teams on Docusaurus, Starlight or Fumadocs in a GitHub repository, where support, product and writing people edit without Git.
 
-**How it handles docs:** GitCMS connects to the repository from outside and adds a `.gitcms/` config folder, nothing else. On Docusaurus, admonitions and `<Tabs>` open as visual blocks, and renaming a tab keeps its `value`. On Starlight, asides, tabs, steps, cards and file trees do the same, and imports are added for you. A block nobody edited is saved byte for byte, and a change that would break MDX isn't saved. Sidebars and versioning stay in code. The [Docusaurus guide](/docs/getting-started/frameworks/docusaurus/), the [Starlight guide](/docs/getting-started/frameworks/starlight/) and the [list of editable components](/docs/features/editor-compatibility/) have the details.
+**How it handles docs:** GitCMS connects to the repository from outside. It adds a `.gitcms/` config folder and no packages or routes. On Docusaurus, admonitions and `<Tabs>` open as visual blocks, and renaming a tab keeps its `value`. On Starlight, asides, tabs, steps, cards and file trees do the same, and imports are added for you. A block nobody edited is saved byte for byte, and a change that would break MDX isn't saved. Sidebars and versioning stay in code. The [Docusaurus guide](/docs/getting-started/frameworks/docusaurus/), the [Starlight guide](/docs/getting-started/frameworks/starlight/) and the [list of editable components](/docs/features/editor-compatibility/) have the details.
 
 For MkDocs, the docs say to map a collection to `docs/` and keep `mkdocs.yml` in code. They don't list Material's `!!!` or `===` blocks among the visual blocks, so test those pages first.
 
 > **Draft note for Waishnav:** What happens today when a Material for MkDocs page with `!!!` admonitions or `===` content tabs is opened and saved in GitCMS? If they are kept byte for byte, or open as blocks, say so here. The docs only cover the folder mapping.
 
-Writers sign in with Google. Each site uses review before publish or direct publish, with inline comments and scheduled publishing. Search Console and Bing data sit beside each page. Agents connect over MCP and draft changes, and GitCMS has them show what would go live and ask before publishing.
+Writers sign in with Google. Each site uses review before publish or direct publish, with inline comments and scheduled publishing. Agents connect over MCP and draft changes, and GitCMS has them show what would go live and ask before publishing.
 
 > **Draft note for Waishnav:** Add one first-hand line here: a docs site edited in GitCMS (the GitCMS docs themselves, or a customer who agrees to be named), who edits it, and what they stopped needing a developer for.
 
@@ -140,7 +140,7 @@ There are separate pages on [GitCMS for Docusaurus](/git-based-cms-for-docusauru
 
 **How it handles docs:** Mintlify renders the site, so you leave Docusaurus, MkDocs or Starlight behind. Its web editor commits to a branch and opens a pull request, and changes go live when that merges. `mint migrate --from docusaurus` or `--from mkdocs` prints step-by-step migration instructions for a coding agent. It doesn't convert the files itself.
 
-**Trade-off:** it is a migration. Your components become Mintlify's components. Preview deployments start on Starter, the AI assistant on Pro, and self-hosting is Enterprise only.
+**Trade-off:** it is a migration. Pages and navigation have to be converted to Mintlify's format. Preview deployments start on Starter, the AI assistant on Pro, and self-hosting is Enterprise only.
 
 **Starting price:** Free is $0 with 5 editors and a custom domain. Starter is $150 a month billed annually, or $180 monthly, with 10 editors. Pro is $450 a month billed annually, or $540 monthly.
 
@@ -201,7 +201,7 @@ Yes. CloudCannon lists MkDocs as a supported generator, and GitCMS documents map
 
 ### Can non-technical writers edit docs-as-code without Git?
 
-Yes, with a hosted editor that signs them in another way. GitCMS uses Google sign-in, Pages CMS invites collaborators by email, and CloudCannon has its own accounts. Edit links and Sveltia's default setup both need a Git account.
+Yes, with a hosted editor that signs them in another way. GitCMS uses Google sign-in, Pages CMS invites collaborators by email, and CloudCannon editors don't need a Git account. Edit links and Sveltia's default setup both need a Git account.
 
 ### Should we switch from Docusaurus to Mintlify or GitBook?
 
