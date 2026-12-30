@@ -1,0 +1,312 @@
+---
+title: "CLAUDE.md Templates for Astro and Next.js Websites"
+description: "Three copy-paste CLAUDE.md templates for website projects: an Astro content site, a Next.js marketing site and a client site, with the rules worth keeping."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - claude-code
+  - ai-agents
+  - astro
+  - nextjs
+  - client-handoff
+cover:
+  hook: "*CLAUDE.md* for websites"
+  logos:
+    - src: /ai-logos/claude-orange.svg
+  hue: orange
+  scene: files
+---
+
+A CLAUDE.md template for a website should hold what Claude Code can't read from the code: the command that proves a change works, where the words live, which URLs must not move, and who reviews content. The website guides I found explain those sections but don't give you a whole file to copy.
+
+Below are three templates you can copy: an **Astro content site**, a **Next.js marketing site** and a **client site** an agency hands off. Paste one into the [free CLAUDE.md editor](/tools/claude-md-editor/) to adjust it and save the file.
+
+After the templates: how to adapt one, and the mistakes that make Claude ignore the file.
+
+## Which CLAUDE.md template fits your website?
+
+| Template | Use it when | What it mainly protects |
+| --- | --- | --- |
+| [Astro content site](#template-1-claudemd-for-an-astro-content-site) | A blog, docs or marketing site on Astro with content collections | Words in collections, static output, published URLs |
+| [Next.js marketing site](#template-2-claudemd-for-a-nextjs-marketing-site) | An App Router site where marketing pages and a blog sit in one repository | Copy out of components, metadata, redirects |
+| [Client site](#template-3-claudemd-for-a-client-site) | You build the site and someone else edits it after launch | The client's words, the editing form, who approves what |
+
+All three assume the site's content already lives in files. If the copy is still inside components, move it first with the prompt for [Astro](/prompts/start-client-editable-astro-site/) or [Next.js](/prompts/start-client-editable-nextjs-site/).
+
+## What belongs in a website CLAUDE.md?
+
+Claude Code reads `CLAUDE.md` at the start of every session. Anthropic's [memory documentation](https://code.claude.com/docs/en/memory) says a project file lives at `./CLAUDE.md` or `./.claude/CLAUDE.md` and is shared with your team through version control. It also gives a size target: under 200 lines per file, because longer files use more context and Claude follows them less closely.
+
+So the file has room for facts Claude needs in every session and nothing else. On a website, five things qualify because the code doesn't show them:
+
+1. **The check that proves a change works.** Usually the production build, plus a type check or linter. Say which one must pass before Claude reports a task as done.
+2. **Where the words live.** Content collections, MDX folders and data files. Without this, Claude writes a new headline straight into a component.
+3. **What must not move.** Published URLs, and where a redirect goes when one has to change.
+4. **The SEO rules.** One title and description per page, set from the content file. One `h1`. Your trailing slash choice. Hands off the sitemap and `robots.txt`.
+5. **Who reviews what.** Code goes through pull requests. Say where content changes go and who owns the copy.
+
+Write each line so you could check it. Anthropic's own example: "Run `npm test` before committing" works better than "Test your changes".
+
+## What to leave out
+
+- **What Claude can read in the code.** The file tree, the framework's conventions, your component names.
+- **Multi-step procedures.** An SEO audit or a migration checklist belongs in a skill, which loads only when it's needed. Anthropic's docs make the same split. I keep ours in a [skill pack for website projects](/blog/claude-code-seo-skills/).
+- **Rules for one folder.** Put those in `.claude/rules/` with a `paths` field, so they load only when Claude opens a matching file. There's an example [further down](#how-to-adapt-a-template).
+- **Secrets and client data.** The file is committed with the code.
+- **Personal preferences.** Those go in `CLAUDE.local.md`, which you add to `.gitignore`.
+
+## Template 1: CLAUDE.md for an Astro content site
+
+For a blog, docs or marketing site with static output and content collections.
+
+```markdown
+# [Site name]
+
+[One line: what the site is and who reads it.] Production: [https://example.com]
+Astro [version], static output, deployed on [host] from `main`.
+
+## Commands
+- `npm run dev`: local dev server
+- `npm run build`: production build. It must pass before you say a task is done.
+- `npx astro check`: diagnostics and type checks for `.astro` files. Run it after
+  changing a component, a layout or `src/content.config.ts`.
+- `npm run preview`: serves the built site, to check a page as it will ship
+
+## Where things live
+- `src/content.config.ts`: collection schemas. Every content field is defined here.
+- `src/content/[blog]/`, `src/content/[pages]/`: Markdown and MDX entries
+- `src/data/`: JSON for navigation, footer and contact details
+- `src/pages/`: routes. `src/layouts/` and `src/components/`: design, no copy.
+- `public/`: files served as they are
+
+## Content rules
+- Never hardcode copy in `.astro` files. Headlines, button labels, prices and alt
+  text come from a collection or a data file.
+- For a new content type, add the collection to `src/content.config.ts` first,
+  then the files.
+- Field names must make sense to a non-developer (`heroHeadline`, not `h1Text`).
+- Don't rewrite existing copy unless the task asks for it.
+
+## URLs and SEO
+- Never rename, move or delete a published page without a redirect.
+  Redirects live in [`redirects` in `astro.config.mjs` | the host's redirects file].
+- Every page sets a unique title and meta description from its content file.
+- One `h1` per page. Every image has `alt` text.
+- Internal links are root-relative and [end with a slash | have no trailing slash],
+  matching `trailingSlash` in `astro.config.mjs`.
+- Don't change `site`, the sitemap integration or `public/robots.txt` without asking.
+
+## Don't
+- Don't add a `client:` directive or a UI framework unless the task needs
+  interactivity. Components render to static HTML by default.
+- Don't add dependencies without asking. Use `npx astro add` for official
+  integrations.
+- Don't edit `dist/` or `.astro/`. Both are generated.
+- Don't commit to `main` or deploy. Work on a branch and open a pull request.
+
+## Astro APIs
+- Check the current Astro docs before you touch content collections, actions or
+  sessions. Your training data may describe older versions.
+```
+
+Three lines in it come straight from problems I see in agent-built Astro sites.
+
+**The collections file.** Astro's [content collections guide](https://docs.astro.build/en/guides/content-collections/) defines collections in `src/content.config.ts` with loaders. Older rule lists still point Claude at `src/content/config.ts`. Name the file your project uses.
+
+**The redirect line.** Astro's configuration reference says `redirects` on a static site with no adapter builds a page with a meta refresh tag, and status codes aren't supported there. If you need real 301s, the redirect belongs in your host's file. Our guide to [301 redirects on Astro](/blog/site-migration-redirects-astro/) covers each host.
+
+**The last section.** Astro's own guide to [building with AI tools](https://docs.astro.build/en/guides/build-with-ai/) asks you to have AI tools check the latest documentation. It also lists a docs server Claude Code can query:
+
+```bash
+claude mcp add --transport http astro-docs https://mcp.docs.astro.build/mcp
+```
+
+Copy the template into the [CLAUDE.md editor](/tools/claude-md-editor/), fill the brackets, and commit the file to the repository root.
+
+## Template 2: CLAUDE.md for a Next.js marketing site
+
+For an App Router site where marketing pages, a blog and a changelog live in one repository.
+
+```markdown
+@AGENTS.md
+
+# [Company] marketing site
+
+[One line: what the company sells and who reads the site.]
+Production: [https://example.com]
+Next.js [version], App Router, TypeScript. Deployed on [host] from `main`.
+
+## Commands
+- `npm run dev`: dev server at http://localhost:3000
+- `npm run build`: production build. It must pass before you say a task is done.
+- `npm run lint`: runs the linter. `next build` doesn't lint, so run this too.
+- `npm run start`: serves the production build
+
+## Where things live
+- `app/`: routes only. Public pages are in `app/[(marketing)]/`.
+- `content/[blog]/`, `content/[customers]/`, `content/[changelog]/`: MDX, one
+  file per entry
+- `[data/]`: JSON for navigation, footer, pricing and FAQs
+- `[lib/content.ts]`: loaders that read the content and data files
+- `components/`: design, no copy
+- `public/`: static assets
+
+## Content rules
+- Never hardcode copy in `.tsx` files. Headlines, button labels and alt text
+  come from a content or data file.
+- Prices and plan names come from `[data/pricing.json]` only. Never type a price
+  into a component or a post.
+- MDX components take plain string, number and boolean props.
+- Don't rewrite existing copy unless the task asks for it.
+
+## URLs and SEO
+- Never rename or delete a route without a redirect in `redirects()` in
+  `next.config.ts`, with `permanent: true`.
+- Every page sets a unique title and description through `metadata` or
+  `generateMetadata`, read from its content file.
+- Add every new public route to `app/sitemap.ts`. Don't change `app/robots.ts`
+  without asking.
+- Content pages render at build time with `generateStaticParams`. Don't add
+  `'use client'` to a page that only shows content.
+
+## Don't
+- Don't add dependencies, analytics scripts or third-party embeds without asking.
+- Don't read or write `.env` files. Ask for a new variable by name.
+- Don't edit `.next/` or `next-env.d.ts`. Both are generated.
+- Don't push to `main`. Work on a branch and open a pull request.
+```
+
+The first line is the one most Next.js projects miss.
+
+Next.js now manages its own agent instructions. Its [guide for AI coding agents](https://nextjs.org/docs/app/guides/ai-agents) says `create-next-app` includes an `AGENTS.md`, and from version 16.5 `next dev` keeps a block in that file up to date. The block sends the agent to the docs bundled with your installed version, in `node_modules/next/dist/docs/`.
+
+Anthropic's docs say what happens when both files exist: Claude reads your `CLAUDE.md` files only. So the day you add a `CLAUDE.md`, Claude stops seeing the Next.js block, unless your file imports it. `@AGENTS.md` on the first line does that.
+
+Two more lines depend on your version. The Next.js 16 upgrade guide says `next lint` was removed and `next build` no longer runs the linter, which is why the template runs `npm run lint` as its own step. If you're on Next.js 15 or older, change both lines to match your scripts.
+
+Paste this one into the [CLAUDE.md editor](/tools/claude-md-editor/) and swap the bracketed paths for yours. The folder names follow the [Next.js starter prompt](/prompts/start-client-editable-nextjs-site/) we publish, so the two work together.
+
+## Template 3: CLAUDE.md for a client site
+
+For a site you build and someone else edits after launch. It works with any framework, so the commands are placeholders.
+
+```markdown
+# [Client name] website
+
+Built and maintained by [agency] for [client]. Production: [https://client.com]
+[Framework and version], deployed on [host] from `main`.
+Repository owner: [client | agency].
+
+## Who changes what
+- The client edits copy, images and posts in [CMS]. Their edits arrive as
+  commits on [branch], so pull before you start work.
+- We change layout, components, new page types and integrations.
+- Never rewrite, shorten or "improve" client-written copy unless the task says so.
+
+## Commands
+- `[npm run dev]`: local dev server
+- `[npm run build]`: must pass before you say a task is done
+- `[npm run lint]`
+
+## Content the client owns
+- `[src/content/pages/]`: one file per page. Its fields are the client's form.
+- `[src/content/blog/]`: posts
+- `[src/data/site.json]`: navigation, footer, opening hours, contact details
+- `[public/images/]`: images the client can replace
+- Don't rename, remove or change the type of a field without updating every
+  entry and telling me. The client's editing form is built from these fields.
+- Field names must make sense to a non-developer.
+
+## Facts
+- Prices, opening hours, addresses, staff names and claims come from the client.
+  Mark anything you don't know with TODO. Never invent it.
+
+## Review
+- Code changes: a branch and a pull request, reviewed by [name].
+- Content changes to live pages: through [CMS] as a draft [the client approves].
+  Don't commit copy changes straight to `main`.
+
+## URLs and SEO
+- Never rename or remove a published URL without a redirect in [where redirects live].
+- Keep each page's title, meta description and `h1` unless the task is about them.
+- Don't touch analytics, consent or tracking code. Don't add scripts.
+
+## Don't
+- Don't add dependencies or paid services without asking.
+- Don't change domain, DNS or hosting settings. Don't deploy.
+- Don't edit [the CMS config folder] unless the task is about the CMS.
+```
+
+The section that matters most is "Content the client owns". A client's editing form is built from the fields in those files. If Claude renames `heroHeadline` during a refactor, the form changes under the client and nobody told them.
+
+The "Review" section is written for any CMS that saves to the repository. I use GitCMS for it. With review before publish turned on, a content change from the client or from an agent stays a draft until someone publishes it. Coding agents edit the files in front of them by default, so this line is what sends copy changes through review instead of a direct commit. The setup is in the [coding agents guide](/docs/ai-mcp/coding-agents-setup/).
+
+For the rest of the handoff, see [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/). When the brackets are filled, save the file from the [CLAUDE.md editor](/tools/claude-md-editor/).
+
+> **Draft note for Waishnav:** Can the CLAUDE.md editor open these three templates directly, for example from a link such as `/tools/claude-md-editor/?template=astro`? I can't see the tool's code. That part needs a developer. If it can, each "paste it into the editor" line above becomes a one-click link.
+
+> **Draft note for Waishnav:** None of these three files has been used on a real project by me. If gitcms.dev's own repository or a customer site has a CLAUDE.md or AGENTS.md you're happy to show, one real line from it, with what went wrong before you added it, would make this post harder to copy.
+
+## How to adapt a template
+
+1. **Fill every bracket, then delete what doesn't apply.** A line about MDX components on a site with no MDX is noise Claude still reads.
+2. **Run `/init` in Claude Code.** When a `CLAUDE.md` already exists, `/init` suggests improvements and doesn't overwrite it. Keep the suggestions that Claude couldn't have worked out from the code.
+3. **Check that it loaded.** Run `/context all` in a new session and look for the file under **Memory files**.
+4. **Move folder rules out.** Rules that only matter for content files go in `.claude/rules/`, scoped by path:
+
+```markdown
+---
+paths:
+  - "src/content/**/*.{md,mdx}"
+---
+
+# Content files
+
+- Keep frontmatter fields in the order the schema defines them.
+- Internal links are root-relative.
+- Don't change `slug` or `date` on a published entry.
+```
+
+5. **Add a line when Claude repeats a mistake.** Anthropic's rule of thumb: add to the file when Claude makes the same mistake a second time, or when a review catches something it should have known.
+
+If you also use Codex or Cursor, keep the shared rules in `AGENTS.md` and import that file from `CLAUDE.md`, as template 2 does. The [AGENTS.md editor](/tools/agents-md-editor/) has a starting file.
+
+## Common mistakes in a website CLAUDE.md
+
+**Writing a style guide.** "Write clean, accessible markup" can't be checked. "Every image has `alt` text" can.
+
+**Treating it as a lock.** Anthropic's docs are plain about this: `CLAUDE.md` is context, not enforced configuration. To block an action whatever Claude decides, they point you to a PreToolUse hook. "Don't deploy" in the file lowers the odds. It doesn't remove the permission.
+
+**Letting it grow.** Past 200 lines, adherence drops. Imports don't help with that: an imported file loads together with the file that imports it, so the context cost is the same.
+
+**Adding it beside `AGENTS.md` and losing the other file.** With both in the repository, Claude reads `CLAUDE.md` only, unless you import `AGENTS.md`.
+
+**Describing the site you planned.** If the file says copy lives in `src/content/` and half of it is still in components, Claude follows the code. Fix the site first, or say which pages are not moved yet.
+
+**Leaving out the reviewer.** A file with commands and no review rule tells Claude how to change the site, not when to stop. On a site with other editors, that's the line that prevents a surprise.
+
+## FAQ
+
+### Where does CLAUDE.md go in a website project?
+
+At the repository root, as `./CLAUDE.md` or `./.claude/CLAUDE.md`. Claude Code loads it at the start of each session. A `CLAUDE.md` inside a subfolder loads later, when Claude first reads or edits a file in that folder.
+
+### How long should a CLAUDE.md be for a website?
+
+Anthropic's target is under 200 lines per file. The three templates here run 35 to 45 lines before you fill them in. That leaves room for the rules your own project teaches you.
+
+### Do I need a CLAUDE.md if my project has an AGENTS.md?
+
+Not always. Recent versions of Claude Code read `AGENTS.md` when the project has no `CLAUDE.md`. If you want Claude-specific rules too, create a `CLAUDE.md` that starts with `@AGENTS.md` and add your rules under it.
+
+### Will Claude always follow CLAUDE.md?
+
+No. The file is delivered as context, and Anthropic says there is no guarantee of strict compliance, least of all for vague or conflicting instructions. Short, specific rules are followed more often. For anything that must never happen, use permissions or a hook.
+
+### Can I use these templates with Cursor or Codex?
+
+Yes. Save the same content as `AGENTS.md`, which those agents read. Remove the `@AGENTS.md` line from template 2 if you do, because the file would import itself.
+
+Facts about Claude Code, Astro and Next.js come from their own documentation, read on 30 December 2026: Anthropic's [memory guide](https://code.claude.com/docs/en/memory), Astro's [CLI reference](https://docs.astro.build/en/reference/cli-reference/) and [configuration reference](https://docs.astro.build/en/reference/configuration-reference/), and the Next.js [installation guide](https://nextjs.org/docs/app/getting-started/installation), [version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16) and [redirects reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects). Commands change between versions, so check them against the version you run.
