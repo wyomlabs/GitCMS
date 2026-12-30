@@ -1,29 +1,123 @@
 ---
 title: 'Convert WordPress posts to Markdown'
-description: 'Turn a WordPress export into clean Markdown files with frontmatter, ready for any static site generator.'
+description: 'Turn a WordPress export into clean Markdown files with frontmatter, images and SEO fields, with an AI agent or a one-line tool. For Astro, Next.js or Hugo.'
 category: migration
 agents:
   - 'Claude Code'
   - 'Codex'
   - 'Cursor'
 order: 13
-lastReviewed: '2026-10-10'
+lastReviewed: '2026-12-16'
 ---
 
 ## The prompt
 
 ```text
 Convert the WordPress export at [path to WXR XML] into Markdown files in
-[content directory].
+[content directory]. Don't change any wording.
 
-- One file per published post, named [slug].md
-- Frontmatter: title, description (from the excerpt or SEO meta), pubDate,
-  updatedDate, categories, tags, heroImage
-- Convert HTML to clean Markdown; keep headings, lists, links, and code blocks
-- Download images into [media directory] and rewrite their links
-- Skip drafts and trashed posts; report anything you couldn't convert
+1. Read the export
+- Parse every <item>. Convert published posts and pages. Skip attachments,
+  revisions, nav menu items, drafts, and trashed items, and count what you skip.
+- Tell me which post types exist before you write anything, so I can say which
+  ones to include.
+
+2. Write the files
+- One file per item, named [slug].md, using the item's wp:post_name so the
+  slug matches the live URL. Posts go in [content directory], pages in
+  [pages directory].
+- Frontmatter: title, description, pubDate, updatedDate, categories, tags,
+  heroImage, and slug. Use these exact field names: [your schema's names].
+- description comes from the SEO plugin's meta description if the export has
+  one (Yoast: _yoast_wpseo_metadesc, Rank Math: rank_math_description), else
+  from the excerpt. If the SEO plugin set a custom title, save it as seoTitle.
+- Quote any frontmatter value that contains a colon.
+
+3. Convert the body
+- Convert HTML and block markup to clean Markdown: headings, lists, links,
+  blockquotes, tables, images with alt text, and fenced code blocks with a
+  language when one is given.
+- Remove block comments (<!-- wp:... -->) and empty wrappers.
+- List every shortcode you find ([gallery], [caption], [contact-form-7] and
+  so on). Convert captions to plain images with the caption below. Leave any
+  shortcode you can't convert in place and report it.
+- Keep embeds (YouTube, tweets) as a plain link on its own line.
+
+4. Images and links
+- Download every image used in a post into [media directory], keeping file
+  names. Use the full-size original, not a -300x200 thumbnail.
+- Rewrite image links to the new path.
+- Rewrite links between posts on the same site to root-relative paths that
+  keep the same slug.
+
+5. Report
+- Items converted by type, items skipped and why, images downloaded and any
+  that failed, shortcodes left in place, and posts with no description.
 ```
 
-## Tips
+## What it does
 
-Match the frontmatter field names to your framework's schema before running it. If your schema says `pubDate`, the files must say `pubDate`.
+A WordPress export is one XML file holding every post as HTML, with the SEO fields tucked into post meta and the images still on the old server. This prompt has your agent turn that into one Markdown file per post, with frontmatter your framework can read, images saved locally, and links between posts still working.
+
+Two things set it apart from a plain converter. It keeps each post's slug, so URLs don't change. And it carries over the meta descriptions your SEO plugin stored, which most converters drop.
+
+## Before you run it
+
+1. In WordPress, open **Tools → Export**, choose **All content**, and download the file. Put it in your project.
+2. Look at your framework's content schema and note the field names. If the schema says `pubDate`, the files must say `pubDate`, not `date`.
+3. Decide where files and images go. For Astro, `src/content/blog/` and `public/images/` are the usual choices.
+
+Fill in the bracketed parts of the prompt with those paths and names.
+
+## Prefer a tool to a prompt?
+
+For a plain blog, [wordpress-export-to-markdown](https://github.com/lonekorean/wordpress-export-to-markdown) converts the same export file with one command and no agent:
+
+```bash
+npx wordpress-export-to-markdown --input=export.xml --post-folders=false --save-images=all
+```
+
+It asks a few questions, writes the Markdown into an `output` folder, and downloads images. Its default frontmatter is `title`, `date`, `categories`, `tags`, `coverImage` and `draft`, and you can rename fields with an alias such as `--frontmatter-fields=title,date:pubDate,excerpt:description,tags`.
+
+| | The tool | The prompt |
+| --- | --- | --- |
+| Setup | One command | An agent with file access |
+| Frontmatter names | Fixed list, renamed with aliases | Whatever your schema uses |
+| SEO plugin descriptions | Not carried over | Read from post meta |
+| Shortcodes | Left as text | Listed, converted where possible |
+| Links between posts | Left as they were | Rewritten to the new paths |
+| Good fit | Simple blogs, a quick first look | Sites with SEO fields, shortcodes or custom post types |
+
+A sensible order: run the tool first to see how clean your content is, then use the prompt if the output needs the cleanup above.
+
+## What to check afterwards
+
+- **Count.** The number of Markdown files should match the number of published posts in WordPress.
+- **Build.** Run your site's build. Schema errors name the file and the field.
+- **Shortcodes.** Search the output for lines starting with `[`.
+- **Images.** Search for your old domain and for `wp-content/uploads`. Nothing should still point there.
+- **Five real posts.** Open your longest post, one with a table, one with code, one with a gallery and one with an embed, and compare each with the live page.
+
+## FAQ
+
+### How do I export WordPress to Markdown?
+
+Download the export file from **Tools → Export** in WordPress, then convert it. Use `npx wordpress-export-to-markdown` for a quick conversion, or the prompt above when you need SEO descriptions, shortcode cleanup and custom frontmatter names.
+
+### Does the WordPress export include images?
+
+No. The export file lists image URLs, not the files. Both the tool and the prompt download the images from your live site, so run the conversion while WordPress is still online.
+
+### What happens to Yoast or Rank Math titles and descriptions?
+
+They're in the export as post meta. The prompt copies them into frontmatter. The command-line tool doesn't, so add them by hand or run the prompt.
+
+### Will my URLs stay the same?
+
+The files keep each post's slug. Whether the URL stays the same depends on how your new site builds its routes, so match your old permalink structure there.
+
+## After you run it
+
+The Markdown works with any static site generator. If you're moving the whole site, the [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/) covers the theme, redirects and launch checks, and the [WordPress to Astro prompt](/prompts/migrate-wordpress-to-astro/) does the rebuild. For URLs that have to change, see [redirects for a site migration](/blog/site-migration-redirects-astro/).
+
+To let editors keep publishing without touching Markdown files, [set up GitCMS](/prompts/set-up-gitcms/) on the repository.
