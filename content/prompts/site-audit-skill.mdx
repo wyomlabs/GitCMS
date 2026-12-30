@@ -1,74 +1,131 @@
 ---
-title: 'Audit a site''s SEO basics'
-description: 'Have a coding agent build your site, read the HTML it produces and report on ten SEO basics, from canonical tags to the sitemap, before it changes anything.'
+title: 'Site audit skill for Claude Code: SEO, AI search and launch checks'
+description: 'An installable site audit skill for Claude Code, Codex and Cursor: builds the site, reads the HTML and reports on SEO basics before it changes anything.'
 category: seo
 agents:
   - 'Claude Code'
   - 'Codex'
   - 'Cursor'
 order: 16
-lastReviewed: '2026-12-16'
+lastReviewed: '2026-12-30'
 ---
 
 ## The prompt
 
+With the skill installed, this is all you type:
+
 ```text
-Audit the SEO basics of the site in this repository. Report only. Do not
-change, install or commit anything.
-
-The production URL is [https://DOMAIN].
-
-1. Find the framework and its version, then run the production build.
-2. Read the built HTML in the output folder, not the source and not the dev
-   server. Pick the home page, one article or docs page, one listing page and
-   one page in each extra language if the site has more than one.
-3. Check each item below and mark it pass, fail or not applicable. Quote the
-   line from the built file as evidence.
-
-   a. Production URL: the framework's site URL setting is [https://DOMAIN],
-      with no localhost or preview address anywhere in the output.
-   b. Pre-rendered HTML: the main text of each sampled page is in the HTML
-      file itself, not added later by JavaScript.
-   c. One URL form: internal links, canonical tags and the sitemap all use the
-      same trailing slash form. Name the framework setting that controls it.
-   d. Sitemap: it exists, uses full production URLs, and lists no redirects,
-      drafts, noindex pages or 404 pages. Say where lastmod comes from, and
-      flag it if every page has the build time.
-   e. robots.txt: it exists at the root, blocks nothing that should rank, and
-      has a Sitemap line with a full URL.
-   f. Title and description: every sampled page has exactly one title and one
-      meta description. List duplicates, and any page that falls back to the
-      site name.
-   g. Canonical: every sampled page has one canonical tag, with an absolute
-      URL that matches the page's own address in the sitemap.
-   h. Structured data: list the JSON-LD on each sampled page, and whether it
-      parses and matches what the page shows.
-   i. Drafts and previews: say how drafts are kept out of the production build,
-      and whether preview or staging builds get noindex.
-   j. hreflang, if the site has more than one language: each version lists
-      itself and every other version, with full URLs, and they point back.
-
-4. Finish with a table: check, result, evidence, the file to change and the
-   smallest fix. Order the fails by how many pages they affect.
-5. Stop there and wait. I'll tell you which fixes to make.
+Run the site audit on this repository. The production URL is [https://DOMAIN].
+Report only. I'll tell you which fixes to make.
 ```
 
-## What it does
+## What the skill is
 
-It runs the ten checks from the [static site SEO checklist](/blog/static-site-seo-checklist/) against the files your build produces. Reading the output matters, because dev servers use localhost addresses and some frameworks write the sitemap only in production builds.
+A prompt is something you paste once. A skill is a folder your coding agent keeps and follows every time you ask for that kind of work. This one audits a website from its own repository: it runs the production build, reads the HTML the build produced, and reports pass or fail with the line it found as evidence. It changes nothing until you pick the fixes.
 
-The prompt asks for evidence on every line, so you can verify a result yourself by opening the same file.
+It has three files, and each is a page here:
 
-## Before you run it
+| File | What it holds |
+| --- | --- |
+| `SKILL.md` | The workflow and the ten SEO basics. This page. |
+| `references/ai-search.md` | [AI search checks](/prompts/run-aeo-audit/): crawler access, rendering, answers, consistency |
+| `references/pre-launch.md` | [Pre-launch checks](/prompts/run-pre-launch-check/): address, redirects, crawl files, tags, leftovers |
 
-- Replace `[https://DOMAIN]` with the address the site is deployed at.
-- Make sure the build runs on your machine. If it needs environment variables, set them first.
-- The audit covers what's in the repository. Redirects and headers set at the host aren't visible to it, so check those separately.
+The agent reads the two reference files only when you ask for that pass, so the skill stays short.
+
+## Install it
+
+In Claude Code, a project skill is a folder under `.claude/skills/` in the repository. Create the folder, then save the three files into it:
+
+```bash
+mkdir -p .claude/skills/site-audit/references
+```
+
+- `.claude/skills/site-audit/SKILL.md`: the file below.
+- `.claude/skills/site-audit/references/ai-search.md`: from the [AI search checks](/prompts/run-aeo-audit/) page.
+- `.claude/skills/site-audit/references/pre-launch.md`: from the [pre-launch checks](/prompts/run-pre-launch-check/) page.
+
+Commit the folder and everyone who opens the repository gets the skill. To have it in all your projects, use `~/.claude/skills/site-audit/` instead. Claude Code then loads it when you ask for an audit, or when you type `/site-audit`.
+
+Claude Code skills follow the [Agent Skills](https://agentskills.io) open standard, so the same folder works in other agents that support it. If your agent has no skills, paste `SKILL.md` as the prompt and the reference file for the pass you want under it.
+
+> **Draft note for Waishnav:** two things only you or a developer can do. First, run this skill on gitcms.dev's own repository before it goes out: I wrote it from the three prompt drafts and have not run it on a real project. Second, a one-command install needs a public repository holding this folder and a listing in the public skills directory. Until then, the copy steps above are the install.
+
+## The skill file
+
+````md
+---
+name: site-audit
+description: Audit a website's repository and its built or deployed pages for SEO basics, AI search readiness and pre-launch problems. Reports pass or fail with evidence and changes nothing until the user picks fixes. Use when asked to audit a site's SEO, check a site before launch, or check whether search engines and AI crawlers can read it.
+---
+
+# Site audit
+
+Report first. Do not change, install or commit anything until the user tells you which fixes to make.
+
+## What you need
+
+- The production URL. Ask for it if the user didn't give one. Never guess it.
+- Which pass to run: `seo` (the default), `ai-search`, `pre-launch`, or `all`.
+- For `pre-launch`, the deployed URL to test, which can be a preview.
+
+## 1. Find the framework and build
+
+1. Read the config to find the framework, its version and its site URL setting (Astro `site`, Next.js `metadataBase`, Hugo `baseURL`, or the equivalent).
+2. Run the production build. If it fails, stop and report the error. Do not fix it.
+3. Read the built HTML in the output folder, not the source and not the dev server. Sample the home page, one article or docs page, one listing page, and one page in each extra language if the site has more than one.
+
+## 2. SEO basics (pass `seo`)
+
+Mark each item pass, fail or not applicable. Quote the line from the built file as evidence.
+
+a. Production URL: the site URL setting is the production URL, with no localhost or preview address anywhere in the output.
+b. Pre-rendered HTML: the main text of each sampled page is in the HTML file itself, not added later by JavaScript.
+c. One URL form: internal links, canonical tags and the sitemap all use the same trailing slash form. Name the setting that controls it.
+d. Sitemap: it exists, uses full production URLs, and lists no redirects, drafts, noindex pages or 404 pages. Say where `lastmod` comes from, and flag it if every page has the build time.
+e. robots.txt: it exists at the root, blocks nothing that should rank, and has a Sitemap line with a full URL.
+f. Title and description: every sampled page has exactly one title and one meta description. List duplicates, and any page that falls back to the site name.
+g. Canonical: every sampled page has one canonical tag, with an absolute URL that matches the page's own address in the sitemap.
+h. Structured data: list the JSON-LD on each sampled page, and whether it parses and matches what the page shows.
+i. Drafts and previews: say how drafts are kept out of the production build, and whether preview or staging builds get noindex.
+j. hreflang, if the site has more than one language: each version lists itself and every other version, with full URLs, and they point back.
+
+## 3. Other passes
+
+- `ai-search`: read [references/ai-search.md](references/ai-search.md) and run its checks against the live site.
+- `pre-launch`: read [references/pre-launch.md](references/pre-launch.md) and run its checks against the deployed URL.
+- `all`: run `seo`, then `ai-search`, then `pre-launch`, and give one report.
+
+## 4. Indexing, only if you have access
+
+A repository can't show what Google has indexed. If a search data connection is available, for example a GitCMS connection with Search Console linked, ask it which of the sampled pages are indexed and, if not, why. Otherwise mark indexing "could not check" and tell the user to run URL Inspection in Search Console on the home page and two key pages.
+
+## 5. Report
+
+1. One table: check, result (pass, fail, not applicable, could not check), evidence, the file to change, the smallest fix.
+2. Order the fails by how many pages they affect. Put anything that blocks crawling or rendering first.
+3. Separate content fixes (titles, descriptions, openings, headings) from code fixes. Content fixes belong to whoever edits the content.
+4. Say plainly what you could not check and why.
+5. Stop and wait. Make only the fixes the user picks, one at a time, on a branch, and rebuild after each.
+
+## Rules
+
+- Evidence on every line. A result with no quoted line or command output is "could not check", not "pass".
+- Never fix a fail by hiding it: no noindex added to silence a warning, no page dropped from the sitemap to make two lists match.
+- Redirects, headers and bot rules set at the host are not in the repository. Test them with `curl` against the deployed site, or mark them "could not check".
+- A choice is not a fail. A site that uses `www` on purpose, or blocks training crawlers on purpose, gets a note.
+````
+
+## What it checks, and what it leaves out
+
+The ten SEO basics are the ones a coding agent tends to leave out when it builds a site, because none of them shows in a browser: the site URL, one URL form, a truthful sitemap, a title and description per page, canonical tags. [SEO for a website built with Claude Code](/blog/claude-code-website-seo/) explains each one.
+
+The skill reads the build output on purpose. Dev servers use localhost addresses, and some frameworks write the sitemap only in production builds.
+
+It does not see what lives outside the repository: redirects and headers set at your host, Search Console, your analytics. It says so in its report instead of guessing.
 
 ## After you run it
 
 Read the table and pick the fixes you want. Ask for them one at a time, on a branch, and rebuild after each.
 
-For an Astro or Next.js site, the setup prompts cover most fails in one run: [add SEO basics to an Astro site](/prompts/add-seo-basics-to-astro-site/) and [add SEO basics to a Next.js site](/prompts/add-seo-basics-to-nextjs-site/).
-
-Fails on check f are content work, not code. Use [write meta descriptions](/prompts/write-meta-descriptions/) for missing or duplicate descriptions, and [add internal links between posts](/prompts/add-internal-links/) once the basics pass.
+Fails on titles, descriptions, openings and headings are content work, not code. If the site's content is edited through GitCMS, fix those there, or with an agent connected to GitCMS through MCP (see [AI agents](/agents/)), so the changes go through a draft and a review. [Write meta descriptions](/prompts/write-meta-descriptions/) and [add direct-answer intros](/prompts/add-direct-answer-intros/) are the prompts for that side.
