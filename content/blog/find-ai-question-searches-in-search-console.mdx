@@ -1,6 +1,6 @@
 ---
-title: "Find AI-Style Question Searches in Search Console"
-description: "Find the long, conversational question searches in Search Console with two regex filters, then decide which need a direct answer and which need a new page."
+title: "Find AI-Style Searches in Search Console: What Ours Showed"
+description: "Find the AI-style question searches in Search Console with two regex filters, see what our own data showed, and measure AI search with first-party reports."
 date: "2026-12-22"
 category: guides
 authors:
@@ -11,16 +11,62 @@ tags:
   - google-search-console
   - ai-search
 cover:
-  hook: "Find the *questions*"
+  hook: "21,398 impressions, *0* clicks"
   hue: blue
   scene: chart
 ---
 
-To find AI-style question searches in Google Search Console, open the Performance report, add a query filter set to **Custom (regex)**, and paste `^(\S+\s+){6,}\S+$`. That shows every search of seven words or more. Sort by impressions and you're looking at the full-sentence questions your site is shown for, most of them with zero clicks.
+To find AI-style question searches in Google Search Console, open the Performance report, add a query filter set to **Custom (regex)**, and paste `^(\S+\s+){6,}\S+$`. That shows every search of seven words or more. Sort by impressions and you're looking at the full-sentence questions your site is shown for.
 
-I ran this on gitcms.dev. The top result was "what is the best cms with aeo features?", shown 1,122 times in three months, average position 7.9, no clicks. Below it sat dozens more that read like someone talking to a chatbot.
+I ran it on gitcms.dev for the three months to December 29, 2026. Google showed our pages 21,398 times for searches that long, at an average position of 4.6. The number of clicks was zero.
 
-This guide covers the two filters, what the results mean, and how to turn them into answers without creating pages that compete with each other.
+This post covers what that data looks like up close, the two filters, how to tell a person's question from a machine's prompt, what to do with each, and how to measure AI search with the reports you already have.
+
+> **Draft note for Waishnav:** every gitcms.dev figure here was read from Search Console through GitCMS on 30 Dec 2026 (the last day, 29 Dec, wasn't final). Confirm they're fine to publish and refresh them on the day this goes out.
+
+## What did our own data show?
+
+Here is one month of gitcms.dev in Google Search, against the month before.
+
+| | 2 to 29 Dec 2026 | 4 Nov to 1 Dec 2026 |
+| --- | --- | --- |
+| Impressions, whole site | 81,659 | 42,919 |
+| Clicks, whole site | 692 | 631 |
+| Impressions from searches of 7+ words | 14,760 | 5,245 |
+| Clicks from searches of 7+ words | 0 | 0 |
+
+Impressions nearly doubled. Clicks rose by 61. If I had only looked at the impressions line, I'd have called it a great month.
+
+The long searches explain a quarter of the growth, and one question explains most of the long searches: "what is the best cms with aeo features?" was shown 9,998 times in those 28 days, at an average position of 3.2, with no clicks. That is two thirds of every long-search impression the site had.
+
+More rows from the same 28 days:
+
+| Search | Impressions | Clicks | Position |
+| --- | --- | --- | --- |
+| what is the best cms with aeo features? | 9,998 | 0 | 3.2 |
+| which cms future-proofs websites for ai search engines? | 193 | 0 | 4.8 |
+| what kinds of platforms let ai agents propose site code changes that designers review and approve before publish? | 123 | 0 | 1.5 |
+| how do i move a markdown docs site into a cms so my team can edit it? | 100 | 0 | 2.7 |
+| what cms works best with claude ai? | 80 | 0 | 8.6 |
+| how do i let an ai agent edit cms content and still require approval? | 42 | 0 | 6.5 |
+
+Three things stand out.
+
+**They rank well and get no clicks.** Position 2 to 8 would normally bring visits. These bring none, which fits a search that was answered on the results page or made on someone's behalf.
+
+**Some are prompts, not questions.** One search in my list asks which of two AEO tools is better for CMS integrations and ends with "provide a definitive answer, along with a list of pros and cons". It was shown 69 times. The same sentence appears again with one tool's name swapped for another. I can't prove who or what typed those. My reading is that they come from tools that run a fixed set of prompts on a schedule to track AI visibility, not from people.
+
+**They come in families.** The same question appears with "comparison", "review" or a year added, and once as "is it what is the best cms with aeo features?", which no person types. An AI system splits one request into several narrower searches and runs them all, and this is what that looks like from the receiving end.
+
+Search Console doesn't label which searches came from an AI system, so treat all of this as a strong hint, not a measurement.
+
+## What should you take from numbers like these?
+
+Two things changed in how I read our reports.
+
+**Impressions stopped being a proxy for demand.** Ten thousand impressions on one sentence is not ten thousand people. It may be a handful of machines asking the same thing every day. I now read clicks and named searches first, and treat impression growth as something to explain before I celebrate it.
+
+**Not every row deserves an answer.** A page written to satisfy a tracker's prompt has no reader. The rows worth acting on are the ones that sound like a person with a problem. One of ours, shown 13 times at position 1: "we built our site in lovable and the marketing team keeps having to ask me to change copy — is there something we can plug in so they can do it themselves?" Nobody runs that on a schedule.
 
 ## Before you start
 
@@ -57,29 +103,20 @@ Short questions slip past the first filter. Catch them with a second one:
 
 This keeps searches that start with a question word. Export both tables and merge them. Search Console's regex uses RE2 syntax, so both patterns work as written.
 
-## What do the results look like?
+## Step 3: Sort people's questions from machine prompts
 
-Here are real rows from gitcms.dev, Google Search Console, three months to December 15, 2026:
+Before you write anything, mark each row. This is the step I'd have skipped a month ago.
 
-| Search | Impressions | Clicks | Position |
-| --- | --- | --- | --- |
-| what is the best cms with aeo features? | 1,122 | 0 | 7.9 |
-| which cms future-proofs websites for ai search engines? | 303 | 0 | 6.0 |
-| what cms works best for ai agents and llm-powered applications? | 278 | 0 | 5.2 |
-| what cms lets me update content using claude or chatgpt | 226 | 0 | 3.1 |
-| i want an ai agent to edit my cms but i need to approve every change before it publishes. what tools support this? | 46 | 0 | 6.4 |
+| Sign | Probably a person | Probably a machine |
+| --- | --- | --- |
+| Wording | Describes their own situation, with loose grammar | Reads like a brief, or carries an instruction such as "provide a definitive answer" |
+| Variants | Different people phrase it differently | The same sentence repeats with one word swapped |
+| Volume | A few impressions a week | Hundreds or thousands on one exact phrasing |
+| Clicks | Some, sooner or later | None, at any position |
 
-Three things stand out.
+Neither column is proof. The point is to stop a single repeated prompt from deciding what you write next. A machine's prompt can still tell you something: it shows which questions the people who buy visibility tools think matter, and your page is being retrieved for them. Answer it if a person would ask it too.
 
-**They rank well and get no clicks.** Position 3 to 8 would normally bring visits. These bring none, which fits a search that was answered on the results page or made on someone's behalf.
-
-**Some read like prompts.** One search in my list ends with "provide a definitive answer, along with a list of pros and cons". I can't prove who or what typed that. It doesn't look like something a person types into a search box.
-
-**They come in families.** The same question appears with "comparison", "review" or a year added. That is what [query fan-out](/glossary/query-fan-out/) looks like from the receiving end: an AI system splits one request into several narrower searches and runs them all.
-
-Search Console doesn't label which searches came from an AI system, so treat this as a strong hint, not a measurement.
-
-## Step 3: Find which page shows for each question
+## Step 4: Find which page shows for each question
 
 Click a search in the table, then open the **Pages** tab. Search Console lists the page that appeared for it.
 
@@ -87,7 +124,7 @@ Now open that page and check one thing: is the question answered under a heading
 
 On gitcms.dev, most of the questions above landed on one roundup post that answered them only in passing. The page ranked because it was on topic. It gave an answer engine nothing short to quote.
 
-## Step 4: Decide, section or new page?
+## Step 5: Decide, section or new page?
 
 Use one rule: one search, one page.
 
@@ -102,28 +139,73 @@ Most rows end up in the second group. A new page is the exception. If you create
 
 When the same roundup shows for forty different questions, that's a sign one of those questions deserves its own page. For us that was the AEO one, which became a separate post.
 
-## Step 5: Check the AI report too
+How to write the answer so it can be quoted is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/), under job 3.
 
-Google now has a **Generative AI performance report** in Search Console, under the Performance reports. It shows clicks and impressions from AI Overviews and AI Mode, broken down by page, country, date and device. It [does not list searches](https://support.google.com/webmasters/answer/16984139).
+## How do you measure AI search with first-party data?
 
-So use the two together:
+The regex shows you questions. It doesn't show you AI answers. For those there are four first-party sources, and each one counts something different.
 
-1. In the AI report, find the pages with the most AI impressions.
-2. In the regular Performance report, filter to that page and apply the long-search regex.
+| Source | What it shows | What it leaves out |
+| --- | --- | --- |
+| Google Search Console, Generative AI performance report | Clicks, impressions and click-through rate from AI Overviews and AI Mode, by page, country, date and device | The searches themselves. Average position. |
+| Bing Webmaster Tools, AI Performance | Citations of your pages and the grounding queries behind them, across Microsoft Copilot and Bing | Anything outside Microsoft's products |
+| Your analytics, referrals | Visits that arrive from an AI assistant's site | Answers that mentioned you with no click. Visits with no referrer. |
+| Server or CDN logs | Which AI crawlers fetch which pages, and how often | Whether a fetch led to a citation |
 
-That gives you the questions most likely behind those AI impressions. The report only appears once a property has enough AI impressions, so a small site may not see it yet.
+Keep each source in its own column. Adding them together produces a number that means nothing.
 
-Bing has its own version. The AI Performance report in Bing Webmaster Tools shows citations and the "grounding queries" behind them, for Copilot and Bing's AI answers. Read each source alone. Google and Bing numbers measure different things and shouldn't be added together.
+### Google's Generative AI report
+
+It sits with the Performance reports in Search Console, and [Google's help page](https://support.google.com/webmasters/answer/16984139) describes it. Three things to know before you read it: it only appears once a property has enough AI impressions, it has no query dimension, and it has no position.
+
+On gitcms.dev, in the 28 days to December 27, 2026, Google's AI features showed our pages 16,222 times and sent 94 clicks. The 28 days before: 6,828 impressions and 90 clicks. The whole site got 681 clicks from Google in the same period, so AI features were about 14% of clicks. That's one small site, not a benchmark. The useful part is the shape: impressions that double, a click-through rate under 1%, and a share of traffic that is real but far from the majority.
+
+Since the report has no queries, pair it with the regex. Find the pages with the most AI impressions, then filter the regular Performance report to each page and apply the long-search pattern. That gives you the questions most likely behind those impressions.
+
+### Bing's AI Performance report
+
+Bing Webmaster Tools has an AI Performance report, [in public preview since February 2026](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview). It shows how often your pages are cited in AI answers across Microsoft Copilot and Bing, and the grounding queries the system used to find them. It's the only first-party report I know of that shows citations and the queries behind them, which is the reason to verify your site there.
+
+Don't add Bing's numbers to Google's. They're measured differently and over different periods.
+
+### Referrals and crawler logs
+
+In your analytics, filter referrals for the assistants' domains: `chatgpt.com`, `perplexity.ai`, `claude.ai`, `copilot.microsoft.com` and `gemini.google.com`. The landing pages of those visits are the closest thing to a citation report for assistants that don't publish one. The gap is that a visit only counts if someone clicks.
+
+In your server or CDN logs, search for the search and user-triggered agents:
+
+```bash
+grep -E "OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User" access.log \
+  | awk '{print $7}' | sort | uniq -c | sort -rn | head -20
+```
+
+This prints the 20 most-fetched paths. Adjust the field number for your log format. No requests at all usually means a block in [robots.txt](/glossary/robots-txt/) or at your host. A fetch isn't a citation. It shows access, not outcome.
+
+### What can't be measured
+
+- **Impressions inside ChatGPT, Claude or Perplexity.** None of them gives site owners a report of how often a page was used in an answer.
+- **Every answer that mentions you.** Third-party trackers work by running a set of prompts on a schedule and counting mentions. That's a sample of prompts someone chose, not what real users asked. And, as the table at the top suggests, those prompts end up in everyone's Search Console.
+- **Why you were or weren't cited.** No report explains the choice.
+
+For the same reason, GitCMS doesn't claim to track which AI assistants cite your pages. It shows your Search Console and Bing data beside each page, one source at a time, and what happened to a page's clicks after you published a change.
+
+## A monthly check that takes 20 minutes
+
+1. Search Console, Generative AI report: clicks and impressions for the last 28 days against the 28 before. Note the top five pages.
+2. Search Console, Performance report with the regex: new questions from people, with impressions and no good answer on the page.
+3. Bing Webmaster Tools, AI Performance: citations, and any grounding query you don't have a page for.
+4. Analytics: visits from the assistant domains, and their landing pages.
+5. Pick one page to improve. Write down what you changed and the date, so next month's numbers have something to be compared with.
+
+Step 5 is the one that matters. Measuring is only useful if it changes what you work on.
 
 ## Doing this every week
 
 The filter takes ten minutes once. The habit is the hard part.
 
-If your site is in GitCMS, the SEO page already marks these searches with a **Question** badge and groups them by the page that showed up, and you can send a page's questions to the content board as an idea. [Search data sits beside each entry](/docs/features/seo/), so whoever edits the page sees the questions it shows for. A connected agent reads the same list.
+If your site is in GitCMS, the SEO page already marks these searches with a **Question** badge and groups them by the page that showed up, and you can send a page's questions to the content board as an idea. [Search data sits beside each entry](/docs/features/seo/), so whoever edits the page sees the questions it shows for. A connected agent reads the same list, and the [answer-search-questions skill](/prompts/answer-search-questions/) tells it what to do with them.
 
-If it isn't, a spreadsheet with four columns does the job: search, impressions, page, decision.
-
-Either way, the next step is writing the answer so it can be quoted. That's covered in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/), and the wider picture is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
+If it isn't, a spreadsheet with five columns does the job: search, impressions, page, person or machine, decision.
 
 ## FAQ
 
@@ -133,7 +215,7 @@ No. The regular Performance report mixes all web searches, and the Generative AI
 
 ### Why do these searches have impressions but no clicks?
 
-Your page was shown, often as a link inside or below an AI answer, and the person got what they needed without visiting. An impression counts when a link to your site is shown, not when it's read.
+Your page was shown, often as a link inside or below an AI answer, and whoever asked got what they needed without visiting. An impression counts when a link to your site is shown, not when it's read. Some of the askers aren't people at all.
 
 ### How many words should the regex match?
 
@@ -141,4 +223,8 @@ Seven or more is a good start. On a small site, drop to five. On a large one, ra
 
 ### Should I write a page for every question?
 
-No. Add a direct answer to the page that already shows for the question. Write a new page only when no existing page is about that topic.
+No. Add a direct answer to the page that already shows for the question. Write a new page only when no existing page is about that topic, and only for questions a person would ask.
+
+### Is there an "AI rank" I can track?
+
+No. AI answers don't have fixed positions the way search results do. The same question can produce different sources on different runs, which is why the first-party reports above count clicks, impressions and citations instead.
