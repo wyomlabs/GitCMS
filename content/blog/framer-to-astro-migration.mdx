@@ -1,0 +1,283 @@
+---
+title: "Framer to Astro Migration: A Step-by-Step Guide"
+description: "Move a Framer site to Astro: get CMS content out, rebuild layouts and motion as clean components, pull assets off Framer's CDN, and keep your URLs and SEO."
+date: "2026-12-17"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - framer
+  - astro
+  - migration
+  - content-collections
+  - agencies
+cover:
+  hook: "*Framer* to Astro"
+  logos:
+    - src: /logos/framer.svg
+    - src: /ssg-logos/astro.svg
+  hue: violet
+  scene: handoff
+---
+
+A **Framer to Astro migration** is a rebuild, not an export. You get the CMS content out as CSV or JSON, recreate the layouts and motion as Astro components, download every asset off Framer's CDN, and keep the same URLs. The content moves in an afternoon. The motion is where the time goes.
+
+This guide walks through the move in order, including the parts that only show up after launch: forms that stop working, the old Framer subdomain, and how non-developers edit the site once the canvas is gone.
+
+## What can you take out of Framer?
+
+Framer's help center [describes two ways out](https://www.framer.com/help/articles/porting-your-data-from-framer/): the published site is standard HTML, CSS and JavaScript that you can download, and CMS content can be exported with plugins as CSV or JSON.
+
+Here is what each one is worth in a migration:
+
+| What you have | What it's good for | What it isn't |
+| --- | --- | --- |
+| CMS export (CSV or JSON) | The source for your content files. Titles, slugs, dates and rich text | A design. It holds no layouts |
+| The published site | The reference for every layout, style and animation | A codebase. It's compiled output with generated class names and a runtime |
+| Files on `framerusercontent.com` | Your images, videos and fonts, ready to download | Permanent. They're tied to the Framer project |
+
+So the work splits in two: convert the content, and rebuild the design from the live site.
+
+## Before you start
+
+- Editor access to the Framer project, so you can export CMS collections.
+- Node.js and a GitHub repository for the new site.
+- A host that deploys from GitHub (Netlify, Vercel or Cloudflare).
+- Access to the domain's DNS.
+- A coding agent with a browser, if you want help with the rebuild. Matching motion from screenshots alone doesn't work.
+
+Keep the Framer plan active until the new site has been live for a few weeks.
+
+## Who does each step?
+
+If you work with a coding agent, this is the split. "Agent drafts, you approve" means the agent does the work and you check the result before the next step starts.
+
+| Step | Who | Prompt, or what you check |
+| --- | --- | --- |
+| 1. Inventory pages, collections and motion | Agent drafts, you approve | The agent reads the sitemap. You scroll each template and check the motion list |
+| 2. Export the CMS content | You | Only someone with access to the Framer project can do it |
+| 3. Convert the content to Markdown | Agent | [Framer to Astro migration prompt](/prompts/migrate-framer-to-astro/) |
+| 4. Pull every asset off Framer's CDN | Agent drafts, you approve | Run the search again. It should return nothing |
+| 5. Rebuild layouts as Astro components | Agent drafts, you approve | Same prompt. Review its before and after screenshots |
+| 6. Rebuild the motion | Agent drafts, you approve | Tick each effect off your list. You decide which ones to drop |
+| 7. Keep URLs, metadata and redirects | Agent drafts, you approve | Compare the new routes with your URL list |
+| 8. Replace forms, then switch DNS | You decide, agent wires it up | You submit the test forms, change DNS and unpublish the old subdomain |
+| After launch: editors | You | [Set up GitCMS with your coding agent](/prompts/set-up-gitcms/) |
+
+Doing it by hand? Every row is yours, and the steps are the same.
+
+## Step 1: Inventory pages, collections and motion
+
+Open `/sitemap.xml` on the live site and save every URL. Group them by template: home, marketing pages, collection indexes, collection detail pages, legal pages and the 404.
+
+Note whether your URLs end in a slash. You'll match that later.
+
+Then make the list most people skip. Scroll every template slowly and write down each thing that moves:
+
+- scroll reveals and sticky sections
+- hover states and component variants
+- tabs, accordions and modals
+- the mobile menu
+- page transitions
+- embedded videos and Lottie files
+
+This list is your definition of done for the rebuild. Without it, the new site looks right in screenshots and feels flat in the hand.
+
+## Step 2: Export the CMS content
+
+Export each CMS collection with a CMS export plugin, as CSV or JSON. Put the files in one folder, one per collection.
+
+Open one and check three things before you go further:
+
+1. **Slugs are present.** They become your file names and URLs.
+2. **Rich text is there in full.** It usually arrives as HTML.
+3. **Images are links.** They point at `framerusercontent.com`, which you'll deal with in Step 4.
+
+For a small collection with no export, the published pages are the fallback: an agent with a browser can read each detail page and write the Markdown file.
+
+## Step 3: Convert the content to Markdown
+
+Each item becomes one Markdown file: plain fields in frontmatter, rich text as the body, the slug as the file name.
+
+The conversion script in the [Webflow to Astro guide](/blog/webflow-to-astro-migration/) works for a Framer CSV too. Change the column names at the top to match your header row and run it once per collection.
+
+Then define a collection in Astro so every file is checked at build time:
+
+```ts title="src/content.config.ts"
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    pubDate: z.coerce.date(),
+    heroImage: z.string().optional(),
+  }),
+})
+
+export const collections = { blog }
+```
+
+If the build passes, every item has the fields your templates expect. If it fails, the error names the file and the field.
+
+## Step 4: Pull every asset off Framer's CDN
+
+Your converted content still loads images from Framer. Find them:
+
+```bash
+grep -rEo "https://framerusercontent\.com[^\")> ]*" src | sort -u
+```
+
+Download each file into `public/` and rewrite the link. Do the same for fonts, videos, the favicon and Open Graph images, which live in the page head and are easy to miss.
+
+Run the search again at the end. It should return nothing.
+
+## Step 5: Rebuild layouts as Astro components
+
+Work one template at a time, with the live Framer page open beside the new one.
+
+- **Read real values, not screenshots.** Take fonts, sizes, colors, spacing and breakpoints from the browser's computed styles.
+- **Write semantic HTML.** Don't copy Framer's markup. Its nested `framer-` containers are generated for the canvas and aren't meant to be maintained.
+- **Turn Framer components into Astro components.** A card with three variants becomes one component with a `variant` prop.
+- **Keep copy out of components.** Headlines, prices and contact details go into content files, so a non-developer can change them later.
+
+Our [Framer to Astro migration prompt](/prompts/migrate-framer-to-astro/) hands this whole step to Claude Code, Codex or Cursor. It makes the agent measure the original in a browser and compare screenshots of old and new until each template matches.
+
+## Step 6: Rebuild the motion
+
+Framer's animations come from its runtime. Don't bundle it. Most of what a marketing site uses is small enough to write directly.
+
+A scroll reveal, the most common one, is a few lines:
+
+```astro title="src/components/Reveal.astro"
+<div data-reveal>
+  <slot />
+</div>
+
+<style is:global>
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      }
+    },
+    { threshold: 0.15 },
+  )
+  document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
+</script>
+```
+
+Wrap any section in `<Reveal>` and it fades up when it enters the screen.
+
+For the rest of your list from Step 1:
+
+| Framer effect | Rebuild with |
+| --- | --- |
+| Hover states and variants | CSS `:hover` and transitions |
+| Sticky sections | `position: sticky` |
+| Accordions | The `<details>` element |
+| Modals | The `<dialog>` element |
+| Page transitions | Astro's view transitions |
+| Complex timelines | A small animation library, loaded only on the pages that need it |
+
+Tick each item off the Step 1 list as you match it. Some effects won't be worth rebuilding exactly. Decide that on purpose and tell whoever owns the design.
+
+## Step 7: Keep URLs, metadata and redirects
+
+Serve every page at the address it has today. If your Framer URLs have no trailing slash, configure Astro to match:
+
+```js title="astro.config.mjs"
+import { defineConfig } from 'astro/config'
+import sitemap from '@astrojs/sitemap'
+
+export default defineConfig({
+  site: 'https://www.example.com',
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  integrations: [sitemap()],
+})
+```
+
+Check it on a preview deployment, since hosts handle slashes differently: a page should return 200 at its old address, without a redirect.
+
+Carry over each page's title, meta description and Open Graph image. Add a redirect for any URL you choose to change. The formats for each host are in [redirects for a site migration to Astro](/blog/site-migration-redirects-astro/).
+
+## Step 8: Replace forms, then switch DNS
+
+Framer's built-in forms post to Framer. Once the site is served from somewhere else, they need a new destination: a form service or a serverless function on your host. Test each one on the preview deployment.
+
+Before you switch DNS:
+
+1. Request every URL from your inventory. Each returns 200 or redirects to a page that does.
+2. Compare titles and descriptions on your top pages with the live site.
+3. Go through the motion list on a phone and a laptop.
+4. Confirm the repository has no `framerusercontent.com` links left.
+
+After the switch, deal with the old Framer subdomain. If the project is still published there, a full copy of your site stays online at a second address. Unpublish it once you're sure you don't need to roll back.
+
+The [website migration SEO checklist](/blog/website-migration-seo-checklist/) covers what to watch in Search Console afterwards.
+
+## How do non-developers edit the site after Framer?
+
+In Framer, anyone on the team could change a headline on the canvas. In Astro, that headline is in a file in a Git repository. Plan for this before launch, or every small edit becomes a developer ticket.
+
+A Git-based CMS gives the team an editor on top of those files. [GitCMS](https://gitcms.dev) is the one I build: connect the repository, and it finds your Astro collections. Editors sign in with Google, edit in a visual editor, and their changes are saved as commits. You can require a review before anything publishes. [GitCMS vs Framer](/compare/gitcms-vs-framer/) compares the two directly, and [how to let clients edit an Astro site](/blog/let-clients-edit-astro-site/) covers the setup.
+
+The trade is plain. Editors keep content editing and lose the canvas. A new layout now comes from a developer or a coding agent.
+
+## When should you stay on Framer?
+
+- A designer changes layouts and motion often, and that speed matters more than owning the code.
+- The site is a handful of pages with little content and no engineering team behind it.
+- The motion is the product, and rebuilding it by hand would cost more than the plan does.
+
+The [Framer alternatives guide](/alternatives/framer/) covers the other places you could go.
+
+## FAQ
+
+### Can you export a Framer site to code?
+
+You can download the published site, which is standard HTML, CSS and JavaScript. It's compiled output, so it works as an archive and a reference. For a site you'll keep changing, rebuild it as components.
+
+### Does Framer CMS content export?
+
+Yes. Framer's help center says CMS content can be exported with plugins as CSV or JSON. Convert each item to a Markdown file and keep its slug.
+
+### How long does a Framer to Astro migration take?
+
+It depends on the motion more than the page count. A content-heavy site with simple reveals moves fast. A site built around scroll-driven animation takes longer, because each effect is rebuilt and checked by hand. To size your own site first, see [what a website migration costs and how long it takes](/blog/website-migration-cost/).
+
+### Will my rankings drop after leaving Framer?
+
+They shouldn't, if every URL, title and description stays the same and redirects cover anything that changed. Unpublish the old Framer subdomain copy once the move is done.
+
+## Next step
+
+Do Step 1 today: save the sitemap and write the motion list. Those two files tell you how big the job is before you commit to it.
+
+Coming from WordPress instead? Start with the [WordPress to Astro migration guide](/blog/wordpress-to-astro-migration/).
