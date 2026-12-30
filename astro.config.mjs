@@ -6,6 +6,7 @@ import { readFileSync, rmSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { rehypeCode } from 'fumadocs-core/mdx-plugins'
 import { rehypeTrailingSlash } from './src/lib/rehype-trailing-slash'
+import { rehypeUnpublishedLinks } from './src/lib/rehype-unpublished-links'
 
 /**
  * `<lastmod>` per page comes from `/sitemap-lastmod.json`, which the build
@@ -28,6 +29,21 @@ const dropLastmodFile = {
     'astro:config:done': ({ config }) => { outDir = config.outDir },
     // Runs after the sitemap's own build:done, which is listed before it.
     'astro:build:done': ({ dir }) => rmSync(new URL(LASTMOD_FILE, dir), { force: true }),
+  },
+}
+
+/**
+ * Content links to entries that aren't published yet render as text (see
+ * src/lib/content-routes.ts). Added from an integration because `astro dev`
+ * counts drafts as published and the build doesn't. MDX reads the Markdown
+ * config after setup, so it gets the plugin too.
+ */
+const unpublishedLinks = {
+  name: 'unpublished-links',
+  hooks: {
+    'astro:config:setup': ({ command, updateConfig }) => updateConfig({
+      markdown: { rehypePlugins: [[rehypeUnpublishedLinks, { dev: command === 'dev' }]] },
+    }),
   },
 }
 
@@ -86,6 +102,7 @@ export default defineConfig({
       },
     }),
     dropLastmodFile,
+    unpublishedLinks,
     react(),
     mdx({
       extendMarkdownConfig: true,
