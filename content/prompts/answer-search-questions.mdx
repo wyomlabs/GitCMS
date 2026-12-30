@@ -1,6 +1,6 @@
 ---
-title: 'Answer the questions your site already shows for'
-description: 'Find the full-sentence questions people search that your site already appears for, then add a direct answer to the page each one lands on.'
+title: 'Skill: answer the questions your site already shows for'
+description: 'A skill for Claude and other agents: find the question searches your site already shows for, then draft a direct answer on the page each one lands on.'
 category: seo
 agents:
   - 'ChatGPT'
@@ -8,34 +8,99 @@ agents:
   - 'Claude Code'
   - 'OpenClaw'
   - 'Hermes'
-order: 16
-lastReviewed: '2026-12-25'
+order: 19
+lastReviewed: '2026-12-30'
 ---
 
 ## The prompt
 
+With the skill installed, or added to your site in GitCMS:
+
 ```text
-Using GitCMS, list the question searches [site name] showed up for in the
-last 3 months. For each one, give the page it landed on, impressions and
-average position.
-
-Take the five with the most impressions. For each:
-- If the page it lands on covers the topic, add a section to that page: the
-  question as the heading, then a direct answer in the first 40 to 60 words.
-- If no page covers it, don't write a new page. Add it to a list of ideas
-  with the question and its impressions.
-
-Use only facts the site already states. Don't change titles or URLs. Put
-each page's changes in its own content task and leave it as a draft for my
-review.
+Use the answer-search-questions skill on [site name]. Take the five question
+searches with the most impressions from the last 3 months and leave every
+change as a draft for my review.
 ```
+
+## What the skill is
+
+People ask AI search full questions, and those questions show up in your search data as long, sentence-shaped searches. If your site already appears for one, the cheapest improvement is a section that answers it directly on the page that already ranks.
+
+This skill is that job as a set of steps an agent follows the same way every time: get the question searches, drop the ones no person typed, find the page each one lands on, and draft a direct answer there. It never publishes. It works from GitCMS's search data when the agent is connected to GitCMS, and from a Search Console export when it isn't.
+
+## Install it
+
+**In GitCMS.** Open the site's **AI & Skills** page, choose **New skill**, and paste the file below. Every agent connected to that site can then use it. See [AI & Skills](/docs/ai-mcp/ai-skills/).
+
+**In Claude Code, without GitCMS.** Save the file as `.claude/skills/answer-search-questions/SKILL.md` in the site's repository, export your queries from Search Console as a CSV, and put the file in the repository before you run the skill.
+
+> **Draft note for Waishnav:** this is close to the library skill Questions to pages. That one plans new pages. This one writes the direct answers on existing pages and sorts out machine prompts first, which our own data showed is needed. If you'd rather extend Questions to pages than ship a second skill, the steps below can move into it. It has not been run on a real site yet.
+
+## The skill file
+
+````md
+---
+name: answer-search-questions
+description: Find the question searches a site already shows for in search data and draft a direct answer on the page each one lands on, for a person to review. Use when asked to answer search questions, cover question searches, or act on long conversational searches in Search Console.
+---
+
+# Answer search questions
+
+Draft only. Never publish, and never commit to the default branch.
+
+## 1. Get the question searches
+
+- With GitCMS connected: run `gitcms search opportunities /sites/<site>/ --kind questions --json`. Keep the search, its impressions, clicks, position and the page it lands on.
+- Without it: ask the user for a Search Console export of queries for the last 3 months. Keep searches of seven words or more, and searches that start with a question word.
+
+Quote only numbers the data returned, with their source and period.
+
+## 2. Drop what no person typed
+
+Search data now carries prompts that tools run on a schedule. Set a search aside, and say so in the report, when it:
+
+- carries an instruction, such as "provide a definitive answer" or "list pros and cons";
+- repeats word for word with one name swapped;
+- has hundreds of impressions on one exact phrasing and no clicks at any position.
+
+Keep a set-aside search only if a real customer would ask the same thing.
+
+## 3. Take the top five and find each page
+
+For each of the five remaining searches with the most impressions, find the page it lands on. If the data doesn't say, search the content for the topic. Then decide:
+
+- The page answers it under a matching heading: skip it.
+- The page covers the topic and never answers the question directly: add a section.
+- No page covers it: do not write a new page. Add it to a list of ideas with the search and its impressions.
+- Two pages show for it: name both in the report and change neither.
+
+One search, one page.
+
+## 4. Write the answer
+
+- The heading is the question, in the words people use.
+- The first 40 to 60 words answer it completely.
+- Name the subject. Write "Acme refunds annual plans within 30 days", not "We do within 30 days".
+- Use only facts the site already states. If the answer needs a fact you can't find on the site, stop and ask.
+- Keep the page's voice. Don't change its title, its URL or its existing headings.
+
+## 5. Save as drafts
+
+- GitCMS site with review before publish: one content task per page, left as a draft.
+- GitCMS site that publishes directly: show each change and wait for a yes before saving.
+- No GitCMS: a branch and a pull request.
+
+## Report
+
+For each search: the page, what you added or why you skipped it. Then the searches you set aside in step 2, and the ideas from step 3.
+````
 
 ## How it runs
 
-Run this in an agent connected to GitCMS through MCP (see [AI agents](/agents/)), on a site with Google Search Console connected. The agent reads the same search data you see on the [SEO page](/docs/features/seo/), where question searches carry a **Question** badge. On sites that use review before publish, the agent drafts inside a content task; a person reviews and publishes. On sites that publish directly, there's no draft step and saves go live on the next deploy, so ask the agent to show you the changes before it saves.
+Run it in an agent connected to GitCMS through MCP (see [AI agents](/agents/)), on a site with Google Search Console connected. The agent reads the same search data you see on the [SEO page](/docs/features/seo/), where question searches carry a **Question** badge. On sites that use review before publish, the agent drafts inside a content task; a person reviews and publishes. On sites that publish directly, there's no draft step and saves go live on the next deploy, which is why the skill shows you each change first.
 
 Read each answer before it goes out. The agent can shape a paragraph, but only you know whether the fact in it is still true.
 
-## Why it matters
+## Why step 2 is there
 
-People ask AI search full questions, and those questions show up in your search data as long, sentence-shaped searches. If your site already appears for one, the cheapest improvement is a section that answers it directly on the page that already ranks. How to find these by hand is in [Find AI-style question searches in Search Console](/blog/find-ai-question-searches-in-search-console/), and how to write the answer is in [How to write answers AI search can quote](/blog/write-answers-ai-search-can-quote/).
+On gitcms.dev, searches of seven words or more were shown 21,398 times in three months and got no clicks, and one question accounted for half of them. Some of those searches end with instructions no person types into a search box. An agent that answers the top five rows without sorting them would spend its work on a tool's prompt. The data and how to read it are in [Find AI-style searches in Search Console](/blog/find-ai-question-searches-in-search-console/), and how to write the answer is in [AEO for custom-coded websites](/blog/aeo-for-custom-coded-websites/).
