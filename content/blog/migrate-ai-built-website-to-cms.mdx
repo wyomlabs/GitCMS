@@ -1,6 +1,6 @@
 ---
-title: "How to Migrate an AI-Built Website to Your Own Repo and CMS"
-description: "Migrate an AI-built website from Lovable, Bolt or v0 to your own GitHub repo, hosting and CMS. When to keep the builder, when to leave, and what breaks."
+title: "How to Migrate a Lovable Site to Your Own Repo and CMS"
+description: "Migrate a Lovable site to your own GitHub repo, hosting and CMS, with sections for Bolt and v0. When to keep the builder, when to leave, and what breaks."
 date: "2026-12-19"
 category: guides
 authors:
@@ -12,7 +12,7 @@ tags:
   - migration
   - git-based-cms
 cover:
-  hook: "Leave the *AI builder*"
+  hook: "Move off *Lovable*"
   logos:
     - src: /ai-logos/lovable.svg
     - src: /ai-logos/bolt.svg
@@ -21,11 +21,13 @@ cover:
   scene: fork
 ---
 
-To **migrate an AI-built website** to your own setup, connect the project to GitHub so the code lives in a repository you own, confirm it builds outside the builder, deploy it from your own hosting account, move the copy out of components into content files, and connect a CMS that edits those files. You don't have to leave the builder to do most of this.
+To **migrate a Lovable site** to your own setup, connect the project to GitHub so the code lives in a repository you own, confirm it builds outside Lovable, deploy it from your own hosting account, move the copy out of components into content files, and connect a CMS that edits those files. You don't have to leave Lovable to do most of this.
 
-That last point decides how much work you're in for. So start with the question people skip: what are you migrating away from?
+Migrating an AI-built website from Bolt or v0 takes the same seven steps. Where those two builders differ, each has its own section near the end.
 
-## Do you need to migrate at all?
+Whether you leave at all decides how much work you're in for. So start with the question people skip: what are you migrating away from?
+
+## Do you need to leave Lovable at all?
 
 "Migrate" covers three different jobs. Pick the smallest one that fixes your problem.
 
@@ -49,13 +51,13 @@ The rest of this guide is for rows two and three.
 
 ## Step 1: Get the code into a repository you own
 
-Use the builder's GitHub connection. Each one works a little differently:
-
-- **Lovable** creates a new repository for the project. It can't link one that already exists.
-- **Bolt** can link a new private repository or import an existing one.
-- **v0** connects through its GitHub project integration.
+In Lovable, connect GitHub from the project. Lovable creates a new private repository and keeps it in sync both ways on one branch, normally `main`. It can't connect to a repository that already exists. <a href="https://docs.lovable.dev/integrations/github" rel="nofollow">Lovable's GitHub docs</a> say you can clone that repository, keep working in your own editor and deploy outside Lovable.
 
 Check who owns the repository afterwards. If it sits under an agency's or freelancer's account, transfer it to the business in GitHub's repository settings. Ownership is the point of this whole exercise.
+
+One catch if you plan to keep building in Lovable: its docs say sync survives a transfer only when your Lovable workspace has a GitHub connection for the new owner. Without one, Lovable disconnects the project, and reconnecting creates a new repository. Add the connection for the new owner before you transfer.
+
+On Bolt or v0, the GitHub connection works differently. See their sections below.
 
 ## Step 2: Prove it builds without the builder
 
@@ -91,12 +93,17 @@ A builder does more than write code. Before you switch hosting, write down each 
 | A database or sign-in the builder set up for you | Usually a separate service that keeps running. Check which account owns it |
 | Form handling | A form service or a serverless function |
 | AI edits by chat | A coding agent working on the repository |
+| HTML for search crawlers, on an older Lovable project | Gone once the site leaves Lovable's hosting. See the SEO section below |
 
 The database line deserves a second look. If the builder created a backend for you, find out whose account it lives in and whether you can sign in to it directly. A site you own on top of a database you can't reach isn't a finished migration.
 
 ## Step 4: Deploy from your own hosting account
 
-Connect the repository to your host and set the build. For a Vite project, which is what Lovable and many Bolt projects are, the build command is `npm run build` and the output folder is `dist`.
+Connect the repository to your host and set the build. The settings depend on when the Lovable project was created. <a href="https://docs.lovable.dev/features/seo" rel="nofollow">Lovable's SEO docs</a> say apps created from May 13, 2026 (June 22 on Enterprise plans) are TanStack Start apps that render on the server. Older ones are React and Vite single-page apps.
+
+For a React and Vite project, the build command is `npm run build` and the output folder is `dist`. A TanStack Start project needs a host that runs its server, so follow your host's TanStack Start instructions instead of the static settings below.
+
+> **Draft note for Waishnav:** I haven't deployed a TanStack Start project from Lovable on another host. If you have, the exact build settings belong in this step.
 
 A single-page app needs one more thing. Its routes exist only in JavaScript, so a visitor who opens `/pricing` directly gets a 404 unless the host sends every path to `index.html`.
 
@@ -150,6 +157,8 @@ If that prints `0`, the headline isn't in the HTML the server sends. It's added 
 
 If it prints `1` or more, your pages are already served as HTML and a rebuild won't help your SEO.
 
+One Lovable detail changes how to read this test. Lovable's SEO docs say that for older React and Vite projects, its hosting pre-renders pages for verified crawlers while people get the single-page app. That happens on Lovable's deployed URLs. Once the same app runs on your own host, nothing pre-renders it, and crawlers get what `curl` gets. If search traffic matters, fix rendering before you move the domain, not after.
+
 If you do rebuild, two things make it cheaper than it sounds:
 
 - **The content files from Step 5 carry over.** Markdown and JSON don't care which framework reads them. Do Step 5 first for that reason.
@@ -164,6 +173,25 @@ Keep every URL the same during the rebuild. If any must change, the [redirects g
 3. Unpublish the builder's version, or leave it on its default subdomain with a canonical tag pointing at the real domain. Two public copies of one site compete with each other.
 4. If you're done with the builder, disconnect its GitHub access. If you're keeping it, read how it syncs first: some builders overwrite GitHub with their own version when both change.
 
+## What's different when you migrate from Bolt?
+
+The seven steps are the same. Three things differ.
+
+- **The repository.** Bolt can link a new private repository or import an existing one, so you can start from a repository the business already owns. Only the project owner manages Bolt's GitHub connection.
+- **Sync.** Bolt checks GitHub every 30 seconds and pulls in changes made outside it. If Bolt and GitHub change at almost the same moment, Bolt keeps its own version and overwrites GitHub's. Once a coding agent or a CMS writes to the repository, decide which tool builds from then on.
+- **The stack.** Many Bolt projects are Vite single-page apps, like an older Lovable project. The fallback rule in Step 4 and the `curl` test above apply as written.
+
+Bolt can't merge branches. That doesn't block a review step: a CMS that keeps drafts on a branch merges them on GitHub.
+
+## What's different when you migrate from v0?
+
+v0 connects or exports through its GitHub project integration, and it builds Next.js projects. That changes two steps.
+
+- **Step 4.** A Next.js app handles its own routes on the server, so skip the single-page fallback. Use your host's Next.js settings instead of `dist`.
+- **The SEO question.** Next.js renders pages on the server by default, so the rebuild is usually not needed. Run the `curl` test anyway. Copy that a client component loads after the page mounts is still missing from the HTML.
+
+Before you edit in both places, confirm that commits pushed to GitHub sync back into your v0 project. If your setup only exports one way, finish layout work in v0 first, then treat GitHub as the source of truth.
+
 ## What usually goes wrong?
 
 - **The build passes locally and fails on the host.** A missing environment variable, or a Node version that differs. Set the Node version in the host's settings.
@@ -173,7 +201,11 @@ Keep every URL the same during the rebuild. If any must change, the [redirects g
 
 ## FAQ
 
-### What CMS should I migrate to from Bolt or Lovable?
+### Can I export a Lovable project to GitHub?
+
+Yes. Connecting GitHub from the project creates a new private repository and syncs it both ways. Lovable's docs say you can clone that repository, work on it in your own editor and deploy it outside Lovable. Lovable can't connect to a repository that already exists.
+
+### What CMS should I migrate to from Lovable or Bolt?
 
 One that edits files in your GitHub repository, so your coding agent and your editors work on the same content. GitCMS, CloudCannon, TinaCMS and Decap all work this way. Choose an API-based CMS only if your content behaves like application data.
 
@@ -187,7 +219,7 @@ Check your builder's terms for the legal answer. In practice, once the project i
 
 ### Will moving off the builder improve my SEO?
 
-Not by itself. Changing where the same single-page app is hosted changes nothing for search. Rendering the pages as HTML, with a framework like Astro or Next.js, is what makes the difference.
+Not by itself. Changing where the same single-page app is hosted changes nothing for search, and on an older Lovable project it can make things worse, because Lovable's hosting pre-renders pages for crawlers and your own host won't. Rendering the pages as HTML, with a framework like Astro or Next.js, is what makes the difference.
 
 ## Next step
 
