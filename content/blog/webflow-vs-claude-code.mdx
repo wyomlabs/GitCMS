@@ -1,0 +1,188 @@
+---
+title: "Webflow vs Claude Code: What You Gain, What You Lose"
+description: "Webflow vs Claude Code for a marketing site: who can change what, what each costs, what you give up by leaving Webflow, and how teams fill the missing CMS."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - webflow
+  - claude-code
+  - comparison
+  - ai-agents
+  - migration
+  - cms
+cover:
+  hook: "*Webflow* or Claude Code?"
+  logos:
+    - src: /logos/webflow.svg
+    - src: /ai-logos/claude-orange.svg
+  hue: blue
+  scene: versus
+---
+
+**Webflow vs Claude Code** comes down to who changes the site after launch. Choose Webflow when marketers and designers must build and edit pages without a developer. Choose Claude Code when someone on your team can own a repository and review the agent's work.
+
+They are different kinds of product. Webflow bundles a visual builder, a CMS and hosting. Claude Code is a coding agent that writes a site into your repository, with **no CMS and no hosting**.
+
+I build GitCMS, a CMS for coded sites, so I have a stake in the code side. Below: one table, when each wins, what leaving Webflow costs you, and what teams who moved report.
+
+## Webflow vs Claude Code at a glance
+
+| What matters | Webflow | Claude Code |
+| --- | --- | --- |
+| What it is | A hosted visual site builder with a CMS and hosting | A coding agent that reads a codebase, edits files and runs commands |
+| Where the site lives | In Webflow's platform | In your Git repository, on a host you choose |
+| Who builds pages | Designers, on a visual canvas | Whoever prompts the agent and reviews its code |
+| Content editing for non-developers | Built in, through the CMS and limited seats | Not included. You add a CMS, or editors use the agent |
+| CMS | Built in. 20,000 items and 40 collections on Premium | None. Content is whatever files or service you set up |
+| Hosting | Included in the site plan | Not included. Any host that deploys from Git |
+| Forms and site search | Platform features | You wire up each one |
+| What you pay for | A site plan per site, plus seats for people who build and edit | A Claude plan for each person who uses the agent, plus hosting |
+| Review before changes go live | Publishing workflows on the Team plan, $2,500 a month | Branches and pull requests, if someone reviews them |
+| Leaving | Code export without CMS content, forms or search | Nothing to export. The repository is the site |
+| Where AI fits | Agents work inside Webflow through its MCP server | The agent writes the site's code directly |
+
+Facts about Webflow and Claude Code come from their own pages, read on 30 December 2026. Sources: <a href="https://webflow.com/pricing" rel="nofollow">Webflow pricing</a>, <a href="https://help.webflow.com/hc/en-us/articles/33961386739347" rel="nofollow">Webflow's code export help article</a>, <a href="https://developers.webflow.com/mcp/reference/overview" rel="nofollow">Webflow's MCP reference</a>, <a href="https://code.claude.com/docs/en/overview" rel="nofollow">the Claude Code overview</a> and <a href="https://claude.com/pricing" rel="nofollow">Claude pricing</a>. Prices change, so check before you decide.
+
+## What are you actually comparing?
+
+### Webflow is a platform
+
+Designers build responsive pages on a canvas. Marketers publish through a built-in CMS. Webflow hosts the result. One login covers design, content and publishing, and nobody manages a repository.
+
+You pay per site and per person. On Webflow's pricing page, the Basic site plan is $15 a month billed yearly and has no CMS. Premium is $25 a month billed yearly, with 20,000 CMS items and 40 collections. People who design need a full seat at $39 a month. People who edit content need a limited seat at $15 a month. Both are billed yearly. Reviewers and commenters join on free seats.
+
+### Claude Code is a coding agent
+
+Anthropic's docs describe Claude Code in one line: "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools." It runs in a terminal, an IDE, a desktop app or a browser. It works with Git: it creates branches, writes commits and opens pull requests.
+
+It comes with paid Claude plans. On Anthropic's pricing page, Pro is $20 a month billed monthly, Max is $100 and Ultra is $200. The Free plan doesn't include it. Each plan has usage limits, and heavy use can cost more.
+
+Its docs describe no hosting, no CMS and no form handling. Those aren't its job.
+
+So the fair comparison is Webflow against a coded site. That means a framework such as Astro or Next.js, a repository, a host, and Claude Code doing the building. Everything Webflow bundles, you choose and connect yourself.
+
+## When is Webflow the better choice?
+
+Webflow wins more often than posts about leaving it admit. These are its strongest cases.
+
+- **Nobody on the team will own a repository.** A coded site needs someone who can read a diff and fix a failed deploy. Magier, a Webflow partner agency, has a good test for this. "The right tool for your website is the one your actual team can maintain a year from now."
+- **Designers work on the canvas every week.** If marketing builds new layouts itself, Claude Code replaces that with prompts and code review. Many design teams don't want that trade.
+- **The site depends on platform features.** Webflow's export leaves out CMS content, Ecommerce and user accounts. Forms and site search stop working on exported sites. Each one is a rebuild.
+- **You want the unglamorous parts handled.** Vellum's write-up of its move lists what Webflow had been doing quietly: robots.txt, sitemaps, metadata, staging and forms. All of it had to be rebuilt.
+- **The bill fits.** One site on Premium with two limited seats lists at $55 a month, billed yearly. That buys design, a CMS and hosting, with no codebase to maintain.
+
+There is also a middle path. Webflow's MCP server connects Claude Code to a Webflow project. Its docs say every agent "works within your existing Webflow permissions and roles." You keep the platform and let the agent work inside it. Magier recommends that hybrid for teams with both marketers and developers.
+
+## When is Claude Code the better choice?
+
+- **Someone technical owns the site.** A developer, a technical founder or a growth engineer who reviews changes before they go live.
+- **Webflow's price steps hurt.** Every editor is a seat. Publishing workflows, where a change waits for approval, start on the Team plan at $2,500 a month.
+- **You keep fighting the canvas.** Custom components, interactive tools and localization in code are ordinary work for a coding agent. On Webflow, Localize is a paid add-on.
+- **You want the site as files.** Every change sits in Git history. The site moves between hosts. An agent can read and change all of it, content included.
+- **Shipping speed matters more than visual control.** Yuma AI's growth lead reports "shipping pages in hours vs. days" after the move. That is one team's account, not a benchmark.
+
+If your question is narrower, a CMS for a coded site against Webflow's, read [GitCMS vs Webflow](/compare/gitcms-vs-webflow/). The [Webflow alternatives guide](/alternatives/webflow/) weighs the other routes.
+
+## What do you give up when you leave Webflow?
+
+More than the canvas. Chili Piper's migration guide warns that Webflow "enforced a lot of this for you."
+
+| Webflow did this | On a coded site |
+| --- | --- |
+| Visual canvas for layouts | Layout changes go through the agent and a code review |
+| CMS and content editing | Nothing by default. See the next section |
+| Hosting | A host that deploys from your repository |
+| Forms | A form service or a serverless function |
+| Site search | A search index built at deploy time, such as [Pagefind](https://pagefind.app/) |
+| Sitemap, robots.txt and metadata | Built in code, and checked before launch |
+| Staging | Preview deployments from your host |
+| Publishing workflows | Pull requests, or a CMS with review |
+
+The search side is where moves go wrong. Vellum's post says of missed redirects: "Skipping this will tank your rankings." Keep every URL, carry the redirects over, and compare titles and descriptions before you switch DNS.
+
+## Claude Code has no CMS. Who edits the content?
+
+This is the real difference. Magier's comparison table lists Claude Code's CMS as "None; build or connect your own." Teams who left Webflow have filled the gap in four ways.
+
+| Option | Who can edit | The trade |
+| --- | --- | --- |
+| Everyone uses Claude Code | Anyone with the agent and repository access | No CMS to run, but every contributor needs both |
+| An API-based headless CMS | Editors, in the CMS's own app | Content moves to a hosted service with a schema to build |
+| A Git-based CMS on the repository | Editors, in a browser editor | Content stays in files. Layout still changes in code |
+| Stay on Webflow, add Claude through MCP | Editors, in Webflow | Nothing moves, and the bill stays |
+
+**Everyone uses Claude Code.** Yuma AI keeps content as MDX and JSON in the repository with no CMS. Its write-up is honest about the cost: "Anyone touching the site needs Claude Code (or similar) and access to the website repository." Adding a freelance writer takes more setup than a CMS invite.
+
+**An API-based headless CMS.** Vellum moved to Next.js with Sanity. Its marketers edit in Sanity's studio, and a coding agent mapped the Webflow export to the new schema. The content now lives in a second system beside the code.
+
+**A Git-based CMS.** Content stays as Markdown in the repository, and editors change it in a browser. Their saves are commits to the same files the agent reads. GitCMS is the one I build, and it [connects to Claude Code](/agents/claude-code/) over MCP. With review before publish, edits from people and agents wait as drafts until someone publishes them. It edits content, not layouts, it works with GitHub only, and copy has to move out of components into content files first. [Best Git-based CMS platforms](/blog/best-git-based-cms/) compares the others, and [best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) covers sites an agent built.
+
+**Stay on Webflow.** If the editing experience is the reason you'd miss Webflow, that is a reason to stay.
+
+Whichever you pick, decide it before the move. A migration that ends with every text change in a developer's queue gets blamed for the wrong thing.
+
+## What do teams who moved say in public?
+
+Four accounts from 2026. Read each as one team's report.
+
+**Vellum, May 2026.** [Vellum moved](https://www.vellum.ai/blog/how-i-migrated-off-webflow-with-coding-agents) from Webflow to Next.js and Sanity in one week, "mostly handled over a weekend." It says it "saved $30k a year on the Webflow bill alone." That figure matches twelve months of Webflow's Team plan at list price, though the post gives no breakdown, so the match is my inference. The problems it names: matching the old design was hard, and pages built ad hoc started to drift apart.
+
+**Yuma AI, June 2026.** [The GTM Engineer's write-up](https://thegtmengineer.substack.com/p/how-one-person-ships-marketing-pages) describes one person running the site on Next.js and Vercel. The move took about a week and a half with help from engineering. Running costs fell from about $5,000 a year to about $500. In the first 30 days, users rose 13% and bounce rate fell 21%. Those are Yuma's numbers for one site, with nothing to compare against.
+
+**Chili Piper's guide, August 2026.** [The guide](https://www.chilipiper.com/guide/webflow-to-coding-agent-migration) draws on a LinkedIn thread with 189 comments. Commenters report publishing times falling "from hours or days to minutes." One estimated losses of €20,000 a day after a botched migration. The guide lists eight launch blockers and two weeks of daily conversion checks.
+
+**Webflow itself, August 2026.** In <a href="https://webflow.com/blog/what-comes-next" rel="nofollow">a post by its product and marketing chiefs</a>, Webflow quotes teams asking, "Can't we just build it with Claude?" Its answer is that the work after launch "lands on the marketer now." It says more than 30% of its enterprise customers run agents against live sites through MCP. That is Webflow's own figure.
+
+Three things stand out to me. Every team that moved had engineering help. None replaced the canvas with anything. Each one solved content editing differently, which tells you it's the open question.
+
+> **Draft note for Waishnav:** these are four second-hand accounts. A first-hand one would carry this section. Have you, or a GitCMS customer who agrees to be named, moved a Webflow site to code with Claude Code? If so, add the stack, how long it took, what broke, and who edits the site now. Task 241 (a real migration, measured) is waiting on the same facts.
+
+## How do you move from Webflow to Claude Code?
+
+The public accounts above put the move at one to two weeks with an engineer involved. Your number depends on templates, collections and interactions. [What a website migration costs](/blog/website-migration-cost/) shows how to count them.
+
+1. **List every URL and redirect.** Save the sitemap, and export the 301 redirects from Webflow's site settings.
+2. **Export each CMS collection as CSV.** The code export doesn't include CMS content.
+3. **Have Claude Code rebuild the design.** Point it at the live site and make it compare screenshots of old and new. The [Webflow to Astro prompt](/prompts/migrate-webflow-to-astro/) sets that up.
+4. **Convert the CSVs to content files.** One file per item, with the same slugs.
+5. **Replace what Webflow ran.** Forms, search, and anything behind a password.
+6. **Check redirects on a preview, then switch DNS.** [Redirects for a site migration](/blog/site-migration-redirects-astro/) has the file formats for each host.
+7. **Give editors their way in.** Pick one of the four options above before launch day.
+
+The [Webflow to Astro migration guide](/blog/webflow-to-astro-migration/) covers each step with scripts.
+
+## What about Framer?
+
+The same trade applies. Framer is also a hosted canvas with a CMS and hosting. It publishes its own Framer vs Claude Code page. Its argument: the two "can complement each other, but they are not substitutes when the team needs direct non-code ownership of the site." That is a vendor's view, and on the editing point I think it's right.
+
+If you're choosing between the two builders, see [Framer vs Webflow](/compare/framer-vs-webflow/). If you're leaving Framer for code, the [Framer to Astro guide](/blog/framer-to-astro-migration/) follows the same steps.
+
+## FAQ
+
+### Can Claude Code replace Webflow?
+
+It can replace the building. It doesn't replace hosting, the CMS, forms or the visual canvas. A team with someone who owns the code can cover those with a host, a CMS and a form service. A team without that person usually can't.
+
+### Is Claude Code cheaper than Webflow?
+
+Often, but not always. Claude Pro is $20 a month, and you pay your host separately. Webflow Premium is $25 a month plus seats. The gap grows with every seat, and it's widest for teams paying $2,500 a month for the Team plan. Count the hours to maintain a codebase before you compare.
+
+### Does Claude Code have a CMS?
+
+No. It edits files in a repository. Content editing for non-developers comes from a CMS you add, or from giving editors the agent and repository access.
+
+### Can I use Claude Code with Webflow?
+
+Yes. Webflow's MCP server lists Claude Code as a supported client. The agent works on your Webflow project within your Webflow roles and permissions, and the site stays on Webflow.
+
+### Will I lose rankings moving from Webflow to a coded site?
+
+Not if URLs, titles, descriptions and content stay the same and redirects are in place at launch. Most losses come from missed redirects and changed URLs. The [website migration SEO checklist](/blog/website-migration-seo-checklist/) lists what to check before and after launch.
+
+## Next step
+
+Write down who changes the site today, and what each person changes. If most lines say layout, stay on Webflow. If most say copy and posts, a coded site with an editor on top covers them.
+
+Choose by who will be changing the site a year from now, and what they'll need in their hands to do it.
