@@ -1,0 +1,167 @@
+---
+title: "Best AI CMS in 2027: 7 Options, Two Kinds of AI"
+description: "The best AI CMS depends on which kind you mean: AI inside the editor, or a CMS your own agents operate. Seven options compared on drafts, review and cost."
+date: "2026-12-30"
+category: guides
+authors:
+  - Waishnav
+tags:
+  - cms
+  - ai-agents
+  - comparison
+  - mcp
+  - headless-cms
+cover:
+  hook: "Best *AI CMS* in 2027"
+  hue: indigo
+  scene: ranking
+---
+
+The best AI CMS depends on which of two things you mean by the term. If you want AI inside the editor, a button that drafts, translates or audits content, **Sanity**, **Contentful**, **Storyblok** and **Webflow** all ship it, metered by credits or plan. If you want a CMS that the agents you already use can operate, such as Claude, ChatGPT or a coding agent, the questions are what the agent may change, whether its work lands as a draft, and who can publish. For a custom-coded or AI-built site whose content is files in a repository, that second kind is what I build **GitCMS** for.
+
+This 2027 guide reflects what each product's own documentation said in December 2026.
+
+A disclosure before the list: I build GitCMS. I've tried to say where each tool is the better pick, including against mine. How these comparisons are made is on [how we compare](/how-we-compare/). Check pricing on each vendor's site, because plans change often.
+
+## What is an AI CMS?
+
+An AI CMS is a content management system where AI does part of the content work. Vendors use the term for two different products.
+
+| | AI inside the CMS | CMS that agents operate |
+| --- | --- | --- |
+| Where the AI runs | In the CMS's own editor | In the agent you already use |
+| What it does | Drafts, rewrites, translates or checks a field or a document | Reads the site, plans work, drafts entries, proposes changes |
+| How it connects | Built in by the vendor | Through an API or an [MCP server](/glossary/mcp-server/) |
+| Who pays for the AI | Usually metered as credits or usage | You, through your own AI subscription |
+| Also called | AI-powered CMS | Agentic CMS, agent-first CMS, AI-native CMS |
+
+A product can do both, and several below do. The question to ask a vendor is which one they mean.
+
+## What should you check in an AI CMS?
+
+Six questions sort the options faster than any feature list.
+
+- **Can an agent read the content model?** An agent that knows each collection's fields makes valid entries. One that guesses breaks builds.
+- **Is there a draft step?** Agent work should land as a draft a person can read before it goes live.
+- **Who can publish?** Check whether an agent can publish, and whether the site owner can require a person's approval.
+- **Is there a record?** You should be able to see who changed what, person or agent, and undo it.
+- **Where does the content live?** In the vendor's database, in your own database, or in your repository as files.
+- **Does it see search data?** An agent that can read what people search for can suggest what to work on, not only how to phrase it.
+
+## Best AI CMS options at a glance
+
+| CMS | Kind of AI | Agent access | Content lives in | Review before publish |
+| --- | --- | --- | --- | --- |
+| **Sanity** | In the editor, and agent access | Official hosted MCP server | Sanity's hosted Content Lake | Drafts on every plan; an approval step on higher plans |
+| **Contentful** | In the editor, and agent access | Official MCP server | Contentful's hosted spaces | Workflows on higher plans |
+| **Storyblok** | In the editor, and agent access | Official MCP server | Storyblok's hosted database | Default workflow on all plans |
+| **Webflow** | In the Designer, and agent access | Official MCP server | Webflow's hosted CMS | Publishing workflows on Team; approvals on Enterprise |
+| **Payload and Strapi** | Agent access; Strapi also documents AI in its admin | Payload's MCP plugin; Strapi's built-in MCP server | Your own database | Approval workflows on their Enterprise plans |
+| **WordPress** | Plugins | An MCP adapter, off until you enable it | Your WordPress database | Contributors submit, editors publish |
+| **GitCMS** | Agent access only, by design | Hosted MCP | Files in your Git repository | Yes, or direct publish, set per site |
+
+The agent access, storage and review columns come from each product's own docs and pricing pages, checked on December 12, 2026 for our comparison pages. The built-in AI features below were read on December 30, 2026.
+
+> **Draft note for Waishnav:** the products collection has no row for built-in AI features yet, so those facts sit in this post's prose with their sources. If this post stays, an `ai` fact on each product entry would keep it and the comparison tables in step. I did not check Payload for AI features inside its admin, so the post makes no claim either way.
+
+## The options
+
+### 1. Sanity: best for structured content with an agent built in
+
+**Best for:** teams that model content as structured data for several frontends and want an assistant that works across all of it.
+
+Sanity has both kinds. Its <a href="https://www.sanity.io/docs/content-agent/content-agent-introduction" rel="nofollow">Content Agent</a> is a conversational assistant in the dashboard that finds, audits, creates and updates content across an organization's projects. Sanity's docs say every change waits for your approval, and that usage is measured in AI credits. For outside agents, the <a href="https://www.sanity.io/docs/ai/mcp-server" rel="nofollow">Sanity MCP server</a> is hosted by Sanity and can create, patch and publish documents. Its docs say patches normally go to drafts or release versions.
+
+**Trade-off:** content lives in Sanity's hosted Content Lake, not in your repository, so a coding agent working on the site's code doesn't see it in the same change. Broad requests to the Content Agent cost more credits than narrow ones. See [GitCMS vs Sanity](/compare/gitcms-vs-sanity/).
+
+### 2. Contentful: best for enterprises that want AI steps in existing workflows
+
+**Best for:** large teams already on Contentful that want translation, QA and SEO steps automated inside the content process.
+
+Contentful's <a href="https://www.contentful.com/help/ai-automations/ai-actions/" rel="nofollow">AI Actions</a> automate repetitive content tasks such as translation, content QA and SEO keyword work, from templates or custom actions, with a choice of model per action. Its official <a href="https://www.contentful.com/developers/docs/tools/mcp-server/" rel="nofollow">MCP server</a> lets outside agents read and write.
+
+**Trade-off:** Contentful's help page says AI Actions are "only available on specific plans", and usage is counted against an annual allowance with charges beyond it. Content sits behind an API, which suits many channels and is more than one website needs. See [GitCMS vs Contentful](/compare/gitcms-vs-contentful/).
+
+### 3. Storyblok: best for marketers who want a visual editor with AI in it
+
+**Best for:** marketing teams that edit on a visual canvas and want drafting, translation and alt text in the same place.
+
+Storyblok documents <a href="https://www.storyblok.com/docs/manuals/ai-assistance" rel="nofollow">AI drafting, AI translations, alt text generation and an AI SEO app</a>, with rules to keep output on brand. The default setups use Storyblok's AI credits. A custom setup uses your own provider key, and then your provider bills the usage. It also has an official MCP server.
+
+**Trade-off:** Storyblok's docs say not every AI setup is available on every plan, and credits per space depend on the plan. Content is delivered as JSON over an API from Storyblok's database. See [GitCMS vs Storyblok](/compare/gitcms-vs-storyblok/).
+
+### 4. Webflow: best for a hosted builder with AI across design and content
+
+**Best for:** teams that want design, hosting, CMS and AI from one vendor and don't want a repository.
+
+<a href="https://help.webflow.com/hc/en-us/articles/34297897805715-Webflow-AI-overview" rel="nofollow">Webflow AI</a> covers an assistant in the Designer, copy generation in text elements, generated CMS Collection items, and an audit panel that checks alt text, meta tags and schema and generates fixes. Its <a href="https://developers.webflow.com/mcp/reference/overview" rel="nofollow">MCP server</a> lets outside agents manage and publish CMS items.
+
+**Trade-off:** Webflow's help center ties each feature to a plan: copy generation needs a paid Workspace or Site plan, and its AEO scans are on Team or Enterprise Platform plans. The site and its content live on Webflow's platform, so the coding agents your developers use can't work on it as code. See [GitCMS vs Webflow](/compare/gitcms-vs-webflow/).
+
+### 5. Payload and Strapi: best for developers who want open source and their own database
+
+**Best for:** engineering teams that want to own the database and decide exactly what an agent may touch.
+
+Both are MIT-licensed and run on your infrastructure. Payload's <a href="https://payloadcms.com/docs/plugins/mcp" rel="nofollow">MCP plugin</a> lets you allow or disallow find, create, update and delete for each collection, and every request needs an API key whose permissions you set. Strapi's <a href="https://docs.strapi.io/cms/ai" rel="nofollow">docs</a> describe AI features in its admin panel and a built-in MCP server that lets AI clients manage content.
+
+**Trade-off:** you run the server and the database, and approval workflows are on each product's Enterprise plan. Neither puts search data beside an entry. See [GitCMS vs Payload](/compare/gitcms-vs-payload/) and [GitCMS vs Strapi](/compare/gitcms-vs-strapi/).
+
+### 6. WordPress: best if you're already there
+
+**Best for:** sites committed to WordPress for commerce, memberships or a plugin stack.
+
+AI in WordPress comes from plugins, and an <a href="https://github.com/WordPress/mcp-adapter" rel="nofollow">MCP adapter</a> exists on GitHub that is off until you enable it. The built-in roles already give you a review step: contributors submit, editors publish.
+
+**Trade-off:** every AI feature is another plugin to choose, update and trust, on top of PHP and a database. If you're starting a marketing site today, it's rarely the base I'd pick. See [GitCMS vs WordPress](/compare/gitcms-vs-wordpress/).
+
+### 7. GitCMS: best for custom-coded and AI-built sites with content in the repo
+
+**Best for:** startups, solo builders and agencies whose site is code in GitHub, built with Astro, Next.js or a coding agent, and who already pay for Claude or ChatGPT.
+
+GitCMS has no AI writing button and sells no AI credits. It is the second kind of AI CMS only: the agents you already use connect over MCP, read the site's collections, fields and editorial rules, and work on the same Markdown and data files your developers do. Three things are different from the hosted platforms above.
+
+- **Search data is part of what the agent reads.** Google Search Console and Bing data sit beside each entry, so an agent can start from the searches a page already shows for.
+- **Skills, not prompts.** A site keeps named workflows, such as refreshing a slipping post or answering uncovered questions, and any connected agent follows the same steps.
+- **Review is a setting, and the record is Git.** On a site with review before publish, agent work lands as a draft in a content task with a diff. A site's owner can turn on required approval, and then no agent can skip it. Every publish is a commit.
+
+**Trade-off:** it works with GitHub repositories only, and it is for sites whose content is files: pages, posts, docs, site data. It doesn't host your site, has no visual page builder, and doesn't track which AI assistants cite you. If you want AI inside the editor, or content that feeds several apps over an API, one of the first four is the better fit. You can explore your own site on the Preview plan; saving and publishing are on monthly plans ([see pricing](/pricing/)).
+
+## Which AI CMS should you pick?
+
+| Your situation | Pick | Why |
+| --- | --- | --- |
+| Structured content feeding a website, an app and other systems | **Sanity** or **Contentful** | API-first models, with AI built into the content process |
+| A marketing team that wants a visual editor and AI in it | **Storyblok** or **Webflow** | Drafting, translation and checks where editors already work |
+| Developers who want open source and their own database | **Payload** or **Strapi** | Per-collection control over what an agent can do |
+| A custom-coded or AI-built site with content in its repository | **GitCMS** | Your own agents, search data beside each page, review before publish |
+| A site already on WordPress | **WordPress** | Plugins and the MCP adapter, without a migration |
+
+If your site was built with a coding agent, [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the Git-based options in more depth. If your question is AI search more than AI editing, see [the best CMS with AEO features](/blog/best-cms-with-aeo-features/).
+
+## Is it safe to let an AI agent publish?
+
+That depends on the controls, not on the model. Look for three things in any AI CMS: agent work lands as a draft, the site's owner can require a person's approval before publishing, and there is a history you can roll back. An agent with a publish tool and no draft step can put a wrong price on your pricing page while you're asleep.
+
+The same checks apply to people. A [content approval workflow](/glossary/content-approval-workflow/) that works for a new hire works for an agent.
+
+## FAQ
+
+### What is the best AI CMS?
+
+There isn't one answer, because "AI CMS" means two things. For AI inside the editor, Sanity, Contentful, Storyblok and Webflow each ship it. For a CMS your own agents operate on a custom-coded site, GitCMS is built for that. Decide which kind you need first.
+
+### Which CMS has the best built-in AI capabilities?
+
+Among the ones compared here, Sanity's Content Agent goes furthest inside the product: it works across an organization's content and waits for approval on each change. Contentful's AI Actions and Storyblok's AI features cover translation, drafting and SEO steps. All three meter usage through credits or plan allowances.
+
+### What is an agentic CMS?
+
+An agentic CMS is one that AI agents can operate: they read the content model, draft and update entries, and follow the same review rules as people. It's the second meaning of AI CMS in this guide. The connection is usually an [MCP server](/glossary/mcp-server/).
+
+### Can ChatGPT or Claude edit a CMS directly?
+
+Yes, when the CMS offers a connection the assistant can use, such as an MCP server. The assistant then reads and changes content through the CMS's rules instead of editing raw files. Every product in the table above has some form of it.
+
+### Is an AI CMS the same as a headless CMS?
+
+No. A [headless CMS](/glossary/headless-cms/) describes where content is stored and how it's delivered. "AI CMS" describes how AI takes part in the work. A headless CMS can be an AI CMS, and so can a [Git-based CMS](/glossary/git-based-cms/).
