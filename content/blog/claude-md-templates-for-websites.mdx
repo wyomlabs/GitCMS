@@ -52,7 +52,7 @@ Write each line so you could check it. Anthropic's own example: "Run `npm test` 
 ## What to leave out
 
 - **What Claude can read in the code.** The file tree, the framework's conventions, your component names.
-- **Multi-step procedures.** An SEO audit or a migration checklist belongs in a skill, which loads only when it's needed. Anthropic's docs make the same split. I keep ours in a [skill pack for website projects](/blog/claude-code-seo-skills/).
+- **Multi-step procedures.** An SEO audit or a migration checklist belongs in a skill, which loads only when it's needed. Anthropic's docs make the same split. Our [skill pack for website projects](/blog/claude-code-seo-skills/) has both as skills.
 - **Rules for one folder.** Put those in `.claude/rules/` with a `paths` field, so they load only when Claude opens a matching file. There's an example [further down](#how-to-adapt-a-template).
 - **Secrets and client data.** The file is committed with the code.
 - **Personal preferences.** Those go in `CLAUDE.local.md`, which you add to `.gitignore`.
@@ -111,7 +111,7 @@ Astro [version], static output, deployed on [host] from `main`.
   sessions. Your training data may describe older versions.
 ```
 
-Three lines in it come straight from problems I see in agent-built Astro sites.
+Three lines in it need a word of explanation.
 
 **The collections file.** Astro's [content collections guide](https://docs.astro.build/en/guides/content-collections/) defines collections in `src/content.config.ts` with loaders. Older rule lists still point Claude at `src/content/config.ts`. Name the file your project uses.
 
@@ -148,15 +148,15 @@ Next.js [version], App Router, TypeScript. Deployed on [host] from `main`.
 - `app/`: routes only. Public pages are in `app/[(marketing)]/`.
 - `content/[blog]/`, `content/[customers]/`, `content/[changelog]/`: MDX, one
   file per entry
-- `[data/]`: JSON for navigation, footer, pricing and FAQs
-- `[lib/content.ts]`: loaders that read the content and data files
+- `[src/data/]`: JSON for navigation, footer, pricing and FAQs
+- `[src/lib/]`: loaders that read the content and data files
 - `components/`: design, no copy
 - `public/`: static assets
 
 ## Content rules
 - Never hardcode copy in `.tsx` files. Headlines, button labels and alt text
   come from a content or data file.
-- Prices and plan names come from `[data/pricing.json]` only. Never type a price
+- Prices and plan names come from `[src/data/pricing.json]` only. Never type a price
   into a component or a post.
 - MDX components take plain string, number and boolean props.
 - Don't rewrite existing copy unless the task asks for it.
@@ -186,7 +186,7 @@ Anthropic's docs say what happens when both files exist: Claude reads your `CLAU
 
 Two more lines depend on your version. The Next.js 16 upgrade guide says `next lint` was removed and `next build` no longer runs the linter, which is why the template runs `npm run lint` as its own step. If you're on Next.js 15 or older, change both lines to match your scripts.
 
-Paste this one into the [CLAUDE.md editor](/tools/claude-md-editor/) and swap the bracketed paths for yours. The folder names follow the [Next.js starter prompt](/prompts/start-client-editable-nextjs-site/) we publish, so the two work together.
+Paste this one into the [CLAUDE.md editor](/tools/claude-md-editor/) and swap the bracketed paths for yours. The bracketed folders match our [Next.js starter prompt](/prompts/start-client-editable-nextjs-site/), so a site built from that prompt needs few changes.
 
 ## Template 3: CLAUDE.md for a client site
 
@@ -241,7 +241,7 @@ Repository owner: [client | agency].
 
 The section that matters most is "Content the client owns". A client's editing form is built from the fields in those files. If Claude renames `heroHeadline` during a refactor, the form changes under the client and nobody told them.
 
-The "Review" section is written for any CMS that saves to the repository. I use GitCMS for it. With review before publish turned on, a content change from the client or from an agent stays a draft until someone publishes it. Coding agents edit the files in front of them by default, so this line is what sends copy changes through review instead of a direct commit. The setup is in the [coding agents guide](/docs/ai-mcp/coding-agents-setup/).
+The "Review" section is written for any CMS that saves to the repository. I use GitCMS for it. With review before publish turned on, a content change from the client or from an agent stays a draft until someone publishes it. Coding agents edit the files in front of them by default, so this line is what tells Claude to send copy changes through review and not commit them directly. The setup is in the [coding agents guide](/docs/ai-mcp/coding-agents-setup/).
 
 For the rest of the handoff, see [how to hand off a Claude Code website to a client](/blog/hand-off-claude-code-website-to-client/). When the brackets are filled, save the file from the [CLAUDE.md editor](/tools/claude-md-editor/).
 
@@ -279,7 +279,7 @@ If you also use Codex or Cursor, keep the shared rules in `AGENTS.md` and import
 
 **Treating it as a lock.** Anthropic's docs are plain about this: `CLAUDE.md` is context, not enforced configuration. To block an action whatever Claude decides, they point you to a PreToolUse hook. "Don't deploy" in the file lowers the odds. It doesn't remove the permission.
 
-**Letting it grow.** Past 200 lines, adherence drops. Imports don't help with that: an imported file loads together with the file that imports it, so the context cost is the same.
+**Letting it grow.** Anthropic's target is under 200 lines, because longer files reduce adherence. Imports don't help with that: an imported file loads together with the file that imports it, so the context cost is the same.
 
 **Adding it beside `AGENTS.md` and losing the other file.** With both in the repository, Claude reads `CLAUDE.md` only, unless you import `AGENTS.md`.
 
@@ -295,7 +295,7 @@ At the repository root, as `./CLAUDE.md` or `./.claude/CLAUDE.md`. Claude Code l
 
 ### How long should a CLAUDE.md be for a website?
 
-Anthropic's target is under 200 lines per file. The three templates here run 35 to 45 lines before you fill them in. That leaves room for the rules your own project teaches you.
+Anthropic's target is under 200 lines per file. Each template here is under 50 lines before you fill it in. That leaves room for the rules your own project teaches you.
 
 ### Do I need a CLAUDE.md if my project has an AGENTS.md?
 
@@ -307,6 +307,6 @@ No. The file is delivered as context, and Anthropic says there is no guarantee o
 
 ### Can I use these templates with Cursor or Codex?
 
-Yes. Save the same content as `AGENTS.md`, which those agents read. Remove the `@AGENTS.md` line from template 2 if you do, because the file would import itself.
+Yes. Save the same content as `AGENTS.md`, which those agents read. For template 2, drop the `@AGENTS.md` line and put the rules under the Next.js block in the `AGENTS.md` you already have. Next.js only rewrites its own block.
 
 Facts about Claude Code, Astro and Next.js come from their own documentation, read on 30 December 2026: Anthropic's [memory guide](https://code.claude.com/docs/en/memory), Astro's [CLI reference](https://docs.astro.build/en/reference/cli-reference/) and [configuration reference](https://docs.astro.build/en/reference/configuration-reference/), and the Next.js [installation guide](https://nextjs.org/docs/app/getting-started/installation), [version 16 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16) and [redirects reference](https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects). Commands change between versions, so check them against the version you run.
