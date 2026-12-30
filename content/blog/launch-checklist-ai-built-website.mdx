@@ -1,6 +1,6 @@
 ---
-title: "Launch Checklist for AI-Built Websites and Apps"
-description: "A launch checklist for AI-built websites from Lovable, Bolt, v0, Claude Code or Cursor: placeholder content, rendering, secrets, domain, and search setup."
+title: "Launch Checklist for Claude Code and Lovable Websites"
+description: "A launch checklist for AI-built websites from Claude Code, Lovable or Bolt: leftovers, rendering, secrets, domain, search setup and the first 30 days after."
 date: "2027-01-08"
 category: guides
 authors:
@@ -8,6 +8,7 @@ authors:
 tags:
   - ai-built-websites
   - launch-checklist
+  - claude-code
   - lovable
   - seo
 cover:
@@ -16,34 +17,40 @@ cover:
   scene: handoff
 ---
 
-An AI builder got you from a prompt to a working site in an afternoon. What it did not do is the last mile: the placeholder title nobody replaced, the API key sitting in the browser bundle, the domain, the sitemap.
+A coding agent or an AI builder gets you from a prompt to a working site in an afternoon. The last mile is still yours: the placeholder title nobody replaced, the API key in the browser bundle, the domain, the sitemap.
 
-This launch checklist for AI-built websites covers what to check before you put a real domain on something built with Lovable, Bolt, v0, Claude Code or Cursor. Most items are the same as for any site. A few are specific to how AI tools build: template leftovers, client-side rendering, and secrets in frontend code.
+This **launch checklist for AI-built websites** covers what to check before you put a real domain on a site built with Claude Code, Lovable or Bolt. It also covers what to watch in the first 30 days after. Most items apply to any site. Four are specific to how AI tools build: template leftovers, client-side rendering, secrets in frontend code and open database rules.
 
-Work through the table first. Each row takes minutes to check, and the sections below explain the ones that need more.
+Start with the table. Each row takes minutes to check, and the steps below explain the ones that need more.
 
-## What should you check before launching an AI-built site?
+## What is on a launch checklist for an AI-built website?
 
-| Check | Why AI-built sites miss it | Done when |
-| --- | --- | --- |
-| Placeholder content | The template's title, description and sample text survive | Searching the code for the template's default strings finds nothing |
-| Rendering | Many builders produce single-page apps | Your text is in the HTML the server sends |
-| Secrets | Agents put keys wherever the code works | No private key appears in frontend code or the built bundle |
-| Data access rules | The database works in the demo with open rules | A logged-out request cannot read or write private data |
-| Per-page titles and descriptions | One layout, one title | Each page has its own |
-| robots.txt and sitemap | Not always generated | Both exist and use your final domain |
-| Custom domain | The site lives on the builder's subdomain | Your domain loads the site over HTTPS |
-| Search Console | Nobody set it up | The domain is verified and the sitemap submitted |
-| Who edits content next | Content is hardcoded in components | You know how a text change gets made after launch |
+| # | Check | Why AI-built sites miss it | Done when |
+| --- | --- | --- | --- |
+| 1 | Placeholder content | The template's title, description, favicon and sample text survive | Searching the code for the template's default strings finds nothing |
+| 2 | Rendering | Many builders produce single-page apps | Your text is in the HTML the server sends |
+| 3 | Secrets | Agents put keys wherever the code works | No private key appears in frontend code or the built bundle |
+| 4 | Data access rules | The database works in the demo with open rules | A logged-out request can't read or write private data |
+| 5 | Titles, descriptions and link previews | One layout, one title | Each page has its own, and a shared link shows the right image |
+| 6 | robots.txt and sitemap | Not always generated, or left over from staging | Both exist, allow crawling and use your final domain |
+| 7 | Custom domain on one address | The site lives on a builder's or host's subdomain | Your domain loads over HTTPS, and every other address redirects to it |
+| 8 | 404 page and forms | A single-page app answers every path with the same file | A missing URL returns status 404, and each form delivers its message |
+| 9 | Preview and staging URLs | Every branch gets a public address | Only the final domain can be indexed |
+| 10 | Search Console | Nobody set it up | The domain is verified and the sitemap submitted |
+| 11 | Who edits content next | Copy is hardcoded in components | You know how a text change gets made after launch |
 
 ## Before you start
 
 Know which of two situations you are in:
 
-- **Hosted by the builder.** The site runs on Lovable, Bolt or v0's own hosting, and you change it by prompting.
-- **Code in your own repository.** You built with Claude Code, Cursor or Codex, or exported the project to GitHub, and you deploy to a host such as Vercel or Netlify.
+- **Code in your own repository.** You built with Claude Code, Cursor or Codex, or exported the project to GitHub, and you deploy to a host such as Vercel, Netlify or Cloudflare Pages.
+- **Hosted by the builder.** The site runs on Lovable's or Bolt's own hosting, and you change it by prompting.
 
-The checks are the same. Where you fix things differs. If you can, connect the project to a GitHub repository before launch either way. A copy of the code that you control is the difference between a site you own and one you rent.
+The checks are the same. Where you fix things differs: in the first case you or your agent edit the code, in the second you ask the builder. If you can, connect a hosted project to a GitHub repository before launch. A copy of the code that you control is the difference between a site you own and one you rent.
+
+You also need a domain you control, a login for wherever its DNS is managed, and a terminal with `curl`.
+
+Pick your final address now: `https://example.com` or `https://www.example.com`. Every later step refers to it.
 
 ## Step 1: Remove what the template left behind
 
@@ -53,9 +60,9 @@ Search the project for the defaults:
 grep -rniE "vite \+ react|lorem ipsum|my app|your company|example\.com|todo" src public index.html
 ```
 
-Look at the `<title>`, the meta description, the favicon and the social preview image. Open every page, not only the home page. AI-built sites often have a polished home page and inner pages that still carry sample text.
+Look at the `<title>`, the meta description, the favicon and the social preview image. A framework's default icon in the browser tab tells visitors the site wasn't finished. Open every page, not only the home page. An AI-built site can have a polished home page and inner pages that still carry sample text.
 
-If you are on a hosted builder, ask it directly: "List every page's title and meta description, and every place that still contains placeholder text."
+With Claude Code, ask the agent to run the search and list every hit with its file. On a hosted builder, ask it directly: "List every page's title and meta description, and every place that still contains placeholder text."
 
 ## Step 2: Check what crawlers see
 
@@ -63,15 +70,15 @@ If you are on a hosted builder, ask it directly: "List every page's title and me
 curl -s https://your-site.example | grep -c "a sentence from your home page"
 ```
 
-If this prints `0`, the text is not in the HTML. The page is assembled in the browser by JavaScript, which is called [client-side rendering](/glossary/client-side-rendering/). People see the page. Search engines have to render it first, and link preview bots do not see it at all.
+If this prints `0`, the text is not in the HTML. The page is assembled in the browser by JavaScript, which is called [client-side rendering](/glossary/client-side-rendering/). People see the page. Google has to render it first, and a crawler that doesn't run JavaScript gets an almost empty file.
 
 What to do depends on the tool:
 
-- **Lovable.** <a href="https://docs.lovable.dev/features/seo" rel="nofollow">Lovable's SEO docs</a> say newer projects render on the server, so every request returns full HTML. Older React and Vite projects are single-page apps for people, and Lovable pre-renders pages for verified crawlers. The docs warn that content which loads late can be missing from that pre-rendered HTML. Lovable also has a built-in SEO review that flags placeholder metadata, a missing sitemap and robots.txt problems.
-- **v0 and other Next.js output.** Pages are rendered on the server by default. Check that your content is not loaded only in a client component after the page mounts.
-- **A plain Vite and React app in your own repository.** Nothing pre-renders it for you. Either add pre-rendering or move the public pages to a framework that outputs HTML, such as Astro or Next.js.
+- **Lovable.** <a href="https://docs.lovable.dev/features/seo" rel="nofollow">Lovable's SEO docs</a> say apps created from May 13, 2026 use TanStack Start with server-side rendering, so each request returns full HTML. On Enterprise plans the date is June 22, 2026. Older React and Vite apps stay single-page apps for people, and Lovable pre-renders a page for verified crawlers when they request it. The docs add a warning: "Content that loads late may be missing." Lovable's SEO & AI tab also reviews the sitemap, `robots.txt`, metadata, structured data and canonical tags, and can fix most findings in one click.
+- **Claude Code, Cursor or Codex.** The answer is in the framework the agent chose. Astro builds static HTML. Next.js renders on the server, unless your content loads in a client component after the page mounts. A plain Vite and React app renders in the browser, and nothing pre-renders it for you. Add pre-rendering, or move the public pages to a framework that outputs HTML.
+- **Bolt and other builders.** Don't go by a table. Run the test on your own site, then check the builder's docs for server rendering or pre-rendering.
 
-Because a crawler-only pre-render does not show up in a plain `curl`, also test with Search Console's URL Inspection once the site is verified. It shows the page as Google rendered it.
+A pre-render that only crawlers receive doesn't show up in a plain `curl`. So once the site is verified, also test with URL Inspection in Search Console, which shows the page as Google rendered it. The longer version of this step, with the fixes in order of effort, is in the [Lovable SEO guide](/blog/lovable-seo/).
 
 ## Step 3: Look for secrets in frontend code
 
@@ -89,66 +96,199 @@ If you find a secret in the frontend, moving it is not enough. It has already be
 
 If the site has accounts or stores data, open a private window and try to reach what a stranger should not: another user's page, an admin route, the API directly.
 
-AI-generated apps commonly ship with database rules left open because that made the demo work. If you use a hosted database with row-level security, confirm it is turned on for every table and that the policies match what each user should see. Ask your builder to list the tables and their policies, then read the list yourself.
+An app can pass every demo with its database rules left open, because open rules never block anything. If you use a hosted database with row-level security, confirm it is turned on for every table and that the policies match what each user should see. Ask your agent or builder to list the tables and their policies, then read the list yourself.
 
-## Step 5: Give every page its own title and description
+## Step 5: Give every page its own title, description and link preview
 
-View the source of three different pages. Each needs its own `<title>` and [meta description](/glossary/meta-description/), a canonical URL on your final domain, and Open Graph tags for sharing.
+View the source of three different pages. Each needs:
 
-A prompt that works on most builders: "Give every route its own title, meta description, canonical URL and Open Graph tags. Show me a table of what you set for each page." For the tag set, see [OG image size and tags](/blog/og-image-size-and-tags/).
+- its own `<title>`
+- a [meta description](/glossary/meta-description/) written for that page
+- a [canonical URL](/glossary/canonical-url/) on your final domain
+- Open Graph tags for sharing, including an `og:image` with an absolute URL
+
+A prompt that works with a coding agent and on most builders: "Give every route its own title, meta description, canonical URL and Open Graph tags. Show me a table of what you set for each page."
+
+Then paste the URL into a chat app and look at the preview. Apps cache it, so fix the tags before you announce the site. On Lovable, the docs say apps serve those tags to social-preview bots, "but each page still needs its own Open Graph tags."
 
 ## Step 6: Check robots.txt and the sitemap
 
-Open `/robots.txt` and `/sitemap.xml` on your site. Both should exist. The robots.txt should allow crawling and name the sitemap, and the sitemap should list your real pages on your final domain.
+Open `/robots.txt` on the deployed site. It should exist, allow crawling and name the sitemap with a full URL on your final address:
 
-Lovable's docs say it creates a robots.txt with every new project but not always a sitemap. On a single-page app, also check that these paths return real files and not the app's HTML:
+```txt
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+The mistake to look for is a `Disallow: /` left over from staging. One line blocks the whole site.
+
+Then open the [sitemap](/glossary/sitemap/). Every URL in it should start with your final address, not `localhost`, a preview hostname or the other `www` variant. In Astro the address comes from the `site` setting in the config. In Next.js you list the URLs yourself in `app/sitemap.ts`.
+
+Lovable's docs say it creates a `robots.txt` with every new project, "but not always a sitemap, and the starting metadata is generic." On a single-page app, also check that these paths return real files and not the app's HTML:
 
 ```bash
 curl -sI https://your-site.example/robots.txt | grep -i content-type
 ```
 
-It should say `text/plain`. See [robots.txt for a new website](/blog/robots-txt-for-new-website/).
+It should say `text/plain`.
 
-## Step 7: Connect your domain
+## Step 7: Connect your domain and settle on one address
 
-On a hosted builder, the domain is connected from the builder's settings. For Lovable, <a href="https://docs.lovable.dev/features/custom-domain" rel="nofollow">its custom domain docs</a> say custom domains need a paid plan, that you publish the project first, and that you add the DNS records it shows you at your DNS provider. It issues the certificate itself.
+**From your own repository.** Add the domain in your host's dashboard, then create the DNS records it asks for at your DNS provider. The host issues the certificate.
 
-Then make the custom domain the primary one, so the builder's own subdomain redirects to it. Otherwise both addresses serve the same site, and the wrong one can end up in search results.
+**On Lovable.** <a href="https://docs.lovable.dev/features/custom-domain" rel="nofollow">Lovable's custom domain docs</a> say custom domains are available on paid plans, and that the domain won't serve any content until you publish the project. Add the DNS records Lovable shows you, at your DNS provider or in Lovable if the domain uses its nameservers. Lovable generates and installs the SSL certificate. Then set the custom domain as primary. The docs say the project's other connected domains and its `lovable.app` address then redirect to it, with a 301 for page visits.
 
-If you deploy from your own repository, see [connect a custom domain](/blog/connect-custom-domain-dns/) for the records each host needs.
+**On Bolt.** <a href="https://support.bolt.new/cloud/domains/connect" rel="nofollow">Bolt's domain docs</a> say you can connect a domain only to a published site, and that you add the DNS records at your registrar.
 
-## Step 8: Set up search
+Then check every entry point. `http` and `https`, with and without `www`, should all end at your final address:
 
-Verify the domain in Search Console and submit the sitemap. Do it after the custom domain is live, because Google reads the live site. [How to set up Google Search Console](/blog/google-search-console-setup/) walks through it.
+```bash
+curl -I http://example.com
+curl -I http://www.example.com
+curl -I https://www.example.com
+```
 
-## Step 9: Decide how content changes after launch
+Each should return a `301` or `308` with a `location` header that points at the final address. One redirect is cleaner than a chain. If two addresses both return `200`, both can end up in search results.
+
+Do the same for trailing slashes. If `/pricing` and `/pricing/` both return `200`, pick one and redirect the other.
+
+## Step 8: Check the 404 page and the forms
+
+Request a URL that doesn't exist:
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/this-page-does-not-exist
+```
+
+It should print `404`. A single-page app that sends every path to `index.html` prints `200`, which tells search engines that a missing page exists.
+
+Then submit every form once and confirm where the message lands. If the site sends email from your domain, check that a test message arrives and isn't marked as spam. Sign-in and payment providers keep a list of allowed URLs. If that list still holds the preview address, sign-in fails only in production.
+
+Open the site on a real phone too, not only in a resized browser window.
+
+## Step 9: Keep preview URLs out of search
+
+Your host gives every branch and pull request its own public URL, called a [preview deployment](/glossary/preview-deployment/). Check whether your host marks those `noindex`. A staging site on its own subdomain often isn't covered.
+
+```bash
+curl -I https://staging.example.com | grep -i x-robots-tag
+```
+
+If nothing comes back, that address can be indexed. Add a `noindex` header for it, or put it behind a password.
+
+## Step 10: Set up search on launch day
+
+Add the domain to [Google Search Console](/glossary/google-search-console/) as a Domain property, verify it with a DNS record and submit the sitemap. Do it after the custom domain is live, because Google reads the live site. Do it on launch day, so the data starts from day one.
+
+Bing takes a few more minutes: Bing Webmaster Tools can import a verified site from Search Console.
+
+## Step 11: Decide how content changes after launch
 
 This is the step people skip. On an AI-built site, the text usually lives inside components. Changing a price or fixing a typo means prompting the builder again, or opening the code.
 
-That is fine while you are the only editor. It stops working when a co-founder, a marketer or a client needs to change words without touching layout. The fix is to move the editable content out of components into structured files, then put an editor on top.
+That's fine while you are the only editor. It stops working when a co-founder, a marketer or a client needs to change words without touching layout. The fix is to move the editable content out of components into Markdown and JSON files, then put an editor on top of those files.
 
-We compared the options in [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/). There are also pages on adding a [CMS for Lovable](/cms-for-lovable/) and a [CMS for Bolt](/cms-for-bolt/) projects.
+I build GitCMS for that step. It edits the files in your repository, so your agent, your editors and you work on one copy, and a change can wait for review before it goes live. It isn't the only option: [the best CMS for AI-built websites](/blog/best-cms-for-ai-built-websites/) compares the alternatives, and there are setup pages for [Lovable](/cms-for-lovable/), [Bolt](/cms-for-bolt/) and [Claude Code](/agents/claude-code/).
 
-## What can wait?
+For client work, settle [who owns the domain, DNS and Search Console](/blog/client-website-launch-ownership/) before you hand the site over.
 
-Structured data, per-page social images, analytics dashboards and performance tuning can all follow in the first weeks. The items in the table above cannot, because each one is either a security problem or something that keeps the site out of search.
+## Can a coding agent run this checklist?
 
-The complete list for any site is in the [website launch checklist](/blog/website-launch-checklist/). If your project is on a specific framework, there are versions for [Astro](/blog/astro-launch-checklist/) and [Next.js](/blog/nextjs-launch-checklist/).
+Most of it. If you build with Claude Code, Codex or Cursor, the [site audit skill](/prompts/site-audit-skill/) has a [pre-launch checks file](/prompts/run-pre-launch-check/). The agent reads your config, fetches the deployed URLs with `curl` and reports what fails before it changes anything.
+
+It can't check DNS ownership, Search Console or email. Those need accounts the agent doesn't have.
+
+## What can wait until after launch?
+
+| Can wait a week | Why |
+| --- | --- |
+| Structured data beyond the basics | It changes how results look, not whether pages get crawled |
+| Per-page social images | One good default image covers the launch |
+| Internal links between posts | You need more than a few pages first |
+| Performance tuning | Measure the live site first, then fix what is slow |
+| Analytics dashboards | Search Console is enough to confirm the launch worked |
+
+The checks in the table at the top can't wait. Most are either a security problem or something that keeps the site out of search.
+
+## What should you check in the first 30 days after launch?
+
+The site is live and the launch post is out. Then nothing seems to happen for a while, and it's hard to tell whether that is normal. Three checks, in order, answer it.
+
+### Week one: does the site work for real visitors?
+
+Things that worked on a preview URL can break on the real domain, because the address changed.
+
+- Run the address test from Step 7 again.
+- Use every form, sign-in and payment flow on the real domain.
+- Paste the URL where you plan to share it and look at the preview.
+- In Search Console, open **Sitemaps**. The status should be Success, with a count of discovered pages. If it says "Couldn't fetch", open the sitemap URL in a browser first.
+
+### Week two: is Google crawling and indexing the site?
+
+Google's [recrawl documentation](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) says "Crawling can take anywhere from a few days to a few weeks", and that asking several times for the same URL "won't get it crawled any faster". So week two is the first time the indexing reports say much.
+
+Open **URL inspection** in Search Console and enter your home page. You get one of three answers:
+
+- **URL is on Google.** The page is indexed. Move on to the next page.
+- **URL is not on Google**, with a reason. The reason is the useful part.
+- **URL is unknown to Google.** Google hasn't found it yet. Check that the sitemap lists it and that another page links to it.
+
+Then open the **Page indexing** report. It groups every URL Google knows about by status. On a new site, these are the ones worth acting on:
+
+| Status in the report | What it usually means | What to do |
+| --- | --- | --- |
+| Excluded by 'noindex' tag | A `noindex` from staging shipped to production | Remove it and redeploy |
+| Blocked by robots.txt | A `Disallow: /` left over from before launch | Fix robots.txt, as in Step 6 |
+| Alternate page with proper canonical tag | Google chose another URL as the main one | Fine if that URL is the one you want |
+| Duplicate without user-selected canonical | Two versions of a page and no canonical | Add a canonical tag to each page, as in Step 5 |
+| Not found (404) | Something links to a URL that doesn't exist | Fix the link or leave it |
+| Discovered - currently not indexed | Google knows the URL and hasn't crawled it | Wait, and link to it from other pages |
+| Crawled - currently not indexed | Google read the page and didn't index it | Look at whether the page says enough |
+
+The first two are mistakes. Fix them the same day. The last two are common on new sites and often clear up without changes. On an AI-built site, a page that stays out of the index for weeks is a reason to repeat the rendering test from Step 2.
+
+You can ask Google to index a single page with **Request indexing**. The same documentation says there is a quota, so use it for the handful of pages that matter and let the sitemap cover the rest.
+
+### Weeks three and four: what does the first search data say?
+
+By now the **Performance** report has something in it. The numbers are small, so read them for direction, not proof.
+
+- **Look at queries first.** The first searches to show up are usually your brand name and exact page titles. Searches that aren't your name come later.
+- **Look for pages with impressions and no clicks.** The title or description often doesn't match what the searcher asked. Rewriting those two fields is the cheapest fix at this stage.
+- **Look for pages with no impressions at all.** Run them through URL inspection. Either they aren't indexed, or nothing on the page matches a search anyone makes.
+- **Don't compare weeks yet.** With a few dozen impressions, one extra search changes every percentage.
+
+If you connect Search Console to GitCMS, the same data shows [beside each entry](/docs/features/seo/), so the person editing a page sees which searches reach it.
+
+### What isn't worth worrying about in the first month?
+
+- **Positions that jump around.** Google is still working out where your pages fit.
+- **An empty Core Web Vitals report.** It's built from real visits, and a new site may not have enough of them.
+- **A `site:` search that shows fewer pages than you have.** It's a rough view. URL inspection is the reliable check.
+- **404s for URLs you never had.** Bots request random paths. A real 404 status is all those need.
+
+After day 30 the work turns into a short monthly look. Compare the indexed pages with the sitemap, pick the pages that appear but get few clicks, fix one thing, and publish the next piece.
 
 ## Frequently asked questions
 
-### Can Google index a site built with an AI app builder?
+### Can Google index a site built with Lovable, Bolt or Claude Code?
 
-Yes, if the content reaches Google as HTML. Check whether your builder renders on the server or pre-renders for crawlers, then confirm with URL Inspection in Search Console.
+Yes, if the content reaches Google as HTML. Check whether your builder or framework renders on the server or pre-renders for crawlers, then confirm with URL Inspection in Search Console.
 
 ### Do I need to export my code before launching?
 
-No, but connect the project to a repository you control if the builder allows it. It gives you a backup, a history, and the option to move hosts later.
+No, but connect the project to a repository you control if the builder allows it. It gives you a backup, a history and the option to move hosts later.
 
 ### Why does my AI-built site show the same title on every page?
 
-The builder set one title in the main HTML file or the root layout. Ask it to set metadata per route.
+The builder or agent set one title in the main HTML file or the root layout. Ask it to set metadata per route, then check three pages in View Source.
 
 ### Is it safe to launch an app an AI wrote?
 
-It can be. Check for secrets in frontend code and test your data access rules while logged out. Those two cover the most common problems.
+It can be. Check for secrets in frontend code and test your data access rules while logged out. Those two checks catch the problems that expose data.
+
+### How long after launch should a new site appear on Google?
+
+Google's documentation says crawling can take from a few days to a few weeks. Submit the sitemap, request indexing for the home page and a few key pages, and let Google find the rest through links. Nothing guarantees a date.
