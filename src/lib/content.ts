@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content'
 import type { StructuredData } from 'fumadocs-core/mdx-plugins'
 import { structure } from 'fumadocs-core/mdx-plugins'
-import type { BlogCategory } from '@/lib/blog'
+import { isPostLive, type BlogCategory } from '@/lib/blog'
 
 const WORDS_PER_MINUTE = 230
 
@@ -22,7 +22,7 @@ export function readingTimeFromStructuredData(data: StructuredData) {
 export async function getPublishedPosts() {
   const now = new Date()
   return (await getCollection('blog'))
-    .filter((post) => (import.meta.env.DEV || !post.data.draft) && new Date(post.data.date) <= now)
+    .filter((post) => isPostLive(post.data, { dev: import.meta.env.DEV, now }))
     .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
 }
 
