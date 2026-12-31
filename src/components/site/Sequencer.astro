@@ -29,7 +29,8 @@
 //
 // Events: dispatch `seq:restart` to replay from step 0 and `seq:goto` (with
 // `detail: step`) to jump; the root dispatches `seq:step` (`detail: step`) on
-// every step and a cancelable `seq:end` when a loop finishes (`detail.clicked`
+// every step, `seq:cursor` (`detail: step`) as the cursor is about to set off
+// for that step's target, and a cancelable `seq:end` when a loop finishes (`detail.clicked`
 // says the last step ends on a cursor click). Cancelling it
 // stops the demo on its last frame so a container (the product tour) can cut
 // to the next one. `seq:restart` may carry `detail: { x, y }`, a screen point
@@ -155,6 +156,8 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const LOOP_FADE_MS = 320
   const CLICK_LEAD_MS = 170
+  // A camera (DemoCamera) starts a little ahead of the cursor it follows.
+  const CAMERA_LEAD_MS = 450
 
   const typeSpeed = (element: HTMLElement) => Number(element.dataset.speed ?? 30)
   const typingMs = (element: HTMLElement) => (element.dataset.text ?? '').length * typeSpeed(element)
@@ -258,10 +261,13 @@
       const distance = cursorAt ? Math.hypot(point.x - cursorAt.x, point.y - cursorAt.y) : 0
       const move = cursorAt ? Math.min(750, Math.max(320, 260 + distance * 0.8)) : 0
       const start = Math.max(0, stepDuration - CLICK_LEAD_MS - move - 60)
+      const at = step
+      later(() => root.dispatchEvent(new CustomEvent('seq:cursor', { detail: at })), Math.max(0, start - CAMERA_LEAD_MS))
       later(() => placeCursor(point, move), start)
       later(() => {
         cursor.classList.add('clicking')
-        target.classList.add('seq-press')
+        // Buttons and chips dip; a paragraph the cursor clicks into doesn't.
+        if (target.offsetWidth < 320) target.classList.add('seq-press')
         window.setTimeout(() => {
           cursor.classList.remove('clicking')
           target.classList.remove('seq-press')
@@ -395,6 +401,7 @@
       visible = Boolean(entry?.isIntersecting)
       if (visible && !running) start()
       else if (!visible && running) pause()
-    }, { threshold: 0.25 }).observe(root)
+      // A camera zooms the demo far past its crop, so what counts is the crop.
+    }, { threshold: 0.25 }).observe(root.closest('[data-demo-camera]') ?? root)
   }
 </script>

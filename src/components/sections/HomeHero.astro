@@ -8,6 +8,7 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import AgentChatMock from '@/components/mock/AgentChatMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
+import DemoCamera from '@/components/mock/DemoCamera.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
 import GrowthMock from '@/components/mock/GrowthMock.astro'
 import ReviewMock from '@/components/mock/ReviewMock.astro'
@@ -31,22 +32,28 @@ const TABS = [
   { key: 'review', label: 'Reviews', icon: Check, color: 'pink', Demo: ReviewMock, url: `${site}/reviews/57`, title: 'Review drafts *before* anything goes live.', body: 'Turn on review for a client or marketing site, and edits wait until someone you trust to publish sends them live. You read each one on the page, with comments beside it.' },
   { key: 'calendar', label: 'Calendar', icon: CalendarDays, color: 'purple', Demo: CalendarMock, url: `${site}/tasks?view=calendar`, title: 'Plan your posts and publish on *schedule*.', body: 'Put upcoming posts on a calendar, then pick the date and time each finished draft goes live. You don’t need to be at your laptop for a morning launch.' },
 ] as const
+const news = launchPricingOpen
+  ? { badge: 'v2', label: 'Lock in launch pricing', href: '/pricing/' }
+  : { badge: HERO_COPY.announcementBadge, label: HERO_COPY.announcementLabel, href: HERO_COPY.announcementHref }
 const headline = `mx-auto max-w-4xl text-balance text-[min(38px,8.6vw)] leading-[1.06] sm:text-[48px] lg:text-[56px] ${heading}`
 const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
 ---
 <section class="px-3 pb-3 pt-2">
-  <div data-hero-tabs data-color="sky" class="hero">
+  <div data-hero-tabs data-color="sky" class="hero relative">
     <div class="folder relative isolate overflow-hidden rounded-[20px] sm:rounded-[28px]">
       <div class="grid">
         {TABS.map((tab, index) => {
           const Heading = index === 0 ? 'h1' : 'h2'
           return (
             <div role="tabpanel" id={`panel-${tab.key}`} aria-labelledby={`tab-${tab.key}`} data-closed={index === 0 ? undefined : ''} class="panel col-start-1 row-start-1 flex min-w-0 flex-col">
-              <div class="px-4 pt-5 sm:px-10 sm:pt-8">
-                <!-- Cropped on purpose: the pocket below covers the rest of the sheet. -->
-                <div class="screen mx-auto aspect-[1024/480] max-w-[960px] overflow-hidden rounded-t-xl sm:aspect-[1024/350]"><AppWindow url={tab.url} height={580} fill progress={false}>{tab.key === 'agents' ? <AgentChatMock startSent /> : <tab.Demo />}</AppWindow></div>
+              <div class="relative px-4 pt-5 sm:px-10 sm:pt-8">
+                <div aria-hidden="true" class="back"></div>
+                <!-- Cropped on purpose: the pocket below covers the rest of the sheet, and the camera follows the cursor into it. -->
+                <div class="screen relative mx-auto aspect-[1024/480] max-w-[1080px] overflow-hidden rounded-t-xl sm:aspect-[1024/350]"><DemoCamera><AppWindow url={tab.url} height={580} fill progress={false}>{tab.key === 'edit' ? <EditorMock internalLink publish /> : <tab.Demo />}</AppWindow></DemoCamera></div>
               </div>
               <div class="pocket relative flex flex-1 flex-col justify-center px-5 pt-8 text-center sm:px-12 sm:pt-9">
+                <!-- The news sits on the pocket's edge like a label, so it takes no height. -->
+                <a href={news.href} class:list={[eyebrow, 'news absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap']}>{news.badge && <span class={badge}>{news.badge}</span>}{news.label} <ArrowRight className="size-3" /></a>
                 {tab.key === 'agents'
                   ? <h2 aria-label={tab.title.replaceAll('*', '')} class={headline}><AgentReel before="Ask" /><span aria-hidden="true">to <Marker>draft</Marker> your updates.</span></h2>
                   : <Heading class={headline}>{words(tab.title).map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</Heading>}
@@ -66,20 +73,21 @@ const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) =>
         </button>
       ))}
     </div>
+    <!-- Who trusts it and the other way to start: on a wide screen they stand on either
+         side of the repo box; on a narrow one they follow the tabs. -->
+    <div class="mt-7 grid gap-6 px-4 sm:grid-cols-2 xl:contents">
+      <div class="aside flex flex-col items-center gap-2 text-center xl:left-12 xl:items-start xl:text-left">
+        <span class="flex shrink-0 -space-x-2">{publishedTestimonials.filter((item) => item.avatarSrc).map((item) => <img src={item.avatarSrc} alt="" class="avatar size-8 rounded-full object-cover" />)}</span>
+        <span class="max-w-[190px] text-balance">{HERO_COPY.socialProofLabel}</span>
+      </div>
+      <div class="aside flex flex-col items-center gap-2 text-center xl:right-12 xl:items-end xl:text-right">
+        <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it in" />
+        <span>Building sites for clients?<br /><a href="/for-agencies/" class="ink font-medium underline underline-offset-2">See GitCMS for agencies</a></span>
+      </div>
+    </div>
   </div>
 
-  <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 px-4 pb-10 pt-9 text-[14px] text-neutral-600">
-    {launchPricingOpen
-      ? <a href="/pricing/" class={eyebrow}><span class={badge}>v2</span> Lock in launch pricing <ArrowRight className="size-3" /></a>
-      : <a href={HERO_COPY.announcementHref} class={eyebrow}>{HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}{HERO_COPY.announcementLabel} <ArrowRight className="size-3" /></a>}
-    <span class="flex items-center gap-2.5">
-      <span class="flex shrink-0 -space-x-2">{publishedTestimonials.filter((item) => item.avatarSrc).map((item) => <img src={item.avatarSrc} alt="" class="size-7 rounded-full object-cover ring-2 ring-[#f4f4f4]" />)}</span>
-      {HERO_COPY.socialProofLabel}
-    </span>
-    <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" />
-    <span>Building sites for clients? <a href="/for-agencies/" class="font-medium text-neutral-900 underline underline-offset-2">See GitCMS for agencies</a></span>
-  </div>
-  <WorksWith class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]" />
+  <WorksWith class="mt-8 overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]" />
 </section>
 <script>
   const root = document.querySelector<HTMLElement>('[data-hero-tabs]')
@@ -122,12 +130,19 @@ const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) =>
   .hero [data-color='pink'], .hero[data-color='pink'] { --folder: #fbdde2; --back: #f5c3cc; --ink: #43121f; }
   .hero [data-color='purple'], .hero[data-color='purple'] { --folder: #e6e0fb; --back: #d2c7f6; --ink: #251a4d; }
 
-  .folder { background: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.5px) center top / 10px 10px var(--back); color: var(--ink); }
+  .folder { background: var(--folder); color: var(--ink); }
+  /* Behind the sheet the paper darkens through a pixel dither, down to the pocket. */
+  .back { position: absolute; inset: 0; background: var(--back); mask: url('/images/folders/dither.png') top center / auto 100% repeat-x; }
   /* The brand's lime underline is lost on the lime folder, so it darkens there. */
   .hero[data-color='lime'] .pocket :global(svg path[stroke='#B5E34F']) { stroke: #97c425; }
   .pocket, .paper { background: var(--folder); }
-  .pocket { box-shadow: 0 -14px 24px -16px color-mix(in srgb, var(--ink) 45%, transparent); }
   .soft, .paper :global(#repo-note) { color: color-mix(in srgb, var(--ink) 82%, var(--folder)); }
+
+  .ink { color: var(--ink); }
+  .aside { font-size: 14px; line-height: 1.375; color: color-mix(in srgb, var(--ink) 82%, var(--folder)); }
+  .avatar { box-shadow: 0 0 0 2px var(--background); }
+  /* Up from the hero's bottom: the 48px of tabs, then level with the repo box. */
+  @media (min-width: 1280px) { .aside { position: absolute; bottom: 96px; z-index: 2; } .avatar { box-shadow: 0 0 0 2px var(--folder); } }
 
   /* Closed panels keep their height, so the tabs stay put; their demos don't render. */
   .panel[data-closed] { visibility: hidden; }
@@ -141,8 +156,9 @@ const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) =>
   .tab[aria-selected='true'] { position: relative; z-index: 1; transform: translateY(-1px); }
   .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
   .hero > .folder { z-index: 1; }
-  /* A shorter sheet on a laptop with little height, so the tabs stay on the first screen. */
-  @media (min-width: 1024px) and (max-height: 840px) { .screen { aspect-ratio: 1024 / 240; } }
+  /* A shorter sheet on a laptop with less height, so the tabs stay on the first screen. */
+  @media (min-width: 1024px) and (max-height: 960px) { .screen { aspect-ratio: 1080 / 328; } }
+  @media (min-width: 1024px) and (max-height: 840px) { .screen { aspect-ratio: 1080 / 225; } }
   @media (max-width: 1439px) { :global(body.tabs-in-view > a.fixed) { visibility: hidden; opacity: 0; } }
   @media (max-width: 1023px) { .tab:not([aria-selected='true']) .tab-label { display: none; } }
   @media (max-width: 480px) { .tab { margin-right: -20px; } .tab > :global(span > span) { padding-inline: 0; font-size: 15px; } .tab[aria-selected='true'] { flex-shrink: 0; } }

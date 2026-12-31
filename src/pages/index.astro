@@ -23,7 +23,7 @@ import SearchMock from '@/components/mock/SearchMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
-import PricingTable from '@/components/sections/PricingTable.astro'
+import PricingCalculator from '@/components/sections/PricingCalculator.astro'
 import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
@@ -202,7 +202,7 @@ const structuredData = {
     <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
       <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
-    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
+    <PricingCalculator class="mt-16" />
   </Section>
 
   <!-- FAQ -->
