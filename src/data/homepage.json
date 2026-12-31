@@ -7,10 +7,6 @@
     "subhead": "SEO and AEO for sites built in code. Google shows what to fix, your AI agent drafts it, and you see what every publish did to your clicks.",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
-  "heroBuilt": {
-    "headline": "Your AI agent built the site. Now run and *grow* it.",
-    "subhead": "GitCMS is the CMS for custom-coded and AI-built sites. Your team and your agents edit, review and publish in one place, and everything stays in your repo."
-  },
   "proofPoints": [
     {
       "label": "No migration"

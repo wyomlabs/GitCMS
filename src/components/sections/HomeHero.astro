@@ -1,104 +1,154 @@
 ---
-// The homepage hero: the app on top, then the pitch, a box that opens any
-// public repository without an account, and who it works with. Its two versions
-// (`src/lib/home-hero.ts`) differ only in the app screen, headline and text. Copy is Site Data (`hero` and `heroBuilt` in
-// homepage.json).
-import { ArrowRight } from 'lucide-react'
+// The homepage hero: the app screen, the pitch and a box that opens any public
+// repository without an account, on a folder turned upside down, so its index
+// tabs hang from the bottom edge. The screen is a sheet sticking out of the
+// folder's front pocket, which holds the words. Each tab shows one part of the product.
+import { ArrowRight, CalendarDays, Check, PenLine, Sparkles, TrendingUp } from 'lucide-react'
+import CopyButton from '@/components/site/CopyButton.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
+import AgentChatMock from '@/components/mock/AgentChatMock.astro'
+import CalendarMock from '@/components/mock/CalendarMock.astro'
 import EditorMock from '@/components/mock/EditorMock.astro'
 import GrowthMock from '@/components/mock/GrowthMock.astro'
-import CopyButton from '@/components/site/CopyButton.astro'
-import Backdrop from '@/components/site/Backdrop.astro'
+import ReviewMock from '@/components/mock/ReviewMock.astro'
+import FolderTab from '@/components/site/FolderTab.astro'
 import Marker from '@/components/site/Marker.astro'
 import RepoBox from '@/components/site/RepoBox.astro'
 import { badge, eyebrow, heading } from '@/components/site/styles'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { launchPricingOpen } from '@/lib/launch-pricing'
-import type { HomeHeroVariant } from '@/lib/home-hero'
-import { BUILT_HERO_COPY, HERO_COPY } from '@/lib/site-content'
+import { HERO_COPY } from '@/lib/site-content'
 import { publishedTestimonials } from '@/lib/testimonials'
+import AgentReel from './AgentReel.astro'
+import WorksWith from './WorksWith.astro'
 
-interface Props {
-  variant: HomeHeroVariant
-}
-const { variant } = Astro.props
-const pitch = variant === 'built' ? BUILT_HERO_COPY : HERO_COPY
-const appPath = variant === 'built' ? 'services/emergency-roof-repair' : 'search'
-
-// The *starred* word of the headline wears the marker.
-const headline = pitch.headline.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
-
-const agents = [
-  ['Claude', '/ai-logos/claude-orange.svg', 'claude'],
-  ['ChatGPT', '/ai-logos/openai-bw.svg', 'chatgpt'],
-  ['Gemini', '/ai-logos/gemini.svg', 'gemini'],
-  ['Grok Bot', '/ai-logos/grok-bot.svg', 'grok-bot'],
-  ['Claude Duet', '/ai-logos/claude-duet.svg', 'claude-duet'],
-  ['ChatGPT Dots', '/ai-logos/chatgpt-dots.svg', 'chatgpt-dots'],
-  ['OpenClaw', '/ai-logos/openclaw.svg', 'openclaw'],
-  ['Hermes', '/ai-logos/hermes.svg', 'hermes'],
-].map(([name, logo, slug]) => ({ name, logo, href: `/agents/${slug}/` }))
-const frameworks = [
-  ['Astro', '/ssg-logos/astro.svg', 'astro'],
-  ['Next.js', '/ssg-logos/nextjs.svg', 'nextjs'],
-  ['Nuxt', '/ssg-logos/nuxtjs.svg', 'nuxtjs'],
-  ['SvelteKit', '/ssg-logos/svelte.svg', 'svelte'],
-  ['TanStack Start', '/ssg-logos/tanstack-start.svg', 'tanstack-start'],
-  ['Hugo', '/ssg-logos/hugo.svg', 'hugo'],
-  ['Eleventy', '/ssg-logos/eleventy.svg', 'eleventy'],
-  ['Docusaurus', '/ssg-logos/docusaurus.svg', 'docusaurus'],
-].map(([name, logo, slug]) => ({ name, logo, href: `/git-based-cms-for-${slug}/` }))
-const worksWith = [
-  { label: 'Works with your agent', items: agents },
-  { label: 'And your framework', items: frameworks },
-]
+const site = 'app.gitcms.dev/sites/acme-roofing.com'
+// The first tab is the page's own headline (Site Data). The *starred* word wears the marker.
+const TABS = [
+  { key: 'growth', label: 'Growth', icon: TrendingUp, color: 'sky', Demo: GrowthMock, url: `${site}/search`, title: HERO_COPY.headline, body: HERO_COPY.subhead },
+  { key: 'edit', label: 'Editor', icon: PenLine, color: 'yellow', Demo: EditorMock, url: `${site}/services/emergency-roof-repair`, title: 'A visual CMS for sites that live in *GitHub*.', body: 'Your marketing team or clients update pages without touching GitHub. Your content stays in your repo, and you can connect Claude or ChatGPT to help draft new posts.' },
+  { key: 'agents', label: 'AI agents', icon: Sparkles, color: 'lime', Demo: AgentChatMock, url: 'claude.ai/new', title: 'Ask your AI agent to *draft* your updates.', body: 'Connect the agent you already use. Ask it to write a post or update a page, and edit the result right inside GitCMS.' },
+  { key: 'review', label: 'Reviews', icon: Check, color: 'pink', Demo: ReviewMock, url: `${site}/reviews/57`, title: 'Review drafts *before* anything goes live.', body: 'Turn on review for a client or marketing site, and edits wait until someone you trust to publish sends them live. You read each one on the page, with comments beside it.' },
+  { key: 'calendar', label: 'Calendar', icon: CalendarDays, color: 'purple', Demo: CalendarMock, url: `${site}/tasks?view=calendar`, title: 'Plan your posts and publish on *schedule*.', body: 'Put upcoming posts on a calendar, then pick the date and time each finished draft goes live. You don’t need to be at your laptop for a morning launch.' },
+] as const
+const headline = `mx-auto max-w-4xl text-balance text-[min(38px,8.6vw)] leading-[1.06] sm:text-[48px] lg:text-[56px] ${heading}`
+const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
 ---
 <section class="px-3 pb-3 pt-2">
-  <div class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]">
-    <div class="relative isolate px-4 pt-6 sm:px-10 sm:pt-9">
-      <Backdrop />
-      <!-- Cropped on purpose: the chart is the pitch, the lists under it only peek in. -->
-      <!-- The longer headline gets a shorter window, so the repo box stays on a laptop's first screen. -->
-      <div class:list={['mx-auto max-w-[960px] overflow-hidden rounded-t-xl', variant === 'built' ? 'aspect-[1024/360]' : 'aspect-[1024/430]']}>
-        <AppWindow url={`app.gitcms.dev/sites/acme-roofing.com/${appPath}`} height={640} fill progress={false}>{variant === 'built' ? <EditorMock /> : <GrowthMock />}</AppWindow>
+  <div data-hero-tabs data-color="sky" class="hero">
+    <div class="folder relative isolate overflow-hidden rounded-[20px] sm:rounded-[28px]">
+      <div class="grid">
+        {TABS.map((tab, index) => {
+          const Heading = index === 0 ? 'h1' : 'h2'
+          return (
+            <div role="tabpanel" id={`panel-${tab.key}`} aria-labelledby={`tab-${tab.key}`} data-closed={index === 0 ? undefined : ''} class="panel col-start-1 row-start-1 flex min-w-0 flex-col">
+              <div class="px-4 pt-5 sm:px-10 sm:pt-8">
+                <!-- Cropped on purpose: the pocket below covers the rest of the sheet. -->
+                <div class="screen mx-auto aspect-[1024/480] max-w-[960px] overflow-hidden rounded-t-xl sm:aspect-[1024/350]"><AppWindow url={tab.url} height={580} fill progress={false}>{tab.key === 'agents' ? <AgentChatMock startSent /> : <tab.Demo />}</AppWindow></div>
+              </div>
+              <div class="pocket relative flex flex-1 flex-col justify-center px-5 pt-8 text-center sm:px-12 sm:pt-9">
+                {tab.key === 'agents'
+                  ? <h2 aria-label={tab.title.replaceAll('*', '')} class={headline}><AgentReel before="Ask" /><span aria-hidden="true">to <Marker>draft</Marker> your updates.</span></h2>
+                  : <Heading class={headline}>{words(tab.title).map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</Heading>}
+                <p class="soft mx-auto mt-4 max-w-[720px] text-pretty text-[17px] leading-[1.5] sm:text-[18px]">{tab.body}</p>
+              </div>
+            </div>
+          )
+        })}
       </div>
+      <!-- One box for every tab, so a pasted link survives switching. -->
+      <div class="paper px-4 pb-8 pt-6 sm:px-12"><RepoBox placement="hero" variant="tabs" /></div>
     </div>
-
-    <div class="border-t border-neutral-200 px-6 pb-12 pt-10 text-center lg:px-16">
-      {launchPricingOpen ? (
-        <a href="/pricing/" class={eyebrow}>
-          <span class={badge}>v2</span> Lock in launch pricing <ArrowRight className="size-3" />
-        </a>
-      ) : (
-        <a href={HERO_COPY.announcementHref} class={eyebrow}>
-          {HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}
-          {HERO_COPY.announcementLabel} <ArrowRight className="size-3" />
-        </a>
-      )}
-      <h1 class:list={['mx-auto mt-4 max-w-4xl text-balance text-[44px] leading-[1.06] text-[#242424]', variant === 'built' ? 'sm:text-[56px]' : 'sm:text-[68px]', heading]}>{headline.map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</h1>
-      <p class="mx-auto mt-5 max-w-[700px] text-balance text-[17px] leading-[1.55] text-[#737373] sm:text-[19px]">{pitch.subhead}</p>
-
-      <RepoBox placement="hero" variant={variant} class="mt-7" />
-      <p class="mt-2 text-[14px] text-neutral-500">Building sites for clients? <a href="/for-agencies/" class="font-medium text-neutral-900 underline underline-offset-2">See GitCMS for agencies</a></p>
-
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-[14px] text-neutral-500">
-        <span class="flex items-center gap-2.5">
-          <span class="flex shrink-0 -space-x-2">{publishedTestimonials.filter((item) => item.avatarSrc).map((item) => <img src={item.avatarSrc} alt="" class="size-7 rounded-full object-cover ring-2 ring-white" />)}</span>
-          {HERO_COPY.socialProofLabel}
-        </span>
-        <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" />
-      </div>
-    </div>
-
-    <div class="grid border-t border-neutral-200 md:grid-cols-2 md:divide-x md:divide-neutral-200 max-md:divide-y max-md:divide-neutral-200">
-      {worksWith.map((group) => (
-        <div class="px-6 py-7 lg:px-10">
-          <p class="text-[14px] text-neutral-500">{group.label}</p>
-          <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3.5 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4">
-            {group.items.map((item) => <li><a href={item.href} class="flex items-center gap-2 whitespace-nowrap text-[14px] font-medium text-neutral-700 hover:text-neutral-950"><img src={item.logo} alt="" class="size-5 shrink-0 object-contain" />{item.name}</a></li>)}
-          </ul>
-        </div>
+    <div role="tablist" aria-label="What GitCMS does" class="relative mx-3 flex h-12 items-start sm:mx-8 lg:mx-[136px]">
+      {TABS.map(({ icon: Icon, ...tab }, index) => (
+        <button type="button" role="tab" id={`tab-${tab.key}`} aria-label={tab.label} aria-controls={`panel-${tab.key}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-color={tab.color} class="tab -mr-3 min-w-0 cursor-pointer lg:flex-1">
+          <FolderTab><Icon className="size-4 shrink-0" strokeWidth={2.25} /><span class="tab-label">{tab.label}</span></FolderTab>
+        </button>
       ))}
     </div>
   </div>
+
+  <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-4 px-4 pb-10 pt-9 text-[14px] text-neutral-600">
+    {launchPricingOpen
+      ? <a href="/pricing/" class={eyebrow}><span class={badge}>v2</span> Lock in launch pricing <ArrowRight className="size-3" /></a>
+      : <a href={HERO_COPY.announcementHref} class={eyebrow}>{HERO_COPY.announcementBadge && <span class={badge}>{HERO_COPY.announcementBadge}</span>}{HERO_COPY.announcementLabel} <ArrowRight className="size-3" /></a>}
+    <span class="flex items-center gap-2.5">
+      <span class="flex shrink-0 -space-x-2">{publishedTestimonials.filter((item) => item.avatarSrc).map((item) => <img src={item.avatarSrc} alt="" class="size-7 rounded-full object-cover ring-2 ring-[#f4f4f4]" />)}</span>
+      {HERO_COPY.socialProofLabel}
+    </span>
+    <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" />
+    <span>Building sites for clients? <a href="/for-agencies/" class="font-medium text-neutral-900 underline underline-offset-2">See GitCMS for agencies</a></span>
+  </div>
+  <WorksWith class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]" />
 </section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero-tabs]')
+  const tabs = [...(root?.querySelectorAll<HTMLButtonElement>('[role=tab]') ?? [])]
+  const show = (tab: HTMLButtonElement) => {
+    if (root) root.dataset.color = tab.dataset.color
+    for (const other of tabs) {
+      const active = other === tab
+      other.setAttribute('aria-selected', String(active))
+      other.tabIndex = active ? 0 : -1
+      const panel = document.getElementById(other.getAttribute('aria-controls') ?? '')
+      panel?.toggleAttribute('data-closed', !active)
+      if (active) panel?.querySelector('[data-seq]')?.dispatchEvent(new CustomEvent('seq:restart'))
+    }
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => show(tab))
+    tab.addEventListener('keydown', (event) => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
+      const next = tabs[(index + step + tabs.length) % tabs.length]
+      if (!step || !next) return
+      event.preventDefault()
+      next.focus()
+      show(next)
+    })
+  })
+
+  // The floating demo and Discord buttons would cover the tabs and the note above
+  // them on a narrow screen, so they step aside while the tabs are near. The margin
+  // counts the strip under iPhone Safari's address bar, which is below the viewport.
+  const tablist = root?.querySelector('[role=tablist]')
+  if (tablist) new IntersectionObserver(([entry]) => document.body.classList.toggle('tabs-in-view', Boolean(entry?.isIntersecting)), { rootMargin: '0px 0px 160px' }).observe(tablist)
+</script>
+
+<style>
+  /* --folder is the paper, --back the darker inside of the folder. */
+  .hero [data-color='sky'], .hero[data-color='sky'] { --folder: #d8e6fc; --back: #bdd4f8; --ink: #14263f; }
+  .hero [data-color='yellow'], .hero[data-color='yellow'] { --folder: #fbe7ad; --back: #f9db8c; --ink: #35250a; }
+  .hero [data-color='lime'], .hero[data-color='lime'] { --folder: #e2f7a0; --back: #cdea76; --ink: #222c08; }
+  .hero [data-color='pink'], .hero[data-color='pink'] { --folder: #fbdde2; --back: #f5c3cc; --ink: #43121f; }
+  .hero [data-color='purple'], .hero[data-color='purple'] { --folder: #e6e0fb; --back: #d2c7f6; --ink: #251a4d; }
+
+  .folder { background: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.5px) center top / 10px 10px var(--back); color: var(--ink); }
+  /* The brand's lime underline is lost on the lime folder, so it darkens there. */
+  .hero[data-color='lime'] .pocket :global(svg path[stroke='#B5E34F']) { stroke: #97c425; }
+  .pocket, .paper { background: var(--folder); }
+  .pocket { box-shadow: 0 -14px 24px -16px color-mix(in srgb, var(--ink) 45%, transparent); }
+  .soft, .paper :global(#repo-note) { color: color-mix(in srgb, var(--ink) 82%, var(--folder)); }
+
+  /* Closed panels keep their height, so the tabs stay put; their demos don't render. */
+  .panel[data-closed] { visibility: hidden; }
+  .panel[data-closed] .screen > :global(*) { display: none; }
+  .panel:not([data-closed]) .screen > :global(*) { animation: sheet-up 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes sheet-up { from { transform: translateY(28px); } }
+
+  /* The open tab hangs a little lower than the rest, joined to the folder. */
+  .tab { color: var(--ink); transform: translateY(-9px); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tab:hover { transform: translateY(-4px); }
+  .tab[aria-selected='true'] { position: relative; z-index: 1; transform: translateY(-1px); }
+  .tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 12px; }
+  .hero > .folder { z-index: 1; }
+  /* A shorter sheet on a laptop with little height, so the tabs stay on the first screen. */
+  @media (min-width: 1024px) and (max-height: 840px) { .screen { aspect-ratio: 1024 / 240; } }
+  @media (max-width: 1439px) { :global(body.tabs-in-view > a.fixed) { visibility: hidden; opacity: 0; } }
+  @media (max-width: 1023px) { .tab:not([aria-selected='true']) .tab-label { display: none; } }
+  @media (max-width: 480px) { .tab { margin-right: -20px; } .tab > :global(span > span) { padding-inline: 0; font-size: 15px; } .tab[aria-selected='true'] { flex-shrink: 0; } }
+  @media (max-width: 380px) { .tab { margin-right: -25px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tab { transition: none; }
+    .panel:not([data-closed]) .screen > :global(*) { animation: none; }
+  }
+</style>
