@@ -34,9 +34,11 @@ const quotes = Object.fromEntries((['solo', 'team'] as const).map((mode) => [
     const sites = index + 1
     const { plan, total } = cheapest(mode, sites)
     const terms = plan.includedSites ? `${plan.includedSites} sites included, then $${plan.extraSitePrice} each` : `$${plan.monthlyPrice} per site`
-    return { sites, plan: plan.name, total, terms }
+    // After launch the base price rises (LATER_PRICES); Agency's extra sites stay $10.
+    const later = plan.key === 'preview' ? total : monthlyCost({ ...plan, monthlyPrice: LATER_PRICES[plan.key] }, sites)
+    return { sites, plan: plan.name, total, later, terms }
   }),
-])) as Record<Mode, ReadonlyArray<{ sites: number; plan: string; total: number; terms: string }>>
+])) as Record<Mode, ReadonlyArray<{ sites: number; plan: string; total: number; later: number; terms: string }>>
 const top = Math.max(...quotes.team.map((quote) => quote.total))
 const first = quotes[START.team ? 'team' : 'solo'][START.sites - 1]!
 
@@ -79,7 +81,7 @@ const sites = (count: number) => `${count} ${count === 1 ? 'website' : 'websites
 
     <div class="right flex flex-col p-6 text-white sm:p-8">
       <p class="text-[16px] text-white/80">Your bill on <span data-out="plan">{first.plan}</span></p>
-      <p class="mt-2 flex items-baseline gap-2" aria-live="polite"><span data-out="price" class="text-[64px] font-semibold leading-none tracking-tight text-[#DCF986] tabular-nums">${first.total}</span><span class="text-[18px] text-white/80">/month</span></p>
+      <p class="mt-2 flex items-baseline gap-2" aria-live="polite"><span data-out="price" class="text-[64px] font-semibold leading-none tracking-tight text-[#DCF986] tabular-nums">${first.total}</span>{launchPricingOpen && <s class="text-[30px] font-semibold tracking-tight text-white/40 tabular-nums"><span class="sr-only">After launch: </span><span data-out="later">${first.later}</span></s>}<span class="text-[18px] text-white/80">/month</span></p>
       <p data-out="terms" class="mt-2 text-[14px] text-white/60">{first.terms}</p>
       <ul class="mt-6 space-y-2.5 text-[15px]">
         {included.map((item) => <li class="flex items-center gap-2.5"><span class="grid size-5 shrink-0 place-items-center rounded-full bg-[#DCF986] text-neutral-900"><Check className="size-3" strokeWidth={3} /></span>{item}</li>)}
@@ -95,7 +97,7 @@ const sites = (count: number) => `${count} ${count === 1 ? 'website' : 'websites
 </div>
 
 <script>
-  type Quote = { sites: number; plan: string; total: number; terms: string }
+  type Quote = { sites: number; plan: string; total: number; later: number; terms: string }
   for (const root of document.querySelectorAll<HTMLElement>('[data-pricing]')) {
     const quotes = JSON.parse(root.dataset.pricing ?? '{}') as Record<'solo' | 'team', Quote[]>
     const range = root.querySelector<HTMLInputElement>('input[type=range]')
@@ -124,6 +126,7 @@ const sites = (count: number) => `${count} ${count === 1 ? 'website' : 'websites
       set('editors', quote.plan === 'Solo' ? 'One editor: you' : 'Unlimited editors')
       set('total', `$${quote.total}`)
       set('price', `$${quote.total}`)
+      set('later', `$${quote.later}`)
       set('plan', quote.plan)
       set('terms', quote.terms)
     }
