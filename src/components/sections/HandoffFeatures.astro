@@ -1,0 +1,29 @@
+---
+// What a client site needs once it is live, as a flat list: a plain name, one
+// sentence and, where the feature has a page, a link to it.
+import { CalendarDays, Check, FolderGit2, Globe, KeyRound, MapPin, PenLine, Search, Sparkles } from 'lucide-react'
+import { card } from '@/components/site/styles'
+
+const features = [
+  { icon: PenLine, title: 'An editor that matches the site', body: 'Structured fields for prices, hours and photos, plus a visual editor for Markdown and MDX pages.', href: '/features/visual-editor/' },
+  { icon: Check, title: 'Review before publish', body: 'Turn it on per site when client or agent changes need your approval before they go live.', href: '/features/editorial-workflow/' },
+  { icon: MapPin, title: 'Feedback pinned to the page', body: 'Clients click the thing they want changed, instead of sending screenshots with arrows.', href: '/features/change-requests/' },
+  { icon: CalendarDays, title: 'Scheduled publishing', body: 'Set a change to go live on the client’s launch day. If anyone edits the draft afterwards, the schedule pauses.', href: '/features/content-calendar/' },
+  { icon: KeyRound, title: 'A login for each client', body: 'Each client signs in with Google and sees only their own site. Nobody needs a GitHub account.', href: '/docs/features/access-control/' },
+  { icon: Globe, title: 'Menus, hours and prices, too', body: 'Data files open as forms, so a client changes the phone number in the footer without touching code.', href: '/docs/features/site-data/' },
+  { icon: Search, title: 'Search data per client', body: 'Each client connects Search Console or Bing with a link. You both see which pages are close to page one.', href: '/features/seo/' },
+  { icon: Sparkles, title: 'Their agents, your rules', body: 'A client’s ChatGPT or Claude can draft through MCP. On sites with review before publish, its drafts wait for a person.', href: '/agents/' },
+  { icon: FolderGit2, title: 'The content stays theirs', body: 'Plain files in their repository, and every save is a commit. If they stop using GitCMS, nothing needs exporting.' },
+]
+---
+<ul class="grid gap-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+  {features.map(({ icon: Icon, ...feature }) => (
+    <li class:list={['relative p-6 transition-colors', card, feature.href && 'hover:border-neutral-300']}>
+      <Icon className="size-5 text-neutral-900" strokeWidth={2} />
+      <h3 class="mt-4 text-[18px] font-semibold tracking-tight">
+        {feature.href ? <a href={feature.href} class="after:absolute after:inset-0">{feature.title}</a> : feature.title}
+      </h3>
+      <p class="mt-1.5 text-[15px] leading-relaxed text-neutral-500">{feature.body}</p>
+    </li>
+  ))}
+</ul>

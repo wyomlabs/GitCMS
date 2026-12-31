@@ -61,3 +61,10 @@ export function monthlyCost(plan: Plan, sites: number): number {
   }
   return plan.monthlyPrice * sites
 }
+
+/** What each included site works out to on the Agency plan, in whole dollars a month. */
+export function agencyPricePerSite(): { plan: Plan; includedSites: number; perSite: number } {
+  const plan = PLANS.find((candidate) => candidate.key === 'agency')
+  if (!plan?.includedSites) throw new Error('The Agency plan and its included sites are required')
+  return { plan, includedSites: plan.includedSites, perSite: Math.round(plan.monthlyPrice / plan.includedSites) }
+}

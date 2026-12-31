@@ -1,12 +1,20 @@
 ---
 // "What a marketing site costs to run": the cost comparator under its
-// heading, shared by the homepage and /pricing.
+// heading, shared by the homepage and /pricing. A page can name its own
+// reader in the title and start the sliders on their numbers.
 import { Sparkles } from 'lucide-react'
 import Section from '@/components/site/Section.astro'
 import SectionHeading from '@/components/site/SectionHeading.astro'
 import CostComparator from '@/components/sections/CostComparator.astro'
+
+interface Props {
+  title?: string
+  sites?: number
+  editors?: number
+}
+const { title = 'What a marketing site costs to run', sites, editors } = Astro.props
 ---
 <Section>
-  <SectionHeading eyebrow="The real cost" icon={Sparkles} title="What a marketing site costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
-  <div class="mt-16"><CostComparator /></div>
+  <SectionHeading eyebrow="The real cost" icon={Sparkles} title={title} description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
+  <div class="mt-16"><CostComparator sites={sites} editors={editors} /></div>
 </Section>

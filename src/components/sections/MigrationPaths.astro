@@ -1,0 +1,51 @@
+---
+// For someone moving a client site off WordPress, Webflow or Framer: the
+// prompt that does each move, the guide behind it, and what the client keeps
+// and leaves behind once the site is code (the swap rows are Site Data).
+import { getCollection } from 'astro:content'
+import { ArrowRight, Check, X } from 'lucide-react'
+import PromptCard from '@/components/sections/PromptCard.astro'
+import { card } from '@/components/site/styles'
+import { WORDPRESS_SWAP } from '@/lib/site-content'
+
+// Each move, by its prompt and its guide. A missing prompt fails the build.
+const MOVES = [
+  { from: 'WordPress', prompt: 'migrate-wordpress-to-astro', guide: '/blog/wordpress-to-astro-migration/' },
+  { from: 'Webflow', prompt: 'migrate-webflow-to-astro', guide: '/blog/webflow-to-astro-migration/' },
+  { from: 'Framer', prompt: 'migrate-framer-to-astro', guide: '/blog/framer-to-astro-migration/' },
+]
+const prompts = await getCollection('prompts')
+const moves = MOVES.map((move) => {
+  const prompt = prompts.find((entry) => entry.id.replace(/\.mdx?$/, '') === move.prompt)
+  if (!prompt) throw new Error(`No prompt entry for ${move.prompt}`)
+  return { ...move, prompt }
+})
+const link = 'inline-flex items-center gap-1.5 text-neutral-500 underline-offset-4 hover:text-neutral-900 hover:underline'
+---
+<!-- Each card takes its column's spare height, so the three guide links line up. -->
+<div class="grid gap-5 md:grid-cols-3">
+  {moves.map((move) => (
+    <div class="grid grid-rows-[1fr_auto] gap-3">
+      <PromptCard prompt={move.prompt} />
+      <a href={move.guide} class:list={['px-1 text-[14px]', link]}>{move.from} to Astro, step by step <ArrowRight className="size-3.5" /></a>
+    </div>
+  ))}
+</div>
+<div class:list={['mt-5 overflow-hidden text-left', card]}>
+  <div class="grid grid-cols-2 border-b border-neutral-200 bg-neutral-50 text-[15px] font-semibold text-neutral-900">
+    <p class="px-5 py-3.5 sm:px-7">Your client keeps</p>
+    <p class="border-l border-neutral-200 px-5 py-3.5 sm:px-7">You leave behind</p>
+  </div>
+  <ul class="divide-y divide-neutral-200 text-[15px] sm:text-[16px]">
+    {WORDPRESS_SWAP.map((row) => (
+      <li class="grid grid-cols-2">
+        <p class="flex items-start gap-2.5 px-5 py-3.5 text-neutral-800 sm:px-7"><Check className="mt-1 size-4 shrink-0 text-emerald-600" />{row.kept}</p>
+        <p class="flex items-start gap-2.5 border-l border-neutral-200 px-5 py-3.5 text-neutral-500 sm:px-7"><X className="mt-1 size-4 shrink-0 text-neutral-400" />{row.left}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+<p class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px] font-medium">
+  <a href="/blog/website-migration-guides/" class="inline-flex items-center gap-1.5">Every migration guide <ArrowRight className="size-4" /></a>
+  <a href="/compare/gitcms-vs-wordpress/" class="inline-flex items-center gap-1.5">GitCMS vs WordPress <ArrowRight className="size-4" /></a>
+</p>

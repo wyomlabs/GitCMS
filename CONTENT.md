@@ -20,7 +20,8 @@ Every page can pick its own angle, but these stay fixed:
 
 - **Definition:** the sentence above.
 - **Category:** the agent-first CMS for growing custom-coded and AI-built websites. Don't say "control plane": nobody searches for it and non-engineers don't know it.
-- **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. Lead with growth: the homepage headline is "The CMS built for growth", and the story under it is that Google already tells you what to fix, your agent drafts the fix, and you see what each publish did to your clicks. "Growing" in the category means helping a site get more from search and AI answers, so back it with the loop below, never with a promise of results.
+- **Story:** build, run, grow. Agents made building cheap → what's left is running the site and growing it → GitCMS is the agent-first way to do both. The homepage tells it to agencies and freelancers, who pay the most: its headline is "The WordPress admin your clients miss, on the Astro site you built", its one action is opening a repository, and it leads with the client's editor, review and the handoff. Growth comes after that, as the reason for a retainer: a client's search data says what to bring them next month, your agent drafts it, and you see what each publish did to their clicks. "Growing" in the category means helping a site get more from search and AI answers, so back it with the loop below, never with a promise of results.
+- **Migration:** sites are moving from WordPress, Webflow and Framer to Astro, and the person doing the move is often our buyer. GitCMS never migrates or hosts a site: a coding agent does the move with a prompt from the prompt library, and GitCMS gives the client back the admin they had. Migration guides and prompts end on that question ("After the move, who edits the site?", `src/lib/migration-cta.ts`).
 - **The loop (product & landing pages).** On marketing, audience, and feature pages, tell the full sequence: search data says what to work on → it gets a day on the calendar → a person or an agent drafts it → someone reviews it → it publishes. Do not force all four steps into conviction posts or head-to-head comparisons where the reader only asked one question.
 - **Four pillars (product & feature pages).** File every feature under one:
   - **Search data decides what's next** — Google Search Console and Bing beside each page, opportunities turned into planned work.
@@ -46,10 +47,10 @@ Each of these pages has one section on search work, and agent pages follow it wi
 
 ## Audience
 
-Primary, in this order when a page speaks to everyone. Agencies pay the most, so give them their own section rather than a mention:
+Primary, in this order when a page speaks to everyone. The homepage speaks to the first; the others have their own pages (`/for-startups/`, `/for-solo-builders/`) and a pointer near the end of the homepage:
+- **Agencies and freelancers** building client sites with Astro, Next.js, or similar frameworks, increasingly with Claude Code, Codex, or Cursor, and often moving a client off WordPress, Webflow or Framer. Their pain is the handoff: clients need to edit after launch, and the agency doesn't want to be the bottleneck or go back to WordPress.
 - **Startups and companies** whose website is code. Their pain is that every website change becomes an engineering ticket, and AI agents now make changes nobody reviews.
 - **Solo builders** — solo founders and one-person teams who built their own site, often with a coding agent. Their pain is that publishing slips: the blog, docs, and changelog are what get skipped when the product needs them, and every edit means opening the codebase. Say "solo builders", not "indie hackers".
-- **Agencies and freelancers** building client sites with Astro, Next.js, or similar frameworks, increasingly with Claude Code, Codex, or Cursor. Their pain is the handoff: clients need to edit after launch, and the agency doesn't want to be the bottleneck or go back to WordPress.
 
 Secondary:
 - **Client editors** — local business owners, marketers, writers. They want a boring, safe visual CMS and should never need Git or an agent.

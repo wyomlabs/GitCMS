@@ -1,10 +1,10 @@
 ---
-// The homepage hero: the app screen, the pitch and a box that opens any public
-// repository without an account, on a folder turned upside down, so its index
-// tabs hang from the bottom edge. The screen is a sheet sticking out of the
-// folder's front pocket, which holds the words. Each tab shows one part of the product.
+// The homepage hero: the app screen, the pitch and its one action, a box that
+// opens any public repository without an account, on a folder turned upside
+// down, so its index tabs hang from the bottom edge. The screen is a sheet
+// sticking out of the folder's front pocket, which holds the words. Each tab
+// shows one part of the product.
 import { ArrowRight, CalendarDays, Check, PenLine, Sparkles, TrendingUp } from 'lucide-react'
-import CopyButton from '@/components/site/CopyButton.astro'
 import AppWindow from '@/components/mock/AppWindow.astro'
 import AgentChatMock from '@/components/mock/AgentChatMock.astro'
 import CalendarMock from '@/components/mock/CalendarMock.astro'
@@ -15,7 +15,6 @@ import FolderTab from '@/components/site/FolderTab.astro'
 import Marker from '@/components/site/Marker.astro'
 import RepoBox from '@/components/site/RepoBox.astro'
 import { badge, eyebrow, heading } from '@/components/site/styles'
-import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { launchPricingOpen } from '@/lib/launch-pricing'
 import { HERO_COPY } from '@/lib/site-content'
 import { publishedTestimonials } from '@/lib/testimonials'
@@ -23,19 +22,20 @@ import AgentReel from './AgentReel.astro'
 import WorksWith from './WorksWith.astro'
 
 const site = 'app.gitcms.dev/sites/acme-roofing.com'
-// The first tab is the page's own headline (Site Data). The *starred* word wears the marker.
+// The first tab is the page's own headline (Site Data): the client's editor,
+// because the page speaks to people who build sites for clients. The *starred* word wears the marker.
 const TABS = [
-  { key: 'growth', label: 'Growth', icon: TrendingUp, color: 'sky', Demo: GrowthMock, url: `${site}/search`, title: HERO_COPY.headline, body: HERO_COPY.subhead },
-  { key: 'edit', label: 'Editor', icon: PenLine, color: 'yellow', Demo: EditorMock, url: `${site}/services/emergency-roof-repair`, title: 'A visual CMS for sites that live in *GitHub*.', body: 'Your marketing team or clients update pages without touching GitHub. Your content stays in your repo, and you can connect Claude or ChatGPT to help draft new posts.' },
+  { key: 'edit', label: 'Editor', icon: PenLine, color: 'yellow', Demo: EditorMock, url: `${site}/services/emergency-roof-repair`, title: HERO_COPY.headline, body: HERO_COPY.subhead },
+  { key: 'review', label: 'Reviews', icon: Check, color: 'pink', Demo: ReviewMock, url: `${site}/reviews/57`, title: 'Review client edits *before* anything goes live.', body: 'Turn on review for a client site, and edits wait until someone you trust to publish sends them live. You read each one on the page, with comments beside it.' },
+  { key: 'growth', label: 'Search data', icon: TrendingUp, color: 'sky', Demo: GrowthMock, url: `${site}/search`, title: 'Bring every client their next *improvement*.', body: 'Each client connects Search Console or Bing with a link. You see which pages are close to page one, and what every publish did to their clicks.' },
   { key: 'agents', label: 'AI agents', icon: Sparkles, color: 'lime', Demo: AgentChatMock, url: 'claude.ai/new', title: 'Ask your AI agent to *draft* your updates.', body: 'Connect the agent you already use. Ask it to write a post or update a page, and edit the result right inside GitCMS.' },
-  { key: 'review', label: 'Reviews', icon: Check, color: 'pink', Demo: ReviewMock, url: `${site}/reviews/57`, title: 'Review drafts *before* anything goes live.', body: 'Turn on review for a client or marketing site, and edits wait until someone you trust to publish sends them live. You read each one on the page, with comments beside it.' },
-  { key: 'calendar', label: 'Calendar', icon: CalendarDays, color: 'purple', Demo: CalendarMock, url: `${site}/tasks?view=calendar`, title: 'Plan your posts and publish on *schedule*.', body: 'Put upcoming posts on a calendar, then pick the date and time each finished draft goes live. You don’t need to be at your laptop for a morning launch.' },
+  { key: 'calendar', label: 'Calendar', icon: CalendarDays, color: 'purple', Demo: CalendarMock, url: `${site}/tasks?view=calendar`, title: 'Schedule the launch for the day your client *announced*.', body: 'Put upcoming posts and page changes on a calendar, then pick the date and time each finished draft goes live. You don’t need to be at your laptop for a morning launch.' },
 ] as const
 const headline = `mx-auto max-w-4xl text-balance text-[min(38px,8.6vw)] leading-[1.06] sm:text-[48px] lg:text-[56px] ${heading}`
 const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
 ---
 <section class="px-3 pb-3 pt-2">
-  <div data-hero-tabs data-color="sky" class="hero">
+  <div data-hero-tabs data-color={TABS[0].color} class="hero">
     <div class="folder relative isolate overflow-hidden rounded-[20px] sm:rounded-[28px]">
       <div class="grid">
         {TABS.map((tab, index) => {
@@ -76,8 +76,6 @@ const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) =>
       <span class="flex shrink-0 -space-x-2">{publishedTestimonials.filter((item) => item.avatarSrc).map((item) => <img src={item.avatarSrc} alt="" class="size-7 rounded-full object-cover ring-2 ring-[#f4f4f4]" />)}</span>
       {HERO_COPY.socialProofLabel}
     </span>
-    <CopyButton size="sm" text={AGENT_SETUP_PROMPT} label="Set up with your agent" event={{ name: 'agent_prompt_copied', placement: 'hero' }} copiedLabel="Copied. Paste it into your agent" />
-    <span>Building sites for clients? <a href="/for-agencies/" class="font-medium text-neutral-900 underline underline-offset-2">See GitCMS for agencies</a></span>
   </div>
   <WorksWith class="overflow-hidden rounded-xl bg-white shadow-[0_1px_5px_-4px_rgba(36,36,36,0.7),0_4px_8px_rgba(36,36,36,0.05)]" />
 </section>

@@ -1,5 +1,5 @@
 ---
-// The agents and frameworks GitCMS works with, each linking to its page.
+// The frameworks and agents GitCMS works with, each linking to its page.
 interface Props {
   class?: string
 }
@@ -24,9 +24,10 @@ const frameworks = [
   ['Eleventy', '/ssg-logos/eleventy.svg', 'eleventy'],
   ['Docusaurus', '/ssg-logos/docusaurus.svg', 'docusaurus'],
 ].map(([name, logo, slug]) => ({ name, logo, href: `/git-based-cms-for-${slug}/` }))
+// Frameworks first: the reader's first question is whether the site they built is supported.
 const worksWith = [
-  { label: 'Works with your agent', items: agents },
-  { label: 'And your framework', items: frameworks },
+  { label: 'Works with the framework you build in', items: frameworks },
+  { label: 'And the agent you build with', items: agents },
 ]
 ---
 <div class:list={['grid md:grid-cols-2 md:divide-x md:divide-neutral-200 max-md:divide-y max-md:divide-neutral-200', className]}>

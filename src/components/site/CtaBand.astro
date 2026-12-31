@@ -46,7 +46,7 @@ const points = Array.from({ length: DAYS }, (_, day) => {
       <polygon points={`0,300 ${points} 1200,300`} fill="url(#cta-growth)" />
       <polyline points={points} fill="none" stroke="url(#cta-growth-line)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
     </svg>
-    <h2 class:list={['mx-auto max-w-2xl text-[36px] leading-tight sm:text-[48px]', heading]}>{titleParts.map((part) => part === 'grow' ? <Marker>grow</Marker> : part)}</h2>
+    <h2 class:list={['mx-auto max-w-2xl text-balance text-[36px] leading-tight sm:text-[48px]', heading]}>{titleParts.map((part) => part === 'grow' ? <Marker>grow</Marker> : part)}</h2>
     <p class="mx-auto mt-4 max-w-lg text-neutral-400">{description}</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a href={loginUrl('/')} class="inline-flex h-10 items-center gap-2 rounded-xl bg-[#DCF986] px-5 text-sm font-semibold text-neutral-950 hover:bg-[#d4f47a]">Connect your site <ArrowRight className="size-4" /></a>

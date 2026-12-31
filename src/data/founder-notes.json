@@ -1,10 +1,13 @@
 {
   "home": [
     {
-      "text": "gitcms started as my own tool for publishing blogs, docs and changelogs from a repo. with **claude code, codex and cursor**, building a site stopped being the hard part. running it and growing it didn’t."
+      "text": "we’re a studio too: at wyom labs we ship marketing sites for small businesses. for a decade the agency playbook was wordpress: a theme, a dozen plugins, and a client who could log in and change things. we sold it because **building custom was expensive**, not because it was good."
     },
     {
-      "text": "we run it on our own products, and on every marketing site we ship. if something breaks, you’re emailing **the people who wrote the code**."
+      "text": "that math is gone. **claude code** builds a custom astro site in a day, it’s faster than any theme, and it hosts for free. the one thing we couldn’t give up was **the admin**. without it, every client site we shipped came back as a stream of tiny requests: a new photo, a price, a blog post. great sites, terrible margins."
+    },
+    {
+      "text": "so we built gitcms for our own client work, and every site wyom labs hands over now comes with it. the client gets their admin back. we keep the code, the speed, and our evenings. and if something breaks, you’re emailing **the people who wrote the code**."
     }
   ],
   "agencies": [

@@ -17,6 +17,7 @@ import { card, h1, heading, prose, sub } from '@/components/site/styles'
 import { blogCategoryLabels } from '@/lib/blog'
 import { formatDate } from '@/lib/format-date'
 import { coverPath } from '@/lib/blog-cover/variants'
+import { MIGRATION_CTA } from '@/lib/migration-cta'
 import ImageZoom from '@/components/docs/image-zoom.astro'
 import { getPublishedPosts, getRelatedPosts, readingTimeFromStructuredData } from '@/lib/content'
 import { structure } from 'fumadocs-core/mdx-plugins'
@@ -58,6 +59,8 @@ const structuredData = {
   image: `https://gitcms.dev${ogImage}`,
   mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(postPath, Astro.site).href },
 }
+// Migration guides end on the editor question unless the post sets its own call to action.
+const migrationCta = post.data.tags?.includes('migration') && !post.data.cta ? MIGRATION_CTA : undefined
 const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Cards, BlogCta, img: ImageZoom }
 ---
 <MarketingLayout
@@ -98,6 +101,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       <article class:list={['min-w-0 px-6 py-10 sm:px-12 sm:py-14', card]}>
         <div class={prose}>
           <Content components={mdxComponents} />
+          {migrationCta && <BlogCta {...migrationCta} />}
         </div>
         {post.data.tags && post.data.tags.length > 0 && (
           <div class="mt-12 flex flex-wrap gap-2 border-t border-neutral-200 pt-6">
@@ -107,7 +111,7 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       </article>
       {toc.length > 0 && (
         <aside class="hidden lg:block">
-          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} cta={post.data.cta} />
+          <BlogTOCSidebar toc={toc} shareTitle={post.data.title} cta={post.data.cta ?? migrationCta} />
         </aside>
       )}
     </div>
@@ -119,5 +123,5 @@ const mdxComponents = { ...defaultMdxComponents, Callout, Steps, Step, Card, Car
       <div class="mt-8 grid gap-5 md:grid-cols-3">{relatedPosts.map((related) => <PostCard post={related} compact />)}</div>
     </Section>
   )}
-  <CtaBand />
+  {migrationCta ? <CtaBand title={migrationCta.title} description={migrationCta.description} /> : <CtaBand />}
 </MarketingLayout>

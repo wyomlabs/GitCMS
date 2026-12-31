@@ -10,6 +10,7 @@ import {
   PROMPT_CATEGORY_LABELS,
   resourceMdxComponents,
 } from '@/components/resources/resource-mdx-components'
+import { MIGRATION_CTA } from '@/lib/migration-cta'
 import { promptText } from '@/lib/prompt-text'
 import { PRODUCT_NAME } from '@/lib/positioning'
 
@@ -58,5 +59,7 @@ const structuredData = {
       )}
     </article>
   </Section>
-  <CtaBand title="Agents draft. People approve." description="Connect your site to GitCMS, turn on review before publish, and every content change from a prompt waits for a person before it ships." />
+  {prompt.data.category === 'migration'
+    ? <CtaBand title={MIGRATION_CTA.title} description={MIGRATION_CTA.description} />
+    : <CtaBand title="Agents draft. People approve." description="Connect your site to GitCMS, turn on review before publish, and every content change from a prompt waits for a person before it ships." />}
 </MarketingLayout>

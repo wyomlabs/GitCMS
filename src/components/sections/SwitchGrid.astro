@@ -9,9 +9,13 @@ import { card } from '@/components/site/styles'
 import { getComparisons } from '@/lib/content'
 import { slugFromEntryId } from '@/lib/products'
 
-const FEATURED = ['wordpress', 'webflow', 'framer', 'contentful', 'sanity', 'payload', 'decap-cms', 'tinacms']
+interface Props {
+  /** Product slugs to show, in order. */
+  tools?: ReadonlyArray<string>
+}
+const { tools: featured = ['wordpress', 'webflow', 'framer', 'contentful', 'sanity', 'payload', 'decap-cms', 'tinacms'] } = Astro.props
 const products = new Map((await getCollection('products')).map((product) => [slugFromEntryId(product.id), product.data]))
-const tools = FEATURED.map((slug) => {
+const tools = featured.map((slug) => {
   const product = products.get(slug)
   if (!product) throw new Error(`No product entry for ${slug}`)
   return { slug, name: product.name, logo: product.logo }

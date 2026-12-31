@@ -1,8 +1,11 @@
 ---
-// The homepage, for startups and solo builders whose site is code: what Google
-// says to fix, setup, the editor, the calendar, proof, who it's for, switching,
-// and pricing.
-import { ArrowRight, CalendarDays, Inbox, PenLine, Quote, Repeat, Rocket, Search } from 'lucide-react'
+// The homepage, for agencies and freelancers who build client sites in code:
+// the client's editor, one handoff as proof, what a client site needs after
+// launch, every client in one workspace, moving a client off WordPress, Webflow
+// or Framer, search data as the reason for a retainer, setup, the founder,
+// pricing and what the same sites cost elsewhere. Other audiences and other
+// Git-based CMSs get a pointer near the end.
+import { ArrowRight, Inbox, PenLine, Quote, Repeat, Rocket, Search, Truck } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
@@ -11,29 +14,55 @@ import CtaBand from '@/components/site/CtaBand.astro'
 import { card } from '@/components/site/styles'
 import { faqStructuredData } from '@/lib/structured-data'
 import { DEFAULT_SEO_DESCRIPTION, PRICING_DESCRIPTION, PRICING_HEADING, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
-import { PLANS } from '@/lib/pricing-plans'
+import { PLANS, agencyPricePerSite } from '@/lib/pricing-plans'
 import AgencyBand from '@/components/sections/AgencyBand.astro'
+import HandoffFeatures from '@/components/sections/HandoffFeatures.astro'
 import HomeHero from '@/components/sections/HomeHero.astro'
+import MigrationPaths from '@/components/sections/MigrationPaths.astro'
 import ProductTour from '@/components/sections/ProductTour.astro'
+import QuoteCard from '@/components/sections/QuoteCard.astro'
+import RealCost from '@/components/sections/RealCost.astro'
 import SearchLoop from '@/components/sections/SearchLoop.astro'
 import SwitchGrid from '@/components/sections/SwitchGrid.astro'
-import AppWindow from '@/components/mock/AppWindow.astro'
 import ScaleFrame from '@/components/mock/ScaleFrame.astro'
 import SearchMock from '@/components/mock/SearchMock.astro'
-import CalendarMock from '@/components/mock/CalendarMock.astro'
-import Testimonials from '@/components/sections/Testimonials.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingTable from '@/components/sections/PricingTable.astro'
-import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
 import { FAQS } from '@/lib/site-content'
+import { publishedTestimonials } from '@/lib/testimonials'
+import { useCases } from '@/lib/use-cases'
 
 // Hosts whose preview deployments GitCMS finds, circling it in the preview card.
 const previewHosts = [['Cloudflare', '/logos/cloudflare.svg'], ['Vercel', '/logos/vercel.svg'], ['Netlify', '/logos/netlify.svg']] as const
+
+// One customer between sections instead of a carousel: each quote sits beside
+// the claim it backs. Only approved quotes are published, so a missing one fails the build.
+const quote = (id: string) => {
+  const testimonial = publishedTestimonials.find((item) => item.id === id)
+  if (!testimonial) throw new Error(`No approved testimonial with id ${id}`)
+  return testimonial
+}
+
+// The numbers under the first quote, worked out from the plans.
+const { plan: agencyPlan, includedSites, perSite } = agencyPricePerSite()
+const facts = [
+  { figure: `$${perSite}`, label: `a month for each client site: ${agencyPlan.name} is $${agencyPlan.monthlyPrice} for ${includedSites} sites` },
+  { figure: 'No limit', label: `on client logins with the ${agencyPlan.name} plan, and reviewers are free on every plan` },
+  { figure: '1 prompt', label: 'to set up a client site, with no migration and no new hosting' },
+]
+
+// Git-based CMSs people compare GitCMS with, by their product entries.
+const gitBasedTools = ['decap-cms', 'tinacms', 'sveltia-cms', 'keystatic', 'pages-cms', 'cloudcannon', 'payload', 'sanity']
+
+// The audiences this page doesn't speak to, each with its own page and plan.
+const otherAudiences = useCases
+  .filter((useCase) => useCase.slug === 'startups' || useCase.slug === 'solo-builders')
+  .map((useCase) => ({ ...useCase, planLabel: PLANS.find((plan) => plan.key === useCase.plan)?.priceLabel }))
 
 // The FAQ markup matches the questions on the page. The offers are the plans
 // in the pricing table.
@@ -65,7 +94,32 @@ const structuredData = {
 <MarketingLayout structuredData={structuredData}>
   <HomeHero />
 
-  <!-- Companies -->
+  <!-- Proof first: one agency's handoff, then what it costs per client -->
+  <Section class="border-t-0 !pt-10 sm:!pt-14">
+    <QuoteCard testimonial={quote('bhavik')} />
+    <ul class:list={['mx-auto mt-5 grid max-w-3xl divide-neutral-200 max-sm:divide-y sm:grid-cols-3 sm:divide-x', card]}>
+      {facts.map((fact) => (
+        <li class="p-6 text-center">
+          <p class="text-[30px] font-semibold tracking-tight text-neutral-900">{fact.figure}</p>
+          <p class="mt-1 text-[14px] leading-snug text-neutral-500">{fact.label}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <!-- The product as a flat list, under one demo -->
+  <Section id="product">
+    <SectionHeading eyebrow="After launch" icon={PenLine} title="Everything a client site needs after launch" description="You built it in Astro or Next.js. This is what the client gets on top of the repository, and what you get back: the edits that used to land in your inbox." />
+    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
+    <div class="mt-16"><HandoffFeatures /></div>
+  </Section>
+
+  <!-- Every client in one workspace, and the price per client -->
+  <Section id="agencies">
+    <AgencyBand />
+  </Section>
+
+  <!-- The trend behind the move: well-known teams whose sites are code -->
   <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
     <p class="text-[15px] leading-snug text-neutral-500">The best product sites ship as code now</p>
     <div class="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
@@ -81,9 +135,17 @@ const structuredData = {
     </div>
   </section>
 
-  <!-- The story: Google says what to fix, the agent does it, the person decides -->
-  <Section id="seo" class="border-t-0">
-    <SectionHeading eyebrow="Search data" icon={Search} title="Google already tells you what to fix. Let your agent fix it." description="It’s all in Search Console: what to update, what to write, which pages to merge. GitCMS hands that list to the agent you already use. It drafts the work every week, and you decide what goes live.">
+
+  <!-- Moving a client site to code -->
+  <Section id="migrate" class="border-t-0">
+    <SectionHeading eyebrow="Migrating" icon={Truck} title="Moving a client off WordPress, Webflow or Framer?" description="Your coding agent rebuilds the site in Astro from one prompt. GitCMS gives the client back the admin they had, on the new repository." />
+    <div class="mt-16"><MigrationPaths /></div>
+    <div class="mt-16"><QuoteCard testimonial={quote('phil')} /></div>
+  </Section>
+
+  <!-- Search data: what replaces the care plan on the invoice -->
+  <Section id="seo">
+    <SectionHeading eyebrow="Search data" icon={Search} title="Know what to bring each client next month" description="A care plan used to sell patching and plugin updates. A coded site has nothing to patch, so this takes its place: each client’s search data shows what to update, what to write and which pages to merge. Your agent drafts it, and you decide what goes live.">
       <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <div class="mt-16"><SearchLoop /></div>
@@ -91,15 +153,15 @@ const structuredData = {
   </Section>
 
   <!-- How it works -->
-  <Section>
-    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up with one prompt" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
+  <Section id="setup">
+    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up a client site with one prompt" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in the client’s repo." />
     <!-- 50/50 so it lines up with cards 02 and 03 below: with 32px padding and
          the same 20px gap as the cards, the terminal starts at card 03's edge. -->
     <div class:list={['mt-16 grid gap-10 p-6 text-left sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-x-5', card]}>
       <div class="min-w-0">
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">01</span>
         <h3 class="mt-4 text-[28px] font-semibold tracking-tight">Hand your agent one prompt</h3>
-        <p class="mt-2 max-w-[460px] text-[16px] leading-relaxed text-neutral-500">It gives your Markdown and data files a visual editor your whole team can use. Then it finds what to fix and drafts it for your review.</p>
+        <p class="mt-2 max-w-[460px] text-[16px] leading-relaxed text-neutral-500">It gives the site’s Markdown and data files a visual editor your client can use. Then it finds what to fix and drafts it for your review.</p>
         <div class="mt-7 flex flex-col items-start gap-3">
           <CopyButton tone="lime" text={AGENT_SETUP_PROMPT} label="Copy setup prompt" copiedLabel="Copied. Paste it into your agent" />
           <a href="/docs/getting-started/cli-onboarding/" class="text-[14px] text-neutral-500 hover:text-neutral-900">or run <code class="font-mono text-[12px] text-neutral-700">{SETUP_CLI_COMMAND}</code> yourself →</a>
@@ -110,8 +172,8 @@ const structuredData = {
     <div class="mt-5 grid gap-5 text-left md:grid-cols-2">
       <div class:list={['flex min-w-0 flex-col p-6 sm:p-8', card]}>
         <span class="w-fit rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-500">02</span>
-        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Invite people and agents</h3>
-        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Teammates by email. Agents over MCP, with the same rules.</p>
+        <h3 class="mt-4 text-[20px] font-semibold tracking-tight">Invite clients and agents</h3>
+        <p class="mt-1 text-[16px] leading-relaxed text-neutral-500">Clients by email. Agents over MCP, with the same rules.</p>
         <div class="mt-8 space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-5 text-[12px]">
           {[['J', 'bg-amber-500', 'jess@acmeroofing.com', 'Editor'], ['S', 'bg-sky-500', 'sam@acmeroofing.com', 'Publisher']].map(([initial, color, email, role]) => (
             <div class="flex items-center gap-2 rounded-md border border-neutral-200 bg-white px-2.5 py-2">
@@ -154,47 +216,10 @@ const structuredData = {
     </div>
   </Section>
 
-  <!-- The editor -->
-  <Section id="product">
-    <SectionHeading eyebrow="Visual editor" icon={PenLine} title="Your files, in an editor anyone can use" description="Pages, posts and data files open as text and fields. Your team edits, reviews and publishes without opening the repo.">
-      <a href="/features/visual-editor/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See the visual editor <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
-  </Section>
-
-  <!-- Calendar and scheduled publishing -->
-  <Section id="calendar">
-    <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Never miss a publish day" description="Plan ideas and drafts on a calendar, then schedule each change to go live when you choose.">
-      <a href="/features/content-calendar/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How the content calendar works <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <AppWindow url="app.gitcms.dev/sites/acme-roofing.com/tasks?view=calendar" height={520} fill class="mt-16">
-      <CalendarMock />
-    </AppWindow>
-  </Section>
-
-  <!-- Proof: customers, then the founder in a few lines -->
-  <!-- Full-bleed so the testimonial strip runs edge to edge. -->
-  <Section class="!px-0">
-    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Startups, writers and agencies who run their sites with GitCMS." />
-    <div class="mt-16"><Testimonials /></div>
-    <div id="founder-story" class="mt-16 px-6"><FounderNote note="home" /></div>
-  </Section>
-
-  <!-- The three audiences, one per plan -->
-  <Section id="who">
-    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for a team, one person, or every client you run." />
-    <div class="mt-16"><AudienceCards /></div>
-  </Section>
-
-  <!-- Switching from another CMS -->
-  <Section id="switch">
-    <SectionHeading eyebrow="Switching" icon={Repeat} title="Already using something else?" description="See what you’d gain, what you’d give up, and when to stay put. Every comparison is checked against each product’s own docs and pricing." />
-    <div class="mt-16"><SwitchGrid /></div>
-  </Section>
-
-  <!-- Agencies: their own pitch, before the prices -->
-  <Section id="agencies">
-    <AgencyBand />
+  <!-- A designer who runs three sites on it, then the founder: a studio with the same problem -->
+  <Section>
+    <QuoteCard testimonial={quote('belleau')} />
+    <div id="founder-story" class="mt-16"><FounderNote note="home" /></div>
   </Section>
 
   <!-- Pricing -->
@@ -202,7 +227,33 @@ const structuredData = {
     <SectionHeading eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION}>
       <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
-    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
+    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable highlight="agency" /></div>
+  </Section>
+
+  <!-- The same client sites on WordPress, Webflow and Framer -->
+  <RealCost title="What five client sites cost to run" sites={5} editors={6} />
+
+  <!-- The Git-based CMS story, for people comparing tools -->
+  <Section id="switch">
+    <SectionHeading eyebrow="Git-based CMS" icon={Repeat} title="Comparing Git-based CMSs?" description="GitCMS keeps content as plain files in the site’s repository, with no content database. See what you’d gain, what you’d give up, and when to stay put. Every comparison is checked against each product’s own docs and pricing." />
+    <div class="mt-16"><SwitchGrid tools={gitBasedTools} /></div>
+  </Section>
+
+  <!-- Readers who aren't building for clients -->
+  <Section id="who">
+    <SectionHeading eyebrow="Who else it’s for" icon={Inbox} title="Not building for clients?" description="The same editor, review and search data run a startup’s marketing site or the site you built for your own product." />
+    <div class="mx-auto mt-12 grid max-w-3xl gap-5 text-left sm:grid-cols-2">
+      {otherAudiences.map((audience) => (
+        <a href={audience.path} class:list={['group flex flex-col p-6 transition-colors hover:border-neutral-300', card]}>
+          <span class="text-[18px] font-semibold tracking-tight">For {audience.name.toLowerCase()}</span>
+          <span class="mt-1.5 text-[15px] leading-relaxed text-neutral-500">{audience.blurb}</span>
+          <span class="mt-auto flex items-center justify-between gap-3 pt-5">
+            <span class="inline-flex items-center gap-1.5 text-[15px] font-medium">See how <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+            {audience.planLabel && <span class="text-[12px] text-neutral-400">{audience.planLabel}</span>}
+          </span>
+        </a>
+      ))}
+    </div>
   </Section>
 
   <!-- FAQ -->
@@ -211,7 +262,7 @@ const structuredData = {
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={FAQS} /></div>
   </Section>
 
-  <CtaBand title="Run and grow your site from one place" />
+  <CtaBand title="Hand over the admin. Keep the code." description="Connect the repository behind a client’s site. Nothing is migrated, and nothing about your stack changes." />
 </MarketingLayout>
 
 <style>

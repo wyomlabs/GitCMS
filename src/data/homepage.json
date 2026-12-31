@@ -3,9 +3,9 @@
     "announcementBadge": "New",
     "announcementLabel": "Search data and a content calendar",
     "announcementHref": "#seo",
-    "headline": "The CMS built for *growth*.",
-    "subhead": "SEO and AEO for sites built in code. Google shows what to fix, your AI agent drafts it, and you see what every publish did to your clicks.",
-    "socialProofLabel": "Loved by developers, agencies and writers"
+    "headline": "The WordPress admin your *clients* miss, on the Astro site you built.",
+    "subhead": "GitCMS is the Git-based CMS for client sites built in code. Clients change pages, prices and posts in a visual editor, without GitHub. The content stays in their repository, and you choose what needs your approval.",
+    "socialProofLabel": "Loved by agencies, web designers and writers"
   },
   "proofPoints": [
     {
@@ -55,20 +55,20 @@
   ],
   "faqs": [
     {
-      "question": "Do I have to migrate my content?",
-      "answer": "No. GitCMS reads the Markdown, MDX, JSON and YAML already in your repository. Connect the repo, pick the folders, and your existing pages show up as collections."
+      "question": "Do my clients need GitHub accounts?",
+      "answer": "No. Invite them by email. They sign in with Google and see pages, drafts and a Publish button, never branches or commits."
     },
     {
-      "question": "Does my team need GitHub accounts?",
-      "answer": "No. Invite them by email. They see pages, drafts and a Publish button, never branches or commits."
+      "question": "Can a client break the site?",
+      "answer": "They edit content fields and Markdown, not components or layout. Every save is a commit, so any change can be rolled back. With review before publish turned on, their changes wait for your approval."
     },
     {
-      "question": "Which frameworks and hosts does it work with?",
-      "answer": "Anything that builds from files in Git: Astro, Next.js, Nuxt, SvelteKit, Hugo, Eleventy and more, hosted on Vercel, Netlify, Cloudflare or your own server. GitCMS never sits between your visitors and your site."
+      "question": "I’m moving a client off WordPress, Webflow or Framer. Does GitCMS migrate the site?",
+      "answer": "No. GitCMS never moves or hosts a site. Your coding agent does the move with one of the migration prompts in our prompt library, and GitCMS then gives the client an editor on the new repository."
     },
     {
-      "question": "What can AI agents do through GitCMS?",
-      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, a draft waits until you approve it or tell the agent it may publish."
+      "question": "The site is already live in Astro or Next.js. What changes?",
+      "answer": "Nothing about your stack. GitCMS reads the Markdown, MDX, JSON and YAML already in the repository. Connect the repo, pick the folders, and the existing pages show up as collections."
     },
     {
       "question": "Can I manage all my client sites in one place?",
@@ -77,6 +77,14 @@
     {
       "question": "How is this different from WordPress?",
       "answer": "WordPress is your admin, your runtime and your database. GitCMS is only the admin: your site stays plain code and files you own, built and hosted however you like."
+    },
+    {
+      "question": "Which frameworks and hosts does it work with?",
+      "answer": "Anything that builds from files in Git: Astro, Next.js, Nuxt, SvelteKit, Hugo, Eleventy and more, hosted on Vercel, Netlify, Cloudflare or your own server. GitCMS never sits between your visitors and your site."
+    },
+    {
+      "question": "What can AI agents do through GitCMS?",
+      "answer": "Agents connected over MCP can search and read entries, draft changes, and open them for review, using your collections and fields. With review before publish, a draft waits until you approve it or tell the agent it may publish."
     },
     {
       "question": "What happens if I stop using GitCMS?",
