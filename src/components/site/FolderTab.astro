@@ -1,0 +1,11 @@
+---
+// A folder's index tab, hanging from its bottom edge: slanted, rounded sides
+// around a flat middle, in the current `--folder` color. The sides are
+// fixed-width so the curve never stretches.
+const side = 'M0 0C7 0 9.5 5 11 11L16.5 35C18 41 21 44 27 44H28V0Z'
+---
+<span class="flex h-11 items-stretch">
+  <svg viewBox="0 0 28 44" aria-hidden="true" class="-mr-px h-11 w-7 shrink-0" style="fill:var(--folder)"><path d={side} /></svg>
+  <span class="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap px-2 text-[16px] font-medium" style="background:var(--folder)"><slot /></span>
+  <svg viewBox="0 0 28 44" aria-hidden="true" class="-ml-px h-11 w-7 shrink-0 -scale-x-100" style="fill:var(--folder)"><path d={side} /></svg>
+</span>

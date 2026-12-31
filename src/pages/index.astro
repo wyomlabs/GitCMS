@@ -1,7 +1,7 @@
 ---
 // The homepage, for startups and solo builders whose site is code: what Google
 // says to fix, setup, the editor, the calendar, proof, who it's for, switching,
-// and pricing. `src/lib/home-hero.ts` picks which of the two heroes it opens with.
+// and pricing.
 import { ArrowRight, CalendarDays, Inbox, PenLine, Quote, Repeat, Rocket, Search } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
@@ -30,7 +30,6 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import AgentSetupMock from '@/components/mock/AgentSetupMock.astro'
 import { AGENT_SETUP_PROMPT, SETUP_CLI_COMMAND } from '@/lib/agent-setup-prompt'
 import { marqueeCompanies as companies } from '@/lib/code-first-teams'
-import { HOME_HERO } from '@/lib/home-hero'
 import { FAQS } from '@/lib/site-content'
 
 // Hosts whose preview deployments GitCMS finds, circling it in the preview card.
@@ -64,7 +63,7 @@ const structuredData = {
 }
 ---
 <MarketingLayout structuredData={structuredData}>
-  <HomeHero variant={HOME_HERO} />
+  <HomeHero />
 
   <!-- Companies -->
   <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
