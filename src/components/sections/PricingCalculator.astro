@@ -1,159 +1,141 @@
 ---
-// Pricing as one question: who edits, and how many sites. It shows the
-// cheapest plan for the answer, the bill, and what every paid plan includes.
-// Every answer is worked out at build time from `pricing-plans.ts`, so the
-// first one is in the HTML and the script only swaps between them.
+// Pricing as one question: who edits, how many sites, and how many people.
+// It shows the cheapest plan for the answer and what the same setup costs on
+// WordPress, Webflow and Framer. The first answer is rendered at build time;
+// the script works out the rest with the same `quote()`.
 import { ArrowRight, Check } from 'lucide-react'
-import { PLANS, monthlyCost, type Plan } from '@/lib/pricing-plans'
-import { LATER_PRICES, launchPricingOpen } from '@/lib/launch-pricing'
+import { COMPETITOR_COSTS_AS_OF } from '@/lib/competitor-costs'
+import { launchPricingOpen } from '@/lib/launch-pricing'
+import { quote } from '@/lib/pricing-quote'
 import { PRICING_ROWS } from '@/lib/site-content'
 import { loginUrl } from '@/lib/start-login'
 
 interface Props {
-  /** Where "Compare the plans" goes; leave out where the table follows. */
-  compareHref?: string
   class?: string
 }
-const { compareHref, class: className = '' } = Astro.props
+const { class: className = '' } = Astro.props
 
 const MAX_SITES = 15
-const START = { team: true, sites: 1 }
-
-type Mode = 'solo' | 'team'
-const paid = PLANS.filter((plan) => plan.key !== 'preview')
-// Solo is for one person; Team and Agency are for any number.
-const cheapest = (mode: Mode, sites: number): { plan: Plan; total: number } =>
-  paid
-    .filter((plan) => mode === 'solo' || plan.key !== 'solo')
-    .map((plan) => ({ plan, total: monthlyCost(plan, sites) }))
-    .reduce((best, next) => (next.total < best.total ? next : best))
-
-const quotes = Object.fromEntries((['solo', 'team'] as const).map((mode) => [
-  mode,
-  Array.from({ length: MAX_SITES }, (_, index) => {
-    const sites = index + 1
-    const { plan, total } = cheapest(mode, sites)
-    const terms = plan.includedSites ? `${plan.includedSites} sites included, then $${plan.extraSitePrice} each` : `$${plan.monthlyPrice} per site`
-    // After launch the base price rises (LATER_PRICES); Agency's extra sites stay $10.
-    const later = plan.key === 'preview' ? total : monthlyCost({ ...plan, monthlyPrice: LATER_PRICES[plan.key] }, sites)
-    return { sites, plan: plan.name, total, later, terms }
-  }),
-])) as Record<Mode, ReadonlyArray<{ sites: number; plan: string; total: number; later: number; terms: string }>>
-const top = Math.max(...quotes.team.map((quote) => quote.total))
-const first = quotes[START.team ? 'team' : 'solo'][START.sites - 1]!
+const MAX_PEOPLE = 20
+const START = { team: true, sites: 1, people: 3 }
+const first = quote(START.sites, START.team ? START.people : 1)
+const top = Math.max(first.total, ...first.others.map((other) => other.total))
+const rows = [...first.others, { key: 'gitcms', name: 'GitCMS', logo: '/brand/gitcms-logo.svg', total: first.total }]
+const yearlySaving = (Math.min(...first.others.map((other) => other.total)) - first.total) * 12
 
 // What every paid plan has: the table's rows that are ticked for all of them.
-const included = PRICING_ROWS.filter((row) => row.cells.slice(1).every((cell) => cell === true)).map((row) => row.label)
-const later = Object.values(LATER_PRICES).map((price) => `$${price}`)
-const laterText = `${later.slice(0, -1).join(', ')} and ${later.at(-1)}`
-const sites = (count: number) => `${count} ${count === 1 ? 'website' : 'websites'}`
+const included = [...PRICING_ROWS.filter((row) => row.cells.slice(1).every((cell) => cell === true)).map((row) => row.label), 'Free reviewers and viewers', 'No AI fee: use your own']
+const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) / (max - min)) * 100}%`
 ---
-<div data-pricing={JSON.stringify(quotes)} data-mode={START.team ? 'team' : 'solo'} class:list={['pricing not-prose mx-auto max-w-[1000px] text-left', className]}>
+<div data-pricing data-team={START.team ? '' : undefined} class:list={['pricing not-prose mx-auto max-w-[1000px] text-left', className]}>
   <div class="grid overflow-hidden rounded-[24px] shadow-[0_24px_48px_-28px_rgb(37_26_77/0.45)] lg:grid-cols-[1.25fr_1fr]">
     <div class="left p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <span id="who-edits" class="text-[16px]">Who edits?</span>
         <div role="radiogroup" aria-labelledby="who-edits" class="toggle flex rounded-xl p-1 text-[14px]">
-          <button type="button" role="radio" data-set="solo" aria-checked={String(!START.team)} class="rounded-lg px-3.5 py-1.5">Just me</button>
-          <button type="button" role="radio" data-set="team" aria-checked={String(START.team)} class="rounded-lg px-3.5 py-1.5">My team or clients</button>
+          <button type="button" role="radio" data-set="solo" aria-checked={START.team ? 'false' : 'true'} class="rounded-lg px-3.5 py-1.5">Just me</button>
+          <button type="button" role="radio" data-set="team" aria-checked={START.team ? 'true' : 'false'} class="rounded-lg px-3.5 py-1.5">My team or clients</button>
         </div>
       </div>
 
-      <label for="pricing-sites" class="mt-7 flex items-baseline justify-between text-[16px]">Websites <span data-out="sites" class="text-[28px] font-semibold tabular-nums leading-none">{START.sites}</span></label>
-      <!-- Each bar is the bill for that many sites; click one to pick it. -->
-      <div class="bars mt-9 flex h-[120px] items-end gap-1 sm:gap-1.5" aria-hidden="true">
-        {quotes[START.team ? 'team' : 'solo'].map((quote) => (
-          <button type="button" tabindex="-1" data-bar={quote.sites} data-on={quote.sites === START.sites ? '' : undefined} class="bar relative flex-1 rounded-t-md" style={`height: ${Math.max(10, (quote.total / top) * 100)}%`}>
-            <span class="price absolute inset-x-0 -top-5 text-center text-[10.5px] font-semibold tabular-nums">${quote.total}</span>
-          </button>
-        ))}
+      <label for="pricing-sites" class="mt-7 flex items-baseline justify-between text-[16px]">Websites <span data-out="sites" class="text-[24px] font-semibold tabular-nums leading-none">{START.sites}</span></label>
+      <input id="pricing-sites" data-in="sites" type="range" min="1" max={MAX_SITES} value={START.sites} class="range mt-3 block w-full" style={fill(START.sites, MAX_SITES)} />
+      <div class="people">
+        <label for="pricing-people" class="mt-6 flex items-baseline justify-between text-[16px]">People editing <span data-out="people" class="text-[24px] font-semibold tabular-nums leading-none">{START.people}</span></label>
+        <input id="pricing-people" data-in="people" type="range" min="2" max={MAX_PEOPLE} value={START.people} class="range mt-3 block w-full" style={fill(START.people, MAX_PEOPLE, 2)} />
       </div>
-      <input id="pricing-sites" type="range" min="1" max={MAX_SITES} value={START.sites} class="range mt-3 block w-full" style={`--fill: ${((START.sites - 1) / (MAX_SITES - 1)) * 100}%`} />
-      <div class="soft mt-1.5 flex justify-between text-[12px] tabular-nums"><span>1</span><span>{MAX_SITES}</span></div>
 
-      <dl class="mt-5 text-[15px]">
-        <div class="row"><dt data-out="sitesLabel">{sites(START.sites)}</dt><dd data-out="total" class="tabular-nums">${first.total}</dd></div>
-        <div class="row"><dt data-out="editors">{first.plan === 'Solo' ? 'One editor: you' : 'Unlimited editors'}</dt><dd><Check className="size-4" /></dd></div>
-        <div class="row"><dt>Unlimited reviewers and viewers</dt><dd>$0</dd></div>
-        <div class="row"><dt>AI, on the account you already have</dt><dd>$0</dd></div>
-      </dl>
+      <p class="mt-8 text-[14px] font-medium">The same, elsewhere, a month</p>
+      <ul class="mt-3 space-y-3">
+        {rows.map((row) => (
+          <li data-row={row.key} class:list={['text-[14px]', row.key === 'gitcms' && 'ours']}>
+            <div class="flex items-center gap-2"><img src={row.logo} alt="" class="size-4" /><span>{row.name}</span><span data-total class="ml-auto font-semibold tabular-nums">${row.total}</span></div>
+            <div class="track mt-1.5 h-2 overflow-hidden rounded-full"><div data-bar class="bar h-full rounded-full" style={`width: ${Math.max(3, (row.total / top) * 100)}%`}></div></div>
+          </li>
+        ))}
+      </ul>
+      <p class="soft mt-4 text-[12px] leading-snug">List prices, {COMPETITOR_COSTS_AS_OF}. WordPress counts managed hosting with estimated plugins and upkeep.</p>
     </div>
 
     <div class="right flex flex-col p-6 text-white sm:p-8">
       <p class="text-[16px] text-white/80">Your bill on <span data-out="plan">{first.plan}</span></p>
-      <p class="mt-2 flex items-baseline gap-2" aria-live="polite"><span data-out="price" class="text-[64px] font-semibold leading-none tracking-tight text-[#DCF986] tabular-nums">${first.total}</span>{launchPricingOpen && <s class="text-[30px] font-semibold tracking-tight text-white/40 tabular-nums"><span class="sr-only">After launch: </span><span data-out="later">${first.later}</span></s>}<span class="text-[18px] text-white/80">/month</span></p>
+      <p class="mt-2 flex flex-wrap items-baseline gap-x-2" aria-live="polite">
+        <span data-out="price" class="text-[64px] font-semibold leading-none tracking-tight text-[#DCF986] tabular-nums">${first.total}</span>
+        {launchPricingOpen && <s class="text-[30px] font-semibold tracking-tight text-white/40 tabular-nums" title="The price after launch. Subscribe now and you keep yours."><span class="sr-only">After launch: </span><span data-out="later">${first.later}</span></s>}
+        <span class="text-[18px] text-white/80">/month</span>
+      </p>
       <p data-out="terms" class="mt-2 text-[14px] text-white/60">{first.terms}</p>
+      <p data-saving hidden={yearlySaving <= 0} class="mt-4 w-fit rounded-full bg-[#DCF986]/15 px-3 py-1 text-[14px] font-medium text-[#DCF986]">Saves <span data-out="saving">${yearlySaving.toLocaleString('en-US')}</span> a year</p>
       <ul class="mt-6 space-y-2.5 text-[15px]">
         {included.map((item) => <li class="flex items-center gap-2.5"><span class="grid size-5 shrink-0 place-items-center rounded-full bg-[#DCF986] text-neutral-900"><Check className="size-3" strokeWidth={3} /></span>{item}</li>)}
       </ul>
-      <a href={loginUrl('/')} class="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#DCF986] text-[16px] font-medium text-neutral-900 transition-colors hover:bg-[#d4f47a] lg:mt-auto">Open your site <ArrowRight className="size-4" /></a>
-      <p class="mt-3 text-center text-[13px] text-white/60">$0 to look around. Cancel anytime.</p>
+      <div class="mt-auto pt-8">
+        <a href={loginUrl('/')} class="flex h-12 items-center justify-center gap-2 rounded-xl bg-[#DCF986] text-[16px] font-medium text-neutral-900 transition-colors hover:bg-[#d4f47a]">Open your site <ArrowRight className="size-4" /></a>
+        <p class="mt-3 text-center text-[13px] text-white/60">$0 to look around. Cancel anytime.</p>
+      </div>
     </div>
   </div>
-  <p class="mt-5 text-center text-[14px] text-neutral-600">
-    {launchPricingOpen && <>These are launch prices, and you keep yours while you stay subscribed. They’ll go to {laterText} later. </>}
-    {compareHref && <a href={compareHref} class="font-medium text-neutral-900 underline underline-offset-4">Compare the plans</a>}
-  </p>
 </div>
 
 <script>
-  type Quote = { sites: number; plan: string; total: number; later: number; terms: string }
+  import { quote } from '@/lib/pricing-quote'
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-pricing]')) {
-    const quotes = JSON.parse(root.dataset.pricing ?? '{}') as Record<'solo' | 'team', Quote[]>
-    const range = root.querySelector<HTMLInputElement>('input[type=range]')
-    const bars = [...root.querySelectorAll<HTMLElement>('[data-bar]')]
-    const out = (name: string) => root.querySelector<HTMLElement>(`[data-out="${name}"]`)
-    if (!range) continue
-    const top = Math.max(...quotes.team.map((quote) => quote.total))
+    const input = (name: string) => root.querySelector<HTMLInputElement>(`[data-in="${name}"]`)
+    const set = (name: string, text: string) => { const element = root.querySelector(`[data-out="${name}"]`); if (element) element.textContent = text }
+    const sites = input('sites')
+    const people = input('people')
+    if (!sites || !people) continue
 
     const render = () => {
-      const mode = root.dataset.mode === 'solo' ? 'solo' : 'team'
-      const count = Number(range.value)
-      const quote = quotes[mode][count - 1]
-      if (!quote) return
-      range.style.setProperty('--fill', `${((count - 1) / (Number(range.max) - 1)) * 100}%`)
-      bars.forEach((bar, index) => {
-        const total = quotes[mode][index]?.total ?? 0
-        bar.style.height = `${Math.max(10, (total / top) * 100)}%`
-        bar.toggleAttribute('data-on', index + 1 === count)
-        const label = bar.querySelector('.price')
-        if (label) label.textContent = `$${total}`
-      })
-      for (const button of root.querySelectorAll<HTMLElement>('[data-set]')) button.setAttribute('aria-checked', String(button.dataset.set === mode))
-      const set = (name: string, text: string) => { const element = out(name); if (element) element.textContent = text }
-      set('sites', String(count))
-      set('sitesLabel', `${count} ${count === 1 ? 'website' : 'websites'}`)
-      set('editors', quote.plan === 'Solo' ? 'One editor: you' : 'Unlimited editors')
-      set('total', `$${quote.total}`)
-      set('price', `$${quote.total}`)
-      set('later', `$${quote.later}`)
-      set('plan', quote.plan)
-      set('terms', quote.terms)
+      const team = root.hasAttribute('data-team')
+      const editors = team ? Number(people.value) : 1
+      const result = quote(Number(sites.value), editors)
+      for (const range of [sites, people]) range.style.setProperty('--fill', `${((Number(range.value) - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`)
+      for (const button of root.querySelectorAll('[data-set]')) button.setAttribute('aria-checked', String((button.getAttribute('data-set') === 'team') === team))
+      set('sites', sites.value)
+      set('people', people.value)
+      set('plan', result.plan)
+      set('price', `$${result.total}`)
+      set('later', `$${result.later}`)
+      set('terms', result.terms)
+      const rows = [...result.others, { key: 'gitcms', total: result.total }]
+      const top = Math.max(...rows.map((row) => row.total))
+      for (const row of rows) {
+        const element = root.querySelector<HTMLElement>(`[data-row="${row.key}"]`)
+        const bar = element?.querySelector<HTMLElement>('[data-bar]')
+        const total = element?.querySelector('[data-total]')
+        if (bar) bar.style.width = `${Math.max(3, (row.total / top) * 100)}%`
+        if (total) total.textContent = `$${row.total.toLocaleString('en-US')}`
+      }
+      const saving = (Math.min(...result.others.map((other) => other.total)) - result.total) * 12
+      root.querySelector<HTMLElement>('[data-saving]')?.toggleAttribute('hidden', saving <= 0)
+      set('saving', `$${saving.toLocaleString('en-US')}`)
     }
 
-    range.addEventListener('input', render)
-    bars.forEach((bar) => bar.addEventListener('click', () => { range.value = bar.dataset.bar ?? '1'; render() }))
-    root.querySelectorAll<HTMLElement>('[data-set]').forEach((button) => button.addEventListener('click', () => { root.dataset.mode = button.dataset.set; render() }))
+    sites.addEventListener('input', render)
+    people.addEventListener('input', render)
+    root.querySelectorAll<HTMLElement>('[data-set]').forEach((button) => button.addEventListener('click', () => {
+      root.toggleAttribute('data-team', button.dataset.set === 'team')
+      render()
+    }))
   }
 </script>
 
 <style>
-  .pricing { --lav: #e6e0fb; --lav-deep: #d2c7f6; --ink: #251a4d; }
+  .pricing { --lav: #e6e0fb; --ink: #251a4d; }
   .left { background: var(--lav); color: var(--ink); }
   .right { background: #1b1d18; }
   .soft { color: color-mix(in srgb, var(--ink) 65%, var(--lav)); }
   .toggle { background: color-mix(in srgb, var(--ink) 10%, var(--lav)); }
   .toggle [aria-checked='true'] { background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
   .toggle [aria-checked='false'] { color: color-mix(in srgb, var(--ink) 75%, var(--lav)); }
-  .row { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, var(--lav)); }
-  .row:first-child { border-top: 0; }
-  .bar { background: color-mix(in srgb, var(--ink) 14%, var(--lav)); transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; }
-  .bar:hover { background: color-mix(in srgb, var(--ink) 24%, var(--lav)); }
-  .bar[data-on] { background: var(--ink); }
-  .bar .price { color: color-mix(in srgb, var(--ink) 55%, var(--lav)); }
-  .bar[data-on] .price { color: var(--ink); }
-  /* Fifteen labels don't fit a phone: only the picked one shows there. */
-  @media (max-width: 639px) { .bar:not([data-on]) .price { display: none; } }
+  /* Just you: one editor, so the people slider steps aside. */
+  .pricing:not([data-team]) .people { display: none; }
+  .track { background: color-mix(in srgb, var(--ink) 10%, var(--lav)); }
+  .bar { background: color-mix(in srgb, var(--ink) 55%, var(--lav)); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ours { font-weight: 600; }
+  .ours .bar { background: #b5e34f; box-shadow: inset 0 0 0 1px #97c425; }
 
   .range { --fill: 0%; appearance: none; height: 6px; border-radius: 9999px; background: linear-gradient(to right, var(--ink) var(--fill), color-mix(in srgb, var(--ink) 18%, var(--lav)) var(--fill)); cursor: pointer; outline: none; }
   .range::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 9999px; background: #fff; border: 6px solid var(--ink); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
