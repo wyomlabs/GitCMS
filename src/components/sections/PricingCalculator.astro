@@ -29,7 +29,7 @@ const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) 
 ---
 <div data-pricing data-team={START.team ? '' : undefined} class:list={['pricing not-prose mx-auto max-w-[1000px] text-left', className]}>
   <div class="grid overflow-hidden rounded-[24px] shadow-[0_24px_48px_-28px_rgb(37_26_77/0.45)] lg:grid-cols-[1.25fr_1fr]">
-    <div class="left p-6 sm:p-8">
+    <div class="left relative isolate p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <span id="who-edits" class="text-[16px]">Who edits?</span>
         <div role="radiogroup" aria-labelledby="who-edits" class="toggle flex rounded-xl p-1 text-[14px]">
@@ -125,6 +125,8 @@ const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) 
 <style>
   .pricing { --lav: #e6e0fb; --ink: #251a4d; }
   .left { background: var(--lav); color: var(--ink); }
+  /* A little of the hero's pixel dither, darkening into the panel's foot. */
+  .left::before { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 200px; background: color-mix(in srgb, var(--ink) 8%, var(--lav)); mask: url('/images/folders/dither.png') bottom center / 1440px 528px repeat-x; }
   .right { background: #1b1d18; }
   .soft { color: color-mix(in srgb, var(--ink) 65%, var(--lav)); }
   .toggle { background: color-mix(in srgb, var(--ink) 10%, var(--lav)); }
@@ -132,6 +134,8 @@ const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) 
   .toggle [aria-checked='false'] { color: color-mix(in srgb, var(--ink) 75%, var(--lav)); }
   /* Just you: one editor, so the people slider steps aside. */
   .pricing:not([data-team]) .people { display: none; }
+  /* Stacked on a phone, the panel has no spare foot: a lower band, under the note. */
+  @media (max-width: 1023px) { .left::before { height: 110px; } }
   .track { background: color-mix(in srgb, var(--ink) 10%, var(--lav)); }
   .bar { background: color-mix(in srgb, var(--ink) 55%, var(--lav)); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   .ours { font-weight: 600; }
