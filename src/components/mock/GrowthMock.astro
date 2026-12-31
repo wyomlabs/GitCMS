@@ -80,7 +80,7 @@ const panel = 'rounded-xl border border-black/[0.08] bg-white'
           ))}
           <!-- What a marker says: the publishes of that day, and what came of them. -->
           {publishes.map((publish) => publish.open && (
-            <div class="absolute bottom-2 z-10 w-[270px] rounded-lg border border-black/10 bg-white p-3 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.25)]" style={`left: calc(${publish.at}% + 12px)`} data-at={publish.open} data-until={publish.until}>
+            <div class="absolute bottom-2 z-10 w-[270px] rounded-lg border border-black/10 bg-white p-3 shadow-[0_10px_30px_-8px_rgb(0_0_0/0.25)]" style={`left: calc(${publish.at}% + 12px)`} data-at={publish.open} data-until={publish.until} data-camera-at={publish.open - 1}>
               <p class="text-[11px] text-neutral-500">Published {publish.date}</p>
               <p class="mt-1 font-semibold text-neutral-900">{publish.title}</p>
               <p class:list={['mt-1.5 flex items-center gap-1 font-medium', publish.tone]}><publish.icon className="size-3" /> {publish.label}</p>

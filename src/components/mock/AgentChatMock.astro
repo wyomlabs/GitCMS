@@ -46,15 +46,12 @@ interface Props {
   class?: string
   /** What the agent is asked to do: a price change across pages, or the next SEO fix. */
   scenario?: keyof typeof SCENARIOS
-  /** Open with the message already sent, for a window cropped above the composer it's typed in. */
-  startSent?: boolean
   /** The agent in the chat; defaults to Claude. `model` and `accent` style the composer. */
   agent?: { name: string; logo: string; model?: string; accent?: string }
 }
 const {
   class: className = '',
   scenario = 'pricing',
-  startSent = false,
   agent = { name: 'Claude', logo: '/ai-logos/claude-orange.svg', model: 'Opus 5.5', accent: '#d97757' },
 } = Astro.props
 const { prompt, find, task: taskTitle, slug, edits, reply, count, entry, fields } = SCENARIOS[scenario]
@@ -80,12 +77,12 @@ const replyAt = at(6)
 const finalStep = replyAt + 1
 const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
 ---
-<div data-seq={finalStep} data-final={finalStep} data-ms="650" data-hold={`${startSent ? '0:0 1:0 2:0' : `${sent - 1}:700`} ${sent}:500 ${openAt}:900 ${finalStep}:2200`} class:list={['relative flex h-full bg-[#faf9f5] text-[12.5px] text-neutral-800', className]}>
+<div data-seq={finalStep} data-final={finalStep} data-ms="650" data-hold={`0:1000 ${sent - 1}:1100 ${sent}:500 ${openAt}:900 ${finalStep}:2200`} class:list={['relative flex h-full bg-[#faf9f5] text-[12.5px] text-neutral-800', className]}>
   <!-- The chat. -->
   <div class="flex min-w-0 flex-1 flex-col">
     <div class="flex-1 space-y-2 overflow-hidden px-5 py-3.5">
-      <div class="ml-auto w-fit max-w-[82%] rounded-2xl bg-[#f0eee6] px-3.5 py-2 leading-snug" data-at={sent}>{prompt}</div>
-      <div class="space-y-1">
+      <div class="ml-auto w-fit max-w-[82%] rounded-2xl bg-[#f0eee6] px-3.5 py-2 leading-snug" data-at={sent} data-camera-at={sent}>{prompt}</div>
+      <div class="space-y-1" data-camera-at={sent}>
         {tools.map((tool, index) => (
           <div class="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-2.5 py-1" data-at={at(index)}>
             <GitCMSLogo className="size-3.5 shrink-0" />
@@ -96,7 +93,7 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
           </div>
         ))}
       </div>
-      <div class="leading-snug" data-type data-at={replyAt} data-fx="fade" data-speed="9" data-text={reply}></div>
+      <div class="leading-snug" data-type data-at={replyAt} data-camera-at={replyAt} data-fx="fade" data-speed="9" data-text={reply}></div>
       <div class="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2" data-at={finalStep}>
         <span class="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 text-[10.5px] font-medium text-violet-700"><span class="size-1.5 rounded-full bg-violet-500"></span>#57</span>
         <span class="text-[11.5px] font-medium text-neutral-900">{taskTitle}</span>
@@ -105,8 +102,9 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
       </div>
     </div>
     <!-- Composer: the prompt is typed here, then sent. -->
-    <div class="m-3 mt-0 rounded-2xl border border-neutral-200 bg-white px-3 py-2" data-cursor-at="0">
-      <div class="min-h-[2.6em] text-[12.5px] leading-snug text-neutral-800">
+    <div class="m-3 mt-0 rounded-2xl border border-neutral-200 bg-white px-3 py-2">
+      <!-- As wide as the prompt, so a camera on it comes close. -->
+      <div data-cursor-at="0" class="min-h-[2.6em] w-fit min-w-[530px] max-w-full text-[12.5px] leading-snug text-neutral-800">
         <span class="text-neutral-400" data-at="0" data-until="1" data-fx="collapse">How can I help you today?</span>
         <span data-type data-at="1" data-until={sent} data-fx="collapse" data-speed="7" data-text={prompt}></span>
         <span class="text-neutral-400" data-at={sent} data-fx="collapse">Reply to {agent.name}…</span>
@@ -144,7 +142,7 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
       </div>
       <div class="flex-1 overflow-hidden px-5 py-4">
         <h3 class="font-logo text-[24px] leading-tight tracking-tight text-neutral-900">{entry.title}</h3>
-        <dl class="mt-3 grid grid-cols-[118px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
+        <dl data-camera-at={fieldsAt} class="mt-3 grid grid-cols-[118px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
           {fields.map(({ icon: Icon, label, before, after }) => (
             <>
               <dt class="flex items-center gap-1.5 text-neutral-500"><Icon className="size-3.5" /> {label}</dt>
@@ -155,7 +153,7 @@ const changed = 'rounded-sm bg-emerald-100/80 px-0.5 text-emerald-900'
             </>
           ))}
         </dl>
-        <div class="mt-4 border-t border-black/[0.07] pt-3 font-logo text-[13px] leading-relaxed text-neutral-700">
+        <div class="mt-4 border-t border-black/[0.07] pt-3 font-logo text-[13px] leading-relaxed text-neutral-700" data-camera-at={bodyAt}>
           <p class="font-sans text-[12.5px] font-semibold text-neutral-900">{entry.heading}</p>
           <p class="mt-1">{entry.body}
             <span class={changed} data-at={bodyAt + 1} data-fx="fade">{entry.added}</span>
