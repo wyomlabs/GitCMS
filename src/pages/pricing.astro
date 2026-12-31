@@ -6,7 +6,6 @@ import SectionHeading from '@/components/site/SectionHeading.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import PricingCalculator from '@/components/sections/PricingCalculator.astro'
-import PricingTable from '@/components/sections/PricingTable.astro'
 import { card } from '@/components/site/styles'
 import { PRICING_FAQS } from '@/lib/site-content'
 import { PRICING_DESCRIPTION, PRICING_HEADING } from '@/lib/positioning'
@@ -21,10 +20,6 @@ import { faqStructuredData } from '@/lib/structured-data'
   <Section first>
     <SectionHeading level={1} eyebrow="Pricing" icon={Rocket} title={PRICING_HEADING} description={PRICING_DESCRIPTION} />
     <PricingCalculator class="mt-16" />
-  </Section>
-  <Section id="plans">
-    <SectionHeading eyebrow="Plans" icon={Rocket} title="Compare the plans" description="Every paid plan has every feature. They differ in how many sites they cover and who can edit." />
-    <div class:list={['mt-16 p-5 sm:p-8', card]}><PricingTable /></div>
   </Section>
   <Section>
     <SectionHeading eyebrow="FAQ" icon={Quote} title="Pricing questions, answered" />
