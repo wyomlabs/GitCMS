@@ -38,16 +38,16 @@ export const siteBuilders: Array<SiteBuilder> = [
     stack: 'React sites with Tailwind and shadcn/ui',
     connect: 'Connect GitHub in Lovable and it creates a repository for the project.',
     autoSync: true,
-    syncBack: 'Lovable syncs its active branch both ways, so commits pushed to it, including GitCMS publishes, appear in Lovable.',
+    syncBack: 'Lovable syncs its active branch both ways, so what your client publishes in GitCMS appears in Lovable.',
     ownSeo: 'Lovable makes your pages readable to search engines, and its SEO review can fix metadata, sitemaps and structured data.',
     faqs: [
       {
         question: 'Does GitCMS replace Lovable’s SEO tools?',
-        answer: 'No, they cover different work. Lovable’s SEO review checks the technical side of one project, such as metadata, the sitemap and structured data, and Lovable fixes it in the code. GitCMS is for the content work that comes after: it shows Google and Bing searches beside each page, puts the pages worth fixing on a calendar, and keeps every change as a draft your client or team can approve.',
+        answer: 'No, they cover different work. Lovable’s SEO review checks the technical side of one project, such as metadata, the sitemap and structured data, and Lovable fixes it in the code. GitCMS is for the content work that comes after: it shows Google and Bing searches beside each page, and puts the pages worth fixing on a calendar. With review before publish, changes wait as drafts until someone approves them.',
       },
       {
         question: 'Do GitCMS edits show up in Lovable?',
-        answer: 'Yes. Lovable syncs your project’s active branch with GitHub in both directions. When a change is published in GitCMS, it’s a commit on that branch, and Lovable pulls it in, so your next prompt builds on the client’s latest copy.',
+        answer: 'Yes. Lovable syncs your project’s active branch with GitHub in both directions. When a change is published in GitCMS, it’s saved to that branch and Lovable pulls it in, so your next prompt builds on the client’s latest copy.',
       },
       {
         question: 'Does my client need a Lovable account?',
@@ -87,7 +87,7 @@ export const siteBuilders: Array<SiteBuilder> = [
       },
       {
         question: 'Do GitCMS edits show up in Bolt?',
-        answer: 'Yes. Bolt checks the linked GitHub repository for changes made outside Bolt every 30 seconds and pulls them in. A change published in GitCMS is a commit to that repository, so it lands in your Bolt project.',
+        answer: 'Yes. Bolt checks the linked GitHub repository for changes made outside Bolt every 30 seconds and pulls them in. A change published in GitCMS is saved to that repository, so it lands in your Bolt project.',
       },
       {
         question: 'Does my client need a Bolt account?',
@@ -107,7 +107,7 @@ export const siteBuilders: Array<SiteBuilder> = [
       },
       {
         question: 'What happens to changes waiting for review?',
-        answer: 'With review before publish, a draft lives on its own branch and becomes a commit on your main branch only when it’s approved and published. That’s when Bolt picks it up.',
+        answer: 'With review before publish, a draft lives on its own branch and reaches your main branch only when it’s approved and published. That’s when Bolt picks it up.',
       },
     ],
   },
@@ -118,7 +118,7 @@ export const siteBuilders: Array<SiteBuilder> = [
     stack: 'full-stack web apps from a prompt',
     connect: 'Connect GitHub in Emergent and use Save to GitHub to put the project in a new or existing repository.',
     autoSync: false,
-    syncBack: 'Emergent doesn’t watch GitHub for new commits, so pull the repository into your Emergent workspace before you build again.',
+    syncBack: 'Emergent doesn’t watch GitHub for new changes, so pull the repository into your Emergent workspace before you build again.',
     ownSeo: 'Emergent has an Enable SEO switch under Manage Publishing → Domain, which helps search engines read your pages.',
     faqs: [
       {
@@ -127,7 +127,7 @@ export const siteBuilders: Array<SiteBuilder> = [
       },
       {
         question: 'Do GitCMS edits show up in Emergent?',
-        answer: 'Not by themselves. Emergent saves your project to GitHub and can pull a repository into a workspace, but it doesn’t watch GitHub for new commits. Before you build again in Emergent, pull the repository in, so you start from your client’s latest copy.',
+        answer: 'Not by themselves. Emergent saves your project to GitHub and can pull a repository into a workspace, but it doesn’t watch GitHub for new changes. Before you build again in Emergent, pull the repository in, so you start from your client’s latest copy.',
       },
       {
         question: 'Does my client need an Emergent account?',
@@ -143,7 +143,7 @@ export const siteBuilders: Array<SiteBuilder> = [
       },
       {
         question: 'What happens to changes waiting for review?',
-        answer: 'With review before publish, a draft lives on its own branch and becomes a commit on your main branch only when it’s approved and published. Pull after that and Emergent has it.',
+        answer: 'With review before publish, a draft lives on its own branch and reaches your main branch only when it’s approved and published. Pull after that and Emergent has it.',
       },
     ],
   },

@@ -36,7 +36,7 @@ const others = frameworkList
   <Section first>
     <div class="text-center">
       <span class={eyebrow}><img src={framework.logo} alt="" class="size-3.5" /> GitCMS for {framework.name}</span>
-      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>{pageTitle}</h1>
+      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>The {framework.name} CMS your team can edit</h1>
       <p class:list={['mx-auto mt-5 max-w-2xl', sub, bareCode]}><InlineCode text={`${showcase.lead} Google and Bing data shows which page to work on next.`} /></p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href={loginUrl('/')} class={primaryButton}>Connect your {framework.name} site <ArrowRight className="size-4" /></a>
@@ -54,9 +54,9 @@ const others = frameworkList
   </Section>
 
   <Section>
-    <SectionHeading title="Works with the framework you already use" description="GitCMS reads Markdown and MDX, so it fits most custom-coded stacks." />
+    <SectionHeading title="Works with the framework you already use" description="GitCMS edits the Markdown and MDX your site already has, so it fits most sites built in code." />
     <div class="mt-12"><LinkGrid links={others} /></div>
   </Section>
 
-  <CtaBand title={`Run and grow your ${framework.name} site`} description={`Connect the repository behind your ${framework.name} site. Your team is editing in minutes, and nothing about your stack changes.`} />
+  <CtaBand title={`Hand your ${framework.name} site to your team`} description={`Connect the repository behind your ${framework.name} site and invite the people who keep asking for changes. They’re editing in minutes, your stack stays the same, and you pay per site, not per person.`} />
 </MarketingLayout>

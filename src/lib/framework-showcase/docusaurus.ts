@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const docusaurus: FrameworkShowcase = {
   seoDescription: 'A CMS for Docusaurus: edit docs, blog posts and authors.yml visually, see the questions people search, and let agents draft the answers for review.',
-  lead: 'GitCMS edits the docs, blog and `authors.yml` in your Docusaurus repository. Support and product fix a page in a visual editor, engineers approve it, and your sidebars, versions and plugins stay in code.',
+  lead: 'Support and product fix a docs page themselves, and engineers approve it. GitCMS edits the docs, blog and `authors.yml` you already have, while your sidebars, versions and plugins stay in code.',
   footerFile: 'data/footer.json',
   entry: { collection: 'Docs', title: 'Rate limits' },
   collections: {
@@ -88,7 +88,7 @@ Wait for the number of seconds in the header.
   },
   data: {
     title: 'Let people update their own author bio',
-    description: 'Setup finds `blog/authors.yml` and opens it as a table of people, so a new job title doesn’t wait for a pull request.',
+    description: 'Setup finds `blog/authors.yml` and opens it as a table of people, so a new job title doesn’t wait for an engineer.',
     file: {
       path: 'blog/authors.yml',
       lang: 'yaml',
@@ -124,7 +124,7 @@ tom:
     points: [
       { title: 'Uses the sitemap you have', body: 'The classic preset already builds `sitemap.xml`. GitCMS reads it to suggest internal links between docs, posts and pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Questions become docs', body: 'Searches phrased as questions are marked. Pick a few and they become ideas on your content board.' },
-      { title: 'Search data beside the page', body: 'Whoever edits a page sees the searches it shows for, so the heading can use the reader’s own words.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Search data beside the page', body: 'Whoever edits a page sees the searches it shows for, so the heading can use the reader’s own words.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -137,7 +137,7 @@ tom:
     ],
   },
   fit: {
-    gitcms: gitcmsFit('Support, product and marketing should fix docs without a pull request.', 'You want to keep your own Docusaurus site, theme and plugins.'),
+    gitcms: gitcmsFit('Support, product and marketing should fix docs without waiting on engineering.', 'You want to keep your own Docusaurus site, theme and plugins.'),
     others: [
       { product: 'gitbook', when: 'You’d rather use a hosted docs platform than run a Docusaurus site.' },
       { product: 'mintlify', when: 'You want hosted docs that stay as MDX in your repository, including on GitLab or Bitbucket.' },
@@ -148,9 +148,9 @@ tom:
     { question: 'Is there a CMS for Docusaurus?', answer: 'Yes. GitCMS detects Docusaurus and edits its docs, blog posts and authors file in your GitHub repository, with admonitions and tabs as visual blocks. Docusaurus itself doesn’t include an editor, only an “Edit this page” link to the file on GitHub.' },
     { question: 'Can non-developers edit Docusaurus docs?', answer: 'Yes. They sign in with Google, edit the page in a visual editor and send it for review. They don’t need a GitHub account, and they never see a branch or a pull request.' },
     { question: 'Does GitCMS support Docusaurus admonitions?', answer: 'Yes. Blocks such as :::note, :::tip and :::warning open as callouts with a type menu, an editable title and a body, and are saved in the same syntax.' },
-    { question: 'Can I keep docs as code?', answer: 'Yes, that’s the idea. The Markdown stays in your repository, engineers keep editing it in their own tools, and changes made in GitCMS arrive as commits or reviewable drafts in the same history.' },
+    { question: 'Can I keep docs as code?', answer: 'Yes, that’s the idea. The Markdown stays in your repository, engineers keep editing it in their own tools, and changes made in GitCMS land in the same history, or wait there as drafts for review.' },
     { question: 'How does it handle versioned docs?', answer: 'Docusaurus keeps each version in its own folder. Add the versions people still edit as separate collections, and leave older ones out so nobody changes them by mistake.' },
-    { question: 'Can AI agents update our docs through GitCMS?', answer: 'Yes. Assistants connected over MCP can read your docs and draft changes. With review before publish, a person approves them before they ship.' },
+    { question: 'Can AI agents update our docs through GitCMS?', answer: 'Yes. Assistants such as Claude or ChatGPT, once connected to GitCMS, can read your docs and draft changes. With review before publish, a person approves them before they ship.' },
     { question: 'Should I move to GitBook or Mintlify instead?', answer: 'Move if you don’t want to run a docs site at all, because both host it for you. Stay on Docusaurus if you rely on its plugins, React components or versioning, and add an editor on top.' },
   ],
 }

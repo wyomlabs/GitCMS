@@ -12,13 +12,14 @@ import CopyButton from '@/components/site/CopyButton.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import DemoWindow from '@/components/mock/DemoWindow.astro'
-import CostComparator from '@/components/sections/CostComparator.astro'
-import PricingTable from '@/components/sections/PricingTable.astro'
+import PricingCalculator from '@/components/sections/PricingCalculator.astro'
+import ManagedCard from '@/components/sections/ManagedCard.astro'
 import PromptCard from '@/components/sections/PromptCard.astro'
 import QuoteCard from '@/components/sections/QuoteCard.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import UseCaseComparison from './UseCaseComparison.astro'
 import { badge, card, primaryButton } from '@/components/site/styles'
+import { PRICING_DESCRIPTION, PRICING_HEADING } from '@/lib/positioning'
 import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { loginUrl } from '@/lib/start-login'
 import { faqStructuredData } from '@/lib/structured-data'
@@ -104,7 +105,7 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
 
   {prompts.length > 0 && (
     <Section>
-      <SectionHeading eyebrow="Prompt library" icon={Terminal} title={useCase.promptsTitle} description="Copy one into Claude Code, Codex, ChatGPT or Claude. On sites with review before publish, the result waits for a person." />
+      <SectionHeading eyebrow="Prompt library" icon={Terminal} title={useCase.promptsTitle} description="Copy one into Claude Code, Codex, ChatGPT or Claude. On sites with review before publish, the draft waits for someone to approve it." />
       <div class="mt-16 grid gap-5 md:grid-cols-2">{prompts.map((prompt) => <PromptCard prompt={prompt} />)}</div>
       <div class="mt-8 text-center"><a href="/prompts/" class="inline-flex items-center gap-1.5 text-[15px] font-medium">Browse the prompt library <ArrowRight className="size-4" /></a></div>
     </Section>
@@ -121,9 +122,9 @@ const testimonial = publishedTestimonials.find((item) => item.persona === useCas
   </Section>
 
   <Section>
-    <SectionHeading eyebrow="The real cost" icon={Wallet} title="What it costs to run" description="Builders charge per site and per editor. WordPress charges you in plugins and upkeep. A custom-coded site hosts for free; what’s left is one flat price per site for running it." />
-    <div class="mt-16"><CostComparator sites={useCase.cost.sites} editors={useCase.cost.editors} /></div>
-    <div class:list={['mt-10 p-5 sm:p-8', card]}><PricingTable highlight={useCase.plan} /></div>
+    <SectionHeading eyebrow="Pricing" icon={Wallet} title={PRICING_HEADING} description={PRICING_DESCRIPTION} />
+    <PricingCalculator class="mt-16" sites={useCase.cost.sites} editors={useCase.cost.editors} />
+    <ManagedCard class="mt-6" />
   </Section>
 
   <Section>

@@ -4,7 +4,7 @@
 // WordPress, Webflow and Framer. The first answer is rendered at build time;
 // the script works out the rest with the same `quote()`.
 import { ArrowRight, Check } from 'lucide-react'
-import { COMPETITOR_COSTS_AS_OF } from '@/lib/competitor-costs'
+import { COMPETITOR_COSTS_AS_OF, type CompetitorCostKey } from '@/lib/competitor-costs'
 import { launchPricingOpen } from '@/lib/launch-pricing'
 import { quote } from '@/lib/pricing-quote'
 import { PRICING_ROWS } from '@/lib/site-content'
@@ -12,13 +12,19 @@ import { loginUrl } from '@/lib/start-login'
 
 interface Props {
   class?: string
+  /** Starting answer, so each audience sees its own numbers first. One editor starts on "Just me". */
+  sites?: number
+  editors?: number
+  /** Show only this competitor against GitCMS, for its comparison page. */
+  compare?: CompetitorCostKey
 }
-const { class: className = '' } = Astro.props
+const { class: className = '', sites: startSites = 1, editors: startEditors = 3, compare } = Astro.props
 
 const MAX_SITES = 15
 const MAX_PEOPLE = 20
-const START = { team: true, sites: 1, people: 3 }
-const first = quote(START.sites, START.team ? START.people : 1)
+const START = { team: startEditors > 1, sites: Math.min(MAX_SITES, startSites), people: Math.min(MAX_PEOPLE, Math.max(2, startEditors)) }
+const quoted = quote(START.sites, START.team ? START.people : 1)
+const first = { ...quoted, others: quoted.others.filter((other) => !compare || other.key === compare) }
 const top = Math.max(first.total, ...first.others.map((other) => other.total))
 const rows = [...first.others, { key: 'gitcms', name: 'GitCMS', logo: '/brand/gitcms-logo.svg', total: first.total }]
 const yearlySaving = (Math.min(...first.others.map((other) => other.total)) - first.total) * 12
@@ -49,7 +55,7 @@ const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) 
       <ul class="mt-3 space-y-3">
         {rows.map((row) => (
           <li data-row={row.key} class:list={['text-[14px]', row.key === 'gitcms' && 'ours']}>
-            <div class="flex items-center gap-2"><img src={row.logo} alt="" class="size-4" /><span>{row.name}</span><span data-total class="ml-auto font-semibold tabular-nums">${row.total}</span></div>
+            <div class="flex items-center gap-2"><img src={row.logo} alt="" class="size-4" /><span>{row.name}</span><span data-total class="ml-auto font-semibold tabular-nums">${row.total.toLocaleString('en-US')}</span></div>
             <div class="track mt-1.5 h-2 overflow-hidden rounded-full"><div data-bar class="bar h-full rounded-full" style={`width: ${Math.max(3, (row.total / top) * 100)}%`}></div></div>
           </li>
         ))}
@@ -110,7 +116,9 @@ const fill = (value: number, max: number, min = 1) => `--fill: ${((value - min) 
         if (bar) bar.style.width = `${Math.max(3, (row.total / top) * 100)}%`
         if (total) total.textContent = `$${row.total.toLocaleString('en-US')}`
       }
-      const saving = (Math.min(...result.others.map((other) => other.total)) - result.total) * 12
+      // Against the competitors this calculator shows (one, on a comparison page).
+      const shown = result.others.filter((other) => root.querySelector(`[data-row="${other.key}"]`))
+      const saving = (Math.min(...shown.map((other) => other.total)) - result.total) * 12
       root.querySelector<HTMLElement>('[data-saving]')?.toggleAttribute('hidden', saving <= 0)
       set('saving', `$${saving.toLocaleString('en-US')}`)
     }

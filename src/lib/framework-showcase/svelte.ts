@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const svelte: FrameworkShowcase = {
   seoDescription: 'A CMS for SvelteKit sites: edit Markdown, mdsvex and JSON visually, see which pages are close to page one of Google, and let agents draft the fix.',
-  lead: 'GitCMS edits the Markdown and JSON your SvelteKit site loads from its own repository. Whoever runs the site gets a visual editor, and your app doesn’t gain a dependency, an API call or an admin route.',
+  lead: 'Hand the site to whoever runs it. They edit in a visual editor and never open a `.svelte` file. GitCMS uses the Markdown and JSON your SvelteKit app already loads, so the app gains no dependency, API call or admin route.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Recipes', title: 'Rye sourdough' },
   collections: {
@@ -80,7 +80,7 @@ Mix the starter, rye flour and warm water, then cover the bowl.
     points: [
       { title: 'Scripts are kept, too', body: 'A `<script>` block that imports components at the top of an mdsvex page isn’t flattened or moved.', link: { label: 'Custom syntax', href: '/docs/features/editor-compatibility/' } },
       { title: 'Use the .md extension', body: 'GitCMS opens `.md` and `.mdx` files. If your pages end in `.svx`, add `.md` to mdsvex’s `extensions` and rename them.' },
-      { title: 'One line changed', body: 'Blocks nobody edits keep their formatting, so the commit shows the sentence someone added.' },
+      { title: 'One line changed', body: 'Blocks nobody edits keep their formatting, so the history shows just the sentence someone added.' },
     ],
   },
   data: {
@@ -108,7 +108,7 @@ Mix the starter, rye flour and warm water, then cover the bowl.
     points: [
       { title: 'Import it like any module', body: '`import shop from "../data/shop.json"` keeps working, because saving doesn’t change the file’s shape.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'Found in src/data/', body: 'Setup suggests forms for data files there and in `data/`. Files elsewhere, such as `src/lib/`, can be added by hand.' },
-      { title: 'Words inside .svelte files?', body: 'No CMS can edit those. One prompt has your agent move them into Markdown or JSON, with the page unchanged.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Words inside .svelte files', body: 'No CMS can edit those. One prompt has your agent move them into Markdown or JSON, with the page unchanged.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -117,7 +117,7 @@ Mix the starter, rye flour and warm water, then cover the bowl.
     points: [
       { title: 'Add a sitemap route', body: 'A `sitemap.xml/+server.ts` route is enough. GitCMS reads it to suggest internal links and match files to pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Fill <svelte:head>', body: 'Render the title and description from front matter, and the person writing the page controls the search result.' },
-      { title: 'An idea list that isn’t guesswork', body: 'Pick searches you have no page for and they land on your content board as ideas, with the numbers attached.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'An idea list that isn’t guesswork', body: 'Pick searches you have no page for and they land on your content board as ideas, with the numbers attached.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -141,7 +141,7 @@ Mix the starter, rye flour and warm water, then cover the bowl.
     { question: 'What is the best CMS for SvelteKit?', answer: 'For content that lives in the repository as Markdown or JSON, use a CMS that edits those files: GitCMS for a hosted editor with review and search data, or Sveltia CMS for a free admin page you host. For content served to several apps, use an API-based CMS such as Sanity or Storyblok and fetch it in your load functions.' },
     { question: 'Does GitCMS work with mdsvex?', answer: 'Yes, for pages with the .md extension. Svelte components and script blocks in them are kept as written. Pages ending in .svx need renaming, with .md added to the extensions option in your mdsvex config.' },
     { question: 'Does it work with plain Svelte, without SvelteKit?', answer: 'Yes, if the site reads content from files in a GitHub repository. GitCMS recognizes a project by its svelte.config file, and you can also set the framework in Site settings.' },
-    { question: 'Do I have to prerender the site?', answer: 'No. Files loaded with import.meta.glob are bundled when the app builds, so prerendered and server-rendered pages both show the new content after your host deploys the commit.' },
+    { question: 'Do I have to prerender the site?', answer: 'No. Files loaded with import.meta.glob are bundled when the app builds, so prerendered and server-rendered pages both show the new content after your host deploys the change.' },
     { question: 'Can my client break the site?', answer: 'They can’t reach your components, routes or config. They see the collections and data files you’ve chosen, as fields. With review before publish, their change waits for you as a draft.' },
     { question: 'Does GitCMS add anything to my SvelteKit project?', answer: 'Only a .gitcms folder with its configuration. There’s no package, hook or admin route.' },
   ],

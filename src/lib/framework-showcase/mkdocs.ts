@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const mkdocs: FrameworkShowcase = {
   seoDescription: 'A CMS for MkDocs and Material: edit Markdown docs visually, see what readers search on Google, and let agents draft the missing answers for review.',
-  lead: 'GitCMS edits the Markdown in your MkDocs `docs/` folder. Your whole team can fix a page in a visual editor, `mkdocs.yml` stays with you, and there’s nothing to install in your Python environment.',
+  lead: 'The people who know the answer can fix the page themselves, in a visual editor. GitCMS edits the Markdown in your MkDocs `docs/` folder. `mkdocs.yml` stays with you, and there’s nothing to install in your Python environment.',
   footerFile: 'data/footer.yml',
   entry: { collection: 'How to', title: 'Rotate an API key' },
   collections: {
@@ -80,7 +80,7 @@ Open the console and create a second key for the same service.
     ],
   },
   data: {
-    title: 'Who’s on call shouldn’t be a pull request',
+    title: 'Let the team update who’s on call',
     description: 'With the macros plugin, `include_yaml` loads a data file into your pages. GitCMS gives that file a form, and every page that uses it updates on the next build.',
     file: {
       path: 'data/oncall.yml',
@@ -107,12 +107,12 @@ escalate_after: 30 minutes`,
     ],
   },
   seo: {
-    title: 'Public docs? See what readers were looking for.',
+    title: 'See what readers of your public docs were looking for',
     description: 'Connect Google Search Console or Bing. GitCMS shows the searches each page appears for, and the questions where nothing of yours ranks well.',
     points: [
       { title: 'The sitemap is built in', body: 'MkDocs writes `sitemap.xml` when `site_url` is set. GitCMS reads it to suggest links between your pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Descriptions that help', body: 'Material uses each page’s `description` for search results. It’s a field, with a preview beside it.' },
-      { title: 'Internal handbook?', body: 'Skip this part. Everything else works for docs that only your company can open.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Internal handbooks', body: 'Skip this part. Everything else works for docs that only your company can open.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -138,7 +138,7 @@ escalate_after: 30 minutes`,
     { question: 'Does it work with Material for MkDocs?', answer: 'Yes. Material is a theme, so your content is the same Markdown. Metadata it reads, such as description, tags and status, becomes fields. Admonitions and content tabs show as plain text in the editor and are kept as written.' },
     { question: 'Do editors need Python or a local build?', answer: 'No. They edit in the browser and sign in with Google. Your existing build runs when a change is published.' },
     { question: 'Can I require approval for changes to our docs?', answer: 'Yes. With review before publish, every edit waits as a draft with comments until someone approves it. You can also let trusted sites publish directly.' },
-    { question: 'Does it work with GitHub Pages and mkdocs gh-deploy?', answer: 'Yes, if a workflow builds the site when your default branch changes. GitCMS commits to that branch and leaves the gh-pages branch to MkDocs. If you run gh-deploy by hand, you’ll still need to run it after a change.' },
+    { question: 'Does it work with GitHub Pages and mkdocs gh-deploy?', answer: 'Yes, if a workflow builds the site when your default branch changes. GitCMS saves changes to that branch and leaves the gh-pages branch to MkDocs. If you run gh-deploy by hand, you’ll still need to run it after a change.' },
     { question: 'Can it be used for a private internal handbook?', answer: 'Yes. Private GitHub repositories work, and people only see the sites you invite them to.' },
   ],
 }

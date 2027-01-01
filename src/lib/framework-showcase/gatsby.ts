@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const gatsby: FrameworkShowcase = {
   seoDescription: 'A CMS for Gatsby sites: edit Markdown, MDX and JSON visually, see which pages are losing Google clicks, and let agents draft the refresh. No plugin.',
-  lead: 'GitCMS edits the Markdown, MDX and JSON that `gatsby-source-filesystem` already reads. Your queries and templates stay as they are, and there’s no source plugin, API key or webhook to maintain.',
+  lead: 'Your team or client updates posts and campaign pages themselves. GitCMS edits the Markdown, MDX and JSON that `gatsby-source-filesystem` already reads. Your queries and templates stay as they are, with no source plugin, API key or webhook to maintain.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Blog', title: 'Winter appeal' },
   collections: {
@@ -58,7 +58,7 @@ hero: ./volunteers.jpg
   },
   markdown: {
     title: 'MDX your fundraisers can edit',
-    description: 'They write in a document and fill in your component’s props. Gatsby sees one changed line in one file.',
+    description: 'They write in a document and fill in your component’s props, without asking you. Gatsby sees one changed line in one file.',
     file: {
       path: 'content/blog/winter-appeal/index.mdx',
       lang: 'mdx',
@@ -117,7 +117,7 @@ hero: ./volunteers.jpg
     points: [
       { title: 'Reads your sitemap', body: 'With `gatsby-plugin-sitemap`, GitCMS suggests internal links from your real pages and matches files to their live addresses.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Titles and descriptions', body: 'If your `Head` export reads them from frontmatter, editors can fix a weak one and preview the search result.' },
-      { title: 'Before a migration', body: 'Moving off Gatsby? See which pages bring in searches first, so you know which addresses you can’t afford to lose.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Before a migration', body: 'Moving off Gatsby? See which pages bring in searches first, so you know which addresses you can’t afford to lose.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -143,6 +143,6 @@ hero: ./volunteers.jpg
     { question: 'Should I still use Gatsby in 2027?', answer: 'If the site works and builds in a reasonable time, there’s no rush to leave. The risk is content that’s hard to move. With Markdown and MDX in your repository, a later move to Astro or Next.js is mostly a template rewrite.' },
     { question: 'Will edits break my GraphQL queries?', answer: 'They’re less likely to. Each frontmatter key has a typed field, so a date stays a date and a number stays a number. You can also mark fields as required, so a template never gets an empty value it can’t handle.' },
     { question: 'Does it work with gatsby-plugin-image?', answer: 'Yes. For posts kept as folders, uploads can be stored beside the entry and written as a relative path, which Gatsby resolves to a file node that Sharp can process.' },
-    { question: 'Where do my builds run?', answer: 'Wherever they run now. Publishing is a commit, so Netlify, Cloudflare, Vercel or your own pipeline picks it up as usual.' },
+    { question: 'Where do my builds run?', answer: 'Wherever they run now. Publishing saves the change to your repository, so Netlify, Cloudflare, Vercel or your own pipeline picks it up as usual.' },
   ],
 }

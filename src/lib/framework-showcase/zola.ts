@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const zola: FrameworkShowcase = {
   seoDescription: 'A CMS for Zola sites: edit pages, TOML front matter and data files visually, see the searches behind each post, and let agents draft the next fix.',
-  lead: 'GitCMS edits the Markdown, TOML front matter and data files in your Zola repository. You get a place to write that isn’t a code editor, and the site is still one binary and a folder of files.',
+  lead: 'Write from any browser, or hand that job to someone who doesn’t code. GitCMS edits the Markdown, TOML front matter and data files already in your Zola site, which is still one binary and a folder of files.',
   footerFile: 'data/footer.toml',
   entry: { collection: 'Notes', title: 'A quieter home server' },
   collections: {
@@ -76,7 +76,7 @@ Two 40 mm fans did most of it, and the old drive did the rest.
     points: [
       { title: 'Inline and paired', body: '`{{ youtube(id="…") }}` and `{% quote() %}…{% end %}` are both recognized.', link: { label: 'Custom syntax', href: '/docs/features/editor-compatibility/' } },
       { title: 'Internal links that resolve', body: 'GitCMS links to a page’s public address. Links you wrote as `@/notes/page.md` are left as they are.' },
-      { title: 'A plain diff', body: 'Paragraphs you don’t touch aren’t rewrapped, so `git log` stays readable.' },
+      { title: 'A plain change', body: 'Paragraphs you don’t touch aren’t rewrapped, so `git log` stays readable.' },
     ],
   },
   data: {
@@ -102,7 +102,7 @@ open_to_work = false`,
     points: [
       { title: 'TOML, JSON or YAML', body: 'Setup suggests forms for files in `data/`. Comments and key order are kept when you save.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'Part of config.toml', body: 'You can add just the `[extra]` section of your config as a form and leave the rest of the file alone.' },
-      { title: 'Words in a template?', body: 'Text inside `templates/` can’t be edited by a CMS. One prompt has an agent move it into content or data.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Words in a template', body: 'Text inside `templates/` can’t be edited by a CMS. One prompt has an agent move it into content or data.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -111,7 +111,7 @@ open_to_work = false`,
     points: [
       { title: 'Zola already made the sitemap', body: 'It writes `sitemap.xml` on every build. GitCMS reads it to suggest links between your pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Old posts, new life', body: 'Pages ranking between 4 and 20 are marked “Near page one”. Improving one is often easier than writing something new.' },
-      { title: 'Titles and descriptions', body: 'Both are fields, with a preview of the search result that changes as you type.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Titles and descriptions', body: 'Both are fields, with a preview of the search result that changes as you type.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -137,6 +137,6 @@ open_to_work = false`,
     { question: 'Why does setup say my Zola site is Hugo?', answer: 'Both can use a file called config.toml, so GitCMS may read it as Hugo. Open Site settings and set Framework to Other. Your content isn’t changed by this; it only affects how shortcodes are shown.' },
     { question: 'What happens to Zola shortcodes?', answer: 'They’re kept as written. A shortcode on its own line opens as a labelled block with its code, apart from the text around it.' },
     { question: 'Can I edit config.toml?', answer: 'You can add one section of it, such as [extra], as a form. The rest of the file stays out of sight and isn’t changed when you save.' },
-    { question: 'Where does the site build?', answer: 'Where it builds now. Publishing is a commit to your default branch, and Cloudflare, Netlify, Vercel or your own workflow runs zola build.' },
+    { question: 'Where does the site build?', answer: 'Where it builds now. Publishing saves the change to your default branch, and Cloudflare, Netlify, Vercel or your own workflow runs zola build.' },
   ],
 }
