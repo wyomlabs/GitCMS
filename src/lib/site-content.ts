@@ -121,6 +121,7 @@ export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanC
   { label: 'Save and publish', cells: [true, true, true, true] },
   { label: 'Content board', cells: [true, true, true, true] },
   { label: 'Reviews with teammates and clients', cells: [false, true, true, true] },
+  { label: 'Change requests (alpha)', cells: [false, true, true, true] },
   { label: 'Scheduled publishing', cells: [false, true, true, true] },
   { label: 'AI agents over MCP', cells: [false, true, true, true] },
   { label: 'SEO checks before publish', cells: [false, true, true, true] },
