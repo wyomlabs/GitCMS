@@ -248,7 +248,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     blurb: 'Website changes without engineering tickets',
     seoTitle: 'CMS for Startups: SEO and Content Without Dev Tickets — GitCMS',
     seoDescription: 'Your website is code. GitCMS lets marketing plan, edit and schedule changes, review what agents draft, and see which pages search says to work on.',
-    title: 'You built the site in code. Now hand it to marketing.',
+    title: 'You built the site in code. Now hand it to your marketing team.',
     description: 'Your marketing team edits the website without filing a ticket with engineering. They plan the month, edit visually and publish on schedule. Your AI agent drafts, and search data shows which pages need work.',
     heroDemo: 'review',
     painsTitle: 'The website became an engineering queue',

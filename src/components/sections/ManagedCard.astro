@@ -1,10 +1,10 @@
 ---
 // Below the pricing calculator: the calculator stops at 15 sites, so larger
 // agencies get a way to ask for a hosted, white-labeled GitCMS instead.
-// Discord is our support channel, so the ask goes there.
+// The ask goes to the founder's inbox.
 import { ArrowRight, Building2, Check } from 'lucide-react'
 import { heading, secondaryButton } from '@/components/site/styles'
-import { DISCORD_INVITE_URL } from '@/lib/support-links'
+import { CONTACT_EMAIL } from '@/lib/support-links'
 
 interface Props {
   class?: string
@@ -25,5 +25,5 @@ const points = ['Your logo, colors and domain', 'We host and run it for you', 'O
       </ul>
     </div>
   </div>
-  <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener" class:list={[secondaryButton, 'justify-center self-start lg:self-center']}>Talk to us <ArrowRight className="size-4" /></a>
+  <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('White-labeled GitCMS')}`} class:list={[secondaryButton, 'justify-center self-start lg:self-center']}>Talk to us <ArrowRight className="size-4" /></a>
 </div>
