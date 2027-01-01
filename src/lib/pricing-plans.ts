@@ -3,12 +3,12 @@
  * the amounts charged live in the billing provider and in the product's plan
  * catalog. Change all three together.
  */
-export type PlanKey = 'preview' | 'solo' | 'team' | 'agency'
+export type PlanKey = 'free' | 'solo' | 'team' | 'agency'
 
 export interface Plan {
   key: PlanKey
   name: string
-  /** Monthly price in dollars; 0 for Preview. */
+  /** Monthly price in dollars; 0 for Free. */
   monthlyPrice: number
   /** Short price label, e.g. "$15/site/mo". */
   priceLabel: string
@@ -21,11 +21,11 @@ export interface Plan {
 
 export const PLANS: ReadonlyArray<Plan> = [
   {
-    key: 'preview',
-    name: 'Preview',
+    key: 'free',
+    name: 'Free',
     monthlyPrice: 0,
     priceLabel: '$0',
-    tagline: 'Try GitCMS on your own site',
+    tagline: 'One site, one editor',
   },
   {
     key: 'solo',

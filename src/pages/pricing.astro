@@ -14,7 +14,7 @@ import { faqStructuredData } from '@/lib/structured-data'
 ---
 <MarketingLayout
   title="GitCMS Pricing: Flat Per-Site Plans"
-  description="Preview GitCMS on your own site. Save and publish from $15 per site a month; $79 a month covers five client sites. Reviewers and viewers never add to the bill."
+  description="Free for one site and one editor, with a 7-day free trial of every paid feature. Paid plans from $15 per site a month; $79 a month covers five client sites. Reviewers and viewers never add to the bill."
   structuredData={faqStructuredData(PRICING_FAQS)}
   ogImage="/og.png"
 >
@@ -27,5 +27,5 @@ import { faqStructuredData } from '@/lib/structured-data'
     <SectionHeading eyebrow="FAQ" icon={Quote} title="Pricing questions, answered" />
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={PRICING_FAQS} /></div>
   </Section>
-  <CtaBand title="Try it on your own site first." description="Connect your repository and look around before you choose a plan. Nothing is migrated, and nothing changes in your repository until you save." />
+  <CtaBand title="Start free on your own site." description="Connect your repository and every paid feature is open for 7 days, no credit card required. After that you stay on Free unless you subscribe. Nothing is migrated, and nothing changes in your repository until you save." />
 </MarketingLayout>

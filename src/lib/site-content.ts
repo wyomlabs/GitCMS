@@ -112,17 +112,19 @@ type PlanCell = string | boolean
 
 export const PRICING_PLANS = PLANS
 
-/** What each plan has, as the product's plan catalog says: every paid plan has every feature; they differ in sites and in who edits. */
+/** What each plan has, as the product's plan catalog says: Free is one site, one editor and the web editor; every paid plan adds every other feature and differs in sites and in who edits. */
 export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = [
-  { label: 'Sites', cells: ['Explore yours', '$15 each', '$29 each', '5 included, then $10 each'] },
+  { label: 'Sites', cells: ['1', '$15 each', '$29 each', '5 included, then $10 each'] },
   { label: 'People who edit', cells: ['1', '1', 'Unlimited', 'Unlimited'] },
-  { label: 'Reviewers and viewers', cells: ['Free', 'Free', 'Free', 'Free'] },
+  { label: 'Reviewers and viewers', cells: [false, 'Free', 'Free', 'Free'] },
   { label: 'Visual editor and media', cells: [true, true, true, true] },
-  { label: 'Save and publish', cells: [false, true, true, true] },
-  { label: 'Content board and reviews', cells: ['Explore', true, true, true] },
-  { label: 'AI agents over MCP', cells: ['Read-only', true, true, true] },
-  { label: 'SEO checks before publish', cells: [true, true, true, true] },
-  { label: 'Search Console insights', cells: [false, true, true, true] },
+  { label: 'Save and publish', cells: [true, true, true, true] },
+  { label: 'Content board', cells: [true, true, true, true] },
+  { label: 'Reviews with teammates and clients', cells: [false, true, true, true] },
+  { label: 'Scheduled publishing', cells: [false, true, true, true] },
+  { label: 'AI agents over MCP', cells: [false, true, true, true] },
+  { label: 'SEO checks before publish', cells: [false, true, true, true] },
+  { label: 'Search Console and Bing insights', cells: [false, true, true, true] },
 ]
 
 export const FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.faqs

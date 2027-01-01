@@ -252,7 +252,7 @@ export const features: ReadonlyArray<Feature> = [
       { question: 'What happens if someone edits the draft after it’s scheduled?', answer: 'The schedule pauses. GitCMS only publishes the version that was scheduled, so you confirm the new one with one click.' },
       { question: 'Can an AI agent schedule a publish?', answer: 'Yes, when you say so. It shows you what would go live and is told to ask before scheduling it, and it works with your own permission to publish. On sites that require approval, nothing publishes until someone approves it.' },
       { question: 'How exact is the time?', answer: 'GitCMS checks every minute and publishes at the time you set, in the time zone you chose. The page is live once your host finishes its build.' },
-      { question: 'Which plans include it?', answer: 'Every paid plan. The Preview plan can’t save or publish, so it can’t schedule.' },
+      { question: 'Which plans include it?', answer: 'Every paid plan, and the 7-day free trial. The Free plan doesn’t include scheduled publishing.' },
     ],
     related: [
       { label: 'Editorial workflow', href: '/features/editorial-workflow/' },
@@ -324,7 +324,7 @@ export const features: ReadonlyArray<Feature> = [
       { question: 'Will the SEO checks stop me from publishing?', answer: 'No. Checks advise. On a task, a failed check asks before publishing, and you decide.' },
       { question: 'Can my agent use the search data?', answer: 'Yes. The AI agent you already use can ask for a site’s search opportunities and draft against them in a content task, with the same review as everyone else.' },
       { question: 'Does GitCMS promise better rankings?', answer: 'No. It shows you what your own search data says and makes acting on it a short job. What you publish still decides how it ranks.' },
-      { question: 'Which plans include it?', answer: 'The checks are on every plan, including Preview. Connecting Search Console and Bing Webmaster Tools needs a paid plan.' },
+      { question: 'Which plans include it?', answer: 'Every paid plan, and the 7-day free trial. The Free plan doesn’t include SEO checks or the Search Console and Bing Webmaster Tools connections.' },
     ],
     related: [
       { label: 'Sitemaps and internal links', href: '/docs/features/sitemaps-internal-links/' },

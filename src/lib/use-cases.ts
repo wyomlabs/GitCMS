@@ -154,7 +154,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     faqs: [
       { question: 'Do clients need a GitHub account?', answer: 'No. Invited clients can sign in with Google and do all their work in GitCMS. Only the people who connect a site’s repo need GitHub.' },
       { question: 'Can clients break the site?', answer: 'Clients edit the words, images and fields, not your components or layout. With review before publish turned on, their changes wait for your approval before going live.' },
-      { question: 'Do clients add to the bill?', answer: 'Not on the Agency plan, which has no limit on people. Reviewers and viewers are free on every plan, so a client who only approves never counts.' },
+      { question: 'Do clients add to the bill?', answer: 'Not on the Agency plan, which has no limit on people. Reviewers and viewers are free on every paid plan, so a client who only approves never counts.' },
       { question: 'How do agencies charge for this?', answer: 'That is yours to decide. Some fold GitCMS into a monthly plan that covers the client’s editor, review of their changes and a regular look at their search data; others pass the cost on, or give the client their own workspace and billing.' },
       { question: 'Does this work for sites built with Claude Code, Codex, or Cursor?', answer: 'Yes, as long as the site’s code is in a Git repo and its editable content comes from Markdown or MDX files. Your coding agent can move hardcoded text into those files and set up GitCMS for you.' },
       { question: 'What happens when a client leaves?', answer: 'You remove their access. Their content was always plain files in the site’s code, so there is nothing to export.' },
@@ -227,7 +227,7 @@ export const useCases: ReadonlyArray<UseCase> = [
     plan: 'agency',
     faqs: [
       { question: 'Do my clients need to learn Git?', answer: 'No. Clients sign in with Google and edit visually. They never see Git or your code.' },
-      { question: 'Which plan does a freelancer need?', answer: `Solo covers a site only you edit. When a client edits too, that site needs Team, which has no limit on people. From ${agencyFromWord} client sites, Agency costs less than Team. A client who only approves is a reviewer, and reviewers are free on every plan.` },
+      { question: 'Which plan does a freelancer need?', answer: `Solo covers a site only you edit. When a client edits too, that site needs Team, which has no limit on people. From ${agencyFromWord} client sites, Agency costs less than Team. A client who only approves is a reviewer, and reviewers are free on every paid plan.` },
       { question: 'Will GitCMS change my site’s code?', answer: 'No. Setup adds a .gitcms settings folder to your repo. Your components, build and hosting stay as they are.' },
       { question: 'What if a client makes a mistake?', answer: 'Every change is saved to the site’s history, so you can roll it back. Turn on review before publish if you want to approve changes before they go live.' },
       { question: 'My client site was built with Claude Code. Will it work?', answer: 'Yes, if the site’s code is in a Git repo and its editable content comes from Markdown or MDX files. If text is hardcoded in components, your agent can move it into those files first.' },
