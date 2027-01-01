@@ -78,7 +78,7 @@ const others = directoryAgentList
   </Section>
 
   <Section id="seo">
-    <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title={`How ${agent.name} helps your site get found`} description={`GitCMS gives ${agent.name} your Google and Bing search data next to the pages it’s about, so it works on what people already search, in search results and in AI answers.`} />
+    <SectionHeading eyebrow="SEO and AI search" icon={TrendingUp} title={`How ${agent.name} helps your site get found`} description={`GitCMS gives ${agent.name} your Google and Bing search data next to the pages it’s about, so it works on what people already search, in search results and in AI answers.`} />
     <SeoPrompts prompts={seoPrompts({ routine: agent.family === 'personal' })} agent={{ name: agent.name, logo: agent.logoPath }} class="mt-16" />
   </Section>
 
@@ -155,7 +155,7 @@ const others = directoryAgentList
   </Section>
 
   <Section>
-    <SectionHeading eyebrow="One workflow" icon={Workflow} title={`${agent.name} proposes. Your team publishes.`} description={`Whatever ${agent.name} drafts lands in a content task on your real site. On sites with review before publish, people review it, comment, and decide what goes live, with Git recording every change.`} />
+    <SectionHeading eyebrow="One workflow" icon={Workflow} title={`${agent.name} drafts. Your team publishes.`} description={`Whatever ${agent.name} drafts lands in a content task on your real site. On sites with review before publish, people review it, comment, and decide what goes live. Every published change is saved to your site’s code.`} />
     <DemoWindow demo="review" class="mt-16" />
     {agent.slug !== 'claude' && <p class="mt-3 text-center text-[14px] text-[#898989]">Example shown with Claude. Every agent uses the same content task and review.</p>}
   </Section>
@@ -171,5 +171,5 @@ const others = directoryAgentList
     <div class="mt-8 text-center"><a href="/agents/" class="inline-flex items-center gap-1.5 text-[15px] font-medium">Compare all agents <ArrowRight className="size-4" /></a></div>
   </Section>
 
-  <CtaBand title={`Give ${agent.name} a safe way into your website`} description="Keep the agent you already use. GitCMS gives it structured access to your content, and gives your team the final say." />
+  <CtaBand title={`Give ${agent.name} a safe way into your website`} description="Keep the agent you already use. It drafts the update, and your team reviews it in GitCMS." />
 </MarketingLayout>

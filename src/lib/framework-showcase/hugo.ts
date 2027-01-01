@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const hugo: FrameworkShowcase = {
   seoDescription: 'A CMS for Hugo sites: edit posts, front matter and menus visually, see which pages are nearly on page one of Google, and let agents draft the fix.',
-  lead: 'GitCMS edits the Markdown, front matter and `hugo.toml` settings your Hugo site already uses. Writers get a visual editor, your shortcodes stay as written, and there’s no `/admin` page to host.',
+  lead: 'Writers publish posts without touching TOML, Git or a terminal. GitCMS edits the Markdown, front matter and `hugo.toml` settings your site already uses, your shortcodes stay as written, and there’s no `/admin` page to host.',
   footerFile: 'data/footer.toml',
   entry: { collection: 'Walks', title: 'Winter ridge walk' },
   collections: {
@@ -79,7 +79,7 @@ Bring crampons if there’s been frost.
     points: [
       { title: 'Both kinds of shortcode', body: '`{{< >}}` and `{{% %}}` are recognized, with or without a closing tag, and saved character for character.', link: { label: 'Custom syntax', href: '/docs/features/editor-compatibility/' } },
       { title: 'Raw HTML has a preview', body: 'Top-level HTML in a `.md` file opens as a block with Code and Preview tabs.' },
-      { title: 'Small diffs', body: 'Paragraphs nobody touched keep their line breaks and formatting, so a review shows the sentence that changed.' },
+      { title: 'Small changes', body: 'Paragraphs nobody touched keep their line breaks and formatting, so a review shows the sentence that changed.' },
     ],
   },
   data: {
@@ -111,7 +111,7 @@ title = 'Ridge Walkers'
     points: [
       { title: 'Menus as tables', body: '`[[menu.main]]` opens as a list of items, each with its name, link and weight.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'The data folder, too', body: 'Files in `data/`, such as sponsors or opening hours, get forms during setup. Their comments and order are kept.' },
-      { title: 'Text in a layout?', body: 'A CMS can’t edit words inside `layouts/`. One prompt has your agent move them into content or params.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Text in a layout', body: 'A CMS can’t edit words inside `layouts/`. One prompt has your agent move them into content or params.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -120,7 +120,7 @@ title = 'Ridge Walkers'
     points: [
       { title: 'Hugo already made the sitemap', body: 'Hugo writes `sitemap.xml` on every build. GitCMS reads it to suggest internal links and flag ones that go nowhere.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Safe renames for old posts', body: 'Add an address to `aliases` as a field, and Hugo writes the redirect for you when a page moves.' },
-      { title: 'Search data beside each page', body: 'Clicks, impressions and searches sit next to the text, along with checks for titles, alt text and headings.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Search data beside each page', body: 'Clicks, impressions and searches sit next to the text, along with checks for titles, alt text and headings.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -133,7 +133,7 @@ title = 'Ridge Walkers'
     ],
   },
   fit: {
-    gitcms: gitcmsFit('People who don’t use Git write for the site.', 'You don’t want to host an admin page or set up its sign-in.'),
+    gitcms: gitcmsFit('People who don’t use Git need to write for the site.', 'You don’t want to host an admin page or set up its sign-in.'),
     others: [
       { product: 'decap-cms', when: 'You want a free, open-source admin page and are happy to host it and its sign-in.' },
       { product: 'sveltia-cms', when: 'You want the same free setup, with side-by-side translation editing.' },

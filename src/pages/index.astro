@@ -1,7 +1,7 @@
 ---
-// The homepage, for startups and solo builders whose site is code: what Google
-// says to fix, setup, the editor, the calendar, proof, who it's for, switching,
-// and pricing.
+// The homepage, for startup teams and agencies whose site is code: the editor
+// your team gets back, setup, what Google says to fix, the calendar, proof,
+// who it's for, switching, and pricing.
 import { ArrowRight, CalendarDays, Inbox, PenLine, Quote, Repeat, Rocket, Search } from 'lucide-react'
 import { GitCMSLogo } from '@/components/gitcms-logo'
 import MarketingLayout from '@/layouts/MarketingLayout.astro'
@@ -24,6 +24,7 @@ import CalendarMock from '@/components/mock/CalendarMock.astro'
 import Testimonials from '@/components/sections/Testimonials.astro'
 import FounderNote from '@/components/sections/FounderNote.astro'
 import PricingCalculator from '@/components/sections/PricingCalculator.astro'
+import ManagedCard from '@/components/sections/ManagedCard.astro'
 import AudienceCards from '@/components/sections/AudienceCards.astro'
 import FaqList from '@/components/site/FaqList.astro'
 import CopyButton from '@/components/site/CopyButton.astro'
@@ -67,7 +68,7 @@ const structuredData = {
 
   <!-- Companies -->
   <section class="grid items-center gap-6 border-y border-neutral-200 px-8 py-12 md:grid-cols-[170px_1fr] lg:px-16">
-    <p class="text-[15px] leading-snug text-neutral-500">The best product sites ship as code now</p>
+    <p class="text-[15px] leading-snug text-neutral-500">Teams like these keep their site content in Git</p>
     <div class="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
       <div class="marquee flex w-max items-center group-hover:[animation-play-state:paused]">
         {[0, 1].map((copy) => (
@@ -81,10 +82,18 @@ const structuredData = {
     </div>
   </section>
 
+  <!-- The editor -->
+  <Section id="product">
+    <SectionHeading eyebrow="Visual editor" icon={PenLine} title="Everything your team had in WordPress" description="Pages, posts and data files open as fields and text. Your team edits, reviews and publishes, and never sees a branch or a commit.">
+      <a href="/features/visual-editor/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See the visual editor <ArrowRight className="size-4" /></a>
+    </SectionHeading>
+    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
+  </Section>
+
   <!-- The story: Google says what to fix, the agent does it, the person decides -->
   <Section id="seo" class="border-t-0">
     <SectionHeading eyebrow="Search data" icon={Search} title="Google already tells you what to fix. Let your agent fix it." description="It’s all in Search Console: what to update, what to write, which pages to merge. GitCMS hands that list to the agent you already use. It drafts the work every week, and you decide what goes live.">
-      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AEO work in GitCMS <ArrowRight className="size-4" /></a>
+      <a href="/features/seo/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">How SEO and AI search work in GitCMS <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <div class="mt-16"><SearchLoop /></div>
     <ScaleFrame width={1024} height={400} fill class="mt-5"><div class:list={['h-full overflow-hidden', card]}><SearchMock /></div></ScaleFrame>
@@ -92,7 +101,7 @@ const structuredData = {
 
   <!-- How it works -->
   <Section>
-    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up with one prompt" description="No migration and no new hosting. Your agent sets GitCMS up from what’s already in your repo." />
+    <SectionHeading eyebrow="Setup" icon={Rocket} title="Set up with one prompt" description="Nothing to migrate and no new hosting. Your agent reads what’s already in your repo and sets GitCMS up around it." />
     <!-- 50/50 so it lines up with cards 02 and 03 below: with 32px padding and
          the same 20px gap as the cards, the terminal starts at card 03's edge. -->
     <div class:list={['mt-16 grid gap-10 p-6 text-left sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-x-5', card]}>
@@ -154,14 +163,6 @@ const structuredData = {
     </div>
   </Section>
 
-  <!-- The editor -->
-  <Section id="product">
-    <SectionHeading eyebrow="Visual editor" icon={PenLine} title="Your files, in an editor anyone can use" description="Pages, posts and data files open as text and fields. Your team edits, reviews and publishes without opening the repo.">
-      <a href="/features/visual-editor/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">See the visual editor <ArrowRight className="size-4" /></a>
-    </SectionHeading>
-    <div class="mt-16 text-left"><ProductTour tabs={['edit', 'review', 'board']} /></div>
-  </Section>
-
   <!-- Calendar and scheduled publishing -->
   <Section id="calendar">
     <SectionHeading eyebrow="Content calendar" icon={CalendarDays} title="Never miss a publish day" description="Plan ideas and drafts on a calendar, then schedule each change to go live when you choose.">
@@ -175,14 +176,14 @@ const structuredData = {
   <!-- Proof: customers, then the founder in a few lines -->
   <!-- Full-bleed so the testimonial strip runs edge to edge. -->
   <Section class="!px-0">
-    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="Don’t just take our word for it" description="Startups, writers and agencies who run their sites with GitCMS." />
+    <SectionHeading class="px-6" eyebrow="Testimonials" icon={Quote} title="From the people using it" description="Startups, writers and agencies who run their sites with GitCMS." />
     <div class="mt-16"><Testimonials /></div>
     <div id="founder-story" class="mt-16 px-6"><FounderNote note="home" /></div>
   </Section>
 
   <!-- The three audiences, one per plan -->
   <Section id="who">
-    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="One workflow, three ways to use it" description="The same loop for a team, one person, or every client you run." />
+    <SectionHeading eyebrow="Who it’s for" icon={Inbox} title="For whoever gets the edit requests" description="A startup team, one person with a product, or an agency running every client’s site." />
     <div class="mt-16"><AudienceCards /></div>
   </Section>
 
@@ -203,6 +204,7 @@ const structuredData = {
       <a href="/pricing/" class="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">Pricing questions, answered <ArrowRight className="size-4" /></a>
     </SectionHeading>
     <PricingCalculator class="mt-16" />
+    <ManagedCard class="mt-6" />
   </Section>
 
   <!-- FAQ -->
@@ -211,7 +213,7 @@ const structuredData = {
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={FAQS} /></div>
   </Section>
 
-  <CtaBand title="Run and grow your site from one place" />
+  <CtaBand title="Run and grow sites from one place" />
 </MarketingLayout>
 
 <style>

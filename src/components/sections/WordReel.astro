@@ -1,0 +1,66 @@
+---
+// A headline line whose last word rolls on to the next every few seconds:
+// words stacked in a reel, moved up one row at a time (the first repeats at
+// the end, so the loop snaps back unseen), in a slot whose width eases to each
+// word, so the text around it slides along. Hidden from screen readers: the
+// heading around it carries the fixed words.
+import Marker from '@/components/site/Marker.astro'
+
+interface Props {
+  /** The text before the rolling word. */
+  before: string
+  /** The text after it, such as a full stop. */
+  after?: string
+  /** The words it rolls through, each with an optional logo. */
+  items: ReadonlyArray<{ name: string; logo?: string }>
+  /** Draw the marker under the rolling word; it stretches with the slot. */
+  marked?: boolean
+}
+const { before, after = '', items, marked = false } = Astro.props
+const Wrap = marked ? Marker : 'span'
+const first = items[0]!
+---
+<span aria-hidden="true" class="flex flex-wrap justify-center gap-x-[0.25em]"><span class="whitespace-pre">{before}</span><span class="flex whitespace-pre"><Wrap><span data-word-slot class="slot">
+  <span class="name invisible">{first.logo && <img src={first.logo} alt="" />}{first.name}</span>
+  <span data-word-reel class="reel">{[...items, first].map(({ name, logo }) => <span class="name">{logo && <img src={logo} alt="" />}{name}</span>)}</span>
+</span></Wrap>{after}</span></span>
+
+<style>
+  /* Padding with a matching negative margin leaves room for descenders; the
+     mask fades words in and out at the edges. */
+  .slot { position: relative; display: block; box-sizing: content-box; height: 1.06em; padding: 0.24em 0; margin: -0.24em 0; overflow: hidden; mask-image: linear-gradient(transparent 0, #000 0.12em, #000 calc(100% - 0.12em), transparent 100%); transition: width 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .reel { position: absolute; left: 0; top: 0.24em; display: flex; flex-direction: column; row-gap: 0.44em; transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .name { display: flex; width: max-content; height: 1.06em; flex: none; align-items: center; gap: 0.18em; white-space: nowrap; }
+  .name img { width: 0.8em; height: 0.8em; flex: none; object-fit: contain; }
+</style>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const slot of document.querySelectorAll<HTMLElement>('[data-word-slot]')) {
+      const reel = slot.querySelector<HTMLElement>('[data-word-reel]')!
+      const rows = [...reel.children] as HTMLElement[]
+      let index = 0
+      window.setInterval(() => {
+        // Wait while the tab holding this headline is closed.
+        if (document.hidden || getComputedStyle(slot).visibility === 'hidden') return
+        const em = parseFloat(getComputedStyle(slot).fontSize)
+        // Give it a width first: the slot starts at `auto`, which can't ease.
+        if (!slot.style.width) {
+          slot.style.width = `${rows[0]!.offsetWidth / em}em`
+          void slot.offsetWidth
+        }
+        index += 1
+        reel.style.transform = `translateY(-${index * 1.5}em)`
+        slot.style.width = `${rows[index]!.offsetWidth / em}em`
+        if (index < rows.length - 1) return
+        window.setTimeout(() => {
+          reel.style.transition = 'none'
+          reel.style.transform = 'none'
+          void reel.offsetHeight
+          reel.style.transition = ''
+          index = 0
+        }, 650)
+      }, 2600)
+    }
+  }
+</script>

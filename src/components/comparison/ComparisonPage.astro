@@ -5,7 +5,7 @@ import Section from '@/components/site/Section.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import { formatDate } from '@/lib/format-date'
 import { comparisonMdxComponents } from '@/components/comparison/mdx-components'
-import CostComparator from '@/components/sections/CostComparator.astro'
+import PricingCalculator from '@/components/sections/PricingCalculator.astro'
 import ComparisonHero from './ComparisonHero.astro'
 import ComparisonBody from './ComparisonBody.astro'
 import KeepComparing from './KeepComparing.astro'
@@ -83,7 +83,7 @@ const related = await relatedComparisonLinks({ slugs: [slug], category: comparis
   </Section>
   <Section>
     <ComparisonBody>
-      <Content components={{ ...comparisonMdxComponents, CostComparator }} />
+      <Content components={{ ...comparisonMdxComponents, CostComparator: PricingCalculator }} />
     </ComparisonBody>
     {competitorProduct && <FactSources products={[competitorProduct]} />}
   </Section>

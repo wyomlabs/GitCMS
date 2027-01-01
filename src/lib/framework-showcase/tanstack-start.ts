@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const tanstackStart: FrameworkShowcase = {
   seoDescription: 'A CMS for TanStack Start sites: edit Markdown, MDX and JSON visually, see the Google searches behind each page, and let agents draft the next fix.',
-  lead: 'GitCMS edits the Markdown, MDX and JSON your route loaders already read. Your team writes in a visual editor, every save is a commit, and your app gets no new dependency.',
+  lead: 'Your team writes in a visual editor instead of asking you for changes. GitCMS edits the Markdown, MDX and JSON your route loaders already read, every change is saved to your code, and your app gets no new dependency.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Changelog', title: 'Bulk export' },
   collections: {
@@ -53,12 +53,12 @@ breaking: false
     points: [
       { title: 'One folder per collection', body: 'Keep content in its own folder, outside `src/routes/`. GitCMS and your agent then agree on where words live.', link: { label: 'How collections work', href: '/docs/features/collections/' } },
       { title: 'Your schema still checks', body: 'Content Collections validates every entry when the app builds, so a value it rejects stops the build and the live site stays as it was.' },
-      { title: 'No Content Collections? Fine', body: 'Files read with `import.meta.glob` or a server function work too. Setup looks for folders of Markdown and MDX.' },
+      { title: 'Works without Content Collections', body: 'Files read with `import.meta.glob` or a server function work too. Setup looks for folders of Markdown and MDX.' },
     ],
   },
   markdown: {
     title: 'Release notes your whole team can write',
-    description: 'Support and product write in a document and fill in your MDX components. You review one changed line.',
+    description: 'Support and product write in a document and fill in your MDX components. You check one changed line instead of writing it.',
     file: {
       path: 'content/changelog/bulk-export.mdx',
       lang: 'mdx',
@@ -107,7 +107,7 @@ Select a project and export every report in it as CSV.
     points: [
       { title: 'Typed imports keep working', body: 'A saved file has the same keys in the same order, so `import announcement from "@/data/announcement.json"` still type-checks.' },
       { title: 'Lists open as tables', body: 'A JSON array of plans, links or testimonials gets rows you can search, add and edit.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
-      { title: 'Strings inside routes?', body: 'A CMS can’t edit text written in a route component. Have your agent move it into content files first.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Text inside route files', body: 'A CMS can’t edit text written in a route component. Have your agent move it into content files first.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -116,7 +116,7 @@ Select a project and export every report in it as CSV.
     points: [
       { title: 'Publish a sitemap', body: 'Serve a `sitemap.xml` with your deployed site. GitCMS reads it to suggest internal links and to match files to live pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Feed your route’s head', body: 'Pass each entry’s title and description to the route’s `head` option, and editors control what search results show.' },
-      { title: 'Questions, marked', body: 'Searches phrased as questions get their own badge, so you can answer them on the page in plain words.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Questions, marked', body: 'Searches phrased as questions get their own badge, so you can answer them on the page in plain words.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -140,8 +140,8 @@ Select a project and export every report in it as CSV.
     { question: 'Is there a CMS for TanStack Start?', answer: 'Yes. GitCMS detects TanStack Start and edits the Markdown, MDX, JSON, YAML and TOML files in your repository. It doesn’t need a TanStack plugin, because your app keeps reading the same files. API-based CMSs such as Sanity or Strapi also work, by fetching content in your loaders.' },
     { question: 'Does it work with Content Collections?', answer: 'Yes. Setup reads content-collections.ts for each collection’s name and directory, then suggests fields from your entries. Your schema keeps validating them when the app builds.' },
     { question: 'Where should content live in a TanStack Start app?', answer: 'In its own folder, such as content/blog/, with one folder for each type of content. Keep it out of src/routes/, so routing and writing don’t get in each other’s way.' },
-    { question: 'Do edits need a redeploy?', answer: 'If your app reads content at build time, yes: publishing is a commit, and your host deploys it as it does any other. That also means every version is in your Git history and can be reverted.' },
-    { question: 'Can AI agents edit the content too?', answer: 'Yes. A coding agent can edit the files in the repository, and assistants such as Claude or ChatGPT can draft through GitCMS’s MCP server, with the same fields, rules and review as everyone else.' },
+    { question: 'Do edits need a redeploy?', answer: 'If your app reads content at build time, yes: publishing saves the change to your repository, and your host deploys it as usual. Every version stays in your Git history and can be reverted.' },
+    { question: 'Can AI agents edit the content too?', answer: 'Yes. A coding agent can edit the files in the repository, and assistants such as Claude or ChatGPT can draft through GitCMS, with the same fields, rules and review as everyone else.' },
     { question: 'How does GitCMS know my app uses TanStack Start?', answer: 'It looks for a Vite config together with a generated route tree (src/routeTree.gen.ts) or an app.config file. You can set the framework yourself in Site settings if your layout is different.' },
   ],
 }

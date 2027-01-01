@@ -5,7 +5,7 @@ export function gitcmsFit(first: string, last: string): FrameworkShowcase['fit']
   return [
     { when: first },
     { when: 'You want Google and Bing search data beside each page, so you know what to fix next.' },
-    { when: 'You want to find the questions people search, and answer them for search results and AI assistants.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+    { when: 'You want to find the questions people search, and answer them for search results and AI assistants.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     { when: 'Someone should approve a change before it goes live.' },
     { when: last },
   ]

@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const astro: FrameworkShowcase = {
   seoDescription: 'A CMS for Astro sites: clients edit content collections and MDX visually, and Google and Bing search data shows you and your agents what to fix next.',
-  lead: 'GitCMS edits the content collections, MDX and data files your Astro site already builds from. Clients get a visual editor, you keep the repository, and there’s no package to install or `/admin` route to host.',
+  lead: 'Your clients edit pages, prices and photos in a visual editor, and stop sending the changes to you. GitCMS uses the content collections, MDX and data files your Astro site already builds from, so there’s no package to install or `/admin` route to host.',
   footerFile: 'src/data/footer.json',
   entry: { collection: 'Services', title: 'Emergency roof repair' },
   collections: {
@@ -61,7 +61,7 @@ lead: sam-ortiz
   },
   markdown: {
     title: 'Write in Markdown and MDX without seeing it',
-    description: 'Clients write in a document. Your repository gets a readable change to one `.mdx` file, with your components still in place.',
+    description: 'Your client writes in a document. You get a readable change to one `.mdx` file, with your components still in place.',
     file: {
       path: 'src/content/services/emergency-roof-repair/index.mdx',
       lang: 'mdx',
@@ -87,7 +87,7 @@ A leak after a storm can’t wait for Monday.
     points: [
       { title: 'Your own components', body: 'GitCMS lists the components your pages use and suggests fields for their props. Approve one, and editors fill it in like a form.', link: { label: 'Custom components', href: '/docs/features/editor-compatibility/' } },
       { title: 'Starlight docs', body: 'Asides, tabs, steps, cards and file trees open as visual blocks and save in Starlight’s own syntax.', link: { label: 'Set up Starlight', href: '/docs/getting-started/frameworks/starlight/' } },
-      { title: 'Small diffs', body: 'Blocks nobody touched keep their original formatting, so reviewing a client’s edit means reading one sentence, not a reformatted file.' },
+      { title: 'Small changes', body: 'Blocks nobody touched keep their original formatting, so reviewing a client’s edit means reading one sentence, not a reformatted file.' },
     ],
   },
   data: {
@@ -118,7 +118,7 @@ A leak after a storm can’t wait for Monday.
     points: [
       { title: 'Lists open as tables', body: 'A `file()` collection of team members, FAQs or reviews gets a table: search it, add a row, edit one in a side panel.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'Only the parts you choose', body: 'Point a form at one section of a file and the rest stays out of reach. JSON, YAML and TOML all work.' },
-      { title: 'Copy stuck in components?', body: 'No CMS can edit text hardcoded in an `.astro` file. One prompt has your agent move it into content files without changing the design.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Copy stuck in components', body: 'No CMS can edit text hardcoded in an `.astro` file. One prompt has your agent move it into content files without changing the design.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -126,7 +126,7 @@ A leak after a storm can’t wait for Monday.
     description: 'Connect Google Search Console or Bing. GitCMS matches searches to the file behind each page, marks the ones near page one, and turns the ones you pick into planned work.',
     points: [
       { title: 'Links from your sitemap', body: 'If you use `@astrojs/sitemap`, GitCMS reads it to suggest internal links while you write, and underlines links to pages that don’t exist.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
-      { title: 'Search data beside the entry', body: 'Clicks, impressions and the searches a page shows for sit next to its title and description, where you can act on them.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Search data beside the entry', body: 'Clicks, impressions and the searches a page shows for sit next to its title and description, where you can act on them.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
       { title: 'Checks before it ships', body: 'Title and description length, missing alt text, heading order and broken links. They advise; they never block publishing.' },
     ],
   },
@@ -166,7 +166,7 @@ A leak after a storm can’t wait for Monday.
     },
     {
       question: 'How do I let a client edit an Astro site?',
-      answer: 'Keep the copy your client should edit in content collections or data files instead of .astro components, connect the repository to GitCMS, and invite the client to that site only. They sign in with Google and edit visually; every save is a commit Astro builds and deploys as usual.',
+      answer: 'Keep the copy your client should edit in content collections or data files instead of .astro components, connect the repository to GitCMS, and invite the client to that site only. They sign in with Google and edit visually; every change is saved to your code, and Astro builds and deploys it as usual.',
     },
     {
       question: 'Does it work with Astro Starlight?',

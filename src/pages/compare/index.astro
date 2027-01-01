@@ -46,10 +46,10 @@ const tools = products
   .filter(({ links }) => links.length > 0)
 const groups = groupByCategory(tools, ({ product }) => product.data.category)
 const descriptions: Partial<Record<(typeof productCategories)[number], string>> = {
-  'Website builders and traditional CMS': 'Builders existed because code was expensive. Agents now build sites in code; the one thing you still need from a builder is the admin.',
-  'Headless CMS': 'Content behind an API is a second source of truth your coding agent can’t see. For pages and posts, the repo is simpler.',
-  'Git-based CMS': 'Same files-in-Git foundation. The difference is who it’s built for: developers editing Markdown, or clients, marketers, and agents running the site.',
-  'Docs and publishing platforms': 'Hosted platforms for one slice of your content. A custom-coded site can hold docs, blog, and changelog in one repo you own.',
+  'Website builders and traditional CMS': 'Builders existed because code was expensive. Agents now build sites in code. What you still need from a builder is an admin your team can use.',
+  'Headless CMS': 'These keep your content apart from your code, where your coding agent can’t read it as files. For pages and posts, keeping it in the repo is simpler.',
+  'Git-based CMS': 'These keep content as files in your repo, as GitCMS does. The difference is who they’re built for: developers editing Markdown, or the clients and marketers you hand the site to.',
+  'Docs and publishing platforms': 'Each hosts one part of your content. A site built in code can keep docs, blog and changelog in one repo you own.',
 }
 // Head-to-heads group by the first product's category, in the directory's order.
 const pairGroups = groupByCategory(pairs, ({ products }) => products[0]?.data.category)
@@ -83,7 +83,7 @@ const structuredData = [
   structuredData={structuredData}
 >
   <Section first>
-    <SectionHeading level={1} eyebrow="Compare" title="CMS comparisons from checked facts" description={`${tools.length} website builders, headless CMSs, Git-based CMSs and docs platforms, compared on facts checked against each product’s own docs and pricing. Every page says where each tool is stronger, and GitCMS sits in a column so you can see where it fits.`}>
+    <SectionHeading level={1} eyebrow="Compare" title="CMS comparisons from checked facts" description={`You built the site in code, and your team needs to edit it. Compare ${tools.length} website builders, CMSs and docs platforms on facts checked against their own docs and pricing. Every page says where each tool is stronger.`}>
       <p class="mt-6 text-[14px] text-neutral-500">
         {tools.length} tools · {comparisonSlugs.size + pairs.length} comparisons{lastChecked && <> · <span class="whitespace-nowrap">Facts checked {formatDate(lastChecked, 'long')}</span></>} · <a href="/how-we-compare/" class="font-medium text-neutral-900 underline underline-offset-2">How we compare</a>
       </p>
@@ -114,7 +114,7 @@ const structuredData = [
     <Section>
       <div id="head-to-head" class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 scroll-mt-28">
         <h2 class={h2}>Head to head</h2>
-        <p class="pb-2 text-[15px] text-[#898989]">{pairs.length} comparisons of two other tools, with GitCMS in a third column.</p>
+        <p class="pb-2 text-[15px] text-[#898989]">{pairs.length} comparisons of two other tools, with GitCMS alongside.</p>
       </div>
       {pairGroups.map((group) => (
         <>

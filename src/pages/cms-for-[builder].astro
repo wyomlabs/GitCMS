@@ -41,7 +41,7 @@ const others = [
 const steps = [
   { icon: Sparkles, title: `Paste one prompt into ${builder.name}`, body: `${builder.name} moves the copy out of its components into Markdown and JSON files. The site looks exactly the same.` },
   { icon: GitBranch, title: 'Connect the repository to GitCMS', body: `${builder.connect} In GitCMS, Add site finds your pages, posts and site data in it.` },
-  { icon: RefreshCw, title: builder.autoSync ? 'Clients edit, and it syncs back' : 'Clients edit, you pull and keep building', body: `Your client edits in GitCMS and every save is a commit. ${builder.syncBack}` },
+  { icon: RefreshCw, title: builder.autoSync ? 'Clients edit, and it syncs back' : 'Clients edit, you pull and keep building', body: `Your client edits in GitCMS and every change is saved to your code. ${builder.syncBack}` },
 ]
 const tree = [
   { icon: FileText, path: 'content/pages/home.md', note: 'a page your client edits as a form' },
@@ -70,9 +70,9 @@ const faqs = builder.faqs
 >
   <Section first>
     <div class="text-center">
-      <span class={eyebrow}><img src={builder.logo} alt="" class="size-3.5" /> GitCMS for {builder.name}</span>
-      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>Built it with {builder.name}? Now run and grow it.</h1>
-      <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>Keep building in {builder.name}. One prompt moves the site’s copy into files. Your agent sees which pages to improve for search, and your client gets a visual editor. {getSiteBuilderSyncLine(builder)}</p>
+      <span class={eyebrow}><img src={builder.logo} alt="" class="size-3.5" /> CMS for {builder.name}</span>
+      <h1 class:list={['mx-auto mt-5 max-w-3xl', h1]}>You built it in {builder.name}. Now your client can edit it.</h1>
+      <p class:list={['mx-auto mt-5 max-w-2xl', sub]}>They change words, prices and blog posts in a visual editor, without re-prompting {builder.name} or borrowing your login. One prompt sets the site up, you keep building, and your AI agent can see which pages to improve for search. {getSiteBuilderSyncLine(builder)}</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <CopyButton tone="lime" text={prompt} label={`Copy the ${builder.name} prompt`} copiedLabel={`Copied. Paste it into ${builder.name}`} />
         <a href={loginUrl('/')} class={primaryButton}>Connect your site <ArrowRight className="size-4" /></a>
@@ -103,7 +103,7 @@ const faqs = builder.faqs
   </Section>
 
   <Section>
-    <SectionHeading eyebrow="Two jobs, two tools" icon={UserRound} title={`${builder.name} for building. GitCMS for running.`} description={`${builder.name} is great at building ${builder.stack}. It isn’t made for the hundredth copy change: every edit costs a prompt, can move the layout, and needs your login. GitCMS takes that part.`} />
+    <SectionHeading eyebrow="Two jobs, two tools" icon={UserRound} title={`You build in ${builder.name}. Your client edits in GitCMS.`} description={`${builder.name} is great at building ${builder.stack}. It isn’t made for the hundredth copy change: every edit costs a prompt, can move the layout, and needs your login. Hand that part to your client.`} />
     <div class="mt-16 grid gap-5 lg:grid-cols-2">
       <div class:list={['p-6 sm:p-8', card]}>
         <span class="flex items-center gap-2 text-[14px] font-medium text-neutral-900"><img src={builder.logo} alt="" class="size-4" /> You, in {builder.name}</span>
@@ -148,12 +148,12 @@ const faqs = builder.faqs
   </Section>
 
   <Section id="seo">
-    <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title={`Get your ${builder.name} site found`} description={`${builder.ownSeo} GitCMS takes the part that never ends: which page to fix next, who drafts it, and who approves it.`} />
+    <SectionHeading eyebrow="SEO and AI search" icon={TrendingUp} title={`Get your ${builder.name} site found`} description={`${builder.ownSeo} GitCMS takes the part that never ends: which page to fix next, who drafts it, and who approves it.`} />
     <SeoPrompts prompts={seoPrompts()} class="mt-16" />
   </Section>
 
   <Section id="product">
-    <SectionHeading eyebrow="After the handoff" icon={GitBranch} title="Edits, reviews and agents in one place" description={`Your client edits visually, you review before it goes live, and AI agents can draft changes too. Every published change lands in the repository you build ${builder.name} from.`} />
+    <SectionHeading eyebrow="After the handoff" icon={GitBranch} title="Edits, reviews and agents in one place" description={`Your client edits visually and AI agents can draft changes too. With review before publish, you check changes before they go live. Every published change lands in the repository you build ${builder.name} from.`} />
     <div class="mt-16 text-left"><ProductTour /></div>
   </Section>
 
@@ -164,9 +164,9 @@ const faqs = builder.faqs
   </Section>
 
   <Section>
-    <SectionHeading title="Built somewhere else?" description="GitCMS edits the files in your repository, whichever tool wrote the code." />
+    <SectionHeading title="Built with something else" description="GitCMS edits the files in your repository, whichever tool wrote the code." />
     <div class="mt-12"><LinkGrid links={others} /></div>
   </Section>
 
-  <CtaBand title={`Run and grow your ${builder.name} site`} description={`Connect the repository behind your ${builder.name} project, invite your client, and keep building while they edit.`} />
+  <CtaBand title={`Hand your ${builder.name} site to your client`} description={`Connect the repository behind your ${builder.name} project and invite your client. They edit, you keep building, and you pay per site, not per person.`} />
 </MarketingLayout>

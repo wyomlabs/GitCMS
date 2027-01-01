@@ -6,7 +6,7 @@ import Section from '@/components/site/Section.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
 import { formatDate } from '@/lib/format-date'
 import { AlternativePick, comparisonMdxComponents } from '@/components/comparison/mdx-components'
-import CostComparator from '@/components/sections/CostComparator.astro'
+import PricingCalculator from '@/components/sections/PricingCalculator.astro'
 import ComparisonHero from '@/components/comparison/ComparisonHero.astro'
 import ComparisonBody from '@/components/comparison/ComparisonBody.astro'
 import KeepComparing from '@/components/comparison/KeepComparing.astro'
@@ -84,7 +84,7 @@ const structuredData = {
   </Section>
   <Section>
     <ComparisonBody>
-      <Content components={{ ...comparisonMdxComponents, AlternativePick: Pick, CostComparator }} />
+      <Content components={{ ...comparisonMdxComponents, AlternativePick: Pick, CostComparator: PricingCalculator }} />
     </ComparisonBody>
   </Section>
   {related.length > 0 && <Section><KeepComparing links={related} /></Section>}

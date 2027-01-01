@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const nuxtjs: FrameworkShowcase = {
   seoDescription: 'A CMS for Nuxt sites: edit Nuxt Content’s Markdown and data files visually, see what people search on Google, and let agents draft what to fix next.',
-  lead: 'GitCMS edits the Markdown and data files Nuxt Content already turns into pages. Clients get a visual editor, your Vue components and queries stay in code, and there’s no module to install.',
+  lead: 'Your clients edit their own pages in a visual editor and stop emailing you changes. GitCMS uses the Markdown and data files Nuxt Content already turns into pages. Your Vue components and queries stay in code, with no module to install.',
   footerFile: 'data/footer.yml',
   entry: { collection: 'Work', title: 'Harbour Hotel' },
   collections: {
@@ -83,7 +83,7 @@ Guests stopped asking us for directions.
     points: [
       { title: 'Block and inline MDC', body: 'Components with props and content are recognized and saved character for character when nobody edits them.', link: { label: 'Custom syntax', href: '/docs/features/editor-compatibility/' } },
       { title: 'A document, not a code tab', body: 'Headings, tables, images and links are edited in place. Type `/` to insert one.', link: { label: 'The visual editor', href: '/features/visual-editor/' } },
-      { title: 'Small diffs', body: 'A paragraph nobody touched is saved as it was, so reviewing a client’s edit takes seconds.' },
+      { title: 'Small changes', body: 'A paragraph nobody touched is saved as it was, so reviewing a client’s edit takes seconds.' },
     ],
   },
   data: {
@@ -110,7 +110,7 @@ next_opening: March 2027`,
     points: [
       { title: 'Found in data/', body: 'Setup suggests forms for JSON, YAML and TOML files in `data/`. Add others, such as data collections inside `content/`, yourself.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'app.config stays in code', body: 'TypeScript files aren’t edited. Keep theme settings there and move the words people change into data files.' },
-      { title: 'Text in <template>?', body: 'No CMS can edit words hardcoded in a Vue component. One prompt has your agent move them out.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Text in <template>', body: 'No CMS can edit words hardcoded in a Vue component. One prompt has your agent move them out.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -119,7 +119,7 @@ next_opening: March 2027`,
     points: [
       { title: 'Works with @nuxtjs/sitemap', body: 'GitCMS reads your sitemap to suggest internal links and to match each Markdown file to its live page.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Feed useSeoMeta', body: 'Pass each page’s title and description to `useSeoMeta`, and editors control the search result from two fields.' },
-      { title: 'Checks while you write', body: 'Missing alt text, long titles, heading order and broken links show up beside the page, before anyone publishes.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Checks while you write', body: 'Missing alt text, long titles, heading order and broken links show up beside the page, before anyone publishes.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -144,7 +144,7 @@ next_opening: March 2027`,
     { question: 'Does GitCMS work with Nuxt Content?', answer: 'Yes. It edits the Markdown files under content/ that Nuxt Content reads. Your content.config.ts, schemas and queryCollection calls stay as they are, and no module is added.' },
     { question: 'Can clients edit MDC components?', answer: 'They can edit the text around them freely. An MDC component opens as a labelled block showing its source, so someone who knows the syntax can change it there, and everyone else can leave it alone.' },
     { question: 'Do I need Nuxt Content to use GitCMS?', answer: 'No. Any Nuxt site that reads Markdown, JSON, YAML or TOML from its repository works. Nuxt Content is the easiest way to do it.' },
-    { question: 'Does it work with static and server-rendered Nuxt sites?', answer: 'Yes. GitCMS commits content to your repository, and your host builds and deploys the app as usual, with nuxt generate or nuxt build.' },
+    { question: 'Does it work with static and server-rendered Nuxt sites?', answer: 'Yes. GitCMS saves content to your repository, and your host builds and deploys the app as usual, with nuxt generate or nuxt build.' },
     { question: 'What happens when an edit doesn’t match my schema?', answer: 'Fields in GitCMS are typed, so a number stays a number and you can make a field required. With review before publish, you can also check the draft on your host’s preview before it goes live.' },
   ],
 }

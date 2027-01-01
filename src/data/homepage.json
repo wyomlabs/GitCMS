@@ -3,8 +3,8 @@
     "announcementBadge": "New",
     "announcementLabel": "Search data and a content calendar",
     "announcementHref": "#seo",
-    "headline": "The CMS built for *growth*.",
-    "subhead": "SEO and AEO for sites built in code. Google shows what to fix, your AI agent drafts it, and you see what every publish did to your clicks.",
+    "headline": "You built the site. Now hand it to your {team|clients}.",
+    "subhead": "Your marketing team and clients edit, review and publish. You keep the code, and your AI agent drafts the rest. From $15 a month.",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
   "proofPoints": [
@@ -54,6 +54,10 @@
     }
   ],
   "faqs": [
+    {
+      "question": "Why per site and not per person?",
+      "answer": "Because the people who need to edit are the reason you want a CMS. Team and Agency include as many editors as you need, reviewers and viewers are free on every plan, and you pay for the sites you run."
+    },
     {
       "question": "Do I have to migrate my content?",
       "answer": "No. GitCMS reads the Markdown, MDX, JSON and YAML already in your repository. Connect the repo, pick the folders, and your existing pages show up as collections."

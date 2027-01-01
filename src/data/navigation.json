@@ -3,15 +3,15 @@
     "extraFeatureLinks": [],
     "platformLinks": [
       {
-        "label": "Agents & MCP",
+        "label": "AI agents",
         "href": "/agents/",
         "blurb": "ChatGPT, Claude and coding agents draft for review",
         "icon": "bot"
       },
       {
-        "label": "One-prompt setup",
+        "label": "Set up with your agent",
         "href": "/docs/getting-started/cli-onboarding/",
-        "blurb": "Your coding agent runs the GitCMS CLI",
+        "blurb": "Paste one prompt into your coding agent",
         "icon": "square-terminal"
       },
       {

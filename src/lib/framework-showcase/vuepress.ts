@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const vuepress: FrameworkShowcase = {
   seoDescription: 'A CMS for VuePress docs: edit Markdown and front matter visually, see the searches your docs don’t answer yet, and let agents draft them for review.',
-  lead: 'GitCMS edits the Markdown in your VuePress `docs/` folder. Writers fix a page without opening an editor or a terminal, and your theme, sidebar and Vue components stay in `.vuepress`.',
+  lead: 'Writers fix a page themselves, without a code editor or a terminal. GitCMS edits the Markdown in your VuePress `docs/` folder, and your theme, sidebar and Vue components stay in `.vuepress`.',
   footerFile: 'data/footer.json',
   entry: { collection: 'Guide', title: 'Webhooks' },
   collections: {
@@ -110,7 +110,7 @@ Every request carries a signature in the X-Orderly header.
     points: [
       { title: 'Add the sitemap plugin', body: 'With `@vuepress/plugin-sitemap`, GitCMS can suggest links between your pages and match each file to its live address.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Titles and descriptions', body: 'VuePress puts `title` and `description` in the page’s head. Both are fields, with a search preview beside them.' },
-      { title: 'From search to draft', body: 'Select a search with no good page and it becomes an idea on your board, with its numbers in the notes.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'From search to draft', body: 'Select a search with no good page and it becomes an idea on your board, with its numbers in the notes.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {

@@ -54,11 +54,11 @@ export const AGENT_FAMILY_LABELS: Record<AgentFamily, string> = {
 
 export const AGENT_FAMILY_DESCRIPTIONS: Record<AgentFamily, string> = {
   assistant:
-    'Chat assistants your team already uses. Draft and edit website content in conversation. In ChatGPT and Claude, the GitCMS editor opens inside the chat.',
+    'Chat assistants your team already uses. Ask for a change and get a draft of it. In ChatGPT and Claude, the GitCMS editor opens inside the chat.',
   coding:
-    'The agents that build custom-coded sites. Set up GitCMS on the repository, then draft content changes through the same review flow.',
+    'The agents that build your site. Have one set up GitCMS, then hand the site to your team. Its content drafts get the same review as theirs.',
   personal:
-    'Proactive agents that run tasks across your tools, on request or on a schedule. Give them scoped access to website content instead of your repository.',
+    'Agents that work across your tools, when you ask or on a schedule. Give them access to your website’s content, not your code.',
 }
 
 const TOKEN_STEPS = (name: string): ReadonlyArray<AgentSetupStep> => [
@@ -89,7 +89,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Can the agent publish to my live site?',
     answer:
-      'Only if you let it, and only if your own account may publish. On sites with review before publish, it drafts in a task, shows you what would go live, and is told to ask you before publishing. Require approval on a site and no agent can publish without one. On sites that use direct publish, every save goes live, for agents too.',
+      'Only if you let it, and only if your own account may publish. On sites with review before publish, it drafts in a task, shows you what would go live, and is told to ask you first. Require approval on a site and no agent can publish without it. On sites that use direct publish, every save goes live, for agents too.',
   },
   {
     question: 'Does the agent get access to my repository?',
@@ -99,7 +99,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Do I need a paid GitCMS plan?',
     answer:
-      'To draft or change content, yes. On the Preview plan an agent can read your site over MCP; creating tasks, drafting and submitting for review need a paid plan.',
+      'To draft or change content, yes. On the Preview plan an agent can read your site; creating tasks, drafting and submitting for review need a paid plan.',
   },
 ]
 
@@ -129,13 +129,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     family: 'assistant',
     support: 'guided',
     guidedProviderId: 'chatgpt',
-    heroTitle: 'Run your website’s SEO with ChatGPT.',
+    heroTitle: 'Ask ChatGPT for the update. Your team approves it.',
     description:
-      'Connect ChatGPT to your website’s CMS and search data. It finds what to fix or write, plans it on your content calendar, and drafts it for your review.',
+      'Connect ChatGPT to your website’s CMS and search data. It finds what to fix or write, plans it on your content calendar, and drafts it for your team to review.',
     whatIs:
       'ChatGPT is OpenAI’s AI assistant. With developer mode turned on, it can connect to apps built on the Model Context Protocol (MCP), so it can use tools from products like GitCMS inside a conversation.',
     whyGitcms:
-      'Most website writing already starts in ChatGPT, and then gets copy-pasted into a CMS. With GitCMS connected, ChatGPT works on your real site: it knows your collections and fields, follows your CONTENT.md voice, and opens the GitCMS editor inside the chat. The result is a draft in a content task your team can review, not a block of text to move around.',
+      'Website writing often starts in ChatGPT, then gets pasted into a CMS. With GitCMS connected, ChatGPT works on your real site. It knows your pages and fields, follows your writing guidelines, and opens the GitCMS editor inside the chat. Your team gets a draft to review, not a block of text to move around.',
     setupSteps: [
       {
         title: 'Turn on developer mode',
@@ -194,13 +194,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     family: 'assistant',
     support: 'guided',
     guidedProviderId: 'claude',
-    heroTitle: 'Run your website’s SEO with Claude.',
+    heroTitle: 'Claude writes the update. Your team decides what goes live.',
     description:
-      'Give Claude your Search Console data and website CMS in one connector. It finds what to fix, plans your content calendar, and drafts it for your review.',
+      'Connect Claude to your website’s CMS and Search Console data. It finds what to fix, plans your content calendar, and drafts updates for your team to review.',
     whatIs:
       'Claude is Anthropic’s AI assistant, available on the web, desktop, and mobile. Custom connectors let Claude use remote MCP servers, so it can work with tools from products like GitCMS during a conversation.',
     whyGitcms:
-      'Claude is a strong writer, but a chat window doesn’t know your website. With GitCMS connected, Claude works from your collections, fields, and CONTENT.md writing instructions, opens the GitCMS editor in the conversation, and leaves its work as a reviewable draft instead of copy you paste somewhere else.',
+      'Claude writes well, but a chat window doesn’t know your website. With GitCMS connected, Claude works from your pages, fields, and writing guidelines. The GitCMS editor opens in the conversation. Claude leaves a draft your team can review, not copy you paste somewhere else.',
     setupSteps: [
       {
         title: 'Add a custom connector',
@@ -258,13 +258,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#4285F4',
     family: 'assistant',
     support: 'self-managed',
-    heroTitle: 'Run your website’s SEO with Gemini.',
+    heroTitle: 'Gemini drafts the page. Your team signs off.',
     description:
-      'Add GitCMS to Gemini as a custom app. It reads what people search to find you, plans your content calendar, and drafts updates for your review.',
+      'Add GitCMS to Gemini as a custom app. It reads what people search to find you, plans your content calendar, and drafts updates for your team to review.',
     whatIs:
       'Gemini is Google’s AI assistant, on the web and in its mobile apps. Custom apps let Gemini use remote MCP servers, so it can work with tools from products like GitCMS during a chat or a longer task.',
     whyGitcms:
-      'Gemini can write, but a chat doesn’t know your website. With GitCMS connected, Gemini works from your collections, fields, and CONTENT.md writing instructions, and what it writes arrives as a draft in a content task instead of text you paste somewhere else. On sites with review before publish, a person approves it before it goes live.',
+      'Gemini can write, but a chat doesn’t know your website. With GitCMS connected, Gemini works from your pages, fields, and writing guidelines. What it writes arrives as a draft in a content task, not as text you paste somewhere else. On sites with review before publish, a person approves it before it goes live.',
     setupSteps: [
       {
         title: 'Open connected apps in Gemini',
@@ -329,16 +329,16 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#D97757',
     family: 'coding',
     support: 'self-managed',
-    heroTitle: 'Built it with Claude Code? Hand it off with GitCMS.',
+    heroTitle: 'Built it with Claude Code? Hand it to your clients.',
     description:
-      'A CMS for sites built with Claude Code. Clients edit visually, Claude Code drafts SEO fixes from your Google search data, and people review every draft.',
+      'A CMS for sites built with Claude Code. Your clients edit and publish without code, Claude Code drafts SEO fixes from Google data, and people review them.',
     whatIs:
       'Claude Code is Anthropic’s agentic coding tool. It runs in your terminal and editor, reads and edits your codebase, runs commands, and can connect to MCP servers to use external tools.',
     whyGitcms:
-      'Claude Code is one of the fastest ways to build a website. But the site it builds has no admin: clients and marketers can’t edit it, and Claude Code’s own content edits land straight in the repo. GitCMS fills that gap. Claude Code sets GitCMS up on the repository, your team edits visually, and when Claude Code works on content through the GitCMS MCP server, its changes become drafts people review.',
+      'Claude Code is a fast way to build a website. But the site it builds has no admin, so marketers and clients still send you their edits. Claude Code sets GitCMS up on your repo, and your team edits for themselves. When Claude Code works on content through GitCMS, it leaves drafts for people to review.',
     setupSteps: [
       {
-        title: 'Make the site client-editable',
+        title: 'Make the copy editable',
         body: 'If copy is hardcoded in components, ask Claude Code to move it into content collections first. Use the “Make a site client-editable” prompt from the prompt library.',
       },
       {
@@ -378,7 +378,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
       {
         question: 'Why use GitCMS when Claude Code can edit the files directly?',
         answer:
-          'Claude Code can, but then nobody outside engineering reviews content changes, and clients still can’t edit the site. Through GitCMS, content changes become content tasks that marketers or clients review, with the same rules as their own edits. Code changes still go through your normal pull requests.',
+          'It can, but then every edit request still comes to you, and nobody outside engineering reviews what changed. Through GitCMS, your clients edit the site themselves, and the agent’s content changes become content tasks they can review. Code changes still go through your normal pull requests.',
       },
       {
         question: 'Can I use it across many client sites?',
@@ -388,7 +388,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
       {
         question: 'I designed the site in Claude Design. Does this still apply?',
         answer:
-          'Yes. Claude Design hands a finished design to Claude Code, which builds the site in your repository. From there it’s the same handoff: make the copy client-editable, set up GitCMS, and invite your client.',
+          'Yes. Claude Design hands a finished design to Claude Code, which builds the site in your repository. From there it’s the same handoff: move the copy into content files, set up GitCMS, and invite your client.',
       },
       ...SHARED_AGENT_FAQS,
     ],
@@ -400,16 +400,16 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#10A37F',
     family: 'coding',
     support: 'self-managed',
-    heroTitle: 'Ship the site with Codex. Let your team run it with GitCMS.',
+    heroTitle: 'You shipped it with Codex. Your team edits it in GitCMS.',
     description:
-      'A CMS for sites built with Codex. Your team edits visually, Codex turns your Google and Bing search data into page updates, and people review them.',
+      'A CMS for sites built with Codex. Your team edits without touching code, Codex drafts updates from your Google and Bing data, and people review them.',
     whatIs:
       'Codex is OpenAI’s coding agent. It works in your terminal, editor, and the cloud, reads and changes code across a repository, and can use MCP servers for external tools.',
     whyGitcms:
-      'Codex makes building and changing a site fast. GitCMS makes it runnable by everyone else. Codex sets up GitCMS on the repo, clients and marketers edit through the GitCMS editor, and when Codex drafts content through GitCMS, it goes through review instead of straight to production.',
+      'Codex makes building a site fast. GitCMS lets everyone else run it. Codex sets up GitCMS on your repo, and marketers and clients edit in the GitCMS editor. When Codex drafts content through GitCMS, it waits for review on sites that use review before publish.',
     setupSteps: [
       {
-        title: 'Make the site client-editable',
+        title: 'Make the copy editable',
         body: 'Ask Codex to move hardcoded copy into content collections without changing the rendered site. See the “Make a site client-editable” prompt.',
       },
       {
@@ -465,16 +465,16 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#111111',
     family: 'coding',
     support: 'self-managed',
-    heroTitle: 'Build in Cursor. Give everyone else GitCMS.',
+    heroTitle: 'Built in Cursor. Edited by everyone else.',
     description:
-      'A CMS for sites built in Cursor. Clients and marketers edit visually, Cursor’s agent drafts SEO and content updates, and the team reviews them.',
+      'A CMS for sites built in Cursor. Marketers and clients edit without opening code, Cursor’s agent drafts SEO and content updates, and your team reviews them.',
     whatIs:
       'Cursor is an AI code editor. Its agent can plan and make changes across a codebase, run commands, and use MCP servers to work with external tools.',
     whyGitcms:
-      'Cursor is where a lot of marketing sites now get built and tweaked. GitCMS is where the people who don’t open Cursor run them. Cursor sets up GitCMS on the repo, your team and clients edit visually, and Cursor’s own content drafts go through the same review flow.',
+      'A lot of marketing sites now get built and tweaked in Cursor. The people who don’t open Cursor still need to run them. Cursor sets up GitCMS on your repo, your team and clients edit for themselves, and Cursor’s content drafts go through the same review.',
     setupSteps: [
       {
-        title: 'Make the site client-editable',
+        title: 'Make the copy editable',
         body: 'Ask Cursor’s agent to move hardcoded copy into content collections without changing the design. See the “Make a site client-editable” prompt.',
       },
       {
@@ -525,16 +525,16 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#4285F4',
     family: 'coding',
     support: 'self-managed',
-    heroTitle: 'Build the site with Antigravity. Let your team run it with GitCMS.',
+    heroTitle: 'Antigravity built the site. Your team runs it now.',
     description:
-      'A CMS for sites built with Antigravity. Your team edits visually, Antigravity drafts page updates from your search data, and people review them.',
+      'A CMS for sites built with Antigravity. Your team edits without touching code, Antigravity drafts updates from your search data, and people review them.',
     whatIs:
       'Antigravity is Google’s coding agent, available as a desktop app, an IDE and a CLI. Its agents plan and change code across a repository, and it connects to outside tools through MCP servers.',
     whyGitcms:
-      'Antigravity makes building and changing a site fast. GitCMS makes it runnable by everyone else. Antigravity sets up GitCMS on the repo, clients and marketers edit through the GitCMS editor, and when Antigravity drafts content through GitCMS, it goes through review instead of straight to production.',
+      'Antigravity makes building a site fast. GitCMS lets everyone else run it. Antigravity sets up GitCMS on your repo, and marketers and clients edit in the GitCMS editor. When Antigravity drafts content through GitCMS, it waits for review on sites that use review before publish.',
     setupSteps: [
       {
-        title: 'Make the site client-editable',
+        title: 'Make the copy editable',
         body: 'Ask Antigravity to move hardcoded copy into content collections without changing the rendered site. See the “Make a site client-editable” prompt.',
       },
       {
@@ -594,13 +594,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#D97757',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let Claude Duet run your website’s SEO.',
+    heroTitle: 'Claude Duet drafts what’s due each week. You approve it.',
     description:
-      'Connect your website to Claude Duet through GitCMS, so it can check your search data every week, plan your content calendar, and draft what’s due.',
+      'Connect Claude Duet to your website through GitCMS. It can check your search data every week, plan your content calendar, and draft what’s due.',
     whatIs:
       'Claude Duet is Anthropic’s proactive agent for work. You message it like a person, and it can also start on its own: it checks your connected apps every few hours, runs tasks on a schedule, and asks when it needs a decision.',
     whyGitcms:
-      'Website upkeep is the work everyone means to get to: the outdated page, the post nobody started. Duet can pick that up without being asked, and GitCMS gives it somewhere safe to put the result. It reads your collections and CONTENT.md, then leaves drafts in content tasks. On sites with review before publish, a person approves them before they go live.',
+      'Website upkeep is the work everyone means to get to: the outdated page, the post nobody started. Duet can pick that up without being asked. It reads your content and writing guidelines, then leaves drafts in content tasks. On sites with review before publish, a person approves them before they go live.',
     setupSteps: [
       {
         title: 'Add GitCMS to your Claude account',
@@ -665,13 +665,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#141414',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Put a ChatGPT dot on your website’s SEO.',
+    heroTitle: 'Send a ChatGPT dot to update your site. Read the draft first.',
     description:
-      'Add GitCMS to ChatGPT as a plugin, so your dot can check your search data, plan your content calendar, and draft updates for a person to review.',
+      'Add GitCMS to ChatGPT as a plugin. Your dot can check your search data, plan your content calendar, and draft updates for a person to review.',
     whatIs:
       'Dots are OpenAI’s always-on agents in ChatGPT. Your dot has its own computer and browser in the cloud, so it stays available when your computer is off. It works through the plugins on your account, on request or on a schedule.',
     whyGitcms:
-      'A dot can research while you do something else, but research isn’t a published page. GitCMS gives its website work a destination: your collections and fields, your CONTENT.md rules, and a content task for every draft. On sites with review before publish, a person approves the draft before it goes live.',
+      'A dot can research while you do something else, but research isn’t a published page. GitCMS gives that work somewhere to go. Your dot follows your fields and writing guidelines, and every draft lands in a content task. On sites with review before publish, a person approves it before it goes live.',
     setupSteps: [
       {
         title: 'Add GitCMS as a plugin',
@@ -736,13 +736,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#EF4444',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let OpenClaw run your website’s SEO.',
+    heroTitle: 'OpenClaw takes the website chores. It only reaches your content.',
     description:
       'Connect OpenClaw to your website’s CMS and search data. It finds what to write on a schedule, fills your content calendar, and drafts it for review.',
     whatIs:
       'OpenClaw is an open-source personal AI agent you run yourself. It works across your chat apps and tools, can run tasks on a schedule, and can use MCP servers.',
     whyGitcms:
-      'Personal agents are good at the recurring work nobody gets to: weekly updates, refreshing old posts, turning notes into drafts. Giving one write access to your repository is risky. With GitCMS, OpenClaw gets scoped access to content only, drafts inside content tasks, and submits them for review.',
+      'Personal agents are good at the recurring work nobody gets to, like weekly updates and old posts. Giving one write access to your repository is risky. With GitCMS, OpenClaw can only reach your content. It drafts in content tasks and submits them for your team to review.',
     setupSteps: TOKEN_STEPS('OpenClaw'),
     prompts: [
       {
@@ -770,13 +770,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#171717',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let Hermes run your website’s SEO.',
+    heroTitle: 'Hermes drafts your website updates. Your team reviews them.',
     description:
-      'Give Hermes your website’s search data and a CMS to work in. It finds pages losing clicks, plans the refresh on your calendar, and drafts it for review.',
+      'Give Hermes your website’s search data and a CMS to work in. It finds pages losing clicks, plans the refresh, and drafts it for your team to review.',
     whatIs:
       'Hermes is an open-source, self-hosted AI agent that runs tasks with tools and can connect to MCP servers.',
     whyGitcms:
-      'Hermes can research, draft, and keep going while you’re away. GitCMS gives that work a safe destination: content tasks on your real site, with your collections, fields, and writing instructions, and a person approving each change before it publishes.',
+      'Hermes can research, draft, and keep going while you’re away. GitCMS gives that work a safe place to land. Drafts arrive as content tasks on your real site, with your fields and writing guidelines. On sites with review before publish, a person approves each one.',
     setupSteps: TOKEN_STEPS('Hermes'),
     prompts: [
       {
@@ -804,13 +804,13 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#374151',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let Grok Bot run your website’s SEO.',
+    heroTitle: 'Put Grok Bot on your website’s to-do list.',
     description:
-      'Connect an MCP-capable Grok Bot to your website’s CMS. It reads your search data, plans your content calendar, and leaves drafts for your review.',
+      'Connect Grok Bot to your website’s CMS if your setup supports remote MCP. It reads your search data, plans content, and leaves drafts for review.',
     whatIs:
       'Grok Bot setups run agents on xAI’s Grok models. When your setup supports remote MCP servers with a bearer token, it can use GitCMS’s content tools.',
     whyGitcms:
-      'Grok-based agents are quick at research and timely topics. GitCMS turns those suggestions into content tasks on your site, with context and status attached, and keeps publishing a human decision.',
+      'Grok-based agents are quick at research and timely topics. GitCMS turns their suggestions into content tasks on your site, with context and status attached. On sites with review before publish, a person decides what goes live.',
     setupSteps: TOKEN_STEPS('Grok Bot'),
     prompts: [
       {
@@ -838,15 +838,15 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
     accentColor: '#0866FF',
     family: 'personal',
     support: 'self-managed',
-    heroTitle: 'Let Muse run your website’s SEO.',
+    heroTitle: 'Muse writes the first draft of your next post.',
     description:
-      'Connect an MCP-capable Muse setup to your website’s CMS. It reads your search data, plans your content calendar, and leaves drafts for your review.',
+      'Connect Muse to your website’s CMS if your setup supports MCP. It reads your search data, plans your content calendar, and leaves drafts for review.',
     whatIs:
       'Muse is a personal AI agent. Some Muse environments expose MCP configuration for remote tools; others document custom connectors through APIs and CLIs.',
     compatibilityNote:
       'Consumer Muse currently documents custom connectors through APIs and CLIs, not an arbitrary MCP URL. This GitCMS path applies only to Muse environments that expose MCP configuration.',
     whyGitcms:
-      'If your Muse environment supports MCP, GitCMS gives its website work a destination: content tasks on your real site, reviewed by a person before anything is published.',
+      'If your Muse environment supports MCP, GitCMS gives its website work somewhere to go. Drafts arrive as content tasks on your real site. On sites with review before publish, a person approves them before they go live.',
     setupSteps: TOKEN_STEPS('Muse'),
     prompts: [
       {

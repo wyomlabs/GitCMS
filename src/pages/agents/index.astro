@@ -18,9 +18,9 @@ import { seoPrompts } from '@/lib/agent-work'
 import { faqStructuredData } from '@/lib/structured-data'
 
 const steps = [
-  { title: 'An agent proposes', body: 'Research, drafts and page changes arrive as one visible content task.' },
-  { title: 'People review', body: 'Your team edits the work, leaves feedback, and decides when it’s ready.' },
-  { title: 'GitCMS publishes', body: 'Approved changes are committed to your repository, which stays the source of truth.' },
+  { title: 'Your agent drafts', body: 'It puts its research, drafts and page changes in one content task you can see.' },
+  { title: 'Your team reviews', body: 'They edit the draft, leave comments, and decide when it’s ready.' },
+  { title: 'GitCMS publishes', body: 'Approved changes go live, and every one is saved to your site’s code.' },
 ]
 ---
 <MarketingLayout
@@ -29,7 +29,7 @@ const steps = [
   structuredData={faqStructuredData(SHARED_AGENT_FAQS)}
 >
   <Section first>
-    <SectionHeading level={1} eyebrow="Agents and MCP" icon={Bot} title="Put your agent to work on growing your website" description="Connect the AI tools you already use. They read your Google and Bing search data, find the pages worth fixing, and draft the changes, under the same review and publishing rules as your team.">
+    <SectionHeading level={1} eyebrow="AI agents" icon={Bot} title="Your AI agent drafts the update. Your team reviews it." description="Connect the AI agent you already use. It reads your Google and Bing search data, finds the pages worth fixing, and drafts the changes. It follows the same review and publishing rules as your team.">
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="#connect" class={primaryButton}>Connect an agent <ArrowRight className="size-4" /></a>
         <CopyButton text={MCP_CONNECTOR_URL} label="Copy connector URL" copiedLabel="Connector URL copied" />
@@ -53,7 +53,7 @@ const steps = [
   </Section>
 
   <Section id="seo">
-    <SectionHeading eyebrow="SEO and AEO" icon={TrendingUp} title="Three things to ask any agent" description="Paste these into the agent you connect. It works from your own search data, so it fixes pages people are already looking for." />
+    <SectionHeading eyebrow="SEO and AI search" icon={TrendingUp} title="Three things to ask any agent" description="Paste these into the agent you connect. It works from your own search data, so it fixes pages people are already looking for." />
     <SeoPrompts prompts={seoPrompts()} class="mt-16" />
   </Section>
 
@@ -68,7 +68,7 @@ const steps = [
   </Section>
 
   <Section id="product">
-    <SectionHeading eyebrow="One workflow" icon={Workflow} title="Agents propose. People approve." description="The agent can change, but the path to your website doesn’t. On sites with review before publish, every draft stays visible and reviewable in its content task until your team publishes it." />
+    <SectionHeading eyebrow="One workflow" icon={Workflow} title="Agents draft. People approve." description="Switch agents whenever you like. The way a change reaches your website stays the same. On sites with review before publish, every draft waits in its content task until it’s approved." />
     <ol class="mt-16 grid gap-5 md:grid-cols-3">
       {steps.map((step, index) => (
         <li class:list={['p-7', card]}>
@@ -91,5 +91,5 @@ const steps = [
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={SHARED_AGENT_FAQS} /></div>
   </Section>
 
-  <CtaBand title="Keep the agent you have. Grow the site you have." description="Agents draft through GitCMS, people review, and every published change is a commit in your repository." />
+  <CtaBand title="Keep the agent you have. Grow the site you have." description="Your agent drafts, your team reviews, and every published change is saved to your site’s code." />
 </MarketingLayout>

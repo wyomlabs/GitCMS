@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const eleventy: FrameworkShowcase = {
   seoDescription: 'A CMS for Eleventy (11ty) sites: edit Markdown and _data files visually, see the Google searches behind each page, and let agents draft the next fix.',
-  lead: 'GitCMS edits the Markdown, front matter and `_data` files in your Eleventy input folder. Your templates, filters and data cascade stay yours, and nothing is added to the build.',
+  lead: 'The people you built the site for can change words, dates and venues themselves. GitCMS edits the Markdown, front matter and `_data` files in your Eleventy input folder. Your templates, filters and data cascade stay yours, and nothing is added to the build.',
   footerFile: 'src/_data/footer.json',
   entry: { collection: 'Talks', title: 'Designing for print' },
   collections: {
@@ -76,7 +76,7 @@ Bring a laptop with your own file.
     points: [
       { title: 'Paired shortcodes and macros', body: '`{% callout %}…{% endcallout %}`, `{{ card.render() }}` and `{{ site.title }}` are all recognized and kept.', link: { label: 'Custom syntax', href: '/docs/features/editor-compatibility/' } },
       { title: 'HTML in Markdown', body: 'A top-level `<figure>` or `<table>` opens as a block with Code and Preview tabs.' },
-      { title: 'Clean commits', body: 'Only the edited paragraph changes, so your Git history reads like someone wrote it by hand.' },
+      { title: 'Clean history', body: 'Only the edited paragraph changes, so your Git history reads like someone wrote it by hand.' },
     ],
   },
   data: {
@@ -104,7 +104,7 @@ Bring a laptop with your own file.
     points: [
       { title: '_data and src/_data', body: 'Setup checks both and suggests a form for each file that suits one.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'JavaScript data stays code', body: 'Files such as `_data/site.js` can’t be edited as a form. Move the values people change into JSON and import them.' },
-      { title: 'Words in templates?', body: 'Text inside `.njk` files is out of reach for any CMS. One prompt has your agent move it into data or Markdown.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Words in templates', body: 'Text inside `.njk` files is out of reach for any CMS. One prompt has your agent move it into data or Markdown.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -113,7 +113,7 @@ Bring a laptop with your own file.
     points: [
       { title: 'Bring a sitemap', body: 'Eleventy doesn’t make one by default. Add a `sitemap.njk` template or a plugin, and GitCMS uses it for link suggestions and page matching.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Titles you can check', body: 'Title and description length, duplicates, missing alt text and heading order are checked while someone writes.' },
-      { title: 'Questions, marked', body: 'Searches phrased as questions get a badge, so you can add a direct answer to the page.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Questions, marked', body: 'Searches phrased as questions get a badge, so you can add a direct answer to the page.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -139,6 +139,6 @@ Bring a laptop with your own file.
     { question: 'Which template languages does it support?', answer: 'GitCMS edits Markdown content, with Nunjucks and Liquid tags in it kept as written. Layouts and templates in .njk, .liquid, .webc or .11ty.js stay in code.' },
     { question: 'Can editors change global data?', answer: 'Yes, if it’s in a JSON, YAML or TOML file. Setup finds the ones in _data and src/_data. JavaScript data files stay in code.' },
     { question: 'How does GitCMS recognize an Eleventy site?', answer: 'From its config file: .eleventy.js or eleventy.config.js, .mjs, .cjs or .ts. If your site runs without one, choose Eleventy under Framework in Site settings.' },
-    { question: 'Does it add anything to my build?', answer: 'No. There’s no plugin or dependency. GitCMS commits content changes to GitHub, and your existing build runs on them.' },
+    { question: 'Does it add anything to my build?', answer: 'No. There’s no plugin or dependency. GitCMS saves content changes to your GitHub repository, and your existing build runs on them.' },
   ],
 }

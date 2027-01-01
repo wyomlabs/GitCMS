@@ -3,7 +3,7 @@ import type { FrameworkShowcase } from './types'
 
 export const jekyll: FrameworkShowcase = {
   seoDescription: 'A CMS for Jekyll sites: edit _posts and _data visually, and see which old posts are losing Google clicks so you can refresh them. Works with GitHub Pages.',
-  lead: 'GitCMS edits the `_posts`, collections and `_data` files in your Jekyll repository. Anyone can publish a post without learning dated filenames, front matter or Git, and GitHub Pages builds it as usual.',
+  lead: 'Anyone on your team can publish a post without learning dated filenames, front matter or Git. GitCMS edits the `_posts`, collections and `_data` files you already have, and GitHub Pages builds the site as usual.',
   footerFile: '_data/footer.yml',
   entry: { collection: 'Posts', title: 'Winter opening hours' },
   collections: {
@@ -104,7 +104,7 @@ phone: 555-0118`,
     points: [
       { title: 'Comments survive', body: 'Saving a data file changes the values someone edited. Comments, order and quoting stay.', link: { label: 'How site data works', href: '/docs/features/site-data/' } },
       { title: 'Site settings, safely', body: 'Your title, description and social links from `_config.yml` get a form. Plugins, permalinks and other build settings are left out.' },
-      { title: 'Text in an include?', body: 'If words are written in `_includes` or `_layouts`, one prompt has your agent move them into `_data`.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
+      { title: 'Text in an include', body: 'If words are written in `_includes` or `_layouts`, one prompt has your agent move them into `_data`.', link: { label: 'Get the prompt', href: '/prompts/make-site-client-editable/' } },
     ],
   },
   seo: {
@@ -113,7 +113,7 @@ phone: 555-0118`,
     points: [
       { title: 'Works with jekyll-sitemap', body: 'GitHub Pages supports the plugin. GitCMS reads the sitemap to suggest internal links and match posts to live pages.', link: { label: 'Internal links', href: '/docs/features/sitemaps-internal-links/' } },
       { title: 'Fields jekyll-seo-tag reads', body: 'Edit `title`, `description` and `image` as fields, and see the search result preview as you type.' },
-      { title: 'Refresh, don’t rewrite', body: 'Pages that lost at least 30% of their clicks are marked “Losing clicks”, so you know where an update might pay off.', link: { label: 'SEO and AEO in GitCMS', href: '/features/seo/' } },
+      { title: 'Refresh, don’t rewrite', body: 'Pages that lost at least 30% of their clicks are marked “Losing clicks”, so you know where an update might pay off.', link: { label: 'SEO and AI search in GitCMS', href: '/features/seo/' } },
     ],
   },
   start: {
@@ -135,7 +135,7 @@ phone: 555-0118`,
   },
   faqs: [
     { question: 'What is the best CMS for Jekyll?', answer: 'For a free editor without review, Pages CMS. For a free admin page you host yourself, Decap CMS. For visual editing on the page with hosting, CloudCannon. For a hosted editor with review before publish, scheduling and search data, GitCMS. All of them edit the files already in your repository, so switching later doesn’t mean migrating.' },
-    { question: 'Does GitCMS work with GitHub Pages?', answer: 'Yes. Publishing in GitCMS is a commit to your repository, and GitHub Pages rebuilds the site from it as usual. GitHub Pages doesn’t build a preview for each draft, so if you want previews, connect the repository to Cloudflare, Vercel or Netlify.' },
+    { question: 'Does GitCMS work with GitHub Pages?', answer: 'Yes. Publishing in GitCMS saves the change to your repository, and GitHub Pages rebuilds the site as usual. GitHub Pages doesn’t build a preview for each draft, so if you want previews, connect the repository to Cloudflare, Vercel or Netlify.' },
     { question: 'Do I need to install a gem or plugin?', answer: 'No. GitCMS is a hosted app that reads and writes files in your GitHub repository. It adds a small .gitcms folder with its configuration and nothing else.' },
     { question: 'How are new posts named?', answer: 'With the pattern you choose. For Jekyll that’s {date.isoDate}-{slug}, which gives names like 2026-12-08-winter-opening-hours.md.' },
     { question: 'Can it edit Jekyll collections and _data files?', answer: 'Yes. Collections declared in _config.yml are found during setup, and YAML, JSON and TOML files in _data open as forms or tables.' },

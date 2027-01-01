@@ -5,7 +5,7 @@ import MdxCopyButtons from '@/components/mdx/MdxCopyButtons.astro'
 import { getSeo, type SeoOptions } from '@/lib/seo'
 import { PRODUCT_DEFINITION, PRODUCT_NAME, SITE_URL } from '@/lib/positioning'
 import { absolutePublicUrl, markdownPathForHtmlPath } from '@/lib/public-resources'
-import { SITE_REPOSITORY_URL, X_URL } from '@/lib/support-links'
+import { REDDIT_URL, SITE_REPOSITORY_URL, X_URL } from '@/lib/support-links'
 
 interface Props extends SeoOptions {
   structuredData?: unknown
@@ -29,6 +29,7 @@ const siteStructuredData = [
     sameAs: [
       X_URL,
       SITE_REPOSITORY_URL,
+      REDDIT_URL,
     ],
   },
   {

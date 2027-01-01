@@ -7,6 +7,12 @@ export const DISCORD_INVITE_URL: string = navigationData.footer.support.discordU
 /** This website's public source, which GitCMS edits as its own dogfood site. */
 export const SITE_REPOSITORY_URL: string = navigationData.footer.support.repositoryUrl
 
+/** The GitCMS community on Reddit. */
+export const REDDIT_URL = 'https://www.reddit.com/r/GitCMS/'
+
+/** Where larger agencies write to us, such as about a white-labeled GitCMS. */
+export const CONTACT_EMAIL = 'waishnav@gitcms.dev'
+
 /** GitCMS on X. */
 export const X_URL = 'https://x.com/gitcms_app'
 

@@ -23,16 +23,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The site's light blue, on its own or printed with dots (`Backdrop.astro`). */
+/* The site's light blue, the hero's sky folder: on its own, or darkening into
+   `--color-wash-deep` through the pixel dither (`Backdrop.astro`). */
 @theme {
   --color-wash: #d8e6fc;
-  --color-wash-dot: rgb(43 98 196);
+  --color-wash-deep: #bdd4f8;
   --color-wash-line: #b3cdf6;
 }
 
-/* The same blue behind text, such as GitCMS's column in a table: lighter, with dots that barely show, so small text stays easy to read. */
-@utility wash-dots {
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-wash-dot) 9%, transparent) 1px, transparent 1.5px) 0 0 / 10px 10px color-mix(in srgb, var(--color-wash) 65%, white);
+/* The same blue behind text, such as GitCMS's column in a table: lighter and
+   plain, so small text stays easy to read. */
+@utility wash-soft {
+  background: color-mix(in srgb, var(--color-wash) 65%, white);
 }
 
 @theme inline {
