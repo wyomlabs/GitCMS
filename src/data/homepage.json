@@ -88,7 +88,7 @@
     },
     {
       "question": "How much does GitCMS cost?",
-      "answer": "The Free plan covers one site and one editor, with the visual editor and publishing. Paid plans add MCP for AI agents, SEO checks, search insights, scheduling and more people: $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are free on every paid plan, and you can cancel anytime. Every new workspace starts with a 7-day free trial of the paid features, no credit card required."
+      "answer": "The Free plan covers one site and one editor, with the visual editor and publishing. Paid plans add MCP for AI agents, SEO checks, search insights, scheduling and more people: $15 per site a month for one person, $29 per site for a team, or $79 a month for five client sites. Reviewers and viewers are free on every paid plan, and you can cancel anytime. Every paid plan starts with a 7-day free trial."
     }
   ],
   "pricingFaqs": [
@@ -106,7 +106,7 @@
     },
     {
       "question": "How does the 7-day free trial work?",
-      "answer": "Every new workspace starts with 7 days of all the paid features, no credit card required, once per workspace. Subscribe to any paid plan during or after the trial and you move straight onto it. If you don’t, the workspace falls back to Free: one site and one editor stay writable, and paid features plus any extra sites and people become read-only. Nothing is deleted; your content, drafts, connections and search data are kept and come back when you upgrade."
+      "answer": "Choose a paid plan and add a card at checkout. Everything in the plan is on right away, and nothing is charged for 7 days. Cancel from Billing before the trial ends and you won’t be charged; otherwise the plan carries on and billing starts. There’s one trial per customer. If you cancel, the workspace falls back to Free: one site and one editor stay writable, and the rest becomes read-only. Nothing is deleted. Rather not add a card? The Free plan needs none."
     },
     {
       "question": "How does billing work?",
