@@ -35,7 +35,7 @@
           "name": "headline",
           "type": "text",
           "label": "Headline",
-          "description": "Wrap one word in *stars* to draw a marker under it.",
+          "description": "Wrap one word in *stars* to draw a marker under it. End the last sentence on {choices|like this} to roll between them, with the marker under them.",
           "required": true,
           "maxLength": 80
         },

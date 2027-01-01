@@ -20,7 +20,7 @@ import { AGENT_SETUP_PROMPT } from '@/lib/agent-setup-prompt'
 import { launchPricingOpen } from '@/lib/launch-pricing'
 import { HERO_COPY } from '@/lib/site-content'
 import { publishedTestimonials } from '@/lib/testimonials'
-import AgentReel from './AgentReel.astro'
+import WordReel from './WordReel.astro'
 import WorksWith from './WorksWith.astro'
 
 const site = 'app.gitcms.dev/sites/acme-roofing.com'
@@ -37,6 +37,28 @@ const news = launchPricingOpen
   : { badge: HERO_COPY.announcementBadge, label: HERO_COPY.announcementLabel, href: HERO_COPY.announcementHref }
 const headline = `mx-auto max-w-4xl text-balance text-[min(38px,8.6vw)] leading-[1.06] sm:text-[48px] lg:text-[56px] ${heading}`
 const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) => ({ text, marked: index % 2 === 1 }))
+const AGENTS = [
+  ['Claude', 'claude-orange'],
+  ['ChatGPT', 'openai-bw'],
+  ['Claude Duet', 'claude-duet'],
+  ['ChatGPT Dots', 'chatgpt-dots'],
+  ['Grok Bot', 'grok-bot'],
+  ['Gemini', 'gemini'],
+  ['Cursor', 'cursor'],
+  ['OpenClaw', 'openclaw'],
+  ['Hermes', 'hermes'],
+].map(([name, logo]) => ({ name, logo: `/ai-logos/${logo}.svg` }))
+// A headline may end its last sentence on {choices|like this}: the choices roll
+// in place under the marker, on a line of their own with the words of that
+// sentence before them.
+function rolling(title: string) {
+  const match = title.match(/^(?:(.*[.!?])\s+)?(.*?)\s*\{([^}]+)\}(.*)$/)
+  if (!match) return null
+  const [, lead = '', before = '', choices = '', after = ''] = match
+  const items = choices.split('|').map((name) => ({ name: name.trim() }))
+  return { lead, before, after, items, label: `${lead} ${before} ${items.map((item) => item.name).join(' and ')}${after}`.trim() }
+}
+const heroRoll = rolling(HERO_COPY.headline)
 ---
 <section class="px-3 pb-3 pt-2">
   <div data-hero-tabs data-color={TABS[0].color} class="hero relative">
@@ -55,8 +77,10 @@ const words = (title: string) => title.split(/\*([^*]+)\*/).map((text, index) =>
                 <!-- The news sits on the pocket's edge like a label, so it takes no height. -->
                 <a href={news.href} class:list={[eyebrow, 'news absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap']}>{news.badge && <span class={badge}>{news.badge}</span>}{news.label} <ArrowRight className="size-3" /></a>
                 {tab.key === 'agents'
-                  ? <h2 aria-label={tab.title.replaceAll('*', '')} class={headline}><AgentReel before="Ask" /><span aria-hidden="true">to <Marker>draft</Marker> your updates.</span></h2>
-                  : <Heading class={headline}>{words(tab.title).map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</Heading>}
+                  ? <h2 aria-label={tab.title.replaceAll('*', '')} class={headline}><WordReel before="Ask" items={AGENTS} /><span aria-hidden="true">to <Marker>draft</Marker> your updates.</span></h2>
+                  : tab.key === 'edit' && heroRoll
+                    ? <Heading class={headline}><span class="sr-only">{heroRoll.label.replaceAll('*', '')}</span><span aria-hidden="true" class="block">{words(heroRoll.lead).map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</span><WordReel before={heroRoll.before} after={heroRoll.after} items={heroRoll.items} marked /></Heading>
+                    : <Heading class={headline}>{words(tab.title).map(({ text, marked }) => marked ? <Marker>{text}</Marker> : text)}</Heading>}
                 <p class="soft mx-auto mt-4 max-w-[720px] text-pretty text-[17px] leading-[1.5] sm:text-[18px]">{tab.body}</p>
               </div>
             </div>

@@ -3,8 +3,8 @@
     "announcementBadge": "New",
     "announcementLabel": "Search data and a content calendar",
     "announcementHref": "#seo",
-    "headline": "Your site is code. Your team still *edits* it.",
-    "subhead": "Your marketing team and clients edit, review and publish on top of your repo, and your AI agent drafts the rest. From $15 a month.",
+    "headline": "You built the site. Now hand it to your {team|clients}.",
+    "subhead": "Your marketing team and clients edit, review and publish. You keep the code, and your AI agent drafts the rest. From $15 a month.",
     "socialProofLabel": "Loved by developers, agencies and writers"
   },
   "proofPoints": [
