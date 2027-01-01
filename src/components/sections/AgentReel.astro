@@ -1,0 +1,66 @@
+---
+// One headline line that names an agent and rolls on to the next every few
+// seconds: names stacked in a reel, moved up one row at a time (the first
+// repeats at the end, so the loop snaps back unseen), in a slot whose width
+// eases to each name, so the word before it slides along. Hidden from screen
+// readers: the heading around it carries a fixed name.
+interface Props {
+  /** The word before the name. */
+  before: string
+}
+const { before } = Astro.props
+const agents = [
+  ['Claude', 'claude-orange'],
+  ['ChatGPT', 'openai-bw'],
+  ['Claude Duet', 'claude-duet'],
+  ['ChatGPT Dots', 'chatgpt-dots'],
+  ['Grok Bot', 'grok-bot'],
+  ['Gemini', 'gemini'],
+  ['Cursor', 'cursor'],
+  ['OpenClaw', 'openclaw'],
+  ['Hermes', 'hermes'],
+].map(([name, logo]) => ({ name, logo: `/ai-logos/${logo}.svg` }))
+---
+<span aria-hidden="true" class="flex justify-center whitespace-pre">{before} <span data-agent-slot class="slot">
+  <span class="name invisible"><img src={agents[0]!.logo} alt="" />{agents[0]!.name}</span>
+  <span data-agent-reel class="reel">{[...agents, agents[0]!].map(({ name, logo }) => <span class="name"><img src={logo} alt="" />{name}</span>)}</span>
+</span></span>
+
+<style>
+  /* Padding with a matching negative margin leaves room for descenders; the
+     mask fades names in and out at the edges. */
+  .slot { position: relative; display: block; box-sizing: content-box; height: 1.06em; padding: 0.24em 0; margin: -0.24em 0; overflow: hidden; mask-image: linear-gradient(transparent 0, #000 0.12em, #000 calc(100% - 0.12em), transparent 100%); transition: width 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .reel { position: absolute; left: 0; top: 0.24em; display: flex; flex-direction: column; row-gap: 0.44em; transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1); }
+  .name { display: flex; width: max-content; height: 1.06em; flex: none; align-items: center; gap: 0.18em; white-space: nowrap; }
+  .name img { width: 0.8em; height: 0.8em; flex: none; object-fit: contain; }
+</style>
+
+<script>
+  const slot = document.querySelector<HTMLElement>('[data-agent-slot]')
+  const reel = slot?.querySelector<HTMLElement>('[data-agent-reel]')
+  if (slot && reel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = [...reel.children] as HTMLElement[]
+    let index = 0
+    window.setInterval(() => {
+      // Wait while the tab holding this headline is closed.
+      if (document.hidden || getComputedStyle(slot).visibility === 'hidden') return
+      const em = parseFloat(getComputedStyle(slot).fontSize)
+      // Give it a width first: the slot starts at `auto`, which can't ease.
+      if (!slot.style.width) {
+        slot.style.width = `${rows[0]!.offsetWidth / em}em`
+        void slot.offsetWidth
+      }
+      index += 1
+      reel.style.transform = `translateY(-${index * 1.5}em)`
+      slot.style.width = `${rows[index]!.offsetWidth / em}em`
+      if (index < rows.length - 1) return
+      window.setTimeout(() => {
+        reel.style.transition = 'none'
+        reel.style.transform = 'none'
+        void reel.offsetHeight
+        reel.style.transition = ''
+        index = 0
+      }, 650)
+    }, 2600)
+  }
+</script>

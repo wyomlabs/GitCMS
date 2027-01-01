@@ -4,9 +4,11 @@
 // (DESIGN.md "Side panel": full height beside the header, tabs on top, no
 // title row): the search result preview and the page's search data. Submit for review stays disabled until the change is ready,
 // and after the click the button itself says what happened.
+// With `internalLink`, the cursor first links a word to another page, the way the
+// editor does it: select, Link in the floating toolbar, search the site's pages, pick.
 // With `siteData`, the cursor then opens the Footer under Site data and edits
 // the JSON file behind it as a form (docs: features/site-data).
-import { AtSign, Building2, Check, ChevronDown, Copyright, FileCode2, FileText, Image, Lightbulb, ListChecks, Megaphone, Phone, ScanSearch, Tag, X } from 'lucide-react'
+import { AtSign, Bold, Building2, Check, ChevronDown, Copyright, FileCode2, FileText, Image, Italic, Lightbulb, Link, ListChecks, Megaphone, Phone, ScanSearch, Strikethrough, Tag, Underline, X } from 'lucide-react'
 import AppShell from './AppShell.astro'
 import Cursor from './Cursor.astro'
 import { PAGE_SEARCHES, PAGE_STATS } from '@/lib/site-content'
@@ -16,12 +18,26 @@ interface Props {
   class?: string
   compact?: boolean
   siteData?: boolean
+  internalLink?: boolean
+  /** End on Publish, as someone who can publish sees it, instead of Submit for review. */
+  publish?: boolean
   /** The data file the site data scene edits. */
   dataFile?: string
 }
-const { panel = 'none', class: className = '', compact = false, siteData = false, dataFile = 'src/data/footer.json' } = Astro.props
-// Step the edit is ready to submit: right after the typing.
-const submitStep = 2
+const { panel = 'none', class: className = '', compact = false, siteData = false, internalLink = false, publish = false, dataFile = 'src/data/footer.json' } = Astro.props
+// Submit for review enables right after the typing.
+const typedAt = 2
+// Internal link scene: the word is selected, the page search opens, the link is made.
+const selectAt = typedAt
+const pickerAt = selectAt + 1
+const linkedAt = pickerAt + 1
+// Step the cursor heads for Submit for review.
+const submitStep = internalLink ? linkedAt : typedAt
+const [action, done] = publish ? ['Publish', 'Published'] : ['Submit for review', 'Sent for review']
+const linkPages = [
+  { title: 'Storm damage', path: '/services/storm-damage/' },
+  { title: 'Storm damage checklist', path: '/blog/storm-damage-checklist/' },
+]
 const panelLabel = 'text-[10px] font-medium uppercase tracking-wide text-neutral-400'
 // Site data scene: the cursor clicks Footer, then the phone field, the
 // banner toggle and Save, each one step before the change it causes.
@@ -34,7 +50,7 @@ const finalStep = siteData ? savedAt : submitStep + 1
 // The editor scene stays on screen until the footer opens.
 const editorUntil = siteData ? footerAt : undefined
 ---
-<div data-seq={finalStep} data-final={finalStep} data-ms="800" data-hold={`${finalStep}:1800`} class:list={['relative h-full', className]}>
+<div data-seq={finalStep} data-final={finalStep} data-ms="800" data-hold={`${internalLink ? `${selectAt}:1200 ${pickerAt}:2000 ${linkedAt}:1700 ` : ''}${finalStep}:1800`} class:list={['relative h-full', className]}>
   <AppShell active="Services" siteData={siteData} navigateTo={siteData ? { label: 'Footer', at: footerAt } : undefined} compact={compact}>
     <Fragment slot="crumbs">
       <span class="contents" data-at="0" data-until={editorUntil} data-fx="collapse">
@@ -47,16 +63,16 @@ const editorUntil = siteData ? footerAt : undefined
       )}
     </Fragment>
     <Fragment slot="actions">
-      <span class="inline-flex items-center overflow-hidden rounded-md border border-violet-200 bg-violet-50 text-[11px] font-medium text-violet-700">
+      <span data-at={publish ? submitStep + 1 : undefined} data-fx="state" class="inline-flex items-center overflow-hidden rounded-md border border-violet-200 bg-violet-50 text-[11px] font-medium text-violet-700 [&.on]:border-emerald-200 [&.on]:bg-emerald-50 [&.on]:text-emerald-700 [&.on>span]:border-emerald-200">
         <span class="px-2 py-1">#42</span>
         <span class="border-l border-violet-200 px-1 py-1"><ChevronDown className="size-3" /></span>
       </span>
       <span class="flex items-center gap-1.5" data-at="0" data-until={editorUntil} data-fx="collapse">
-        <!-- One button: disabled, then Submit for review, then Sent for review (green). -->
+        <!-- One button: disabled, then the action, then what it did (green). -->
         <span class="[&.on>span]:!bg-emerald-600 [&.on_[data-base]]:hidden" data-at={submitStep + 1} data-fx="state">
-          <span data-at={submitStep} data-fx="enable" data-cursor-at={submitStep} class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white">
-            <span data-base>Submit for review</span>
-            <span class="inline-flex items-center gap-1" data-at={submitStep + 1} data-fx="collapse"><Check className="size-3" /> Sent for review</span>
+          <span data-at={typedAt} data-fx="enable" data-cursor-at={submitStep} class="inline-flex items-center gap-1 rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white">
+            <span data-base>{action}</span>
+            <span class="inline-flex items-center gap-1" data-at={submitStep + 1} data-fx="collapse"><Check className="size-3" /> {done}</span>
           </span>
         </span>
       </span>
@@ -72,7 +88,7 @@ const editorUntil = siteData ? footerAt : undefined
       )}
     </Fragment>
     <div class="h-full" data-at="0" data-until={editorUntil} data-fx="collapse">
-      <div class:list={['min-w-0 flex-1 overflow-hidden py-5', compact ? 'px-6' : 'px-10']}>
+      <div class:list={['h-full min-w-0 overflow-hidden py-5', compact ? 'px-6' : 'px-10']}>
         <h3 class="font-logo text-[26px] leading-tight tracking-tight text-neutral-900">Emergency roof repair</h3>
         <dl class="mt-4 grid grid-cols-[96px_1fr] items-center gap-x-3 gap-y-2 text-[11.5px]">
           <dt class="flex items-center gap-1.5 text-neutral-500"><FileText className="size-3.5" /> Description</dt>
@@ -92,7 +108,29 @@ const editorUntil = siteData ? footerAt : undefined
         </dl>
         <div class="mt-4 border-t border-black/[0.07] pt-4 font-logo text-[13.5px] leading-relaxed text-neutral-700">
           <p class="font-sans text-[13px] font-semibold text-neutral-900">When to call us</p>
-          <p class="mt-1.5" data-cursor-at="0">A leak after a storm can’t wait for Monday.
+          <p class="mt-1.5" data-cursor-at="0">A leak after a {internalLink ? (
+              <span class="relative font-sans">
+                <span data-cursor-at={selectAt - 1} data-at={selectAt} data-until={linkedAt} data-fx="state" class="rounded-[2px] font-logo [&.on]:bg-[#b4d5fe]"><span data-at={linkedAt} data-fx="state" class="[&.on]:font-medium [&.on]:text-neutral-900 [&.on]:underline [&.on]:decoration-neutral-900 [&.on]:underline-offset-4">storm</span></span>
+                <!-- The toolbar over a selection. -->
+                <span data-at={selectAt} data-until={pickerAt} data-camera-at={selectAt - 1} class="absolute -left-8 bottom-[calc(100%+6px)] z-10 flex items-center gap-0.5 rounded-md border border-black/10 bg-white p-1 text-neutral-600 shadow-md">
+                  {[Bold, Italic, Underline, Strikethrough].map((Icon) => <span class="grid size-6 place-items-center"><Icon className="size-3.5" /></span>)}
+                  <span class="mx-0.5 h-4 w-px bg-black/10"></span>
+                  <span data-cursor-at={selectAt} class="grid size-6 place-items-center rounded bg-neutral-100 text-neutral-900"><Link className="size-3.5" /></span>
+                </span>
+                <!-- The link field, which searches the site's own pages. -->
+                <span data-at={pickerAt} data-until={linkedAt} data-camera-at={selectAt} class="absolute left-0 top-[calc(100%+6px)] z-10 block w-[270px] rounded-md border border-black/10 bg-white p-1 text-[12px] leading-snug text-neutral-900 shadow-md">
+                  <span class="flex h-7 items-center gap-1.5 px-2"><Link className="size-3.5 shrink-0 text-neutral-500" /><span data-type data-at={pickerAt} data-fx="fade" data-speed="90" data-text="storm"></span></span>
+                  <span class="block border-t border-black/[0.07] pt-1">
+                    {linkPages.map((page, index) => (
+                      <span data-cursor-at={index === 0 ? pickerAt : undefined} class:list={['flex items-center gap-2 px-2 py-1', index === 0 && 'bg-neutral-100']}>
+                        <FileText className="size-3.5 shrink-0 text-neutral-500" />
+                        <span class="min-w-0"><span class="block truncate font-medium">{page.title}</span><span class="block truncate text-[10.5px] text-neutral-500">{page.path}</span></span>
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </span>
+            ) : 'storm'} can’t wait for Monday.
             <span class="rounded-sm bg-[#DCF986]/50 text-neutral-900" data-type data-at="1" data-fx="fade" data-speed="22" data-text=" Crews are on site within 90 minutes, 24/7, across Austin."></span>
           </p>
           <p class="mt-2 text-neutral-400">We tarp, patch and photograph the damage for your insurer…</p>
