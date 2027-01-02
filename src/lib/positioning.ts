@@ -8,6 +8,7 @@
  * full message house.
  */
 import positioningData from '@/data/positioning.json'
+import { FREE_PLAN } from '@/lib/free-plan'
 
 export const SITE_URL = 'https://gitcms.dev'
 export const PRODUCT_NAME = 'GitCMS'
@@ -28,11 +29,11 @@ export const DEFAULT_SEO_DESCRIPTION: string = positioningData.seo.description
  * Pricing in one line, for comparison blocks and machine-readable copies.
  * Display-only: the plans themselves are in `pricing-plans.ts`.
  */
-export const PRICE_SUMMARY = 'Free for one site; paid plans from $15 per site a month, $79 a month for 5 client sites; 7-day free trial'
+export const PRICE_SUMMARY = FREE_PLAN.priceSummary
 
 /** The pricing sections' heading and the line under it, on the homepage and /pricing/. */
 export const PRICING_HEADING = 'Pay per site, not per person'
-export const PRICING_DESCRIPTION = 'Free for one site and one editor. Every paid plan has every feature: your whole team edits for one price, reviewers are free, and your AI runs on the account you already pay for.'
+export const PRICING_DESCRIPTION = FREE_PLAN.pricingDescription
 
 /** How a paid plan is billed, said the same way wherever a price is shown. */
 export const BILLING_TERMS = 'Billed monthly. Cancel anytime.'

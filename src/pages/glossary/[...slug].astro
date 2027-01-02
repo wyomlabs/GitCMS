@@ -4,6 +4,7 @@ import MarketingLayout from '@/layouts/MarketingLayout.astro'
 import Section from '@/components/site/Section.astro'
 import ArticleHeader from '@/components/site/ArticleHeader.astro'
 import CtaBand from '@/components/site/CtaBand.astro'
+import { FREE_PLAN } from '@/lib/free-plan'
 import { card, prose } from '@/components/site/styles'
 import {
   GLOSSARY_CATEGORY_LABELS,
@@ -53,5 +54,5 @@ const title = term.data.title.includes(' vs ')
       )}
     </article>
   </Section>
-  <CtaBand title="Your AI built the website. Give your team a way to run it." description="Connect your repository and edit one site free, no credit card required, or try any paid plan free for 7 days." />
+  <CtaBand title="Your AI built the website. Give your team a way to run it." description={FREE_PLAN.glossaryCtaDescription} />
 </MarketingLayout>

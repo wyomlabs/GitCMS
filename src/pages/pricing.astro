@@ -11,10 +11,11 @@ import { card } from '@/components/site/styles'
 import { PRICING_FAQS } from '@/lib/site-content'
 import { PRICING_DESCRIPTION, PRICING_HEADING } from '@/lib/positioning'
 import { faqStructuredData } from '@/lib/structured-data'
+import { FREE_PLAN } from '@/lib/free-plan'
 ---
 <MarketingLayout
   title="GitCMS Pricing: Flat Per-Site Plans"
-  description="Free for one site and one editor, with a 7-day free trial of every paid feature. Paid plans from $15 per site a month; $79 a month covers five client sites. Reviewers and viewers never add to the bill."
+  description={FREE_PLAN.pricingMetaDescription}
   structuredData={faqStructuredData(PRICING_FAQS)}
   ogImage="/og.png"
 >
@@ -27,5 +28,5 @@ import { faqStructuredData } from '@/lib/structured-data'
     <SectionHeading eyebrow="FAQ" icon={Quote} title="Pricing questions, answered" />
     <div class:list={['mx-auto mt-16 max-w-3xl px-8 py-3 [&>div]:border-y-0', card]}><FaqList faqs={PRICING_FAQS} /></div>
   </Section>
-  <CtaBand title="Start free on your own site." description="Connect your repository and edit one site free, no credit card required. Every paid plan starts with a 7-day free trial. Nothing is migrated, and nothing changes in your repository until you save." />
+  <CtaBand title={FREE_PLAN.ctaTitle} description={FREE_PLAN.ctaDescription} />
 </MarketingLayout>

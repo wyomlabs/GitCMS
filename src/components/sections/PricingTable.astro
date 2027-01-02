@@ -1,4 +1,5 @@
 ---
+import { FREE_PLAN } from '@/lib/free-plan'
 import { Check, Clock, Minus } from 'lucide-react'
 import { loginUrl } from '@/lib/start-login'
 import { PRICING_PLANS, PRICING_ROWS } from '@/lib/site-content'
@@ -49,7 +50,7 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
       <dl class="mt-4 space-y-1.5 text-[15px]">
         {facts.map((fact) => <div class="flex justify-between gap-4"><dt class={muted}>{fact.label}</dt><dd class:list={['text-right', dark ? 'text-white' : 'text-neutral-900']}>{fact.value}</dd></div>)}
       </dl>
-      <a href={loginUrl('/')} class:list={['mt-4', button, '!py-2.5 !text-[15px]', plan.key === highlight ? primary : secondary]}>{plan.key === 'free' ? 'Start free' : 'Start free trial'}</a>
+      <a href={loginUrl('/')} class:list={['mt-4', button, '!py-2.5 !text-[15px]', plan.key === highlight ? primary : secondary]}>{plan.key === 'free' ? FREE_PLAN.cta : 'Start free trial'}</a>
     </div>
   ))}
   <div class="px-1 pt-3">
@@ -81,7 +82,7 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
             <a
               href={loginUrl('/')}
               class:list={['mt-3', button, plan.key === highlight ? primary : secondary]}
-            >{plan.key === 'free' ? 'Start free' : 'Start free trial'}</a>
+            >{plan.key === 'free' ? FREE_PLAN.cta : 'Start free trial'}</a>
           </th>
         ))}
       </tr>
@@ -100,4 +101,4 @@ const secondary = dark ? 'border border-white/15 text-white hover:bg-white/5' : 
     </tbody>
   </table>
 </div>
-<p class:list={['mt-5 text-center text-[14px]', muted]}>Every paid plan starts with a 7-day free trial: add a card at checkout, and you’re charged only if you keep the plan past the trial. Free needs no card. {BILLING_TERMS} Prices in USD, before tax.{launchPricingOpen && <span> Crossed-out prices apply after launch; <a href="/terms/" class="underline underline-offset-2">subscribers keep theirs</a>.</span>}</p>
+<p class:list={['mt-5 text-center text-[14px]', muted]}>{FREE_PLAN.footnote} {BILLING_TERMS} Prices in USD, before tax.{launchPricingOpen && <span> Crossed-out prices apply after launch; <a href="/terms/" class="underline underline-offset-2">subscribers keep theirs</a>.</span>}</p>

@@ -3,6 +3,7 @@
 // interactive mockup fixtures stay in TypeScript.
 // B and C (pages/redesign/_b, _c) still read a few of these until deleted.
 import homepageData from '@/data/homepage.json'
+import { FREE_PLAN, withFreePlanFaqs } from '@/lib/free-plan'
 import { EYEBROW_CATEGORY } from '@/lib/positioning'
 import { PLANS } from '@/lib/pricing-plans'
 
@@ -113,7 +114,7 @@ type PlanCell = string | boolean
 export const PRICING_PLANS = PLANS
 
 /** What each plan has, as the product's plan catalog says: Free is one site, one editor and the web editor; every paid plan adds every other feature and differs in sites and in who edits. */
-export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = [
+const PAID_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = [
   { label: 'Sites', cells: ['1', '$15 each', '$29 each', '5 included, then $10 each'] },
   { label: 'People who edit', cells: ['1', '1', 'Unlimited', 'Unlimited'] },
   { label: 'Reviewers and viewers', cells: [false, 'Free', 'Free', 'Free'] },
@@ -128,7 +129,14 @@ export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanC
   { label: 'Search Console and Bing insights', cells: [false, true, true, true] },
 ]
 
-export const FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.faqs
+/** The rows, with the no-cost column as the mode in force says it (Free or Preview, `free-plan.ts`). */
+export const PRICING_ROWS: ReadonlyArray<{ label: string; cells: readonly [PlanCell, PlanCell, PlanCell, PlanCell] }> = PAID_ROWS.map((row) => {
+  const noCost = FREE_PLAN.cells[row.label]
+  return noCost === undefined ? row : { ...row, cells: [noCost, row.cells[1], row.cells[2], row.cells[3]] as const }
+})
+
+// The stored FAQ copy (GitCMS Site Data) describes Free; Preview's answers replace the plan-dependent ones.
+export const FAQS: ReadonlyArray<{ question: string; answer: string }> = withFreePlanFaqs(homepageData.faqs)
 
 /** Questions the pricing page answers. */
-export const PRICING_FAQS: ReadonlyArray<{ question: string; answer: string }> = homepageData.pricingFaqs
+export const PRICING_FAQS: ReadonlyArray<{ question: string; answer: string }> = withFreePlanFaqs(homepageData.pricingFaqs)

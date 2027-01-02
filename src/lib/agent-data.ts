@@ -99,7 +99,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Do I need a paid GitCMS plan?',
     answer:
-      'Yes, on a paid plan or during the 7-day free trial. The Free plan doesn’t include MCP, so an agent can’t read or change a site on it.',
+      'Yes, on a paid plan, including its 7-day free trial.',
   },
 ]
 

@@ -3,6 +3,8 @@
  * the amounts charged live in the billing provider and in the product's plan
  * catalog. Change all three together.
  */
+import { FREE_PLAN } from '@/lib/free-plan'
+
 export type PlanKey = 'free' | 'solo' | 'team' | 'agency'
 
 export interface Plan {
@@ -22,10 +24,11 @@ export interface Plan {
 export const PLANS: ReadonlyArray<Plan> = [
   {
     key: 'free',
-    name: 'Free',
+    // Free or Preview, by PUBLIC_FREE_PLAN_MODE.
+    name: FREE_PLAN.name,
     monthlyPrice: 0,
     priceLabel: '$0',
-    tagline: 'One site, one editor',
+    tagline: FREE_PLAN.tagline,
   },
   {
     key: 'solo',
