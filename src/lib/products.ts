@@ -40,7 +40,7 @@ function gitcmsPrice() {
   if (!solo || !agency) throw new Error('pricing-plans.ts needs the solo and agency plans.')
   return {
     value: `From ${solo.priceLabel}`,
-    note: `Agency ${agency.priceLabel} covers ${agency.includedSites} sites; Preview costs $0`,
+    note: `Agency ${agency.priceLabel} covers ${agency.includedSites} sites; Free costs $0`,
   }
 }
 

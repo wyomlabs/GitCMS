@@ -4,6 +4,7 @@ import defaultMdxComponents from 'fumadocs-ui/mdx'
 import { cn } from '@/lib/utils'
 import { gitcmsCell, gitcmsColumn } from '@/components/site/styles'
 import { PRICE_SUMMARY } from '@/lib/positioning'
+import { FREE_PLAN } from '@/lib/free-plan'
 
 /**
  * Blocks marked `wide-block` use the article's whole column instead of its
@@ -317,7 +318,7 @@ export function PricingCompare({
           GitCMS
         </p>
         <p className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-white">
-          Preview on your own site
+          {FREE_PLAN.headline}
         </p>
         <p className="mt-1.5 text-base text-neutral-400">
           {PRICE_SUMMARY}

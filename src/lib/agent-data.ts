@@ -99,7 +99,7 @@ export const SHARED_AGENT_FAQS: ReadonlyArray<AgentFaq> = [
   {
     question: 'Do I need a paid GitCMS plan?',
     answer:
-      'To draft or change content, yes. On the Preview plan an agent can read your site; creating tasks, drafting and submitting for review need a paid plan.',
+      'Yes, on a paid plan, including its 7-day free trial.',
   },
 ]
 
@@ -320,7 +320,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
       ...SHARED_AGENT_FAQS,
     ],
     compatibilityNote:
-      'Gemini’s custom apps are set up on the web, and Google currently offers them to personal accounts in the US, in English. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
+      'Gemini’s custom apps are set up on the web, and Google currently offers them to personal accounts in the US, in English. Agents need a paid plan, or the 7-day free trial, to read or change a site.',
   },
   {
     slug: 'claude-code',
@@ -656,7 +656,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
       ...SHARED_AGENT_FAQS,
     ],
     compatibilityNote:
-      'Duet uses your Claude account’s connectors. Anthropic doesn’t yet document custom connectors for Duet by name, so check the connection before you set up a routine. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
+      'Duet uses your Claude account’s connectors. Anthropic doesn’t yet document custom connectors for Duet by name, so check the connection before you set up a routine. Agents need a paid plan, or the 7-day free trial, to read or change a site.',
   },
   {
     slug: 'chatgpt-dots',
@@ -727,7 +727,7 @@ const AGENTS: ReadonlyArray<AgentInfo> = [
       ...SHARED_AGENT_FAQS,
     ],
     compatibilityNote:
-      'OpenAI doesn’t yet say whether dots can use MCP servers you add yourself, so check the connection before you schedule work. Agents can read a site on the Preview plan; drafting and changing content need a paid plan.',
+      'OpenAI doesn’t yet say whether dots can use MCP servers you add yourself, so check the connection before you schedule work. Agents need a paid plan, or the 7-day free trial, to read or change a site.',
   },
   {
     slug: 'openclaw',

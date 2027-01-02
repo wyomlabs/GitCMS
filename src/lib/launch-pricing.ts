@@ -13,4 +13,4 @@ import type { PlanKey } from '@/lib/pricing-plans'
  */
 export const launchPricingOpen: boolean = true
 
-export const LATER_PRICES: Record<Exclude<PlanKey, 'preview'>, number> = { solo: 19, team: 39, agency: 99 }
+export const LATER_PRICES: Record<Exclude<PlanKey, 'free'>, number> = { solo: 19, team: 39, agency: 99 }

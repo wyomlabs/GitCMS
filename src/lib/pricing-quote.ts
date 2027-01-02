@@ -18,11 +18,11 @@ export interface Quote {
 }
 
 export function quote(sites: number, editors: number): Quote {
-  const best = PLANS.filter((plan) => plan.key !== 'preview' && (editors === 1 || plan.key !== 'solo'))
+  const best = PLANS.filter((plan) => plan.key !== 'free' && (editors === 1 || plan.key !== 'solo'))
     .map((plan) => ({ plan, total: monthlyCost(plan, sites) }))
     .reduce((cheapest, next) => (next.total < cheapest.total ? next : cheapest))
   const { plan, total } = best
-  const later = plan.key === 'preview' ? total : monthlyCost({ ...plan, monthlyPrice: LATER_PRICES[plan.key] }, sites)
+  const later = plan.key === 'free' ? total : monthlyCost({ ...plan, monthlyPrice: LATER_PRICES[plan.key] }, sites)
   return {
     plan: plan.name,
     total,
