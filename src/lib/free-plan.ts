@@ -48,7 +48,7 @@ const COPY: Readonly<Record<FreePlanMode, FreePlanCopy>> = {
     ctaTitle: 'Start free on your own site.',
     ctaDescription: 'Connect your repository and edit one site free, no credit card required. Every paid plan starts with a 7-day free trial. Nothing is migrated, and nothing changes in your repository until you save.',
     glossaryCtaDescription: 'Connect your repository and edit one site free, no credit card required, or try any paid plan free for 7 days.',
-    footnote: 'Every paid plan starts with a 7-day free trial: add a card at checkout, and you’re charged only if you keep the plan past the trial. Free needs no card.',
+    footnote: 'New customers get a 7-day free trial on any paid plan: add a card at checkout, and you’re charged only if you keep the plan past the trial. Free needs no card.',
     cells: {
       'Sites': '1',
       'People who edit': '1',
@@ -76,7 +76,7 @@ const COPY: Readonly<Record<FreePlanMode, FreePlanCopy>> = {
     ctaTitle: 'Try it on your own site.',
     ctaDescription: 'Connect your repository and look around your site in GitCMS free, no credit card required. Saving and publishing start with any paid plan, and every paid plan starts with a 7-day free trial.',
     glossaryCtaDescription: 'Connect your repository and preview your site in GitCMS free, or try any paid plan free for 7 days.',
-    footnote: 'Every paid plan starts with a 7-day free trial: add a card at checkout, and you’re charged only if you keep the plan past the trial. Preview needs no card.',
+    footnote: 'New customers get a 7-day free trial on any paid plan: add a card at checkout, and you’re charged only if you keep the plan past the trial. Preview needs no card.',
     cells: {
       'Sites': 'Read-only',
       'People who edit': '—',

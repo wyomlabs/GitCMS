@@ -11,7 +11,8 @@ interface Props {
   dark?: boolean
   highlight?: PlanKey
 }
-const { dark = false, highlight = 'team' } = Astro.props
+// Agency stands out, as the app's plan picker shows it.
+const { dark = false, highlight = 'agency' } = Astro.props
 const muted = dark ? 'text-neutral-400' : 'text-neutral-500'
 const rule = dark ? 'border-white/10' : 'border-neutral-200'
 // On phones the plans are cards, the paid ones first. The table's rows that
